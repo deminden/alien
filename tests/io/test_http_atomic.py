@@ -69,3 +69,55 @@ def test_tables_are_deterministic(tmp_path: Path) -> None:
     assert list(read_table(tmp_path / "t.tsv.gz").columns) == ["a", "b", "c"]
     assert list(with_columns(None, ["z"]).columns) == ["z"]
     assert "c" not in frame  # with_columns never mutates its input
+
+
+def test_interrupted_download_resumes_with_a_range_request(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    import requests
+
+    body = bytes(range(256)) * 40
+    seen: list[dict[str, str] | None] = []
+
+    class Response:
+        def __init__(self, status: int, data: bytes, fail_after: int | None = None) -> None:
+            self.status_code, self.data, self.fail_after = status, data, fail_after
+            self.headers: dict[str, str] = {}
+            self.url = "https://example.test/big"
+
+        def __enter__(self) -> Response:
+            return self
+
+        def __exit__(self, *args: object) -> None:
+            return None
+
+        def raise_for_status(self) -> None:
+            return None
+
+        def iter_content(self, chunk_size: int) -> object:
+            yield self.data[:3000]
+            if self.fail_after is not None:
+                raise requests.ConnectionError("connection reset")
+            yield self.data[3000:]
+
+    class Session:
+        def __enter__(self) -> Session:
+            return self
+
+        def __exit__(self, *args: object) -> None:
+            return None
+
+        def get(self, url: str, headers: dict[str, str] | None = None, **kwargs: object) -> Response:
+            seen.append(headers)
+            if not headers:
+                return Response(200, body, fail_after=3000)  # first attempt drops after 3,000 bytes
+            start = int(headers["Range"].removeprefix("bytes=").rstrip("-"))
+            return Response(206, body[start:])
+
+    monkeypatch.setattr(http, "SESSION_FACTORY", lambda **kwargs: Session())
+    dest = tmp_path / "big.bin"
+    with pytest.raises(ResourceError, match="partial file kept"):
+        http.fetch("https://example.test/big", dest)
+    assert http.partial_path("https://example.test/big", dest).stat().st_size == 3000
+    record = http.fetch("https://example.test/big", dest, sha256=hashlib.sha256(body).hexdigest())
+    assert dest.read_bytes() == body and record.size == len(body)
+    assert seen == [None, {"Range": "bytes=3000-"}]
+    assert not http.partial_path("https://example.test/big", dest).exists()

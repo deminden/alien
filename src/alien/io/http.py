@@ -4,8 +4,6 @@ from __future__ import annotations
 
 import hashlib
 import logging
-import os
-import tempfile
 from collections.abc import Callable
 from dataclasses import asdict, dataclass
 from datetime import UTC, datetime
@@ -64,6 +62,12 @@ def build_session(retries: int = 3, backoff: float = 2.0) -> requests.Session:
 SESSION_FACTORY: Callable[..., requests.Session] = build_session
 
 
+def partial_path(url: str, dest: Path) -> Path:
+    """Where an interrupted download of ``url`` to ``dest`` is kept for resuming (one per URL)."""
+    tag = hashlib.sha1(url.encode("utf-8"), usedforsecurity=False).hexdigest()[:8]
+    return dest.with_name(f".{dest.name}.{tag}.partial")
+
+
 def fetch(
     url: str,
     dest: Path,
@@ -73,21 +77,30 @@ def fetch(
     timeout: float = 3600,
     connect_timeout: float = 15,
 ) -> FetchRecord:
-    """Stream ``url`` to a unique temporary file beside ``dest``, verify it, then ``os.replace`` it."""
+    """Stream ``url`` to a partial file beside ``dest``, verify it, then ``os.replace`` it.
+
+    An interrupted download keeps its partial file; the next call asks the server for the rest (an HTTP Range
+    request) and starts over when the server sends the whole file instead. Callers serialise downloads of one
+    ``dest`` (``ResourceCache.fetch`` holds a file lock).
+    """
     dest.parent.mkdir(parents=True, exist_ok=True)
-    LOGGER.info("Downloading %s", url)
-    sha = hashlib.sha256()
-    md5_digest = hashlib.md5(usedforsecurity=False)
-    size = 0
-    fd, tmp_name = tempfile.mkstemp(prefix=f".{dest.name}.", suffix=".part", dir=dest.parent)
-    tmp = Path(tmp_name)
+    partial = partial_path(url, dest)
+    offset = partial.stat().st_size if partial.exists() else 0
+    LOGGER.info("Downloading %s%s", url, f" (resuming after {offset:,} bytes)" if offset else "")
     try:
         with (
             SESSION_FACTORY() as session,
-            session.get(url, stream=True, timeout=(connect_timeout, timeout)) as response,
+            session.get(
+                url,
+                stream=True,
+                timeout=(connect_timeout, timeout),
+                headers={"Range": f"bytes={offset}-"} if offset else None,
+            ) as response,
         ):
             response.raise_for_status()
-            with os.fdopen(fd, "wb") as handle:
+            resumed = bool(offset) and response.status_code == 206  # noqa: PLR2004 - HTTP Partial Content
+            sha, md5_digest, size = _digests(partial if resumed else None)
+            with partial.open("ab" if resumed else "wb") as handle:
                 for chunk in response.iter_content(chunk_size=CHUNK):
                     if chunk:
                         sha.update(chunk)
@@ -96,15 +109,15 @@ def fetch(
                         handle.write(chunk)
             headers = response.headers
             final_url = str(response.url or url)
+    except requests.RequestException as exc:
+        raise ResourceError(f"Could not download {url} (partial file kept for resuming): {exc}") from exc
+    try:
         _verify(url, "sha256", sha.hexdigest(), sha256)
         _verify(url, "MD5", md5_digest.hexdigest(), md5)
-        tmp.replace(dest)
-    except requests.RequestException as exc:
-        tmp.unlink(missing_ok=True)
-        raise ResourceError(f"Could not download {url}: {exc}") from exc
-    except BaseException:
-        tmp.unlink(missing_ok=True)
+    except ResourceError:
+        partial.unlink(missing_ok=True)
         raise
+    partial.replace(dest)
     return FetchRecord(
         url=url,
         final_url=final_url,
@@ -115,6 +128,18 @@ def fetch(
         retrieved_at=datetime.now(UTC).isoformat(timespec="seconds"),
         md5=md5_digest.hexdigest(),
     )
+
+
+def _digests(existing: Path | None) -> tuple[Any, Any, int]:
+    """sha256 and MD5 objects (and byte count) primed with the bytes already in ``existing``."""
+    sha, md5_digest, size = hashlib.sha256(), hashlib.md5(usedforsecurity=False), 0
+    if existing is not None:
+        with existing.open("rb") as handle:
+            for chunk in iter(lambda: handle.read(CHUNK), b""):
+                sha.update(chunk)
+                md5_digest.update(chunk)
+                size += len(chunk)
+    return sha, md5_digest, size
 
 
 def _verify(url: str, kind: str, actual: str, expected: str | None) -> None:

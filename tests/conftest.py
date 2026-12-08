@@ -197,7 +197,7 @@ class FakeSession:
         return None
 
     def get(self, url: str, **kwargs: Any) -> FakeResponse:
-        return self.server.respond("GET", url)
+        return self.server.respond("GET", url)  # Range headers are ignored: the whole body is sent (status 200)
 
     def post(self, url: str, json: Any = None, **kwargs: Any) -> FakeResponse:
         return self.server.respond("POST", url, json)

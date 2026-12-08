@@ -318,11 +318,13 @@ is still uncertain. Counts are memberships (term-gene pairs) unless stated other
 - **Changed.** `alien fetch` prints a summary table of every pinned resource (function_location: 9 resources,
   including HGNC 17.1 MB, NCBI gene history 165 MB, GENCODE v47 GTF 59 MB, MSigDB 44 MB). Test
   `tests/project/test_fetch_summary.py`.
-- **Not done.** No second GENCODE download location was added: the plan asks for one, but no mirror could be
-  verified (EBI is the documented host; the old Sanger FTP path could not be checked), and listing an unverified URL
-  would only add a failure mode. `annotation.url` already lets a user point at a local or institutional copy.
-  Resumable downloads are not implemented: `io.http.fetch` writes to a fresh temporary file per attempt, and
-  resuming needs Range support checked per host. Left open.
+- **Resumable downloads.** An interrupted download keeps a partial file (one per URL, beside the destination) and
+  the next attempt asks for the rest with an HTTP Range request, starting over when the server sends the whole file;
+  a checksum failure deletes the partial file. Test `test_interrupted_download_resumes_with_a_range_request`; checked
+  against the live HGNC server (resumed after 100,000 bytes, identical to the cached copy).
+- **Not added: a second GENCODE location.** Checked from the Mac: the EBI host answers (and supports ranges), the
+  former Sanger path returns 404, and Ensembl's own GTF is a different file. With no verified mirror, the list stays
+  one URL; `annotation.url` lets a user point at an institutional copy.
 
 ## D4b: first-build time
 

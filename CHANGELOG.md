@@ -34,6 +34,7 @@ All notable changes to ALIEN are documented here. The format follows [Keep a Cha
 
 ### Added
 
+- Interrupted downloads resume: the partial file is kept and the next attempt requests the rest with an HTTP Range request.
 - Windows is supported and tested in CI (and in the release workflow) next to Linux and macOS. Portable paths in outputs use forward slashes on every platform, so a Windows build writes the same bytes as a Linux one.
 - Optional extra `fast` (`pip install "bioalien[fast]"`): MSigDB RDS files are read with pyreadr, 25-27 times faster than rdata with identical tables (C5: 4 s instead of 109 s). rdata remains the default reader.
 - `alien fetch` prints one table of the pinned resources: key, upstream version, size, sha256 prefix and source URL.
