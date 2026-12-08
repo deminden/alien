@@ -221,3 +221,12 @@ is still uncertain. Counts are memberships (term-gene pairs) unless stated other
   Test `test_r534_family_size_limits.py`.
 - **Outputs.** GMT contents unchanged (cancer_programs and disease_phenotype rebuilt and compared);
   `term_manifest.family` reads `cancer_program` in cancer_programs. Defaults 10 and 500 kept.
+
+## B2: source documentation and pinning
+
+- **Changed.** `docs/sources.md` generated from the presets (test fails when stale), with MSigDB licence terms
+  (CC BY 4.0; KEGG MEDICUS CC BY-SA 4.0, per the MSigDB licence page) and Enrichr libraries marked as unverified
+  upstream licences. MSigDB 2026.1 sha256 added. Enrichr `sha256` pin and an unversioned-library warning
+  (DisGeNET, DepMap in the bundled presets). Test `test_r535_enrichr_pinning.py`.
+- **Outputs.** None.
+- **For the author.** The licence of each Enrichr upstream (DisGeNET in particular) is not verified here.

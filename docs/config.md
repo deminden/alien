@@ -210,6 +210,7 @@ Each entry is selected by `type`: `symbol_gmt`, `enrichr_gmt`, `msigdb_tsv`, `ca
 | `source_tag` | string \| null | `null` | Tag for this library's terms. |
 | `family` | string \| null | `null` | Term family. |
 | `aspect` | string \| null | `null` | Aspect label. |
+| `sha256` | string \| null | `null` | Expected sha256 of the downloaded library; a download that differs is refused. Enrichr does not version library contents, so this pins a library whose name carries no year (see docs/sources.md). |
 | `metadata_fields` | list[`aspect` \| `subcollection`] \| null | `null` | Leading member fields of every line that are term metadata, not genes, named by the canonical column they fill (in order). Enrichr's DisGeNET library starts each member list with the term type (`disease`, `phenotype` or `group`): `[aspect]` reads it into the term's aspect. An empty field keeps the configured aspect. |
 
 ### `symbol_gmt` or `enrichr_gmt`

@@ -31,7 +31,7 @@ The config controls which source libraries are used, which target namespace is w
 - `qc/`: collection, mapping, redundancy, target coverage, and warning summaries.
 - `MANIFEST.json`: every output file with its sha256; `alien verify OUTDIR` checks it.
 
-Every configuration option is listed in [docs/config.md](https://github.com/deminden/alien/blob/v0.2.0/docs/config.md), and every output file and column in [docs/outputs.md](https://github.com/deminden/alien/blob/v0.2.0/docs/outputs.md).
+Every configuration option is listed in [docs/config.md](https://github.com/deminden/alien/blob/v0.2.0/docs/config.md), every output file and column in [docs/outputs.md](https://github.com/deminden/alien/blob/v0.2.0/docs/outputs.md), and every bundled source, with its pinning and licence, in [docs/sources.md](https://github.com/deminden/alien/blob/v0.2.0/docs/sources.md).
 
 ## Reproducible builds
 

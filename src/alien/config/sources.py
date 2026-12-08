@@ -160,6 +160,9 @@ class EnrichrLibrary(Model):
     """Term family."""
     aspect: str | None = None
     """Aspect label."""
+    sha256: str | None = Field(default=None, pattern=r"^[0-9a-fA-F]{64}$")
+    """Expected sha256 of the downloaded library; a download that differs is refused. Enrichr does not version
+    library contents, so this pins a library whose name carries no year (see docs/sources.md)."""
     metadata_fields: list[GmtMetadataField] | None = None
     """Leading member fields of every line that are term metadata, not genes, named by the canonical column they
     fill (in order). Enrichr's DisGeNET library starts each member list with the term type (`disease`, `phenotype`

@@ -25,6 +25,9 @@ All notable changes to ALIEN are documented here. The format follows [Keep a Cha
 
 ### Added
 
+- `docs/sources.md`, generated from the presets: every bundled source, its release or library selection, checksums and licence terms, and how to add an MSigDB release.
+- Enrichr libraries take an optional `sha256` pin; builds that are not frozen warn about libraries with no year in their name (such as `DisGeNET`, `DepMap`), whose contents Enrichr does not version.
+- The bundled MSigDB 2026.1 release is verified by sha256 as well as MD5.
 - `filtering.max_size_by_family`: upper size limit per family. The 10–500 defaults are measured in docs/validation/b5_size_limits.
 - `qc/gene_frequency.tsv.gz`: per gene and source, how many kept terms hold it and their share of the source's terms.
 - `term_manifest` reports `protein_coding_fraction`; `filtering.gene_biotypes` keeps only genes of the listed biotypes in target namespaces.

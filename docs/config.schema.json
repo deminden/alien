@@ -318,6 +318,20 @@
           "description": "Exact Enrichr library name, tried first.",
           "title": "Name"
         },
+        "sha256": {
+          "anyOf": [
+            {
+              "pattern": "^[0-9a-fA-F]{64}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Expected sha256 of the downloaded library; a download that differs is refused. Enrichr does not version\nlibrary contents, so this pins a library whose name carries no year (see docs/sources.md).",
+          "title": "Sha256"
+        },
         "source_tag": {
           "anyOf": [
             {

@@ -54,6 +54,7 @@ MSIGDB_RELEASES: Final = {
     "2026.1": {
         "zip_url": "https://zenodo.org/records/18968178/files/msigdb.2026.1.zip?download=1",
         "zip_md5": "512ba99c6827141a9d471972b812d4ac",
+        "zip_sha256": "84c8ff3270db946ced2a7a4beacf866a3d4ce138af2cbdb1dae76eacb4d4c576",
         "zip_name": "msigdb.2026.1.zip",
         "summary_rds": "msigdb.2026.1.summary.rds",
     }

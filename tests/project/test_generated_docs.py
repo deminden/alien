@@ -68,3 +68,14 @@ def test_every_written_file_is_documented(tmp_path: Path, monkeypatch: object) -
         generic = rel.replace(f"gene_mapping_{rel.split('gene_mapping_')[-1].split('.')[0]}", "gene_mapping_<target>")
         generic = generic if not rel.startswith("gmt/") else "gmt/<namespace>.gmt"
         assert generic in documented, rel
+
+
+def test_sources_doc_is_generated_from_presets() -> None:
+    result = subprocess.run(
+        [sys.executable, "scripts/generate_sources_doc.py", "--check"],
+        cwd=ROOT,
+        capture_output=True,
+        text=True,
+        check=False,
+    )
+    assert result.returncode == 0, result.stderr

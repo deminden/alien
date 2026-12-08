@@ -14,6 +14,7 @@ import pandas as pd
 
 from ..cache import ResourceCache
 from ..config.schema import EnrichrLibrary, EnrichrRemoteSource
+from ..diagnostics import warn
 from ..errors import ResourceError, SourceError
 from ..model import sanitize_term_id
 from .frames import concat_memberships, rows_from_gmt
@@ -78,7 +79,14 @@ def _library_frame(
         timeout=spec.timeout_seconds,
         upstream_version=selected,
         validate=_non_empty,
+        sha256=library.sha256,
     )
+    if not cache.frozen and not library.sha256 and not _latest_year(selected):
+        warn(
+            "Enrichr library %s has no year in its name and no sha256 pin; its contents can change between "
+            "downloads. The lock file records the bytes used; build with --frozen to reuse them.",
+            selected,
+        )
     metadata = {
         "selected_library": selected,
         "configured_name": library.name or "",
