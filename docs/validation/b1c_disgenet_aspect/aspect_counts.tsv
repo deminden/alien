@@ -1,0 +1,4 @@
+aspect	broad_disease_term	exact_duplicate	excluded_term	jaccard_duplicate	kept	too_large	too_small
+disease	0	163	17	149	3741	127	1997
+group	7	13	4	7	469	34	144
+phenotype	14	250	1	169	1449	16	1057

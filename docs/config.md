@@ -80,7 +80,7 @@ Four keys append to a list instead of replacing it: `gene_mapping.extra_non_gene
 | `prefer_hgnc_ensembl_id` | boolean | `true` | When the target annotation names a different gene than HGNC's official Ensembl ID for a resolved symbol (the symbol moved between genes, or the annotation is older or newer than the HGNC snapshot) and the official ID is a target ID, use HGNC's ID (status `hgnc_ensembl_preferred`); `false` keeps the annotation's gene. |
 | `case_insensitive_symbols` | boolean | `true` | When no exact current, previous or alias symbol matches, look the symbol up again ignoring letter case (`C1ORF112` finds `C1orf112`); such members get the mapping status `hgnc_case_insensitive_symbol`. |
 | `preserve_unmapped_symbols_in_symbol_gmt` | boolean | `true` | Keep source symbols that HGNC cannot resolve in `symbols.gmt` (they are always dropped from Ensembl namespaces). |
-| `non_gene_tokens` | list[string] | see `alien config show` | Member names that are not genes (such as "disease") and are dropped with an audit row; `extra_non_gene_tokens` appends. |
+| `non_gene_tokens` | list[string] | `[]` | Member names that are not genes and are dropped with an audit row (reason `configured_non_gene_token`); `extra_non_gene_tokens` appends. Empty by default: the DisGeNET type field these used to catch is read with `metadata_fields`. |
 | `missing_value_tokens` | list[string] | see `alien config show` | Member names that mean "no value" (matched ignoring case; an empty name always counts). They are dropped with the reason `missing_value_token` before symbol lookup, because HGNC history can map them to genes (`NA` is a previous symbol of XK); a member that also carries a source Ensembl ID is mapped by that ID alone. |
 | `non_gene_token_regex` | list[string] | `[]` | Patterns for non-gene member names; `extra_non_gene_token_regex` appends. |
 | `manual_symbol_repairs` | map[string, string] | `{}` | Source symbol -> HGNC symbol corrections; they override previous-symbol and alias matches but never an exact current symbol. |
@@ -143,6 +143,7 @@ Bundled exclusion rules. Each removes matching terms of the listed source tags b
 | `kegg_medicus_variant_and_pathogen` | `KEGG_MEDICUS` | KEGG MEDICUS mutant-variant and pathogen versions of reference pathways (host genes only, near-copies of the REFERENCE pathway). |
 | `pathogen_specific_pathways` | `REACTOME`, `WIKIPATHWAYS`, `KEGG_MEDICUS`, `KEGG_LEGACY`, `BIOCARTA`, `PID` | Pathways named after one pathogen; they list host machinery (ribosome, interferon, actin) that other terms already cover. |
 | `hpo_modifiers` | `HPO` | HPO modifier and inheritance terms (onset, course, mode of inheritance, age of death): they describe how a phenotype presents, not a phenotype. |
+| `disgenet_group_terms` | `DISGENET` | DisGeNET grouping terms (the library's type field is `group`): broad MeSH classes such as Bone Diseases or Bacterial Infections that pool the genes of many diseases. Off by default. |
 | `experimental_disease_models` | `DISGENET` | Animal-model and transplantable tumour-line terms in text-mined disease libraries. |
 
 ## `sources`
@@ -201,6 +202,7 @@ Each entry is selected by `type`: `symbol_gmt`, `enrichr_gmt`, `msigdb_tsv`, `ca
 | `source_tag` | string \| null | `null` | Tag for this library's terms. |
 | `family` | string \| null | `null` | Term family. |
 | `aspect` | string \| null | `null` | Aspect label. |
+| `metadata_fields` | list[`aspect` \| `subcollection`] \| null | `null` | Leading member fields of every line that are term metadata, not genes, named by the canonical column they fill (in order). Enrichr's DisGeNET library starts each member list with the term type (`disease`, `phenotype` or `group`): `[aspect]` reads it into the term's aspect. An empty field keeps the configured aspect. |
 
 ### `symbol_gmt` or `enrichr_gmt`
 
@@ -220,6 +222,7 @@ Each entry is selected by `type`: `symbol_gmt`, `enrichr_gmt`, `msigdb_tsv`, `ca
 | `db_version` | string \| null | `null` | Upstream version recorded in the manifest. |
 | `source_url` | string \| null | `null` | Upstream URL recorded in the manifest. |
 | `source_license_note` | string \| null | `null` | License note recorded in the manifest. |
+| `metadata_fields` | list[`aspect` \| `subcollection`] \| null | `null` | Leading member fields of every line that are term metadata, not genes (in order); see the Enrichr option. |
 
 ### `msigdb_tsv`
 

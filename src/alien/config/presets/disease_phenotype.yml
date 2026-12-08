@@ -20,6 +20,8 @@ sources:
         source_tag: DISGENET
         family: disease_phenotype
         aspect: disease
+        # Each DisGeNET line starts with the term type (disease, phenotype or group), not a gene.
+        metadata_fields: [aspect]
       - name: ClinVar
         match: "^ClinVar_[0-9]{4}$"
         source_tag: CLINVAR

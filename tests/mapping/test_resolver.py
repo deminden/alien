@@ -163,7 +163,7 @@ def test_multiple_targets() -> None:
 def test_non_gene_tokens_are_dropped_before_mapping() -> None:
     hgnc = hgnc_maps([("TP53", "", "", "ENSG1")])
     target = make_target("t", [{"gene_symbol": "TP53", "ensembl_gene_id": "ENSG1"}])
-    result = _map([membership("T", "disease")], target, hgnc)
+    result = _map([membership("T", "disease")], target, hgnc, gene_mapping={"non_gene_tokens": ["disease"]})
     assert result.terms["t"] == {}
     assert result.unmapped.empty and result.ambiguous.empty
     assert result.non_gene["reason"].tolist() == ["configured_non_gene_token"]

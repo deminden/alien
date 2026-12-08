@@ -122,7 +122,7 @@ def test_default_filter_lists_can_be_extended(tmp_path: Path) -> None:
         encoding="utf-8",
     )
     cfg = load_config(config)
-    assert "signature" in cfg.gene_mapping.non_gene_tokens and "disease" in cfg.gene_mapping.non_gene_tokens
+    assert cfg.gene_mapping.non_gene_tokens == ["signature"]
     assert "^syndrome$" in cfg.filtering.broad_disease_regex
 
 

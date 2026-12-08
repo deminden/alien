@@ -285,6 +285,26 @@
           "description": "Regex selecting the latest matching library when the exact name is absent.",
           "title": "Match"
         },
+        "metadata_fields": {
+          "anyOf": [
+            {
+              "items": {
+                "enum": [
+                  "aspect",
+                  "subcollection"
+                ],
+                "type": "string"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Leading member fields of every line that are term metadata, not genes, named by the canonical column they\nfill (in order). Enrichr's DisGeNET library starts each member list with the term type (`disease`, `phenotype`\nor `group`): `[aspect]` reads it into the term's aspect. An empty field keeps the configured aspect.",
+          "title": "Metadata Fields"
+        },
         "name": {
           "anyOf": [
             {
@@ -503,6 +523,15 @@
     "ExcludeTermsRule": {
       "additionalProperties": false,
       "properties": {
+        "aspects": {
+          "default": [],
+          "description": "Term aspects the rule applies to (such as DisGeNET's `group`); with no patterns the rule removes every term of\nthese aspects.",
+          "items": {
+            "type": "string"
+          },
+          "title": "Aspects",
+          "type": "array"
+        },
         "description": {
           "default": "",
           "description": "Why these terms are excluded (recorded in the effective config).",
@@ -751,15 +780,8 @@
           "type": "array"
         },
         "non_gene_tokens": {
-          "default": [
-            "disease",
-            "diseases",
-            "phenotype",
-            "phenotypes",
-            "group",
-            "groups"
-          ],
-          "description": "Member names that are not genes (such as \"disease\") and are dropped with an audit row; `extra_non_gene_tokens`\nappends.",
+          "default": [],
+          "description": "Member names that are not genes and are dropped with an audit row (reason `configured_non_gene_token`);\n`extra_non_gene_tokens` appends. Empty by default: the DisGeNET type field these used to catch is read with\n`metadata_fields`.",
           "items": {
             "type": "string"
           },
@@ -1670,6 +1692,26 @@
           "description": "Term family, which groups terms for redundancy filtering (default `biology_process_pathway`).",
           "title": "Family"
         },
+        "metadata_fields": {
+          "anyOf": [
+            {
+              "items": {
+                "enum": [
+                  "aspect",
+                  "subcollection"
+                ],
+                "type": "string"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Leading member fields of every line that are term metadata, not genes (in order); see the Enrichr option.",
+          "title": "Metadata Fields"
+        },
         "name": {
           "anyOf": [
             {
@@ -1926,7 +1968,19 @@
         ],
         "drop_broad_disease_terms": true,
         "exclude_terms": {
+          "disgenet_group_terms": {
+            "aspects": [
+              "group"
+            ],
+            "description": "DisGeNET grouping terms (the library's type field is `group`): broad MeSH classes such as Bone Diseases or Bacterial Infections that pool the genes of many diseases. Off by default.",
+            "enabled": false,
+            "patterns": [],
+            "source_tags": [
+              "DISGENET"
+            ]
+          },
           "experimental_disease_models": {
+            "aspects": [],
             "description": "Animal-model and transplantable tumour-line terms in text-mined disease libraries.",
             "enabled": true,
             "patterns": [
@@ -1941,6 +1995,7 @@
             ]
           },
           "hpo_modifiers": {
+            "aspects": [],
             "description": "HPO modifier and inheritance terms (onset, course, mode of inheritance, age of death): they describe how a phenotype presents, not a phenotype.",
             "enabled": true,
             "patterns": [
@@ -1955,6 +2010,7 @@
             ]
           },
           "kegg_medicus_variant_and_pathogen": {
+            "aspects": [],
             "description": "KEGG MEDICUS mutant-variant and pathogen versions of reference pathways (host genes only, near-copies of the REFERENCE pathway).",
             "enabled": true,
             "patterns": [
@@ -1965,6 +2021,7 @@
             ]
           },
           "pathogen_specific_pathways": {
+            "aspects": [],
             "description": "Pathways named after one pathogen; they list host machinery (ribosome, interferon, actin) that other terms already cover.",
             "enabled": true,
             "patterns": [
@@ -2010,14 +2067,7 @@
         ],
         "mitochondrial_legacy_symbols": true,
         "non_gene_token_regex": [],
-        "non_gene_tokens": [
-          "disease",
-          "diseases",
-          "phenotype",
-          "phenotypes",
-          "group",
-          "groups"
-        ],
+        "non_gene_tokens": [],
         "prefer_hgnc_ensembl_id": true,
         "preserve_unmapped_symbols_in_symbol_gmt": true,
         "short_alias_source_tags": [

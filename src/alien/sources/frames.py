@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 import logging
-from collections.abc import Iterable, Mapping
+from collections.abc import Iterable, Mapping, Sequence
 from pathlib import Path
 
 import pandas as pd
@@ -36,8 +36,14 @@ def column_or(raw: pd.DataFrame, name: str, default: str = "") -> pd.Series:
     return pd.Series([default] * len(raw), index=raw.index, dtype=object)
 
 
-def rows_from_gmt(path: Path, term_prefix: str, constants: Mapping[str, str]) -> pd.DataFrame:
-    """One canonical row per (term, gene) of a symbol GMT; term IDs are ``<prefix>__<sanitized name>``."""
+def rows_from_gmt(
+    path: Path, term_prefix: str, constants: Mapping[str, str], metadata_fields: Sequence[str] = ()
+) -> pd.DataFrame:
+    """One canonical row per (term, gene) of a symbol GMT; term IDs are ``<prefix>__<sanitized name>``.
+
+    ``metadata_fields`` names leading member fields that are term metadata (canonical columns), not genes.
+    """
+    n_meta = len(metadata_fields)
     rows: list[dict[str, str]] = []
     seen: dict[str, int] = {}
     for record in parse_gmt(path):
@@ -52,7 +58,8 @@ def rows_from_gmt(path: Path, term_prefix: str, constants: Mapping[str, str]) ->
             "description": record.description,
             "gene_ensembl_from_source": "",
         }
-        rows.extend({**base, "gene_symbol": gene} for gene in record.genes)
+        base.update({k: v for k, v in zip(metadata_fields, record.genes[:n_meta], strict=False) if v})
+        rows.extend({**base, "gene_symbol": gene} for gene in record.genes[n_meta:])
     repeated = sorted(name for name, count in seen.items() if count > 1)
     if repeated:
         LOGGER.warning(

@@ -7,6 +7,12 @@ All notable changes to ALIEN are documented here. The format follows [Keep a Cha
 ### Changed (outputs)
 
 - New mapping status `hgnc_ensembl_preferred`: when the target annotation names a different gene than HGNC's official Ensembl ID for a resolved symbol and that ID is a target ID, HGNC's ID is used (previously the annotation's gene, labelled `hgnc_current_symbol`). On the bundled presets this changes 14 memberships on GENCODE v47 (MYH16) and 197 on GENCODE v29 (25 symbols such as LRTOMT, CCL3L1/CCL3L3, DGCR5); see `docs/validation/a1_annotation_hgnc`. `gene_mapping.prefer_hgnc_ensembl_id: false` restores the old behaviour.
+- The first member field of Enrichr's DisGeNET library (`disease`, `phenotype` or `group`) is read as the term's `aspect` instead of a member: `metadata_fields: [aspect]` on the library in the disease_phenotype preset, available for any Enrichr library or local GMT. GMT gene content is unchanged; the description of 1,922 DisGeNET terms now says `aspect=phenotype` or `aspect=group`, `original_size_symbols` no longer counts the field, and `dropped_non_gene_tokens` loses 9,828 rows.
+- `gene_mapping.non_gene_tokens` is empty by default (it held `disease`, `phenotype`, `group` and their plurals for the DisGeNET field).
+
+### Added
+
+- `filtering.exclude_terms` rules can select terms by `aspects`. A rule `disgenet_group_terms` (off by default) removes DisGeNET's grouping terms (469 kept terms in disease_phenotype).
 
 ### Fixed
 

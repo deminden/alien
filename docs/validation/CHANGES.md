@@ -74,3 +74,17 @@ is still uncertain. Counts are memberships (term-gene pairs) unless stated other
 - **Not changed.** `min_alias_length` stays at 4 until A4 measures alias precision by length.
 - **Uncertain.** The guard costs HPP1 → TMEFF2 (29 correct memberships in colorectal terms). A per-token allow list
   would recover it; not added without a second case.
+
+## B1c: the DisGeNET type field is term metadata
+
+- **Measured.** [b1c_disgenet_aspect/](b1c_disgenet_aspect/README.md). Only DisGeNET has a leading type field (first
+  member of the other seven Enrichr libraries takes 66 to 1,322 distinct gene values). Kept DisGeNET terms: 3,741
+  disease, 1,449 phenotype, 469 group. Phenotype terms with an HPO namesake agree only moderately (median Jaccard
+  0.35); group terms are unions of many diseases (median best Jaccard to one disease 0.17).
+- **Changed.** `metadata_fields` on Enrichr libraries and local GMT sources; the disease_phenotype preset reads
+  DisGeNET's field into `aspect`; default `non_gene_tokens` is empty; exclusion rules accept `aspects`; rule
+  `disgenet_group_terms` added, off. Test `test_r526_disgenet_type_field.py`. Golden fixture: its config now lists
+  `non_gene_tokens: [disease, groups]` explicitly, outputs unchanged apart from the effective config.
+- **Outputs.** disease_phenotype: GMT genes unchanged on v47 and v29; 1,922 DisGeNET GMT descriptions change aspect;
+  DisGeNET mapped fraction over unique pairs 0.971 → 0.987.
+- **Not changed (author's decision).** Group terms stay in by default; phenotype terms stay alongside HPO.

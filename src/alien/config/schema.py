@@ -107,6 +107,13 @@ DEFAULT_EXCLUDE_TERMS: dict[str, dict[str, Any]] = {
             "^HP TYPIFIED BY ",
         ],
     },
+    "disgenet_group_terms": {
+        "enabled": False,
+        "description": "DisGeNET grouping terms (the library's type field is `group`): broad MeSH classes such as "
+        "Bone Diseases or Bacterial Infections that pool the genes of many diseases. Off by default.",
+        "source_tags": ["DISGENET"],
+        "aspects": ["group"],
+    },
     "experimental_disease_models": {
         "description": "Animal-model and transplantable tumour-line terms in text-mined disease libraries.",
         "source_tags": ["DISGENET"],
@@ -136,7 +143,7 @@ DEFAULT_SOURCE_PRIORITY = {
     "cancer_dependency_state": ["3CA", "C4_3CA", "C6", "C9", "CGN", "C4_CGN", "CM", "C4_CM", "DEPMAP", "CCLE", "NCI60"],
     "cell_line_signature": ["DEPMAP", "CCLE", "NCI60"],
 }
-DEFAULT_NON_GENE_TOKENS = ["disease", "diseases", "phenotype", "phenotypes", "group", "groups"]
+DEFAULT_NON_GENE_TOKENS: list[str] = []
 DEFAULT_MISSING_VALUE_TOKENS = ["NA", "N/A", "#N/A", "NaN", "NULL", "None", "nil", "-", "--", "---", ".", "?"]
 NCBI_GENE_INFO_URL = "https://ftp.ncbi.nlm.nih.gov/gene/DATA/GENE_INFO/Mammalia/Homo_sapiens.gene_info.gz"
 NCBI_GENE_HISTORY_URL = "https://ftp.ncbi.nlm.nih.gov/gene/DATA/gene_history.gz"
@@ -180,6 +187,9 @@ class ExcludeTermsRule(Model):
     """Source tags the rule applies to; empty applies it to every source."""
     patterns: list[str] = Field(default=[])
     """Case-insensitive regexes searched in the term name, with underscores read as spaces."""
+    aspects: list[str] = Field(default=[])
+    """Term aspects the rule applies to (such as DisGeNET's `group`); with no patterns the rule removes every term of
+    these aspects."""
 
     @field_validator("patterns")
     @classmethod
@@ -276,8 +286,9 @@ class GeneMappingConfig(Model):
     """Keep source symbols that HGNC cannot resolve in `symbols.gmt` (they are always dropped from Ensembl
     namespaces)."""
     non_gene_tokens: list[str] = Field(default=DEFAULT_NON_GENE_TOKENS)
-    """Member names that are not genes (such as \"disease\") and are dropped with an audit row; `extra_non_gene_tokens`
-    appends."""
+    """Member names that are not genes and are dropped with an audit row (reason `configured_non_gene_token`);
+    `extra_non_gene_tokens` appends. Empty by default: the DisGeNET type field these used to catch is read with
+    `metadata_fields`."""
     missing_value_tokens: list[str] = Field(default=DEFAULT_MISSING_VALUE_TOKENS)
     """Member names that mean "no value" (matched ignoring case; an empty name always counts). They are dropped with
     the reason `missing_value_token` before symbol lookup, because HGNC history can map them to genes (`NA` is a

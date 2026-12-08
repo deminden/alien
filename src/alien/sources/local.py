@@ -53,7 +53,7 @@ def read_symbol_gmt(path: Path, spec: SymbolGmtSource) -> pd.DataFrame:
         "source_license_note": spec.source_license_note or "",
         "metadata_json": "{}",
     }
-    return rows_from_gmt(path, sanitize_term_id(spec.term_prefix or source_tag), constants)
+    return rows_from_gmt(path, sanitize_term_id(spec.term_prefix or source_tag), constants, spec.metadata_fields or ())
 
 
 @register("canonical_tsv")

@@ -112,6 +112,7 @@ filtering:
       - KEGG_MEDICUS
       patterns:
       - '^KEGG MEDICUS (VARIANT|PATHOGEN) '
+      aspects: []
     pathogen_specific_pathways:
       enabled: true
       description: Pathways named after one pathogen; they list host machinery (ribosome,
@@ -127,6 +128,7 @@ filtering:
       - \b(SARS[ -]?COV[ -]?[12]?|SARSCOV2?|COVID[ -]?19|CORONAVIRUS|HIV[ -]?1?|INFLUENZA|HCMV|CYTOMEGALOVIRUS|EPSTEIN[
         -]?BARR|EBV|KSHV|HERPES|HEPATITIS [BC]|HBV|HCV|HPV|PAPILLOMAVIRUS|EBOLA|ZIKA|DENGUE|MEASLES|LEISHMANIA|TOXOPLASM\w*|PLASMODIUM|MALARIA|TUBERCULOSIS|MYCOBACTERI\w*|SALMONELLA|LISTERIA|LEGIONELLA|CHLAMYDIA|HELICOBACTER|ESCHERICHIA|E
         COLI|SHIGELLA|YERSINIA|STAPHYLOCOCC\w*|STREPTOCOCC\w*|ANTHRAX|CLOSTRIDI\w*|BOTULINUM|PERTUSSIS|VIBRIO|CHOLERA|PATHOGENIC|TRYPANOSOM\w*|AMOEBIASIS|SHIGELLOSIS|PROTOZOA\w*)\b
+      aspects: []
     hpo_modifiers:
       enabled: true
       description: 'HPO modifier and inheritance terms (onset, course, mode of inheritance,
@@ -143,6 +145,17 @@ filtering:
         MODIFIER|CLINICAL COURSE|MORTALITY AGING|MODE OF INHERITANCE|FREQUENCY|PAST
         MEDICAL HISTORY)$
       - '^HP TYPIFIED BY '
+      aspects: []
+    disgenet_group_terms:
+      enabled: false
+      description: 'DisGeNET grouping terms (the library''s type field is `group`):
+        broad MeSH classes such as Bone Diseases or Bacterial Infections that pool
+        the genes of many diseases. Off by default.'
+      source_tags:
+      - DISGENET
+      patterns: []
+      aspects:
+      - group
     experimental_disease_models:
       enabled: true
       description: Animal-model and transplantable tumour-line terms in text-mined
@@ -157,6 +170,7 @@ filtering:
         (l1210|p388)|sarcoma (180|37|yoshida)|rous sarcoma|avian [a-z ]+|erythroleukemia,
         friend|mammary tumor virus, mouse)$
       - '^(rat|mouse|murine|canine|feline|bovine|porcine|simian|equine) '
+      aspects: []
 redundancy:
   exact_duplicate_removal: true
   jaccard_cutoff: 0.7
@@ -191,10 +205,6 @@ gene_mapping:
   preserve_unmapped_symbols_in_symbol_gmt: true
   non_gene_tokens:
   - disease
-  - diseases
-  - phenotype
-  - phenotypes
-  - group
   - groups
   missing_value_tokens:
   - NA

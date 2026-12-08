@@ -98,7 +98,7 @@ def _library_frame(
         "source_license_note": ENRICHR_LICENSE,
         "metadata_json": json.dumps(metadata, sort_keys=True),
     }
-    return rows_from_gmt(gmt_path, f"ENRICHR_{sanitize_term_id(selected)}", constants)
+    return rows_from_gmt(gmt_path, f"ENRICHR_{sanitize_term_id(selected)}", constants, library.metadata_fields or ())
 
 
 @register("enrichr_remote")

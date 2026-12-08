@@ -52,6 +52,10 @@ class LocalSourceBase(SourceBase):
         return [self.path] if self.path is not None else []
 
 
+#: Leading GMT member fields a source may declare as term metadata (they become these canonical columns).
+GmtMetadataField = Literal["aspect", "subcollection"]
+
+
 class SymbolGmtSource(LocalSourceBase):
     """A GMT whose members are gene symbols (local or Enrichr-style)."""
 
@@ -65,6 +69,8 @@ class SymbolGmtSource(LocalSourceBase):
     """Upstream URL recorded in the manifest."""
     source_license_note: str | None = None
     """License note recorded in the manifest."""
+    metadata_fields: list[GmtMetadataField] | None = None
+    """Leading member fields of every line that are term metadata, not genes (in order); see the Enrichr option."""
 
 
 class MsigdbTsvSource(LocalSourceBase):
@@ -154,6 +160,10 @@ class EnrichrLibrary(Model):
     """Term family."""
     aspect: str | None = None
     """Aspect label."""
+    metadata_fields: list[GmtMetadataField] | None = None
+    """Leading member fields of every line that are term metadata, not genes, named by the canonical column they
+    fill (in order). Enrichr's DisGeNET library starts each member list with the term type (`disease`, `phenotype`
+    or `group`): `[aspect]` reads it into the term's aspect. An empty field keeps the configured aspect."""
 
     @model_validator(mode="before")
     @classmethod
