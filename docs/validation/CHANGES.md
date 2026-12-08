@@ -391,7 +391,13 @@ is still uncertain. Counts are memberships (term-gene pairs) unless stated other
 - **CI.** Actions pinned by commit SHA; Dependabot for actions and pip; `pip-audit` job; release tests on the CI
   matrix; pre-commit ruff 0.17.6; example plugin installed and tested; every preset dry-runs in the unit suite and
   builds nightly (D6).
-- **Not done.** Mutation testing was not run: installing a mutation-testing tool was not possible in this environment.
+- **Mutation testing** (mutmut 3.10, once, in a scratch copy, not in CI) on `mapping/symbols.py` and
+  `filtering/redundancy.py`: 955 mutants, 919 killed, 2 timeouts, 34 survived. The survivors showed untested
+  results: a withdrawn-alias result whose symbol was never checked to be empty, the inclusive short-alias limit in
+  case-insensitive lookup, candidates of case-insensitive and date results, the overlap rule's two thresholds, and the
+  representative recorded by representative linkage. `tests/mapping/test_symbol_results.py` and
+  `tests/filtering/test_redundancy_boundaries.py` kill 30 of them; the 4 left change only when `run_tasks` uses a
+  process pool and its start method, not the result.
   Windows support is not decided: `pyproject.toml` still says "OS Independent" and CI has no Windows job — a decision
   for the author.
 
