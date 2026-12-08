@@ -1,0 +1,64 @@
+name_key	source_tags	n_sources
+adipogenesis	H,REACTOME,WIKIPATHWAYS	3
+aggrephagy	GOBP,REACTOME	2
+allograft rejection	H,WIKIPATHWAYS	2
+androgen biosynthesis	REACTOME,WIKIPATHWAYS	2
+angiogenesis	H,WIKIPATHWAYS	2
+apoptosis	H,REACTOME,WIKIPATHWAYS	3
+autophagy	REACTOME,WIKIPATHWAYS	2
+base excision repair	GOBP,REACTOME,WIKIPATHWAYS	3
+base excision repair ap site formation	GOBP,REACTOME	2
+cardiac conduction	GOBP,REACTOME	2
+cellular response to chemical stress	GOBP,REACTOME	2
+cellular response to starvation	GOBP,REACTOME	2
+cellular senescence	GOBP,REACTOME	2
+chaperone mediated autophagy	GOBP,REACTOME	2
+complement activation	GOBP,WIKIPATHWAYS	2
+cristae formation	GOBP,REACTOME	2
+digestion	GOBP,REACTOME	2
+dna repair	H,REACTOME	2
+dna replication	GOBP,REACTOME,WIKIPATHWAYS	3
+dna strand elongation	GOBP,REACTOME	2
+epigenetic regulation of gene expression	GOBP,REACTOME	2
+establishment of sister chromatid cohesion	GOBP,REACTOME	2
+fatty acid metabolism	H,REACTOME	2
+ferroptosis	GOBP,WIKIPATHWAYS	2
+fertilization	GOBP,REACTOME	2
+gap junction assembly	GOBP,REACTOME	2
+gastrulation	GOBP,REACTOME	2
+glucocorticoid biosynthesis	REACTOME,WIKIPATHWAYS	2
+glucuronidation	REACTOME,WIKIPATHWAYS	2
+glycosphingolipid metabolism	REACTOME,WIKIPATHWAYS	2
+hematopoietic stem cell differentiation	GOBP,WIKIPATHWAYS	2
+homologous recombination	GOBP,WIKIPATHWAYS	2
+keratinization	GOBP,REACTOME	2
+methylation	GOBP,REACTOME	2
+mismatch repair	GOBP,REACTOME	2
+mitochondrial gene expression	GOBP,WIKIPATHWAYS	2
+mitochondrial translation	GOBP,REACTOME	2
+mitophagy	GOBP,REACTOME	2
+monoamine transport	GOBP,WIKIPATHWAYS	2
+mrna 3 end processing	GOBP,REACTOME	2
+muscle contraction	GOBP,REACTOME	2
+myogenesis	H,REACTOME	2
+nephron development	GOBP,REACTOME	2
+neutrophil degranulation	GOBP,REACTOME	2
+nucleotide excision repair	GOBP,REACTOME,WIKIPATHWAYS	3
+nucleotide salvage	GOBP,REACTOME	2
+oligodendrocyte development	GOBP,WIKIPATHWAYS	2
+oxidative phosphorylation	GOBP,H,WIKIPATHWAYS	3
+proteasome assembly	GOBP,REACTOME	2
+protein folding	GOBP,REACTOME	2
+protein hydroxylation	GOBP,REACTOME	2
+protein methylation	GOBP,REACTOME	2
+regulation of insulin secretion	GOBP,REACTOME	2
+rrna processing	GOBP,REACTOME	2
+sensory perception of taste	GOBP,REACTOME	2
+smooth muscle contraction	GOBP,REACTOME	2
+somitogenesis	GOBP,REACTOME	2
+srp dependent cotranslational protein targeting to membrane	GOBP,REACTOME	2
+striated muscle contraction	GOBP,REACTOME	2
+trna processing	GOBP,REACTOME	2
+unfolded protein response	H,WIKIPATHWAYS	2
+urea cycle	GOBP,REACTOME	2
+white fat cell differentiation	GOBP,WIKIPATHWAYS	2

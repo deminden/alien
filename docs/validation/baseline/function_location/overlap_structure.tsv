@@ -1,0 +1,8 @@
+measure	threshold	pairs	terms_involved	share_involved	clusters	largest_cluster
+jaccard	0.5	597	818	0.4448	1333.0	13
+jaccard	0.7	191	354	0.1925	1650.0	5
+jaccard	0.85	0	0	0.0	1839.0	1
+overlap_coefficient	0.8	3622	1595	0.8673	362.0	1070
+overlap_coefficient	0.9	3192	1561	0.8488	412.0	972
+overlap_coefficient	1.0	2819	1514	0.8233	476.0	812
+participation_ratio_jaccard		169796	1839		1135.1	

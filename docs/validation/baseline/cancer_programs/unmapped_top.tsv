@@ -1,0 +1,9 @@
+input_gene	reason	possible_matches	memberships	terms
+KIR2DS1	not_in_output_genes		27	3
+KIR2DS2	not_in_output_genes		26	2
+KIR2DL5A	not_in_output_genes		24	3
+HLA-DRB4	not_in_output_genes		4	2
+LILRA3	not_in_output_genes		4	1
+GSTT1	not_in_output_genes		3	3
+PRSS3P2	not_in_output_genes		2	2
+GSTTP2	not_in_output_genes		1	1

@@ -1,0 +1,5 @@
+mapping_status	GOCC	GOMF
+direct_source_ensembl	103973	112083
+hgnc_current_symbol	6	5
+not_in_output_genes	209	239
+unmapped_drop	21	0

@@ -1,0 +1,15 @@
+metric	value
+terms	399
+unique_genes	12663
+memberships	43573
+size_quantiles_0_5_25_50_75_95_100	11,40,50,65,174,202,471
+genes_biotype_protein_coding	12206
+genes_biotype_lncRNA	222
+genes_biotype_transcribed_unprocessed_pseudogene	87
+genes_biotype_processed_pseudogene	42
+genes_biotype_transcribed_unitary_pseudogene	28
+genes_biotype_transcribed_processed_pseudogene	19
+genes_biotype_IG_C_gene	13
+genes_biotype_IG_V_gene	10
+genes_biotype_snoRNA	8
+genes_biotype_miRNA	4

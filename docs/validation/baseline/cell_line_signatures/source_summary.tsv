@@ -1,0 +1,4 @@
+source_tag	memberships	distinct_tokens	n_terms	unique_pairs_in	unique_pairs_mapped	n_kept	mapped_fraction_unique_pairs	removed_too_large
+CCLE	170393	15797	967	170393	164842	962	0.9674	5
+DEPMAP	452539	9711	1093	452539	452084	830	0.999	263
+NCI60	31930	12232	93	31930	31615	79	0.9901	14

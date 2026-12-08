@@ -1,0 +1,5 @@
+mapping_status	input_gene	mapped_symbol	memberships	terms	source_tags
+hgnc_ensembl_tiebreak	KIR2DL5A	KIR2DL5A	3	3	C6
+hgnc_ensembl_tiebreak	IL3RA	IL3RA	2	2	C6
+hgnc_ensembl_tiebreak	SHOX	SHOX	2	2	C6
+hgnc_ensembl_tiebreak	CSF2RA	CSF2RA	1	1	C6

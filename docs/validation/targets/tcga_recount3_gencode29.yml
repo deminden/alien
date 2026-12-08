@@ -1,0 +1,13 @@
+targets:
+  - name: tcga_recount3_gencode29
+    type: ensembl_gtf
+    annotation:
+      source: GENCODE
+      version: "29"
+      metadata_fallbacks:
+        - source: recount3
+          version: G029
+          path: ../data/recount3/human.gene_sums.G029.gtf.gz
+    output_genes:
+      path: ../data/recount3/tcga_gencode_v29_output_genes.tsv.gz
+      id_column: Ensembl_gene_ID

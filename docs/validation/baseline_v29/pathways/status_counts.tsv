@@ -1,0 +1,8 @@
+mapping_status	GOBP	H	KEGG_MEDICUS	REACTOME	WIKIPATHWAYS
+ambiguous_drop	187	6	0	17	9
+direct_source_ensembl	621420	7316	9662	111737	41323
+hgnc_current_symbol	328	1	0	1481	13
+hgnc_ensembl_tiebreak	193	7	19	53	12
+hgnc_previous_symbol	13	0	0	0	1
+not_in_output_genes	224	0	4	365	20
+unmapped_drop	32	1	0	0	1

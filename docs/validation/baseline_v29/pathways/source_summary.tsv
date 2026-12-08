@@ -1,0 +1,6 @@
+source_tag	memberships	distinct_tokens	n_terms	unique_pairs_in	unique_pairs_mapped	n_kept	mapped_fraction_unique_pairs	removed_exact_duplicate	removed_excluded_term	removed_jaccard_duplicate	removed_too_large	removed_too_small
+GOBP	622397	18215	7538	621035	621493	5238	1.0007	0.0	0.0	32.0	261.0	2007.0
+H	7331	4384	50	7322	7316	50	0.9992	0.0	0.0	0.0	0.0	0.0
+KEGG_MEDICUS	9685	2788	658	9662	9662	256	1.0	0.0	254.0	11.0	0.0	137.0
+REACTOME	113653	11448	1839	102437	111764	1414	1.0911	0.0	55.0	13.0	24.0	333.0
+WIKIPATHWAYS	41379	9273	925	41280	41255	765	0.9994	1.0	41.0	6.0	1.0	111.0

@@ -1,0 +1,11 @@
+mapping_status	input_gene	mapped_symbol	memberships	terms	source_tags
+hgnc_ensembl_tiebreak	VAMP7	VAMP7	119	119	GOBP,H,REACTOME
+hgnc_ensembl_tiebreak	SLC25A6	SLC25A6	56	56	GOBP,H,KEGG_MEDICUS,REACTOME,WIKIPATHWAYS
+hgnc_ensembl_tiebreak	CSF2RA	CSF2RA	43	43	GOBP,H,REACTOME,WIKIPATHWAYS
+hgnc_ensembl_tiebreak	CRLF2	CRLF2	29	29	GOBP,H,KEGG_MEDICUS,REACTOME,WIKIPATHWAYS
+hgnc_ensembl_tiebreak	IL3RA	IL3RA	21	21	GOBP,H,KEGG_MEDICUS,REACTOME,WIKIPATHWAYS
+hgnc_ensembl_tiebreak	CCL3L3	CCL3L3	8	8	REACTOME
+hgnc_ensembl_tiebreak	KIR2DL5A	KIR2DL5A	5	5	GOBP
+hgnc_ensembl_tiebreak	SHOX	SHOX	3	3	GOBP
+hgnc_previous_symbol	OR2W5P	OR2W5	8	8	GOBP
+hgnc_previous_symbol	DNAJB3	DNAJB3P	6	6	GOBP,WIKIPATHWAYS

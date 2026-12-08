@@ -1,0 +1,15 @@
+mapping_status	CLINVAR	DISGENET	GWAS_CATALOG	HPO	JENSEN_DISEASES_CURATED	JENSEN_DISEASES_EXPERIMENTAL
+ambiguous_drop	0	873	0	0	0	0
+direct_source_ensembl	0	0	0	536561	0	0
+excel_date_symbol	0	270	0	0	0	0
+hgnc_alias_symbol	0	215	0	0	0	0
+hgnc_case_insensitive_symbol	0	2	0	0	41	1613
+hgnc_current_symbol	10513	585172	101018	0	36023	169096
+hgnc_ensembl_tiebreak	5	1141	70	0	27	77
+hgnc_previous_symbol	10	7194	208	0	83	895
+manual_symbol_repair	0	38	0	0	0	0
+mitochondrial_legacy_symbol	0	2057	0	0	0	0
+ncbi_gene_id	10	186	3	0	0	0
+non_gene_token_drop	0	9828	0	0	0	0
+not_in_output_genes	2	2897	56	0	0	0
+unmapped_drop	1	3874	5	0	0	9

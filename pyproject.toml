@@ -49,6 +49,7 @@ dev = [
   "pre-commit>=3.5",
   "hypothesis>=6.100",
   "numpy>=1.26",
+  "scipy>=1.12",
 ]
 
 [project.scripts]

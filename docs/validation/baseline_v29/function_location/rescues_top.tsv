@@ -1,0 +1,10 @@
+mapping_status	input_gene	mapped_symbol	memberships	terms	source_tags
+hgnc_ensembl_tiebreak	VAMP7	VAMP7	42	42	GOCC,GOMF
+hgnc_ensembl_tiebreak	SLC25A6	SLC25A6	23	23	GOCC,GOMF
+hgnc_ensembl_tiebreak	CSF2RA	CSF2RA	15	15	GOCC,GOMF
+hgnc_ensembl_tiebreak	IL3RA	IL3RA	12	12	GOCC,GOMF
+hgnc_ensembl_tiebreak	CRLF2	CRLF2	10	10	GOCC,GOMF
+hgnc_ensembl_tiebreak	SHOX	SHOX	5	5	GOCC,GOMF
+hgnc_ensembl_tiebreak	KIR2DL5A	KIR2DL5A	3	3	GOMF
+hgnc_previous_symbol	DNAJB3	DNAJB3P	4	4	GOMF
+hgnc_previous_symbol	OR2W5P	OR2W5	4	4	GOMF
