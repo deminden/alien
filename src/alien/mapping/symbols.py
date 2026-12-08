@@ -8,6 +8,7 @@ from dataclasses import dataclass
 from typing import Final
 
 from ..config.schema import GeneMappingConfig
+from ..errors import ConfigError
 from ..resources.hgnc import HgncMaps
 
 #: ambiguous resolution status -> mapping_stage written to ambiguous_gene_mappings
@@ -196,6 +197,28 @@ def _resolve_history(symbol: str, hgnc: HgncMaps, options: SymbolOptions) -> Sym
             return SymbolResolution("", SHORT_ALIAS, (match,))
         return SymbolResolution(match, status, (match,))
     return None
+
+
+def resolve_repairs(repairs: Mapping[str, str], hgnc: HgncMaps) -> dict[str, str]:
+    """Manual repairs with each target resolved to a current HGNC symbol (current, previous or unambiguous alias).
+
+    A target that HGNC renamed keeps working (``ST2: IL1RL1`` follows the rename to IL33R); one that resolves to
+    nothing or to several genes is a configuration error, raised before any token is mapped.
+    """
+    resolved: dict[str, str] = {}
+    problems: list[str] = []
+    for source, target in sorted(repairs.items()):
+        resolution = resolve_symbol(str(target), hgnc, options=SymbolOptions(use_alias=True))
+        if resolution.symbol:
+            resolved[source] = resolution.symbol
+            continue
+        detail = f"matches {', '.join(resolution.candidates)}" if resolution.candidates else "is not an HGNC symbol"
+        problems.append(f"{source}: {target} {detail}")
+    if problems:
+        raise ConfigError(
+            "gene_mapping.manual_symbol_repairs targets must resolve to one current HGNC symbol: " + "; ".join(problems)
+        )
+    return resolved
 
 
 def short_alias_guarded(config: GeneMappingConfig, source_tags: Sequence[str]) -> list[bool]:

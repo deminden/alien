@@ -53,6 +53,7 @@ from .symbols import (
     SHORT_ALIAS,
     SymbolOptions,
     non_gene_matcher,
+    resolve_repairs,
     resolve_symbol,
     short_alias_guarded,
 )
@@ -136,6 +137,7 @@ def project_symbols(members: Memberships, config: AlienConfig, hgnc: HgncMaps) -
     mapping = config.gene_mapping
     options = {guard: SymbolOptions.from_config(mapping, short_alias_guard=guard) for guard in (False, True)}
     is_non_gene = non_gene_matcher(mapping)
+    repairs = resolve_repairs(mapping.manual_symbol_repairs, hgnc)
     codes, uniques = _factorize(members.symbols, _guards(members, config))
     outputs: list[str] = []
     per_table: dict[str, list[Fields | None]] = {"non_gene": [], "ambiguous": [], "unmapped": []}
@@ -146,7 +148,7 @@ def project_symbols(members: Memberships, config: AlienConfig, hgnc: HgncMaps) -
         if is_non_gene(symbol):
             fields["non_gene"] = {"reason": "configured_non_gene_token"}
         else:
-            resolution = resolve_symbol(symbol, hgnc, mapping.manual_symbol_repairs, options=options[bool(guard)])
+            resolution = resolve_symbol(symbol, hgnc, repairs, options=options[bool(guard)])
             out = resolution.symbol
             if resolution.is_ambiguous:
                 fields["ambiguous"] = {
@@ -210,7 +212,7 @@ def target_context(
         hgnc=hgnc,
         ncbi=ncbi,
         archive_lookup=resolver.lookup if resolver is not None else None,
-        repairs=config.gene_mapping.manual_symbol_repairs,
+        repairs=resolve_repairs(config.gene_mapping.manual_symbol_repairs, hgnc),
         use_alias=config.gene_mapping.use_hgnc_alias_mapping,
         is_non_gene=non_gene_matcher(config.gene_mapping),
         case_insensitive=config.gene_mapping.case_insensitive_symbols,

@@ -1,0 +1,36 @@
+hgnc_id	symbol	name	locus_group	locus_type	status	prev_symbol	alias_symbol	entrez_id	ensembl_gene_id
+HGNC:391	AKT1	AKT serine/threonine kinase 1	protein-coding gene	gene with protein product	Approved		RAC|PKB|PRKBA|AKT|RAC-alpha	207	ENSG00000142208
+HGNC:15962	CBX8	chromobox 8	protein-coding gene	gene with protein product	Approved		RC1|HPC3|PC3	57332	ENSG00000141570
+HGNC:10628	CCL3L1	C-C motif chemokine ligand 3 like 1	protein-coding gene	gene with protein product	Approved	D17S1718|SCYA3L|SCYA3L1	G0S19-2|LD78BETA	6349	ENSG00000277768
+HGNC:30554	CCL3L3	C-C motif chemokine ligand 3 like 3	protein-coding gene	gene with protein product	Approved		MGC12815	414062	ENSG00000276085
+HGNC:7082	CD99	CD99 molecule (Xg blood group)	protein-coding gene	gene with protein product	Approved	MIC2|MIC2X|MIC2Y		4267	ENSG00000002586
+HGNC:24010	CFAP91	cilia and flagella associated protein 91	protein-coding gene	gene with protein product	Approved	C3orf15|MAATS1	AAT1|AAT1alpha|SPATA26|CaM-IP2|AAT-1	89876	ENSG00000183833
+HGNC:18621	COG6	component of oligomeric golgi complex 6	protein-coding gene	gene with protein product	Approved		COD2|KIAA1134	57511	ENSG00000133103
+HGNC:18966	CSAD	cysteine sulfinic acid decarboxylase	protein-coding gene	gene with protein product	Approved		CSADC|PCAP|CSD	51380	ENSG00000139631
+HGNC:4641	GSTT1	glutathione S-transferase theta 1	protein-coding gene	gene with protein product	Approved			2952	ENSG00000277656
+HGNC:54496	GUSBP14	GUSB pseudogene 14	pseudogene	pseudogene	Approved		SMA4|SMA3	11039	ENSG00000253816
+HGNC:4948	HLA-DRB1	major histocompatibility complex, class II, DR beta 1	protein-coding gene	gene with protein product	Approved	HLA-DR1B		3123	ENSG00000196126
+HGNC:24587	HYCC1	hyccin PI4KA lipid kinase complex subunit 1	protein-coding gene	gene with protein product	Approved	FAM126A	DRCTNNB1A|HCC|hyccin	84668	ENSG00000122591
+HGNC:5998	IL33R	interleukin 33 receptor	protein-coding gene	gene with protein product	Approved	IL1RL1	IL-33R|ST2|FIT-1|ST2L|ST2V|DER4|T1	9173	ENSG00000115602
+HGNC:6333	KIR2DS1	killer cell immunoglobulin like receptor, two Ig domains and short cytoplasmic tail 1	protein-coding gene	gene with protein product	Approved		EB6ActI|EB6ActII|CD158H	3806	ENSG00000276387
+HGNC:7132	KMT2A	lysine methyltransferase 2A	protein-coding gene	gene with protein product	Approved	MLL	TRX1|HRX|ALL-1|HTRX1|CXXC7|MLL1A|MLL1|ALL1|HTRX	4297	ENSG00000118058
+HGNC:55526	LRRC51	leucine rich repeat containing 51	protein-coding gene	gene with protein product	Approved			120356739	ENSG00000184154
+HGNC:25033	LRTOMT	leucine rich transmembrane and O-methyltransferase domain containing	other	readthrough	Approved	LRRC51|DFNB63	COMT2|CFAP111|LRTOMT1|LRTOMT2	220074	ENSG00000284922
+HGNC:26077	MARCHF1	membrane associated ring-CH-type finger 1	protein-coding gene	gene with protein product	Approved	MARCH1	FLJ20668|MARCH-I|RNF171	55016	ENSG00000145416
+HGNC:30550	MARCHF6	membrane associated ring-CH-type finger 6	protein-coding gene	gene with protein product	Approved	MARCH6	TEB4|MARCH-VI|RNF176	10299	ENSG00000145495
+HGNC:7414	MT-ATP6	mitochondrially encoded ATP synthase membrane subunit 6	protein-coding gene	gene with protein product	Approved	MTATP6|RP	ATP6|ATPase-6|Su6m	4508	ENSG00000198899
+HGNC:7427	MT-CYB	mitochondrially encoded cytochrome b	protein-coding gene	gene with protein product	Approved	MTCYB	COB|CYTB|UQCR3	4519	ENSG00000198727
+HGNC:7455	MT-ND1	mitochondrially encoded NADH:ubiquinone oxidoreductase core subunit 1	protein-coding gene	gene with protein product	Approved	MTND1	ND1|NAD1	4535	ENSG00000198888
+HGNC:7475	MT-TA	mitochondrially encoded tRNA-Ala (GCN)	non-coding RNA	RNA, transfer	Approved	MTTA	trnA	4553	ENSG00000210127
+HGNC:7499	MT-TT	mitochondrially encoded tRNA-Thr (ACN)	non-coding RNA	RNA, transfer	Approved	MTTT|LIMM	trnT	4576	ENSG00000210195
+HGNC:26189	MTARC1	mitochondrial amidoxime reducing component 1	protein-coding gene	gene with protein product	Approved	MOSC1|MARC1	FLJ22390	64757	ENSG00000186205
+HGNC:31038	MYH16	myosin heavy chain 16	protein-coding gene	gene with protein product	Approved	MYH5	MHC20|MYH16P	84176	ENSG00000293560
+HGNC:22128	NPSR1-AS1	NPSR1 antisense RNA 1	non-coding RNA	RNA, long non-coding	Approved		AAA1|IMAGE:4827585	404744	ENSG00000197085
+HGNC:9408	PRKD3	protein kinase D3	protein-coding gene	gene with protein product	Approved	PRKCN	PKD3|EPK2	23683	ENSG00000115825
+HGNC:9604	PTGS1	prostaglandin-endoperoxide synthase 1	protein-coding gene	gene with protein product	Approved		COX1|PGHS-1|PTGHS	5742	ENSG00000095303
+HGNC:9605	PTGS2	prostaglandin-endoperoxide synthase 2	protein-coding gene	gene with protein product	Approved		COX2	5743	ENSG00000073756
+HGNC:10717	SEL1L	SEL1L adaptor subunit of SYVN1 ubiquitin ligase	protein-coding gene	gene with protein product	Approved		IBD2|SEL1L1|Hrd3	6400	ENSG00000071537
+HGNC:2879	SEPTIN1	septin 1	protein-coding gene	gene with protein product	Approved	DIFF6|SEPT1	PNUTL3|Septin-1	1731	ENSG00000180096
+HGNC:10853	SHOX	SHOX homeobox	protein-coding gene	gene with protein product	Approved		PHOG|GCFX|SS|SHOXY|SHOX1	6473	ENSG00000185960
+HGNC:11998	TP53	tumor protein p53	protein-coding gene	gene with protein product	Approved		p53|LFS1	7157	ENSG00000141510
+HGNC:12811	XK	X-linked Kx blood group antigen, Kell and VPS13A binding protein	protein-coding gene	gene with protein product	Approved	NA|NAC	XKR1|Kx|X1k	7504	ENSG00000047597

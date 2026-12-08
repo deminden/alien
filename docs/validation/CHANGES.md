@@ -34,3 +34,15 @@ is still uncertain. Counts are memberships (term-gene pairs) unless stated other
 - **Not changed.** Precedence of a source Ensembl ID (A3) and the GTF fallback when HGNC has no target ID.
 - **Uncertain.** None for these 26 symbols; the rule depends on the HGNC snapshot being newer than the annotation,
   which is the normal case.
+
+## A2: manual repair targets are resolved, not trusted
+
+- **Measured.** The bundled repairs (`HRX: KMT2A`, `ST2: IL33R`, disease_phenotype) resolve today and map 21 and
+  17 memberships. HGNC lists `IL1RL1` as a previous symbol of `IL33R`, so a repair written as `ST2: IL1RL1` before
+  the rename would have unmapped `ST2` without a message.
+- **Changed.** `mapping.symbols.resolve_repairs` resolves each target through current, previous and unambiguous
+  alias symbols when mapping starts and raises `ConfigError` naming every repair that resolves to nothing or to
+  several genes. Tests: `test_r523_repair_targets.py`; `tests/config/test_preset_repairs.py` checks every bundled
+  preset against a pinned slice of real HGNC rows (`tests/fixtures/real/hgnc_slice.tsv`) and, in the nightly
+  network job, against live HGNC. The 0.1.x equivalence test no longer draws unresolvable repair targets.
+- **Outputs.** None on the bundled presets.

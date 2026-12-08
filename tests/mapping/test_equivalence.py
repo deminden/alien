@@ -79,9 +79,8 @@ def worlds(draw: st.DrawFn) -> dict[str, Any]:
         },
         RETIRED[1]: {"found": False},
     }
-    repairs = draw(
-        st.dictionaries(st.sampled_from(["JUNK", "P0", "A1"]), st.sampled_from([*GENES, "NOPE"]), max_size=2)
-    )
+    # Repair targets are current symbols: an unresolvable target is now a ConfigError (test_r523), not a silent drop.
+    repairs = draw(st.dictionaries(st.sampled_from(["JUNK", "P0", "A1"]), st.sampled_from(GENES), max_size=2))
     return {
         "hgnc": hgnc,
         "annotation": annotation,

@@ -8,6 +8,10 @@ All notable changes to ALIEN are documented here. The format follows [Keep a Cha
 
 - New mapping status `hgnc_ensembl_preferred`: when the target annotation names a different gene than HGNC's official Ensembl ID for a resolved symbol and that ID is a target ID, HGNC's ID is used (previously the annotation's gene, labelled `hgnc_current_symbol`). On the bundled presets this changes 14 memberships on GENCODE v47 (MYH16) and 197 on GENCODE v29 (25 symbols such as LRTOMT, CCL3L1/CCL3L3, DGCR5); see `docs/validation/a1_annotation_hgnc`. `gene_mapping.prefer_hgnc_ensembl_id: false` restores the old behaviour.
 
+### Fixed
+
+- A `manual_symbol_repairs` target that was not a current HGNC symbol silently unmapped the token. Targets are now resolved through current, previous and unambiguous alias symbols when resources load (so `ST2: IL1RL1` follows HGNC's rename to IL33R), and a target that resolves to nothing or to several genes stops the build with a configuration error naming the repair.
+
 ## [0.2.0] - 2026-11-26
 
 Hardening release: correct audit trail, reproducible and pinnable builds, typed configuration, and a modular code base. GMT contents are unchanged except where a fix below says so.
