@@ -14,8 +14,14 @@ import pandas as pd
 
 #: Upstream name prefixes per MSigDB tag (the name part after `__` starts with one of these).
 NAME_PREFIXES = {
-    "GOBP": "GOBP_", "GOMF": "GOMF_", "GOCC": "GOCC_", "HPO": "HP_", "REACTOME": "REACTOME_",
-    "WIKIPATHWAYS": "WP_", "KEGG_MEDICUS": "KEGG_MEDICUS_", "H": "HALLMARK_",
+    "GOBP": "GOBP_",
+    "GOMF": "GOMF_",
+    "GOCC": "GOCC_",
+    "HPO": "HP_",
+    "REACTOME": "REACTOME_",
+    "WIKIPATHWAYS": "WP_",
+    "KEGG_MEDICUS": "KEGG_MEDICUS_",
+    "H": "HALLMARK_",
 }
 
 
@@ -24,7 +30,7 @@ def shortened(term_id: str, tag: str) -> str:
     head, sep, name = term_id.partition("__")
     if not prefix or not sep or not name.startswith(prefix) or not head.startswith("MSIGDB_"):
         return term_id
-    return f"{head}__{name[len(prefix):]}"
+    return f"{head}__{name[len(prefix) :]}"
 
 
 def main() -> None:
