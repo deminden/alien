@@ -248,6 +248,8 @@ is still uncertain. Counts are memberships (term-gene pairs) unless stated other
   renamed as before.
 - **Fixed.** `_renamed_ids` looked up hashes by index label and compared all identities pairwise; it now groups by
   term ID. Same IDs on a randomized 100-identity check. Test `test_r536_collision_renames.py`.
+- **Not changed.** Suffixing every member of a colliding group would rename the one bundled collision; the rule is
+  kept, its limit (an upstream identity that sorts first takes the bare ID) documented and tested.
 - **Outputs.** None.
 
 ## C11: builds write their lock
@@ -256,4 +258,6 @@ is still uncertain. Counts are memberships (term-gene pairs) unless stated other
   build used. Test `test_r537_build_writes_lock.py`.
 - **Checked.** disease_phenotype built offline without a lock, rebuilt `--frozen` from its own output lock: GMTs
   identical to each other and to the B5 build (13 resources, 5 Enrichr resolutions).
+- **Also.** An unfrozen build given `--lock` writes that file; an unfrozen build that chooses an Enrichr library by
+  pattern warns, naming it (qc/warnings.txt).
 - **Outputs.** One new file; GMTs unchanged.
