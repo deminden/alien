@@ -64,11 +64,24 @@ assert_full_rank_design <- function(design, coldata) {
   invisible(TRUE)
 }
 
-download_if_missing <- function(url, path) {
-  if (!file.exists(path)) {
-    dir.create(dirname(path), recursive = TRUE, showWarnings = FALSE)
-    download.file(url, destfile = path, mode = "wb", quiet = FALSE)
+# Downloads into a partial file and renames it only after a complete transfer, so an interrupted download is never
+# mistaken for the input on the next run. R's default 60 s timeout is too short for the GTEx gene reads (2 GB).
+download_if_missing <- function(url, path, timeout = 3600) {
+  if (file.exists(path)) return(invisible(path))
+  dir.create(dirname(path), recursive = TRUE, showWarnings = FALSE)
+  partial <- paste0(path, ".part")
+  old <- options(timeout = max(timeout, getOption("timeout")))
+  on.exit(options(old), add = TRUE)
+  status <- tryCatch(
+    suppressWarnings(download.file(url, destfile = partial, mode = "wb", quiet = FALSE)),
+    error = function(e) e
+  )
+  if (inherits(status, "error") || !identical(as.integer(status), 0L)) {
+    unlink(partial)
+    stop(sprintf("Download failed: %s", url), call. = FALSE)
   }
+  if (!file.rename(partial, path)) stop(sprintf("Could not move %s to %s", partial, path), call. = FALSE)
+  invisible(path)
 }
 
 stop_if_missing <- function(path, label) {
