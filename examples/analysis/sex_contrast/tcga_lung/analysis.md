@@ -5,7 +5,7 @@ TCGA LUAD and LUSC primary tumors from recount3 were contrasted by sex using DES
 - Projects: LUAD, LUSC.
 - Sample type: Primary Tumor.
 - Samples: 998 total (404 Female, 594 Male).
-- Ranked genes: 53984.
+- Tested universe: the 53984 genes with at least 10 reads summed over all samples and a finite DESeq2 Wald statistic; gene sets are restricted to these genes before testing, and genes outside them are never in a leading edge.
 - DESeq2 design: `~ project + age_at_diagnosis + sex`.
 - GMT files under `results/alien_outputs`: `pathways/gmt/tcga_recount3_gencode29.gmt`, `disease_phenotype/gmt/tcga_recount3_gencode29.gmt`, `function_location/gmt/tcga_recount3_gencode29.gmt`, `cancer_programs/gmt/tcga_recount3_gencode29.gmt`.
 - rsfgsea: `rsfgsea` in multilevel mode.
@@ -13,7 +13,7 @@ TCGA LUAD and LUSC primary tumors from recount3 were contrasted by sex using DES
 
 ## Main Result
 
-FDR-significant enrichment was present in 4 of 4 collections. The broadest signal was in `Pathways` (691 Female > Male terms, 495 Male > Female terms), with the larger directional count in Female > Male sets.
+FDR-significant enrichment was present in 4 of 4 collections. The broadest signal was in `Pathways` (693 Female > Male terms, 491 Male > Female terms), with the larger directional count in Female > Male sets.
 
 ## Data Products
 
@@ -28,10 +28,19 @@ The figure below gives a collection-level view of significant enrichment. Detail
 
 Collection | Tested terms | FDR <= 0.05 | Strongest Female > Male | Strongest Male > Female
 --- | --- | --- | --- | ---
-Pathways | 7678 | 1186 | Reactome: Immunoregulatory interactions between a lymphoid and a non lymphoid... (NES 2.41, FDR 9.33e-15) | Hallmark: E2F targets (NES -2.58, FDR 1.04e-10)
-Disease/phenotype | 11820 | 606 | Jensen Diseases Curated 2025: Primary immunodeficiency disease (NES 2.19, FDR 4.02e-10) | DisGeNET: Spermatogenic failure nonobstructive y-linked (NES -2.4, FDR 9.52e-08)
-Function/location | 1835 | 224 | GOCC: External side of plasma membrane (NES 2.34, FDR 1.98e-21) | GOMF: Catalytic activity acting on RNA (NES -2.14, FDR 5.77e-09)
-Cancer programmes | 399 | 184 | C9: Genes correlated with RHOA deletion (NES 2.63, FDR 6.24e-30) | 3CA: Gavish 3CA malignant metaprogram 20 MYC (NES -2.42, FDR 4.42e-06)
+Pathways | 7672 | 1184 | GOBP: LEUKOCYTE PROLIFERATION (NES 2.19, FDR 1.87e-14) | Hallmark: E2F TARGETS (NES -2.58, FDR 1.03e-10)
+Disease/phenotype | 11820 | 599 | Jensen Diseases Curated: PRIMARY IMMUNODEFICIENCY DISEASE (NES 2.19, FDR 9.38e-11) | DisGeNET: Spermatogenic Failure, Nonobstructive, Y-Linked (NES -2.4, FDR 8.56e-08)
+Function/location | 1834 | 270 | GOCC: EXTERNAL SIDE OF PLASMA MEMBRANE (NES 2.32, FDR 4.38e-21) | GOMF: CATALYTIC ACTIVITY ACTING ON RNA (NES -2.16, FDR 2.38e-08)
+Cancer programmes | 399 | 162 | C9: GENES CORRELATED WITH RHOA DELETION (NES 2.63, FDR 6.34e-30) | 3CA: GAVISH 3CA METAPROGRAM CD4 T CELLS CELL CYCLE (NES -2.39, FDR 1.45e-05)
+
+Terms at FDR <= 0.05 within each collection, and after one Benjamini-Hochberg correction over all 21725 tests of all collections:
+
+| Collection | Tests | FDR within collection | FDR across collections |
+| --- | --- | --- | --- |
+| Pathways | 7672 | 1184 | 1029 |
+| Disease/phenotype | 11820 | 599 | 748 |
+| Function/location | 1834 | 270 | 228 |
+| Cancer programmes | 399 | 162 | 127 |
 
 ## Enrichment Results
 
@@ -39,22 +48,22 @@ Cancer programmes | 399 | 184 | C9: Genes correlated with RHOA deletion (NES 2.6
 
 - GMT: `results/alien_outputs/pathways/gmt/tcga_recount3_gencode29.gmt`.
 - rsfgsea table: [tcga_lung_pathways_female_vs_male_rsfgsea.tsv](../../../../results/sex_contrast/tcga_lung/tables/tcga_lung_pathways_female_vs_male_rsfgsea.tsv)
-- Tested 7678 terms; 1186 had FDR <= 0.05.
-- Strongest Female > Male signal: Reactome: Immunoregulatory interactions between a lymphoid and a non lymphoid... (NES 2.41, FDR 9.33e-15).
-- Strongest Male > Female signal: Hallmark: E2F targets (NES -2.58, FDR 1.04e-10).
+- Tested 7672 terms; 1184 had FDR <= 0.05.
+- Strongest Female > Male signal: GOBP: LEUKOCYTE PROLIFERATION (NES 2.19, FDR 1.87e-14).
+- Strongest Male > Female signal: Hallmark: E2F TARGETS (NES -2.58, FDR 1.03e-10).
 
 Top enrichment rows:
 
 Source | Collection | Term | NES | P value | FDR | Genes
 --- | --- | --- | --- | --- | --- | ---
-MSigDB | Reactome | Immunoregulatory interactions between a lymphoid and a non lymphoid cell | 2.406 | 2.163e-18 | 9.334e-15 | 186
-MSigDB | GOBP | Leukocyte proliferation | 2.194 | 2.431e-18 | 9.334e-15 | 347
-MSigDB | GOBP | Leukocyte cell cell adhesion | 2.069 | 1.665e-17 | 4.262e-14 | 450
-MSigDB | Hallmark | Interferon gamma response | 2.358 | 2.271e-17 | 4.358e-14 | 199
-MSigDB | GOBP | Regulation of leukocyte proliferation | 2.219 | 4.929e-17 | 7.569e-14 | 275
-MSigDB | GOBP | Immune response regulating cell surface receptor signaling pathway | 2.081 | 9.602e-17 | 1.229e-13 | 411
-MSigDB | GOBP | Regulation of T cell activation | 2.046 | 2.593e-15 | 2.844e-12 | 408
-MSigDB | GOBP | Positive regulation of cell activation | 2.051 | 3.092e-15 | 2.968e-12 | 392
+MSigDB | GOBP | LEUKOCYTE PROLIFERATION | 2.194 | 2.431e-18 | 1.865e-14 | 347
+MSigDB | Reactome | Immunoregulatory interactions between a Lymphoid and a non-Lymphoid cell | 2.409 | 5.136e-18 | 1.97e-14 | 187
+MSigDB | GOBP | LEUKOCYTE CELL CELL ADHESION | 2.069 | 1.665e-17 | 4.259e-14 | 450
+MSigDB | Hallmark | INTERFERON GAMMA RESPONSE | 2.358 | 2.271e-17 | 4.355e-14 | 199
+MSigDB | GOBP | REGULATION OF LEUKOCYTE PROLIFERATION | 2.219 | 4.929e-17 | 7.563e-14 | 275
+MSigDB | GOBP | IMMUNE RESPONSE REGULATING CELL SURFACE RECEPTOR SIGNALING PATHWAY | 2.081 | 9.602e-17 | 1.228e-13 | 411
+MSigDB | GOBP | REGULATION OF T CELL ACTIVATION | 2.046 | 2.593e-15 | 2.842e-12 | 408
+MSigDB | GOBP | POSITIVE REGULATION OF CELL ACTIVATION | 2.051 | 3.092e-15 | 2.965e-12 | 392
 
 Selected figures:
 
@@ -66,64 +75,64 @@ Selected figures:
 
 - GMT: `results/alien_outputs/disease_phenotype/gmt/tcga_recount3_gencode29.gmt`.
 - rsfgsea table: [tcga_lung_disease_phenotype_female_vs_male_rsfgsea.tsv](../../../../results/sex_contrast/tcga_lung/tables/tcga_lung_disease_phenotype_female_vs_male_rsfgsea.tsv)
-- Tested 11820 terms; 606 had FDR <= 0.05.
-- Strongest Female > Male signal: Jensen Diseases Curated 2025: Primary immunodeficiency disease (NES 2.19, FDR 4.02e-10).
-- Strongest Male > Female signal: DisGeNET: Spermatogenic failure nonobstructive y-linked (NES -2.4, FDR 9.52e-08).
+- Tested 11820 terms; 599 had FDR <= 0.05.
+- Strongest Female > Male signal: Jensen Diseases Curated: PRIMARY IMMUNODEFICIENCY DISEASE (NES 2.19, FDR 9.38e-11).
+- Strongest Male > Female signal: DisGeNET: Spermatogenic Failure, Nonobstructive, Y-Linked (NES -2.4, FDR 8.56e-08).
 
 Top enrichment rows:
 
 Source | Collection | Term | NES | P value | FDR | Genes
 --- | --- | --- | --- | --- | --- | ---
-Enrichr | Jensen Diseases Curated 2025 | Primary immunodeficiency disease | 2.192 | 3.397e-14 | 4.015e-10 | 216
-Enrichr | Jensen Diseases Curated 2025 | Autoimmune disease | 2.222 | 9.613e-13 | 5.681e-09 | 170
-Enrichr | DisGeNET | Common variable immunodeficiency | 2.21 | 7.645e-12 | 2.259e-08 | 150
-MSigDB | HPO | Abnormal paranasal sinus morphology | 2.112 | 7.073e-12 | 2.259e-08 | 199
-MSigDB | HPO | Abnormal pulmonary thoracic imaging finding | 2.146 | 1.308e-11 | 3.093e-08 | 166
-Enrichr | Jensen Diseases Curated 2025 | Autoimmune disease of musculoskeletal system | 2.173 | 2.774e-11 | 5.465e-08 | 140
-Enrichr | DisGeNET | Spermatogenic failure nonobstructive y-linked | -2.404 | 7.943e-11 | 9.515e-08 | 16
-MSigDB | HPO | Meningitis | 2.278 | 5.896e-11 | 9.515e-08 | 80
+Enrichr | Jensen Diseases Curated | PRIMARY IMMUNODEFICIENCY DISEASE | 2.192 | 7.935e-15 | 9.379e-11 | 216
+Enrichr | Jensen Diseases Curated | AUTOIMMUNE DISEASE | 2.222 | 9.882e-13 | 5.84e-09 | 170
+Enrichr | DisGeNET | Common Variable Immunodeficiency | 2.21 | 3.006e-12 | 1.184e-08 | 150
+MSigDB | HPO | Abnormal paranasal sinus morphology | 2.112 | 5.318e-12 | 1.571e-08 | 199
+MSigDB | HPO | Abnormal pulmonary thoracic imaging finding | 2.146 | 1.187e-11 | 2.805e-08 | 166
+Enrichr | Jensen Diseases Curated | AUTOIMMUNE DISEASE OF MUSCULOSKELETAL SYSTEM | 2.173 | 4.051e-11 | 7.981e-08 | 140
+Enrichr | DisGeNET | Spermatogenic Failure, Nonobstructive, Y-Linked | -2.404 | 5.072e-11 | 8.565e-08 | 16
+MSigDB | HPO | Abnormal nasopharynx morphology | 2.036 | 9.144e-11 | 1.351e-07 | 203
 
 ### Function/location
 
 - GMT: `results/alien_outputs/function_location/gmt/tcga_recount3_gencode29.gmt`.
 - rsfgsea table: [tcga_lung_function_location_female_vs_male_rsfgsea.tsv](../../../../results/sex_contrast/tcga_lung/tables/tcga_lung_function_location_female_vs_male_rsfgsea.tsv)
-- Tested 1835 terms; 224 had FDR <= 0.05.
-- Strongest Female > Male signal: GOCC: External side of plasma membrane (NES 2.34, FDR 1.98e-21).
-- Strongest Male > Female signal: GOMF: Catalytic activity acting on RNA (NES -2.14, FDR 5.77e-09).
+- Tested 1834 terms; 270 had FDR <= 0.05.
+- Strongest Female > Male signal: GOCC: EXTERNAL SIDE OF PLASMA MEMBRANE (NES 2.32, FDR 4.38e-21).
+- Strongest Male > Female signal: GOMF: CATALYTIC ACTIVITY ACTING ON RNA (NES -2.16, FDR 2.38e-08).
 
 Top enrichment rows:
 
 Source | Collection | Term | NES | P value | FDR | Genes
 --- | --- | --- | --- | --- | --- | ---
-MSigDB | GOCC | External side of plasma membrane | 2.335 | 1.081e-24 | 1.984e-21 | 380
-MSigDB | GOCC | T cell receptor complex | 2.595 | 1.881e-21 | 1.726e-18 | 142
-MSigDB | GOMF | Immune receptor activity | 2.45 | 3.483e-19 | 2.13e-16 | 169
-MSigDB | GOMF | Antigen binding | 2.417 | 2.092e-18 | 9.596e-16 | 170
-MSigDB | GOCC | Plasma membrane signaling receptor complex | 2.184 | 5.361e-18 | 1.968e-15 | 356
-MSigDB | GOCC | Immunoglobulin complex | 2.379 | 1.28e-17 | 3.914e-15 | 173
-MSigDB | GOCC | Axoneme | 2.096 | 1.651e-12 | 4.327e-10 | 235
-MSigDB | GOMF | Catalytic activity acting on RNA | -2.14 | 2.515e-11 | 5.768e-09 | 428
+MSigDB | GOCC | EXTERNAL SIDE OF PLASMA MEMBRANE | 2.322 | 2.391e-24 | 4.385e-21 | 380
+MSigDB | GOCC | T CELL RECEPTOR COMPLEX | 2.597 | 2.923e-21 | 2.68e-18 | 142
+MSigDB | GOMF | IMMUNE RECEPTOR ACTIVITY | 2.454 | 4.96e-18 | 2.274e-15 | 169
+MSigDB | GOCC | PLASMA MEMBRANE SIGNALING RECEPTOR COMPLEX | 2.172 | 4.676e-18 | 2.274e-15 | 356
+MSigDB | GOMF | ANTIGEN BINDING | 2.42 | 1.57e-17 | 5.758e-15 | 170
+MSigDB | GOCC | IMMUNOGLOBULIN COMPLEX | 2.396 | 5.197e-17 | 1.589e-14 | 173
+MSigDB | GOCC | AXONEME | 2.095 | 8.929e-13 | 2.339e-10 | 235
+MSigDB | GOMF | CATALYTIC ACTIVITY ACTING ON RNA | -2.157 | 1.039e-10 | 2.381e-08 | 428
 
 ### Cancer programmes
 
 - GMT: `results/alien_outputs/cancer_programs/gmt/tcga_recount3_gencode29.gmt`.
 - rsfgsea table: [tcga_lung_cancer_programs_female_vs_male_rsfgsea.tsv](../../../../results/sex_contrast/tcga_lung/tables/tcga_lung_cancer_programs_female_vs_male_rsfgsea.tsv)
-- Tested 399 terms; 184 had FDR <= 0.05.
-- Strongest Female > Male signal: C9: Genes correlated with RHOA deletion (NES 2.63, FDR 6.24e-30).
-- Strongest Male > Female signal: 3CA: Gavish 3CA malignant metaprogram 20 MYC (NES -2.42, FDR 4.42e-06).
+- Tested 399 terms; 162 had FDR <= 0.05.
+- Strongest Female > Male signal: C9: GENES CORRELATED WITH RHOA DELETION (NES 2.63, FDR 6.34e-30).
+- Strongest Male > Female signal: 3CA: GAVISH 3CA METAPROGRAM CD4 T CELLS CELL CYCLE (NES -2.39, FDR 1.45e-05).
 
 Top enrichment rows:
 
 Source | Collection | Term | NES | P value | FDR | Genes
 --- | --- | --- | --- | --- | --- | ---
-MSigDB | C9 | Genes correlated with RHOA deletion | 2.634 | 1.565e-32 | 6.245e-30 | 280
-MSigDB | C9 | Genes correlated with H3C2 deletion | 2.342 | 8.476e-20 | 1.691e-17 | 249
-MSigDB | C9 | Genes correlated with H3C3 deletion | 2.447 | 1.968e-17 | 2.618e-15 | 159
-MSigDB | C9 | Genes correlated with MYB deletion | 2.691 | 8.55e-17 | 7.289e-15 | 60
-MSigDB | C6 | RPS14 dn.V1 up | 2.315 | 9.134e-17 | 7.289e-15 | 190
-MSigDB | C9 | Genes correlated with PIK3CD deletion | 2.518 | 3.312e-12 | 2.202e-10 | 35
-MSigDB | 3CA | Gavish 3CA metaprogram B cells MHC II | 2.475 | 1.466e-11 | 7.852e-10 | 50
-MSigDB | C9 | Genes correlated with DNM2 deletion | 2.39 | 1.574e-11 | 7.852e-10 | 80
+MSigDB | C9 | GENES CORRELATED WITH RHOA DELETION | 2.634 | 1.59e-32 | 6.343e-30 | 280
+MSigDB | C9 | GENES CORRELATED WITH H3C2 DELETION | 2.342 | 3.65e-19 | 7.283e-17 | 249
+MSigDB | C9 | GENES CORRELATED WITH MYB DELETION | 2.691 | 1.383e-17 | 1.84e-15 | 60
+MSigDB | C9 | GENES CORRELATED WITH H3C3 DELETION | 2.447 | 1.59e-16 | 1.586e-14 | 159
+MSigDB | C6 | RPS14 DN.V1 UP | 2.315 | 1.692e-15 | 1.35e-13 | 190
+MSigDB | C9 | GENES CORRELATED WITH PIK3CD DELETION | 2.518 | 2.104e-12 | 1.399e-10 | 35
+MSigDB | 3CA | GAVISH 3CA METAPROGRAM B CELLS MHC II | 2.475 | 4.607e-12 | 2.626e-10 | 50
+MSigDB | 3CA | GAVISH 3CA METAPROGRAM ENDOTHELIAL INTERFERON | 2.439 | 2.159e-11 | 1.077e-09 | 50
 
 Selected figures:
 

@@ -432,8 +432,15 @@ is still uncertain. Counts are memberships (term-gene pairs) unless stated other
   lines). Each report states the tested universe (genes with at least `--min-count` reads in total and a finite Wald
   statistic) and adds a table of terms at FDR 0.05 within each collection and after one BH correction over all
   collections' tests. The smoke test covers both.
-- **Not run.** The full workflows need recount3, arrow and DESeq2 together, which no local environment has, so the
-  committed reports under `examples/analysis/sex_contrast/` were not regenerated.
+- **Reports regenerated** on this tree's builds (GENCODE v47 for GTEx thyroid, the recount3 v29 target for TCGA lung;
+  R 4.4 with DESeq2, recount3, arrow and rsfgsea). Terms at FDR 0.05, 0.2.0 GMTs -> now: GTEx pathways 278 -> 247,
+  disease/phenotype 394 -> 290, function/location 25 -> 26; TCGA pathways 1,186 -> 1,184, disease/phenotype 606 -> 599,
+  function/location 224 -> 270, cancer programmes 184 -> 162. The leading immune (female) and E2F, cilium and Y-linked
+  (male) signals are unchanged; the drop in GTEx disease terms follows the smaller disease preset (B1, B3).
+- **Two more fixes found by running them.** A 2 GB download timed out under R's 60 s default and the partial file was
+  reused as input on the next run; downloads now go through a `.part` file with a one-hour timeout. Without the
+  acronym tables MSigDB terms showed raw names (`GOBP_...`) and no source; names now come from `term_labels.tsv`
+  (the upstream description where it is the same name properly cased, else the name without its collection prefix).
 
 ## G3, G4, G5: method note, citation, README
 
