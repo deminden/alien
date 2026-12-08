@@ -284,3 +284,11 @@ is still uncertain. Counts are memberships (term-gene pairs) unless stated other
   them unique, and shortens the median ID by 3 characters (48 → 45).
 - **Not changed.** IDs stay as they are: the gain is small and every downstream join would break. Needs the author's
   decision; display names in sentence case need upstream ontology names that MSigDB does not ship.
+
+## D1: location-independent outputs
+
+- **Changed.** `alien.paths.PathRoots` rewrites paths under the config and source directories as `${config_dir}/…`
+  and `${source_dir}/…` in the effective config, path columns (`source_gtf`, `source_path`) and provenance; roots
+  recorded once in provenance (`path_roots`). Test `test_r539_location_independent.py`: the golden fixture built in
+  two directories differs only in `source_provenance.json` and its manifest entry.
+- **Outputs.** Path strings in metadata change form; GMTs unchanged.

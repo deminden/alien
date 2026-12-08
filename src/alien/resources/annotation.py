@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import logging
 import re
-from collections.abc import Sequence
+from collections.abc import Callable, Sequence
 from pathlib import Path
 from typing import Any, Final
 
@@ -215,5 +215,8 @@ def prepare_targets(
     return [prepare_target(target, cache, warnings) for target in targets]
 
 
-def write_target_annotation(target: Target, path: Path) -> None:
-    write_table(target.annotation, path, ANNOTATION_COLUMNS)
+def write_target_annotation(
+    target: Target, path: Path, transform: Callable[[pd.DataFrame], pd.DataFrame] | None = None
+) -> None:
+    """The target's annotation helper; ``transform`` (such as portable paths) is applied before writing."""
+    write_table(transform(target.annotation) if transform else target.annotation, path, ANNOTATION_COLUMNS)

@@ -6,6 +6,7 @@ All notable changes to ALIEN are documented here. The format follows [Keep a Cha
 
 ### Changed (outputs)
 
+- Paths under the config or source directory are written as `${config_dir}/...` and `${source_dir}/...` in `effective_config.yml`, `gene_mapping_<target>.tsv.gz`, `target_*` tables and `source_provenance.json`, which records the roots once (`path_roots`). Two builds of one configuration in different directories now differ only in `source_provenance.json` (and the manifest's hash of it). `config_sha256` is computed on the portable text.
 - Full outputs no longer copy the HGNC table (`metadata/gene_symbol_master.tsv.gz`, 4 MB); `outputs.copy_resources: true` restores it. Its URL and sha256 stay in `source_provenance.json` and `alien.lock.json`.
 - Audit tables with no rows are not written; `MANIFEST.json` lists them under `empty_tables`.
 - New mapping status `hgnc_ensembl_preferred`: when the target annotation names a different gene than HGNC's official Ensembl ID for a resolved symbol and that ID is a target ID, HGNC's ID is used (previously the annotation's gene, labelled `hgnc_current_symbol`). On the bundled presets this changes 14 memberships on GENCODE v47 (MYH16) and 197 on GENCODE v29 (25 symbols such as LRTOMT, CCL3L1/CCL3L3, DGCR5); see `docs/validation/a1_annotation_hgnc`. `gene_mapping.prefer_hgnc_ensembl_id: false` restores the old behaviour.

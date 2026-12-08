@@ -210,6 +210,8 @@ alien build my-study.yml --offline  # no network; use whatever is cached, lock o
 
 `alien.lock.json` is written next to the config file (in the working directory for presets and Python dicts); `--lock PATH` chooses another location. For every remote resource it records the URL, sha256, size, retrieval time, ETag and Last-Modified where available, and the upstream version (MSigDB release, GENCODE version, HGNC archive date, Enrichr library name). Enrichr libraries selected by `match:` are pinned by name, so a frozen build keeps using the library chosen when the lock was written even if a newer one appears. A frozen build fails with a clear message when a cached file is missing or differs from the lock. Ensembl archive lookups are pinned too: `alien fetch` performs them and records the lookup cache.
 
+Paths in outputs are portable: anything under the config directory or `source_dir` is written as `${config_dir}/...` or `${source_dir}/...`, and `source_provenance.json` records both roots under `path_roots`. Two builds of one configuration in different directories are byte-identical apart from `source_provenance.json` (its timestamp and roots) and the manifest entry for it.
+
 Every build also writes `metadata/alien.lock.json` into its output: the resources and choices that build used, in the same format. An output built without `alien fetch` can be rebuilt from the same bytes with `alien build CONFIG --frozen --lock OUTDIR/metadata/alien.lock.json` (given the same source directory).
 
 To pin HGNC to a monthly archive instead of the current release, set `hgnc.archive_date` (for example `"2025-01-01"`), or point `hgnc.url` at any complete-set file.

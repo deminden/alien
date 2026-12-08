@@ -25,6 +25,7 @@ from .mapping import MappingResult, map_namespaces, problematic_source_ids, targ
 from .mapping.project import Memberships
 from .model import Target, TermSet
 from .outputs import StagedOutput, drop_empty_tables, prune_to_mode, write_manifest
+from .paths import PathRoots
 from .reports import manifest, provenance, qc, report_md
 from .resources.annotation import prepare_targets, write_target_annotation
 from .resources.ensembl_archive import build_archive_resolver
@@ -109,6 +110,13 @@ def effective_config_text(config: AlienConfig, *, keep_outdir: bool = False) -> 
     return yaml.safe_dump(data, sort_keys=False)
 
 
+def config_dir(config: ConfigInput | AlienConfig | None) -> Path:
+    """The directory relative paths of a config refer to: the config file's, else the working directory."""
+    if isinstance(config, str | Path) and not (isinstance(config, str) and is_preset_name(config)):
+        return Path(config).absolute().parent
+    return Path.cwd()
+
+
 def default_lock_path(config: ConfigInput | AlienConfig | None) -> Path:
     if isinstance(config, str | Path) and not (isinstance(config, str) and is_preset_name(config)):
         return Path(config).resolve().parent / LOCK_FILE_NAME
@@ -143,7 +151,8 @@ def build(config: ConfigInput | AlienConfig | None = None, **options: Unpack[Bui
     staged = StagedOutput(model.project.outdir, force=bool(options.get("force")))
     try:
         with collect() as warnings:
-            result = _run(model, staged.staging, staged.failed_dir / "metadata", cache, warnings)
+            roots = PathRoots.of({"source_dir": model.project.source_dir, "config_dir": config_dir(config)})
+            result = _run(model, staged.staging, staged.failed_dir / "metadata", cache, warnings, roots)
         prune_to_mode(staged.staging, model.outputs.mode)
         empty = drop_empty_tables(staged.staging)
         write_manifest(
@@ -264,10 +273,19 @@ def _gene_level_filters(model: AlienConfig, targets: Sequence[Target], mapping: 
     return out
 
 
-def _run(model: AlienConfig, outdir: Path, report_dir: Path, cache: ResourceCache, warnings: list[str]) -> BuildResult:
-    """The build stages; ``warnings`` is the active collector (see ``alien.diagnostics``)."""
+def _run(
+    model: AlienConfig,
+    outdir: Path,
+    report_dir: Path,
+    cache: ResourceCache,
+    warnings: list[str],
+    roots: PathRoots | None = None,
+) -> BuildResult:
+    """The build stages; ``warnings`` is the active collector (see ``alien.diagnostics``). Paths under ``roots`` are
+    written as ``${root}/relative``."""
+    roots = roots or PathRoots()
     metadata = outdir / "metadata"
-    effective = effective_config_text(model)
+    effective = roots.text(effective_config_text(model))
     atomic_write_text(metadata / "effective_config.yml", effective)
     LOGGER.info("Starting ALIEN build (%d worker process(es)); sources cached in %s", model.runtime.workers, cache.root)
 
@@ -279,7 +297,7 @@ def _run(model: AlienConfig, outdir: Path, report_dir: Path, cache: ResourceCach
     hgnc_table = load_hgnc_table(cache, model.hgnc)
     targets = prepare_targets(model.targets, cache, warnings)
     for target in targets:
-        write_target_annotation(target, metadata / f"gene_mapping_{target.name}.tsv.gz")
+        write_target_annotation(target, metadata / f"gene_mapping_{target.name}.tsv.gz", roots.frame)
     if model.outputs.copy_resources:
         write_table(hgnc_table, metadata / "gene_symbol_master.tsv.gz")
 
@@ -300,12 +318,13 @@ def _run(model: AlienConfig, outdir: Path, report_dir: Path, cache: ResourceCach
     LOGGER.info("Writing metadata and QC reports")
     reports = _report_tables(memberships, targets, mapping, filtered, gene_filtered)
     for name, (frame, columns) in reports.items():
-        write_table(frame, outdir / name, columns)
+        write_table(roots.frame(frame), outdir / name, columns)
     atomic_write_json(
         outdir / "qc" / "collection_summary.json", reports["qc/collection_summary.tsv"][0].to_dict("records")
     )
     atomic_write_text(outdir / "qc" / "warnings.txt", "".join(f"{warning}\n" for warning in warnings))
-    record = provenance.build_provenance(model, targets, cache, warnings, effective)
+    record = {**roots.walk(provenance.build_provenance(model, targets, cache, warnings, effective))}
+    record["path_roots"] = roots.record()
     atomic_write_json(metadata / "source_provenance.json", record)
     atomic_write_json(metadata / LOCK_FILE_NAME, cache.used_lock().to_dict())
     frames = {name: frame for name, (frame, _columns) in reports.items()}

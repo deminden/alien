@@ -1,6 +1,6 @@
 project:
   name: alien
-  source_dir: <ROOT>/sources
+  source_dir: ${config_dir}/sources
 outputs:
   include_symbols: true
   gmt_description: key_value
@@ -10,7 +10,7 @@ term_id_collisions:
   action: rename
 sources:
 - enabled: true
-  path: <ROOT>/inputs/msigdb_like.tsv
+  path: ${config_dir}/inputs/msigdb_like.tsv
   source_tag: REACTOME
   family: biology_process_pathway
   aspect: pathway
@@ -19,17 +19,17 @@ sources:
   term_name_column: gs_name
   symbol_column: gene_symbol
 - enabled: true
-  path: <ROOT>/inputs/canonical.tsv
+  path: ${config_dir}/inputs/canonical.tsv
   type: canonical_tsv
 - enabled: true
-  path: <ROOT>/inputs/local_pathways.gmt
+  path: ${config_dir}/inputs/local_pathways.gmt
   source: Local pathways
   source_tag: LOCAL
   family: biology_process_pathway
   aspect: pathway
   type: symbol_gmt
 - enabled: true
-  path: <ROOT>/inputs/local_disease.gmt
+  path: ${config_dir}/inputs/local_disease.gmt
   source: Local disease
   source_tag: LOCALDIS
   family: disease_phenotype
@@ -41,7 +41,7 @@ targets:
   annotation:
     source: Fixture
     version: '1'
-    path: <ROOT>/inputs/genes.gtf
+    path: ${config_dir}/inputs/genes.gtf
     attributes:
       gene_id:
       - gene_id
@@ -56,7 +56,7 @@ targets:
   annotation:
     source: Fixture
     version: '1'
-    path: <ROOT>/inputs/genes.gtf
+    path: ${config_dir}/inputs/genes.gtf
     attributes:
       gene_id:
       - gene_id
@@ -67,7 +67,7 @@ targets:
       - gene_biotype
     metadata_fallbacks: []
   output_genes:
-    path: <ROOT>/inputs/output_genes.tsv
+    path: ${config_dir}/inputs/output_genes.tsv
     id_column: feature
     symbol_column: symbol
 filtering:
