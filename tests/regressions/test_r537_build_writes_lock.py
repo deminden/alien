@@ -31,3 +31,11 @@ def test_used_lock_holds_only_what_was_served(tmp_path: Path) -> None:
     cache.lock.resolutions["other"] = "x"
     assert cache.resolve("enrichr:library:A:", lambda: "A_2025") == "A_2025"
     assert cache.used_lock().resolutions == {"enrichr:library:A:": "A_2025"}
+
+
+def test_unfrozen_build_updates_an_explicit_lock(mini_world: MiniWorld) -> None:
+    gmt = mini_world.gmt("lib.gmt", {"A": ["G1", "G2", "G3"]})
+    lock_path = mini_world.root / "explicit.lock.json"
+    build(config=mini_world.config(gmt), lock=lock_path)
+    assert LockFile.load(lock_path).to_dict()["lock_version"]
+    assert lock_path.exists()

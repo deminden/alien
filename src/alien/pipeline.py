@@ -155,6 +155,8 @@ def build(config: ConfigInput | AlienConfig | None = None, **options: Unpack[Bui
     except BaseException:
         staged.discard()
         raise
+    if options.get("lock") is not None and not cache.frozen:
+        cache.lock.save()  # an explicit --lock on an unfrozen build is updated with what the build used
     outdir = model.project.outdir
     gmt_paths = {name: outdir / "gmt" / f"{name}.gmt" for name in result.namespaces}
     return BuildResult(

@@ -81,6 +81,13 @@ def _library_frame(
         validate=_non_empty,
         sha256=library.sha256,
     )
+    if not cache.frozen and method == "regex":
+        warn(
+            "Enrichr library %s was chosen by the pattern %r in a build without --frozen; another library may match "
+            "later. metadata/alien.lock.json records this choice.",
+            selected,
+            library.match,
+        )
     if not cache.frozen and not library.sha256 and not _latest_year(selected):
         warn(
             "Enrichr library %s has no year in its name and no sha256 pin; its contents can change between "

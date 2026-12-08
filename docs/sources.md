@@ -59,11 +59,11 @@ HPO, DisGeNET, ClinVar, GWAS Catalog, and Jensen disease libraries.
 | Source | Version or selection | Licence |
 |---|---|---|
 | MSigDB C5 HPO | release 2026.1 | [CC BY 4.0](https://www.gsea-msigdb.org/gsea/msigdb_license_terms.jsp) |
-| Enrichr: DisGeNET | `DisGeNET`, else newest match of `^DisGeNET$` | upstream; see [Enrichr](https://maayanlab.cloud/Enrichr) |
-| Enrichr: ClinVar | `ClinVar`, else newest match of `^ClinVar_[0-9]{4}$` | upstream; see [Enrichr](https://maayanlab.cloud/Enrichr) |
-| Enrichr: GWAS_Catalog | `GWAS_Catalog`, else newest match of `^GWAS_Catalog_[0-9]{4}$` | upstream; see [Enrichr](https://maayanlab.cloud/Enrichr) |
-| Enrichr: Jensen diseases curated | `Jensen diseases curated`, else newest match of `Jensen.*DISEASES.*Curated\|DISEASES.*Curated.*20[0-9]{2}` | upstream; see [Enrichr](https://maayanlab.cloud/Enrichr) |
-| Enrichr: Jensen diseases experimental | `Jensen diseases experimental`, else newest match of `Jensen.*DISEASES.*Experimental\|DISEASES.*Experimental.*20[0-9]{2}` | upstream; see [Enrichr](https://maayanlab.cloud/Enrichr) |
+| Enrichr: DisGeNET | `DisGeNET`, else newest match of `^DisGeNET$` | upstream; see [Enrichr](https://maayanlab.cloud/Enrichr). Enrichr's DisGeNET library is an old snapshot, largely text-mined, of a resource whose licence has since changed; check DisGeNET's current terms before redistributing GMTs derived from it. |
+| Enrichr: ClinVar | `ClinVar`, else newest match of `^ClinVar_[0-9]{4}$` | upstream; see [Enrichr](https://maayanlab.cloud/Enrichr). |
+| Enrichr: GWAS_Catalog | `GWAS_Catalog`, else newest match of `^GWAS_Catalog_[0-9]{4}$` | upstream; see [Enrichr](https://maayanlab.cloud/Enrichr). |
+| Enrichr: Jensen diseases curated | `Jensen diseases curated`, else newest match of `Jensen.*DISEASES.*Curated\|DISEASES.*Curated.*20[0-9]{2}` | upstream; see [Enrichr](https://maayanlab.cloud/Enrichr). |
+| Enrichr: Jensen diseases experimental | `Jensen diseases experimental`, else newest match of `Jensen.*DISEASES.*Experimental\|DISEASES.*Experimental.*20[0-9]{2}` | upstream; see [Enrichr](https://maayanlab.cloud/Enrichr). |
 
 ## Preset `cancer_programs`
 
@@ -81,6 +81,6 @@ Opt-in per-cell-line sets: DepMap CRISPR dependencies, CCLE and NCI-60 expressio
 
 | Source | Version or selection | Licence |
 |---|---|---|
-| Enrichr: DepMap | `DepMap`, else newest match of `DepMap.*(CRISPR\|Dependency)\|DepMap` | upstream; see [Enrichr](https://maayanlab.cloud/Enrichr) |
-| Enrichr: Cancer Cell Line Encyclopedia | `Cancer Cell Line Encyclopedia`, else newest match of `^Cancer_Cell_Line_Encyclopedia$\|Cancer.*Cell.*Line.*Encyclopedia` | upstream; see [Enrichr](https://maayanlab.cloud/Enrichr) |
-| Enrichr: NCI-60 | `NCI-60`, else newest match of `^NCI-60_Cancer_Cell_Lines$\|NCI-60` | upstream; see [Enrichr](https://maayanlab.cloud/Enrichr) |
+| Enrichr: DepMap | `DepMap`, else newest match of `DepMap.*(CRISPR\|Dependency)\|DepMap` | upstream; see [Enrichr](https://maayanlab.cloud/Enrichr). No year in the library name: contents can change between downloads. |
+| Enrichr: Cancer Cell Line Encyclopedia | `Cancer Cell Line Encyclopedia`, else newest match of `^Cancer_Cell_Line_Encyclopedia$\|Cancer.*Cell.*Line.*Encyclopedia` | upstream; see [Enrichr](https://maayanlab.cloud/Enrichr). |
+| Enrichr: NCI-60 | `NCI-60`, else newest match of `^NCI-60_Cancer_Cell_Lines$\|NCI-60` | upstream; see [Enrichr](https://maayanlab.cloud/Enrichr). |

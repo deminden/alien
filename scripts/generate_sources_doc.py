@@ -56,13 +56,30 @@ def _msigdb_row(spec: MsigdbRemoteSource) -> tuple[str, str, str]:
     return name, f"release {spec.version}", f"[{licence}]({MSIGDB_TERMS})"
 
 
+#: Notes on individual Enrichr libraries, by source tag.
+ENRICHR_NOTES = {
+    "DISGENET": "Enrichr's DisGeNET library is an old snapshot, largely text-mined, of a resource whose licence has "
+    "since changed; check DisGeNET's current terms before redistributing GMTs derived from it.",
+    "DEPMAP": "No year in the library name: contents can change between downloads.",
+}
+
+
 def _enrichr_rows(spec: EnrichrRemoteSource) -> list[tuple[str, str, str]]:
     rows = []
     for library in spec.libraries:
         match = (library.match or "").replace("|", "\\|")  # a table cell
         selection = f"`{library.name}`" + (f", else newest match of `{match}`" if match else "")
         rows.append(
-            (f"Enrichr: {library.name or library.match}", selection, f"upstream; see [Enrichr]({ENRICHR_BASE_URL})")
+            (
+                f"Enrichr: {library.name or library.match}",
+                selection,
+                " ".join(
+                    filter(
+                        None,
+                        [f"upstream; see [Enrichr]({ENRICHR_BASE_URL}).", ENRICHR_NOTES.get(library.source_tag or "")],
+                    )
+                ),
+            )
         )
     return rows
 
