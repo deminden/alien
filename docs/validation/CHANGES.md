@@ -365,7 +365,8 @@ is still uncertain. Counts are memberships (term-gene pairs) unless stated other
 ## E1, E2, E4, E7, E9
 
 - **E1.** `ResolutionStatus` enum for symbol resolution; a test checks every status is mapped, ambiguous or failed
-  exactly once. NCBI rescue statuses still use f-strings (not changed).
+  exactly once. NCBI rescue outcomes are an `NcbiStatus` enum built through one constructor that rejects any
+  combination it does not list; a test checks that stages and outcomes cover it.
 - **E2.** `SymbolOptions` is the only carrier of symbol options; `resolve_symbol(use_alias=, case_insensitive=)`
   warns until 0.3.
 - **E4.** `SYMBOL_RULES` declares the chain (name, statuses, option, description); `docs/symbol_rules.md` is

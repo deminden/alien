@@ -37,3 +37,15 @@ def test_rule_table_declares_every_status_and_real_options() -> None:
     assert declared == set(ResolutionStatus)
     option_names = {f.name for f in fields(SymbolOptions)}
     assert all(rule.option is None or rule.option in option_names for rule in SYMBOL_RULES)
+
+
+def test_ncbi_statuses_cover_every_stage_and_outcome() -> None:
+    from alien.mapping.ncbi_rescue import NcbiStatus, _status
+    from alien.resources.ncbi import ID_STAGE, RESCUE_STATUSES
+
+    built = {NcbiStatus.NOT_CHECKED}
+    for stage in RESCUE_STATUSES:
+        built |= {_status(stage), _status(stage, "ambiguous"), _status(stage, "not_in_output_genes")}
+    built |= {_status(ID_STAGE, "withdrawn"), _status(ID_STAGE, "unknown")}
+    assert built == set(NcbiStatus)
+    assert all(MappingStatus(_status(stage)) for stage in RESCUE_STATUSES)  # rescued statuses are mapping statuses

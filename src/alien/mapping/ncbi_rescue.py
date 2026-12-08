@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import re
 from dataclasses import dataclass, replace
+from enum import StrEnum
 from typing import TYPE_CHECKING, Final
 
 from ..model import AnnotationCandidate
@@ -19,9 +20,35 @@ if TYPE_CHECKING:
 _LOC_GENE_ID: Final = re.compile(r"^LOC([0-9]+)$")
 
 
+class NcbiStatus(StrEnum):
+    """Every outcome of the NCBI Gene rescue: per stage, rescued, ambiguous or not in the target; for ``LOC<GeneID>``
+    also a GeneID that NCBI withdrew or does not know; and not checked."""
+
+    NOT_CHECKED = "ncbi_not_checked"
+    HISTORY = "ncbi_gene_history"
+    AMBIGUOUS_HISTORY = "ambiguous_ncbi_gene_history"
+    HISTORY_NOT_IN_TARGET = "ncbi_gene_history_not_in_output_genes"
+    SYNONYM = "ncbi_gene_info_synonym"
+    AMBIGUOUS_SYNONYM = "ambiguous_ncbi_gene_info_synonym"
+    SYNONYM_NOT_IN_TARGET = "ncbi_gene_info_synonym_not_in_output_genes"
+    GENE_ID = "ncbi_gene_id"
+    AMBIGUOUS_GENE_ID = "ambiguous_ncbi_gene_id"
+    GENE_ID_NOT_IN_TARGET = "ncbi_gene_id_not_in_output_genes"
+    GENE_ID_WITHDRAWN = "ncbi_gene_id_withdrawn"
+    GENE_ID_UNKNOWN = "ncbi_gene_id_unknown"
+
+
+def _status(stage: str, outcome: str = "") -> NcbiStatus:
+    """The status of ``stage`` with ``outcome`` ("" rescued, "ambiguous", "not_in_output_genes", or a GeneID state);
+    a combination that is not a member of NcbiStatus raises ValueError."""
+    if outcome == "ambiguous":
+        return NcbiStatus(f"ambiguous_{stage}")
+    return NcbiStatus(f"{stage}_{outcome}" if outcome else stage)
+
+
 @dataclass(frozen=True, slots=True)
 class NcbiRescue:
-    status: str
+    status: NcbiStatus
     stage: str = ""
     current_symbol: str = ""
     current_gene_ids: tuple[str, ...] = ()
@@ -36,10 +63,10 @@ class NcbiRescue:
 
     @property
     def checked(self) -> bool:
-        return self.status != "ncbi_not_checked"
+        return self.status != NcbiStatus.NOT_CHECKED
 
 
-NOT_CHECKED: Final = NcbiRescue("ncbi_not_checked")
+NOT_CHECKED: Final = NcbiRescue(NcbiStatus.NOT_CHECKED)
 
 
 def _ncbi_candidate(
@@ -64,10 +91,10 @@ def ncbi_gene_id_rescue(symbol_raw: str, ctx: MappingContext) -> NcbiRescue:
         return NOT_CHECKED
     record, state = ctx.ncbi.by_gene_id(match.group(1))
     if record is None:
-        return NcbiRescue(f"{NCBI_ID_STAGE}_{state}", NCBI_ID_STAGE)
+        return NcbiRescue(_status(NCBI_ID_STAGE, state), NCBI_ID_STAGE)
     chosen, candidates = _ncbi_candidate(record, ctx)
     base = NcbiRescue(
-        NCBI_ID_STAGE,
+        _status(NCBI_ID_STAGE),
         NCBI_ID_STAGE,
         record.current_symbol,
         record.current_gene_ids,
@@ -77,7 +104,7 @@ def ncbi_gene_id_rescue(symbol_raw: str, ctx: MappingContext) -> NcbiRescue:
     )
     if chosen is not None:
         return replace(base, ensembl_gene_id=chosen.ensembl_gene_id)
-    return replace(base, status=f"ambiguous_{NCBI_ID_STAGE}" if candidates else f"{NCBI_ID_STAGE}_not_in_output_genes")
+    return replace(base, status=_status(NCBI_ID_STAGE, "ambiguous" if candidates else "not_in_output_genes"))
 
 
 def ncbi_rescue(symbol_raw: str, allowed: bool, ctx: MappingContext) -> NcbiRescue:
@@ -89,13 +116,15 @@ def ncbi_rescue(symbol_raw: str, allowed: bool, ctx: MappingContext) -> NcbiResc
         if stage == "ncbi_gene_info_synonym" and len(symbol) < ctx.options.min_alias_length:
             continue
         if symbol in ctx.ncbi.ambiguous.get(stage, {}):
-            return NcbiRescue(f"ambiguous_{stage}", stage, possible_symbols=tuple(ctx.ncbi.ambiguous[stage][symbol]))
+            return NcbiRescue(
+                _status(stage, "ambiguous"), stage, possible_symbols=tuple(ctx.ncbi.ambiguous[stage][symbol])
+            )
         record = ctx.ncbi.stages.get(stage, {}).get(symbol)
         if record is None:
             continue
         chosen, candidates = _ncbi_candidate(record, ctx)
         base = NcbiRescue(
-            stage,
+            _status(stage),
             stage,
             record.current_symbol,
             record.current_gene_ids,
@@ -105,5 +134,5 @@ def ncbi_rescue(symbol_raw: str, allowed: bool, ctx: MappingContext) -> NcbiResc
         )
         if chosen is not None:
             return replace(base, ensembl_gene_id=chosen.ensembl_gene_id)
-        return replace(base, status=f"ambiguous_{stage}" if candidates else f"{stage}_not_in_output_genes")
+        return replace(base, status=_status(stage, "ambiguous" if candidates else "not_in_output_genes"))
     return NOT_CHECKED
