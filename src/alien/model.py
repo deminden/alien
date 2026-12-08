@@ -16,6 +16,8 @@ import pandas as pd
 
 ENSEMBL_GENE_PREFIX: Final = "ENSG"
 _ENSEMBL_STABLE = re.compile(r"^(ENSG[0-9]+)(?:\.[0-9]+)?(?:_PAR_Y)?$")
+#: GENCODE releases before v25 wrote the chrY copy of a pseudoautosomal gene as ENSGR + the ID's digits less a zero.
+_ENSEMBL_PAR_R = re.compile(r"^ENSGR([0-9]+)(?:\.[0-9]+)?$")
 _MISSING_TOKENS: Final = frozenset({"NA", "NAN", "NULL"})
 
 
@@ -115,14 +117,21 @@ def is_missing(value: Any) -> bool:
 
 
 def ensembl_stable_id(value: Any) -> str:
-    """``ENSG00000141510.18`` -> ``ENSG00000141510``; non-Ensembl text is returned stripped."""
+    """``ENSG00000141510.18`` -> ``ENSG00000141510``; non-Ensembl text is returned stripped.
+
+    The chrY copy of a pseudoautosomal gene collapses onto the gene's ID in both spellings GENCODE has used
+    (``ENSG00000182378.15_PAR_Y`` and the pre-v25 ``ENSGR0000182378.5``): one gene, one GMT member.
+    """
     if is_missing(value):
         return ""
     text = str(value).strip()
     if not text or text.upper() in _MISSING_TOKENS:
         return ""
     match = _ENSEMBL_STABLE.match(text)
-    return match.group(1) if match else text
+    if match:
+        return match.group(1)
+    par = _ENSEMBL_PAR_R.match(text)
+    return f"ENSG0{par.group(1)}" if par else text
 
 
 def is_ensembl_gene_id(value: Any) -> bool:

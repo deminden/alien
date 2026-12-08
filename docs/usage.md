@@ -632,6 +632,15 @@ ensembl_archive:
   enabled: false
 ```
 
+### Ensembl IDs, versions and pseudoautosomal genes
+
+Every Ensembl ID ALIEN reads (source IDs, `output_genes`, annotation GTFs) is reduced to its stable ID: the version
+is dropped, and the chrY copy of a pseudoautosomal gene collapses onto the gene's ID, whether it is written
+`ENSG00000182378.15_PAR_Y` (GENCODE v25 and later, before v44) or `ENSGR0000182378.5` (earlier releases). A GMT
+therefore lists a pseudoautosomal gene once. Expression matrices keyed by versioned IDs from those releases have
+two rows for such a gene (X and Y); strip the version and the `_PAR_Y` suffix, and sum or pick one row, before
+matching them to a GMT. From GENCODE v44 the chrY copies have IDs of their own and stay separate genes.
+
 ## Outputs
 
 Every file and column is listed in [outputs.md](outputs.md), which is generated from the code. The most useful ones:
