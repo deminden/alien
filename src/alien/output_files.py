@@ -1,0 +1,210 @@
+"""The output-file catalogue: every file a build writes, its modes and columns, declared once.
+
+``docs/outputs.md`` is generated from :data:`OUTPUT_FILES` (``python scripts/generate_outputs_doc.py``).
+"""
+
+from __future__ import annotations
+
+from dataclasses import dataclass
+from typing import Final
+
+from .schema import (
+    AMBIGUOUS_COLUMNS,
+    ANNOTATION_COLUMNS,
+    ARCHIVE_AUDIT_COLUMNS,
+    ARCHIVE_SUMMARY_COLUMNS,
+    COLLECTION_SUMMARY_COLUMNS,
+    GENE_FREQUENCY_COLUMNS,
+    MAPPING_STATUS_COLUMNS,
+    MAPPING_SUMMARY_COLUMNS,
+    METADATA_FALLBACK_COLUMNS,
+    NCBI_AUDIT_COLUMNS,
+    NCBI_SUMMARY_COLUMNS,
+    NON_GENE_COLUMNS,
+    NON_GENE_SUMMARY_COLUMNS,
+    REDUNDANCY_REMOVED_COLUMNS,
+    REDUNDANCY_SUMMARY_COLUMNS,
+    SIZE_REMOVED_COLUMNS,
+    SOURCE_DISAGREEMENT_COLUMNS,
+    SOURCE_MANIFEST_COLUMNS,
+    SYMBOL_RESCUE_COLUMNS,
+    TARGET_GENE_ID_COLUMNS,
+    TARGET_NAMESPACE_SUMMARY_COLUMNS,
+    TERM_ID_COLLISION_COLUMNS,
+    TERM_LABEL_COLUMNS,
+    TERM_MANIFEST_COLUMNS,
+    UNMAPPED_COLUMNS,
+)
+
+
+@dataclass(frozen=True)
+class OutputFile:
+    path: str
+    description: str
+    columns: tuple[str, ...] = ()
+    modes: tuple[str, ...] = ("full",)
+
+
+OUTPUT_FILES: Final = (
+    OutputFile(
+        "gmt/<namespace>.gmt",
+        "One GMT per namespace (symbols plus each target). Terms sorted by ID; genes sorted; empty terms omitted.",
+        modes=("full", "minimal", "gmt"),
+    ),
+    OutputFile(
+        "MANIFEST.json",
+        "Every file in the build with sha256 and size, the ALIEN version, output schema version and mode, and "
+        "`empty_tables`: audit tables that had no rows and were therefore not written. Written last; `alien verify` "
+        "re-hashes against it.",
+        modes=("full", "minimal", "gmt"),
+    ),
+    OutputFile(
+        "metadata/effective_config.yml",
+        "The validated configuration used, without project.outdir.",
+        modes=("full", "minimal"),
+    ),
+    OutputFile(
+        "metadata/source_provenance.json",
+        "ALIEN version, packages, platform, config sha256, every input file and remote resource with hashes, "
+        "redundancy settings, worker count and warnings. The only file with a timestamp.",
+        modes=("full", "minimal"),
+    ),
+    OutputFile(
+        "metadata/alien.lock.json",
+        "The remote resources (with sha256) and resolved choices this build used, in lock-file format: "
+        "`alien build CONFIG --frozen --lock OUTDIR/metadata/alien.lock.json` rebuilds from the same bytes.",
+        modes=("full", "minimal"),
+    ),
+    OutputFile(
+        "metadata/source_manifest.tsv",
+        "One row per loaded source collection.",
+        SOURCE_MANIFEST_COLUMNS,
+        ("full", "minimal"),
+    ),
+    OutputFile(
+        "metadata/term_manifest.tsv.gz",
+        "One row per (term, namespace) with the namespace-specific outcome.",
+        TERM_MANIFEST_COLUMNS,
+        ("full", "minimal"),
+    ),
+    OutputFile(
+        "metadata/term_labels.tsv",
+        "One row per term in any GMT: the name as written upstream, the upstream identifier (GO, Reactome, "
+        "WikiPathways, HPO or MSigDB M-number), its URL and description, for labelling results downstream.",
+        TERM_LABEL_COLUMNS,
+        ("full", "minimal"),
+    ),
+    OutputFile(
+        "metadata/target_metadata_fallbacks.tsv",
+        "What each annotation metadata fallback added.",
+        METADATA_FALLBACK_COLUMNS,
+        ("full", "minimal"),
+    ),
+    OutputFile(
+        "metadata/target_output_genes.tsv.gz",
+        "Configured output_genes per target.",
+        TARGET_GENE_ID_COLUMNS,
+        ("full", "minimal"),
+    ),
+    OutputFile(
+        "metadata/target_gene_filter.tsv.gz",
+        "Configured gene_filter IDs per target.",
+        TARGET_GENE_ID_COLUMNS,
+        ("full", "minimal"),
+    ),
+    OutputFile(
+        "metadata/gene_mapping_<target>.tsv.gz",
+        "The annotation helper used for one target (GTF, fallbacks and output-gene symbol rows).",
+        ANNOTATION_COLUMNS,
+    ),
+    OutputFile(
+        "metadata/gene_symbol_master.tsv.gz",
+        "The HGNC complete set used for symbol resolution; only with `outputs.copy_resources: true`.",
+    ),
+    OutputFile(
+        "metadata/removed_terms_size_filter.tsv.gz",
+        "Terms removed by size or broad-term filters.",
+        SIZE_REMOVED_COLUMNS,
+    ),
+    OutputFile(
+        "metadata/removed_terms_redundancy.tsv.gz",
+        "Terms removed as exact or Jaccard duplicates.",
+        REDUNDANCY_REMOVED_COLUMNS,
+    ),
+    OutputFile("metadata/unmapped_genes.tsv.gz", "Memberships that could not be mapped.", UNMAPPED_COLUMNS),
+    OutputFile(
+        "metadata/symbol_rescues.tsv.gz",
+        "Each distinct source token mapped by anything other than a source Ensembl ID or an exact current symbol "
+        "(previous symbol, alias, case, legacy name, NCBI, archive), with how many memberships and terms it reached.",
+        SYMBOL_RESCUE_COLUMNS,
+    ),
+    OutputFile(
+        "metadata/source_ensembl_disagreements.tsv.gz",
+        "Members whose source Ensembl ID is a target ID while HGNC's ID for their exact current symbol is another "
+        "target ID; `mapped_ensembl_id` says which was used (see gene_mapping.prefer_hgnc_over_source_ensembl).",
+        SOURCE_DISAGREEMENT_COLUMNS,
+    ),
+    OutputFile(
+        "metadata/dropped_non_gene_tokens.tsv.gz",
+        "Memberships dropped as configured non-gene tokens.",
+        NON_GENE_COLUMNS,
+    ),
+    OutputFile(
+        "metadata/ambiguous_gene_mappings.tsv.gz",
+        "Memberships dropped because a symbol matched several genes.",
+        AMBIGUOUS_COLUMNS,
+    ),
+    OutputFile(
+        "metadata/ensembl_archive_audit.tsv.gz",
+        "Every source Ensembl ID checked against the Ensembl archive and its outcome.",
+        ARCHIVE_AUDIT_COLUMNS,
+    ),
+    OutputFile(
+        "metadata/ncbi_gene_rescue_audit.tsv.gz", "Every NCBI Gene rescue attempt and its outcome.", NCBI_AUDIT_COLUMNS
+    ),
+    OutputFile(
+        "metadata/term_id_collisions.tsv",
+        "Only when two sources produce the same term_id with different identities.",
+        TERM_ID_COLLISION_COLUMNS,
+    ),
+    OutputFile(
+        "qc/collection_summary.tsv", "Term counts and sizes after each filter stage.", COLLECTION_SUMMARY_COLUMNS
+    ),
+    OutputFile("qc/collection_summary.json", "The same table as JSON records."),
+    OutputFile(
+        "qc/report.md",
+        "One page for a lab notebook: sources and versions, terms through each filter, mapping rate per source over "
+        "unique pairs, rescues per status, the most frequent unmapped and ambiguous tokens, redundancy and warnings. "
+        "Assembled from the other tables; each section names its table.",
+        modes=("full", "minimal"),
+    ),
+    OutputFile(
+        "qc/mapping_summary.tsv",
+        "Mapping counts and rates per namespace, family and source.",
+        MAPPING_SUMMARY_COLUMNS,
+        ("full", "minimal"),
+    ),
+    OutputFile(
+        "qc/gene_frequency.tsv.gz",
+        "Per namespace, gene and source tag: how many kept terms hold the gene and their share of the source's terms "
+        "(hub genes and common essentials stand out).",
+        GENE_FREQUENCY_COLUMNS,
+    ),
+    OutputFile("qc/mapping_status_summary.tsv", "Membership counts per mapping status.", MAPPING_STATUS_COLUMNS),
+    OutputFile(
+        "qc/redundancy_summary.tsv",
+        "Term counts through exact and Jaccard redundancy removal.",
+        REDUNDANCY_SUMMARY_COLUMNS,
+        ("full", "minimal"),
+    ),
+    OutputFile(
+        "qc/target_namespace_summary.tsv",
+        "Target ID-set sizes and annotation coverage.",
+        TARGET_NAMESPACE_SUMMARY_COLUMNS,
+        ("full", "minimal"),
+    ),
+    OutputFile("qc/ensembl_archive_summary.tsv", "Archive audit counts by status.", ARCHIVE_SUMMARY_COLUMNS),
+    OutputFile("qc/non_gene_token_summary.tsv", "Dropped non-gene tokens by source.", NON_GENE_SUMMARY_COLUMNS),
+    OutputFile("qc/ncbi_gene_rescue_summary.tsv", "NCBI rescue counts by stage and outcome.", NCBI_SUMMARY_COLUMNS),
+    OutputFile("qc/warnings.txt", "Build warnings, one per line.", modes=("full", "minimal")),
+)

@@ -7,7 +7,8 @@ import argparse
 import sys
 from pathlib import Path
 
-from alien.schema import CANONICAL_COLUMNS, OUTPUT_FILES, OUTPUT_SCHEMA_VERSION
+from alien.output_files import OUTPUT_FILES
+from alien.schema import CANONICAL_COLUMNS, OUTPUT_SCHEMA_VERSION
 
 ROOT = Path(__file__).resolve().parents[1]
 TARGET = ROOT / "docs" / "outputs.md"

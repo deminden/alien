@@ -55,7 +55,7 @@ def test_every_written_file_is_documented(tmp_path: Path, monkeypatch: object) -
     import shutil
 
     from alien import build
-    from alien.schema import OUTPUT_FILES
+    from alien.output_files import OUTPUT_FILES
 
     fixture = ROOT / "tests" / "golden" / "fixture"
     shutil.copytree(fixture, tmp_path / "fixture")

@@ -17,7 +17,7 @@ from filelock import FileLock, Timeout
 
 from .errors import OutputDirectoryError
 from .io.atomic import atomic_dir_swap, atomic_write_json, unique_sibling
-from .schema import OUTPUT_FILES
+from .output_files import OUTPUT_FILES
 
 LOGGER = logging.getLogger("alien")
 MANIFEST_NAME: Final = "MANIFEST.json"
