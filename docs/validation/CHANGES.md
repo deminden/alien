@@ -271,3 +271,9 @@ is still uncertain. Counts are memberships (term-gene pairs) unless stated other
   in every mode. Test `test_r538_slim_full_mode.py`.
 - **Not changed.** `gene_mapping_<target>.tsv.gz` (1.7 MB) stays: it carries derived fallback and output-gene rows and
   is the target ID universe the invariants check GMT IDs against.
+
+## C1: build report
+
+- **Changed.** `qc/report.md` in full and minimal outputs, rendered by `alien.reports.report_md` from the tables the
+  build already wrote; each section names its table. disease_phenotype: 105 lines. Test `tests/reports/test_report_md.py`.
+- **Outputs.** One new file; nothing else changes.

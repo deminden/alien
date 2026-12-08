@@ -25,7 +25,7 @@ from .mapping import MappingResult, map_namespaces, problematic_source_ids, targ
 from .mapping.project import Memberships
 from .model import Target, TermSet
 from .outputs import StagedOutput, drop_empty_tables, prune_to_mode, write_manifest
-from .reports import manifest, provenance, qc
+from .reports import manifest, provenance, qc, report_md
 from .resources.annotation import prepare_targets, write_target_annotation
 from .resources.ensembl_archive import build_archive_resolver
 from .resources.hgnc import build_hgnc_maps, load_hgnc_table, load_withdrawn_symbols
@@ -308,6 +308,8 @@ def _run(model: AlienConfig, outdir: Path, report_dir: Path, cache: ResourceCach
     record = provenance.build_provenance(model, targets, cache, warnings, effective)
     atomic_write_json(metadata / "source_provenance.json", record)
     atomic_write_json(metadata / LOCK_FILE_NAME, cache.used_lock().to_dict())
+    frames = {name: frame for name, (frame, _columns) in reports.items()}
+    atomic_write_text(outdir / "qc" / "report.md", report_md.render(frames, record, warnings))
     LOGGER.info("Done. Wrote ALIEN build outputs.")
     return BuildResult(
         outdir=outdir,

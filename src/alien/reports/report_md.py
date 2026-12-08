@@ -1,0 +1,139 @@
+"""qc/report.md: a one-page summary of a build, assembled from tables the build already computed."""
+
+from __future__ import annotations
+
+from collections.abc import Mapping, Sequence
+from typing import Any
+
+import pandas as pd
+
+from ..model import MappingStatus
+
+#: Statuses left out of the rescue summary: the normal path, and memberships that were not mapped.
+NOT_RESCUES = frozenset(
+    {
+        MappingStatus.DIRECT_SOURCE_ENSEMBL,
+        MappingStatus.HGNC_CURRENT_SYMBOL,
+        MappingStatus.AMBIGUOUS_DROP,
+        MappingStatus.UNMAPPED_DROP,
+        MappingStatus.NOT_IN_OUTPUT_GENES,
+        MappingStatus.NOT_IN_TARGET,
+        MappingStatus.NON_GENE_TOKEN_DROP,
+    }
+)
+TOP_TOKENS = 10
+
+
+def _cell(value: Any) -> str:
+    if isinstance(value, float):
+        return f"{value:.4f}".rstrip("0").rstrip(".") if value % 1 else f"{int(value)}"
+    return str(value).replace("|", "\\|")
+
+
+def markdown_table(frame: pd.DataFrame, columns: Sequence[str] | None = None) -> list[str]:
+    """A GitHub-flavoured Markdown table; an em dash line when the frame is empty."""
+    if frame.empty:
+        return ["—"]
+    cols = list(columns or frame.columns)
+    lines = ["| " + " | ".join(cols) + " |", "|" + "---|" * len(cols)]
+    lines += ["| " + " | ".join(_cell(row[c]) for c in cols) + " |" for _, row in frame[cols].iterrows()]
+    return lines
+
+
+def _sources(manifest: pd.DataFrame) -> list[str]:
+    if manifest.empty:
+        return ["—"]
+    frame = manifest.fillna("").copy()
+    frame["library or collection"] = [
+        lib or " ".join(filter(None, [col, sub]))
+        for lib, col, sub in zip(frame["selected_library"], frame["collection"], frame["subcollection"], strict=True)
+    ]
+    return markdown_table(
+        frame, ["source", "source_tag", "library or collection", "db_version", "n_terms", "n_memberships"]
+    )
+
+
+def _top_tokens(frame: pd.DataFrame, detail: str) -> pd.DataFrame:
+    if frame.empty:
+        return frame
+    grouped = frame.groupby(["input_gene", detail], dropna=False)
+    top = grouped.agg(memberships=("term_id", "size"), terms=("term_id", "nunique")).reset_index()
+    return top.sort_values(["memberships", "input_gene"], ascending=[False, True]).head(TOP_TOKENS)
+
+
+def _rescues(status: pd.DataFrame) -> pd.DataFrame:
+    if status.empty:
+        return status
+    rescued = status[~status["mapping_status"].isin([str(s) for s in NOT_RESCUES])].copy()
+    rescued["n_gene_members"] = pd.to_numeric(rescued["n_gene_members"])
+    summed = rescued.groupby(["target_namespace", "mapping_status"])["n_gene_members"].sum().reset_index()
+    return summed.sort_values(["target_namespace", "n_gene_members"], ascending=[True, False])
+
+
+def _removed(removed: pd.DataFrame) -> pd.DataFrame:
+    if removed.empty:
+        return removed
+    return removed.groupby(["target_namespace", "reason"]).size().rename("n_terms").reset_index()
+
+
+def render(tables: Mapping[str, pd.DataFrame], provenance: Mapping[str, Any], warnings: Sequence[str]) -> str:
+    """The report text; ``tables`` maps output paths (as in the output directory) to the frames written there."""
+
+    def table(name: str) -> pd.DataFrame:
+        return tables.get(name, pd.DataFrame())
+
+    lines = [
+        "# ALIEN build report",
+        "",
+        f"ALIEN {provenance.get('alien_version', '')}, output schema {provenance.get('output_schema_version', '')}, "
+        f"cache mode {provenance.get('cache_mode', '')}. Versions, hashes and the configuration are in "
+        "metadata/source_provenance.json and metadata/alien.lock.json. Every number below comes from a table in this "
+        "output directory; the file is named in each heading.",
+        "",
+        "## Sources (metadata/source_manifest.tsv)",
+        "",
+        *_sources(table("metadata/source_manifest.tsv")),
+        "",
+        "## Terms through the filters (qc/collection_summary.tsv)",
+        "",
+        *markdown_table(table("qc/collection_summary.tsv")),
+        "",
+        "Removed terms by reason (metadata/removed_terms_size_filter.tsv.gz):",
+        "",
+        *markdown_table(_removed(table("metadata/removed_terms_size_filter.tsv.gz"))),
+        "",
+        "## Redundancy (qc/redundancy_summary.tsv)",
+        "",
+        *markdown_table(table("qc/redundancy_summary.tsv")),
+        "",
+        "## Mapping per source, over unique (term, gene) pairs (qc/mapping_summary.tsv)",
+        "",
+        *markdown_table(
+            table("qc/mapping_summary.tsv"),
+            [
+                "target_namespace",
+                "source_tag",
+                "n_unique_pairs_considered",
+                "mapping_rate_unique",
+                "n_gene_members_unmapped",
+                "n_ambiguous",
+            ],
+        ),
+        "",
+        "## Memberships mapped by a rescue rule (qc/mapping_status_summary.tsv)",
+        "",
+        *markdown_table(_rescues(table("qc/mapping_status_summary.tsv"))),
+        "",
+        f"## Most frequent unmapped tokens (metadata/unmapped_genes.tsv.gz, top {TOP_TOKENS})",
+        "",
+        *markdown_table(_top_tokens(table("metadata/unmapped_genes.tsv.gz"), "reason")),
+        "",
+        f"## Most frequent ambiguous tokens (metadata/ambiguous_gene_mappings.tsv.gz, top {TOP_TOKENS})",
+        "",
+        *markdown_table(_top_tokens(table("metadata/ambiguous_gene_mappings.tsv.gz"), "mapping_stage")),
+        "",
+        "## Warnings (qc/warnings.txt)",
+        "",
+        *([f"- {warning}" for warning in warnings] or ["None."]),
+    ]
+    return "\n".join(lines) + "\n"

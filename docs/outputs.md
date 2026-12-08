@@ -33,6 +33,7 @@ Every build is written to a hidden staging directory beside `project.outdir`, pr
 | `metadata/term_id_collisions.tsv` | full | Only when two sources produce the same term_id with different identities. |
 | `qc/collection_summary.tsv` | full | Term counts and sizes after each filter stage. |
 | `qc/collection_summary.json` | full | The same table as JSON records. |
+| `qc/report.md` | full, minimal | One page for a lab notebook: sources and versions, terms through each filter, mapping rate per source over unique pairs, rescues per status, the most frequent unmapped and ambiguous tokens, redundancy and warnings. Assembled from the other tables; each section names its table. |
 | `qc/mapping_summary.tsv` | full, minimal | Mapping counts and rates per namespace, family and source. |
 | `qc/gene_frequency.tsv.gz` | full | Per namespace, gene and source tag: how many kept terms hold the gene and their share of the source's terms (hub genes and common essentials stand out). |
 | `qc/mapping_status_summary.tsv` | full | Membership counts per mapping status. |

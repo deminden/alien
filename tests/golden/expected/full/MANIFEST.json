@@ -35,6 +35,7 @@
     "qc/ncbi_gene_rescue_summary.tsv",
     "qc/non_gene_token_summary.tsv",
     "qc/redundancy_summary.tsv",
+    "qc/report.md",
     "qc/target_namespace_summary.tsv",
     "qc/warnings.txt"
   ],

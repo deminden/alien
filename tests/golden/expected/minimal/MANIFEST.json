@@ -17,6 +17,7 @@
     "metadata/term_manifest.tsv.gz",
     "qc/mapping_summary.tsv",
     "qc/redundancy_summary.tsv",
+    "qc/report.md",
     "qc/target_namespace_summary.tsv",
     "qc/warnings.txt"
   ],

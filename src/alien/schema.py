@@ -437,6 +437,13 @@ OUTPUT_FILES: Final = (
     ),
     OutputFile("qc/collection_summary.json", "The same table as JSON records."),
     OutputFile(
+        "qc/report.md",
+        "One page for a lab notebook: sources and versions, terms through each filter, mapping rate per source over "
+        "unique pairs, rescues per status, the most frequent unmapped and ambiguous tokens, redundancy and warnings. "
+        "Assembled from the other tables; each section names its table.",
+        modes=("full", "minimal"),
+    ),
+    OutputFile(
         "qc/mapping_summary.tsv",
         "Mapping counts and rates per namespace, family and source.",
         MAPPING_SUMMARY_COLUMNS,

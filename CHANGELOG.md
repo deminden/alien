@@ -27,6 +27,7 @@ All notable changes to ALIEN are documented here. The format follows [Keep a Cha
 
 ### Added
 
+- `qc/report.md` (full and minimal modes): a one-page summary of the build assembled from its tables (sources and versions, terms through each filter, mapping per source, rescues per status, top unmapped and ambiguous tokens, redundancy, warnings).
 - Builds without `--frozen` warn when an Enrichr library is chosen by pattern, and update the file given with `--lock`.
 - Every build writes `metadata/alien.lock.json`: the resources (with sha256) and choices it used, so any output can be rebuilt with `--frozen --lock`.
 - `docs/sources.md`, generated from the presets: every bundled source, its release or library selection, checksums and licence terms, and how to add an MSigDB release.
