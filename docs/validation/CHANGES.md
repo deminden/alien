@@ -191,3 +191,10 @@ is still uncertain. Counts are memberships (term-gene pairs) unless stated other
 - **Measured.** [a7_namespace_symmetry/](a7_namespace_symmetry/README.md): between the v47 and v29 namespaces of one
   build at most 5 kept terms and 5 redundancy decisions differ (pathways, disease_phenotype).
 - **Not changed.** No `reference_namespace` option: divergence is rare.
+
+## B1d: name groups
+
+- **Measured.** [b1d_name_groups/](b1d_name_groups/README.md): 2,218 name groups among kept disease terms, median
+  cross-source Jaccard 0.18; pathways 100 groups, 0.14; the 16 cell lines named in both CCLE and NCI-60, 0.01.
+- **Changed.** `name_group` in `term_manifest`; `model.name_key`. Test `test_r532_name_groups.py`.
+- **Not changed.** No per-name deduplication: same-named terms are different sets.

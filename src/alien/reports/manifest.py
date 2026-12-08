@@ -7,12 +7,16 @@ from typing import Any
 
 import pandas as pd
 
-from ..model import RemovalReason, TermRecord, TermSet
+from ..model import RemovalReason, TermRecord, TermSet, name_key
 from ..schema import SOURCE_MANIFEST_COLUMNS, TERM_LABEL_COLUMNS, TERM_MANIFEST_COLUMNS
 
-_META_COLUMNS = TERM_MANIFEST_COLUMNS[
-    TERM_MANIFEST_COLUMNS.index("original_name") : TERM_MANIFEST_COLUMNS.index("source_license_note") + 1
-]
+_META_COLUMNS = tuple(
+    column
+    for column in TERM_MANIFEST_COLUMNS[
+        TERM_MANIFEST_COLUMNS.index("original_name") : TERM_MANIFEST_COLUMNS.index("source_license_note") + 1
+    ]
+    if column != "name_group"
+)
 _SOURCE_GROUP = ("source", "source_tag", "collection", "subcollection", "family", "aspect", "db_version")
 
 
@@ -30,6 +34,14 @@ def _fraction(record: TermRecord | None, original: int) -> float:
     return round(mapped / original, 4) if original else 0.0
 
 
+def name_groups(meta: pd.DataFrame) -> dict[str, str]:
+    """term ID -> normalized name, for names that terms from two or more source tags share."""
+    keys = meta["original_name"].map(name_key)
+    tags = pd.DataFrame({"key": keys, "tag": meta["source_tag"]})
+    shared = set(tags.groupby("key")["tag"].nunique().loc[lambda n: n > 1].index) - {""}
+    return {str(t): str(k) for t, k in keys.items() if k in shared}
+
+
 def build_term_manifest(
     memberships: pd.DataFrame,
     mapped: dict[str, TermSet],
@@ -41,6 +53,7 @@ def build_term_manifest(
     if memberships.empty:
         return pd.DataFrame(columns=list(TERM_MANIFEST_COLUMNS))
     meta = memberships.drop_duplicates("term_id").set_index("term_id")
+    groups = name_groups(meta)
     original_sizes = memberships.groupby("term_id")["gene_symbol"].nunique().to_dict()
     removed = _removals(removed_size, removed_redundancy)
     rows: list[dict[str, Any]] = []
@@ -55,6 +68,7 @@ def build_term_manifest(
                     "term_id": term_id,
                     "target_namespace": namespace,
                     **{column: term_meta.get(column, "") for column in _META_COLUMNS},
+                    "name_group": groups.get(term_id, ""),
                     "original_size_symbols": original_sizes.get(term_id, 0),
                     "size_after_mapping": len(terms[term_id].genes) if term_id in terms else 0,
                     "mapped_fraction": _fraction(terms.get(term_id), original_sizes.get(term_id, 0)),

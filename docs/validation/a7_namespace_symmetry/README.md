@@ -1,7 +1,7 @@
 # A7: do namespaces keep the same terms?
 
 **Method.** pathways and disease_phenotype built once with three namespaces (`symbols`, GENCODE v47 and the TCGA
-GENCODE v29 target with `output_genes`; overlay `work/multi_ns.yml`, after A1 to A6), then the kept terms and the
+GENCODE v29 target with `output_genes`; overlay [targets/multi_namespace.yml](../targets/multi_namespace.yml), after A1 to A6), then the kept terms and the
 redundancy removals of each namespace compared from `term_manifest`.
 
 **Result.**

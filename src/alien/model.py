@@ -145,6 +145,22 @@ def clean_field(value: Any) -> str:
     return re.sub(r"[\t\r\n]+", " ", text).strip()
 
 
+_NAME_PREFIX = re.compile(
+    r"^(HP|WP|GOBP|GOMF|GOCC|REACTOME|HALLMARK|KEGG_MEDICUS_REFERENCE|KEGG_MEDICUS|BIOCARTA|PID)[_ ]", re.IGNORECASE
+)
+
+
+def name_key(name: Any) -> str:
+    """A source-independent key for a term name: source prefix dropped, case and punctuation ignored, and a MeSH-style
+    inversion read back (``Cardiomyopathy, Dilated`` -> ``dilated cardiomyopathy``)."""
+    text = clean_field(name)
+    text = _NAME_PREFIX.sub("", text).replace("_", " ")
+    head, sep, tail = text.partition(", ")
+    if sep and "," not in tail and len(tail.split()) <= 3:  # noqa: PLR2004 - a short qualifier, not a list
+        text = f"{tail} {head}"
+    return re.sub(r"[^a-z0-9]+", " ", text.lower()).strip()
+
+
 def sanitize_term_id(value: Any) -> str:
     """A GMT-safe identifier: letters, digits, ``_``, ``.`` and ``-`` only."""
     text = clean_field(value)

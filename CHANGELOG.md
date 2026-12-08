@@ -20,6 +20,7 @@ All notable changes to ALIEN are documented here. The format follows [Keep a Cha
 
 ### Added
 
+- `term_manifest` reports `name_group`, a normalized name shared by terms of different sources ("Abdominal Pain" from DisGeNET and `HP_ABDOMINAL_PAIN`), so they can be read together.
 - `term_manifest` reports `mapped_fraction`; `filtering.min_mapped_fraction` (off by default) removes terms that kept less than that fraction of their source members, with the reason `low_mapped_fraction`.
 - Upstream identifiers: the canonical table, `term_manifest` and the new `metadata/term_labels.tsv` (written in `full` and `minimal` mode) carry `external_id` (GO, HPO, Reactome, WikiPathways or KEGG ID from MSigDB's `gs_exact_source`, else the MSigDB M-number), `external_url`, `description` and `pmid`. Every MSigDB term in the bundled presets gets an ID; Enrichr libraries carry none. `metadata_json` records the MSigDB M-number.
 - `outputs.gmt_description`: `key_value` (default, as before), `name`, `external_id` or `url`.

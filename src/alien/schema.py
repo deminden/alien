@@ -142,6 +142,7 @@ TERM_MANIFEST_COLUMNS: Final = (
     "target_namespace",
     "original_name",
     "display_name",
+    "name_group",
     "description",
     "external_id",
     "external_url",
