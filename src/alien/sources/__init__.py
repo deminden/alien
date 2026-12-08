@@ -120,19 +120,15 @@ def _renamed_ids(audit: pd.DataFrame) -> list[str]:
     """New term IDs: the first identity of each colliding ID keeps it, the others get ``__<hash>`` of their source
     tag and original name (all identity fields when those two do not tell them apart)."""
     columns = [c for c in TERM_ID_IDENTITY_COLUMNS if c in audit.columns]
-    short = [
-        _suffix([str(row.get("source_tag", "")), str(row.get("original_name", ""))]) for row in audit.to_dict("records")
-    ]
-    full = [_suffix([str(row.get(c, "")) for c in columns]) for row in audit.to_dict("records")]
-    renamed: list[str] = []
-    for index, (term_id, identity) in enumerate(zip(audit["term_id"], audit["collision_identity_id"], strict=True)):
-        if int(identity) == 1:
-            renamed.append(str(term_id))
-            continue
-        same_term = audit["term_id"] == term_id
-        clash = sum(1 for s in [short[i] for i in audit.index[same_term]] if s == short[index]) > 1
-        renamed.append(f"{term_id}__{full[index] if clash else short[index]}")
-    return renamed
+    records = audit.reset_index(drop=True).astype(str)
+    rows = records.to_dict("records")
+    short = pd.Series([_suffix([row.get("source_tag", ""), row.get("original_name", "")]) for row in rows])
+    full = pd.Series([_suffix([row.get(c, "") for c in columns]) for row in rows])
+    # Identities of one term ID whose short hashes coincide need the full-identity hash.
+    clash = short.groupby(records["term_id"]).transform(lambda hashes: hashes.duplicated(keep=False))
+    keeps = records["collision_identity_id"].astype(int) == 1
+    suffix = full.where(clash.astype(bool), short)
+    return [t if keep else f"{t}__{h}" for t, keep, h in zip(records["term_id"], keeps, suffix, strict=True)]
 
 
 def _apply_renames(memberships: pd.DataFrame, audit: pd.DataFrame) -> pd.DataFrame:

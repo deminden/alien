@@ -241,3 +241,11 @@ is still uncertain. Counts are memberships (term-gene pairs) unless stated other
   WikiPathways terms left for the author.
 - **Outputs.** None (exclusions unchanged on all presets).
 - **Not done here.** Drift detection on new upstream names needs the nightly all-preset build (F).
+
+## C7: collision renames
+
+- **Measured.** One term-ID collision in the bundled presets (DisGeNET `beta Thalassemia` and `beta^+^ Thalassemia`),
+  renamed as before.
+- **Fixed.** `_renamed_ids` looked up hashes by index label and compared all identities pairwise; it now groups by
+  term ID. Same IDs on a randomized 100-identity check. Test `test_r536_collision_renames.py`.
+- **Outputs.** None.
