@@ -19,3 +19,4 @@ __pycache__/
 coverage.xml
 .hypothesis/
 .benchmarks/
+coverage.json
