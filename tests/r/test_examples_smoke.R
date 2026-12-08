@@ -32,7 +32,7 @@ loaded <- load_term_labels(gmt_path)
 check(loaded > 0, "load_term_labels found no labels")
 labels <- fread(file.path(build, "metadata", "term_labels.tsv"), sep = "\t", quote = "", na.strings = NULL)
 row <- labels[term_id == term]
-expected <- paste(row$source_tag, readable_term_name(row$display_name, row$description, row$source), sep = ": ")
+expected <- paste(format_collection_name(row$source_tag), readable_term_name(row$display_name, row$description, row$source), sep = ": ")
 check(identical(pretty_term(term), expected), sprintf("pretty_term with labels: %s vs %s", pretty_term(term), expected))
 check(identical(plot_term_title(term), shorten_label(expected, width = 105)), "plot_term_title with labels")
 check(is.na(term_label("NOT_A_TERM")), "term_label of an unknown term")

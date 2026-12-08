@@ -194,7 +194,7 @@ gmt_label <- function(path) {
   safe_name(tools::file_path_sans_ext(basename(path)))
 }
 
-# Term labels written by ALIEN (metadata/term_labels.tsv): term_id -> "SOURCE_TAG: upstream name". When loaded, they
+# Term labels written by ALIEN (metadata/term_labels.tsv): term_id -> collection and readable name. When loaded, they
 # are used instead of reconstructing names from term IDs.
 TERM_LABELS <- new.env()
 
@@ -232,10 +232,10 @@ term_label_part <- function(term, part) {
   }, character(1), USE.NAMES = FALSE)
 }
 
-# "SOURCE_TAG: upstream name" from term_labels.tsv, or NA when no label is loaded for the term.
+# "Collection: readable name" from term_labels.tsv, or NA when no label is loaded for the term.
 term_label <- function(term) {
   tag <- term_label_part(term, 1)
-  ifelse(is.na(tag), NA_character_, paste(tag, term_label_part(term, 2), sep = ": "))
+  ifelse(is.na(tag), NA_character_, paste(format_collection_name(tag), term_label_part(term, 2), sep = ": "))
 }
 
 pretty_term <- function(term) {
