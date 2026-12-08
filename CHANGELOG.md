@@ -25,6 +25,7 @@ All notable changes to ALIEN are documented here. The format follows [Keep a Cha
 
 ### Added
 
+- Every build writes `metadata/alien.lock.json`: the resources (with sha256) and choices it used, so any output can be rebuilt with `--frozen --lock`.
 - `docs/sources.md`, generated from the presets: every bundled source, its release or library selection, checksums and licence terms, and how to add an MSigDB release.
 - Enrichr libraries take an optional `sha256` pin; builds that are not frozen warn about libraries with no year in their name (such as `DisGeNET`, `DepMap`), whose contents Enrichr does not version.
 - The bundled MSigDB 2026.1 release is verified by sha256 as well as MD5.

@@ -12,6 +12,7 @@ Every build is written to a hidden staging directory beside `project.outdir`, pr
 | `MANIFEST.json` | full, minimal, gmt | Every file in the build with sha256 and size, the ALIEN version, output schema version and mode. Written last; `alien verify` re-hashes against it. |
 | `metadata/effective_config.yml` | full, minimal | The validated configuration used, without project.outdir. |
 | `metadata/source_provenance.json` | full, minimal | ALIEN version, packages, platform, config sha256, every input file and remote resource with hashes, redundancy settings, worker count and warnings. The only file with a timestamp. |
+| `metadata/alien.lock.json` | full, minimal | The remote resources (with sha256) and resolved choices this build used, in lock-file format: `alien build CONFIG --frozen --lock OUTDIR/metadata/alien.lock.json` rebuilds from the same bytes. |
 | `metadata/source_manifest.tsv` | full, minimal | One row per loaded source collection. |
 | `metadata/term_manifest.tsv.gz` | full, minimal | One row per (term, namespace) with the namespace-specific outcome. |
 | `metadata/term_labels.tsv` | full, minimal | One row per term in any GMT: the name as written upstream, the upstream identifier (GO, Reactome, WikiPathways, HPO or MSigDB M-number), its URL and description, for labelling results downstream. |

@@ -4,6 +4,7 @@
     "gmt/fixture_annotation.gmt",
     "gmt/fixture_measured.gmt",
     "gmt/symbols.gmt",
+    "metadata/alien.lock.json",
     "metadata/effective_config.yml",
     "metadata/source_manifest.tsv",
     "metadata/source_provenance.json",

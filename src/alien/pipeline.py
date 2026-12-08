@@ -299,6 +299,7 @@ def _run(model: AlienConfig, outdir: Path, report_dir: Path, cache: ResourceCach
     atomic_write_text(outdir / "qc" / "warnings.txt", "".join(f"{warning}\n" for warning in warnings))
     record = provenance.build_provenance(model, targets, cache, warnings, effective)
     atomic_write_json(metadata / "source_provenance.json", record)
+    atomic_write_json(metadata / LOCK_FILE_NAME, cache.used_lock().to_dict())
     LOGGER.info("Done. Wrote ALIEN build outputs.")
     return BuildResult(
         outdir=outdir,

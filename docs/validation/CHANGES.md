@@ -249,3 +249,11 @@ is still uncertain. Counts are memberships (term-gene pairs) unless stated other
 - **Fixed.** `_renamed_ids` looked up hashes by index label and compared all identities pairwise; it now groups by
   term ID. Same IDs on a randomized 100-identity check. Test `test_r536_collision_renames.py`.
 - **Outputs.** None.
+
+## C11: builds write their lock
+
+- **Changed.** `metadata/alien.lock.json` in every output (full and minimal modes): resources and resolutions the
+  build used. Test `test_r537_build_writes_lock.py`.
+- **Checked.** disease_phenotype built offline without a lock, rebuilt `--frozen` from its own output lock: GMTs
+  identical to each other and to the B5 build (13 resources, 5 Enrichr resolutions).
+- **Outputs.** One new file; GMTs unchanged.

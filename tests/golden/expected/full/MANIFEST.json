@@ -4,6 +4,7 @@
     "gmt/fixture_annotation.gmt",
     "gmt/fixture_measured.gmt",
     "gmt/symbols.gmt",
+    "metadata/alien.lock.json",
     "metadata/ambiguous_gene_mappings.tsv.gz",
     "metadata/dropped_non_gene_tokens.tsv.gz",
     "metadata/effective_config.yml",

@@ -104,6 +104,7 @@ class ResourceCache:
     frozen: bool = False
     lock: LockFile = field(default_factory=LockFile)
     used: dict[str, dict[str, Any]] = field(default_factory=dict)
+    resolved: dict[str, str] = field(default_factory=dict)
 
     @property
     def network_allowed(self) -> bool:
@@ -203,10 +204,16 @@ class ResourceCache:
         if self.frozen:
             if key not in self.lock.resolutions:
                 raise ResourceError(f"{key} is not pinned in {self.lock.path}; run `alien fetch` to update the lock.")
-            return self.lock.resolutions[key]
-        value = compute()
-        self.lock.resolutions[key] = value
+            value = self.lock.resolutions[key]
+        else:
+            value = compute()
+            self.lock.resolutions[key] = value
+        self.resolved[key] = value
         return value
+
+    def used_lock(self) -> LockFile:
+        """A lock holding exactly the resources and choices this cache served, for rebuilding with ``--frozen``."""
+        return LockFile(resources=dict(self.used), resolutions=dict(self.resolved))
 
     def _relative(self, path: Path) -> str:
         try:

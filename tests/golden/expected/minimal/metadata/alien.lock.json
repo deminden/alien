@@ -1,0 +1,44 @@
+{
+  "lock_version": 1,
+  "resolutions": {},
+  "resources": {
+    "ensembl_archive:lookups:fixture_annotation": {
+      "n_records": 1,
+      "path": "ensembl_archive/archive_id_cache.json",
+      "scope": "records_used",
+      "sha256": "01d229345a997c1565fb855e3f71b96558f3b5e56eedab71c241c8563d26afd2",
+      "url": "https://rest.ensembl.org/archive/id"
+    },
+    "ensembl_archive:lookups:fixture_measured": {
+      "n_records": 1,
+      "path": "ensembl_archive/archive_id_cache.json",
+      "scope": "records_used",
+      "sha256": "01d229345a997c1565fb855e3f71b96558f3b5e56eedab71c241c8563d26afd2",
+      "url": "https://rest.ensembl.org/archive/id"
+    },
+    "hgnc": {
+      "path": "hgnc/hgnc_complete_set.txt",
+      "sha256": "b32016577af392f8449f92994844acaa965fb29ff39e91841093208f70041452",
+      "size": 641,
+      "url": "https://storage.googleapis.com/public-download-files/hgnc/tsv/tsv/hgnc_complete_set.txt"
+    },
+    "hgnc:withdrawn": {
+      "path": "hgnc/withdrawn.txt",
+      "sha256": "503860f82e72ad5f13d22becd64cc5846c5d516802a9af10cdb29d19e5d7f5b9",
+      "size": 136,
+      "url": "https://storage.googleapis.com/public-download-files/hgnc/tsv/tsv/withdrawn.txt"
+    },
+    "ncbi_gene:gene_history": {
+      "path": "ncbi_gene/gene_history.gz",
+      "sha256": "8ea36aad53f884eaa72be86080fb1a96c0170aa82d40a17cbb0fb4e3c6d60a7f",
+      "size": 137,
+      "url": "https://ftp.ncbi.nlm.nih.gov/gene/DATA/gene_history.gz"
+    },
+    "ncbi_gene:gene_info": {
+      "path": "ncbi_gene/Homo_sapiens.gene_info.gz",
+      "sha256": "b1a112c35e683833d1d60a964dc3abd63edc5fcf05eefce4ebc9df0276603889",
+      "size": 187,
+      "url": "https://ftp.ncbi.nlm.nih.gov/gene/DATA/GENE_INFO/Mammalia/Homo_sapiens.gene_info.gz"
+    }
+  }
+}

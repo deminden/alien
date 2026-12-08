@@ -334,6 +334,12 @@ OUTPUT_FILES: Final = (
         modes=("full", "minimal"),
     ),
     OutputFile(
+        "metadata/alien.lock.json",
+        "The remote resources (with sha256) and resolved choices this build used, in lock-file format: "
+        "`alien build CONFIG --frozen --lock OUTDIR/metadata/alien.lock.json` rebuilds from the same bytes.",
+        modes=("full", "minimal"),
+    ),
+    OutputFile(
         "metadata/source_manifest.tsv",
         "One row per loaded source collection.",
         SOURCE_MANIFEST_COLUMNS,
