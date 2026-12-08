@@ -19,7 +19,7 @@ def test_dry_run_reports_plan_without_writing(mini_world: MiniWorld) -> None:
     gmt = mini_world.gmt("lib.gmt", {"T1": ["G1", "G2"]})
     result = build(config=mini_world.config(gmt), dry_run=True)
     assert not result.outdir.exists()
-    plan = "\n".join(result.plan)
+    plan = "\n".join(result.plan).replace("\\", "/")
     assert "hgnc_complete_set.txt" in plan
     assert "cached" in plan
     assert "gmt/mini.gmt" in plan

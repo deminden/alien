@@ -32,4 +32,4 @@ def test_builds_in_two_directories_are_byte_identical(tmp_path: Path, monkeypatc
     manifests = [json.loads((out / "MANIFEST.json").read_text())["files"] for out in (first, second)]
     assert {k for k in manifests[0] if manifests[0][k] != manifests[1][k]} <= DIFFERS
     roots = json.loads((second / "metadata" / "source_provenance.json").read_text())["path_roots"]
-    assert roots["config_dir"].endswith("deeper/fixture")
+    assert Path(roots["config_dir"]).parts[-2:] == ("deeper", "fixture")

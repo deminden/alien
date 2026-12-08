@@ -17,6 +17,7 @@ ROOT = Path(__file__).resolve().parents[2]
 RSCRIPT = os.environ.get("ALIEN_RSCRIPT") or shutil.which("Rscript")
 
 pytestmark = pytest.mark.skipif(RSCRIPT is None, reason="Rscript not found (set ALIEN_RSCRIPT)")
+HELPER_PACKAGES = ("data.table", "ggplot2")
 
 
 def _run(*args: str) -> subprocess.CompletedProcess[str]:
@@ -30,7 +31,14 @@ def test_example_script_parses(script: Path) -> None:
     assert result.returncode == 0, result.stderr
 
 
+def _has_packages() -> bool:
+    check = " && ".join(f"requireNamespace('{name}', quietly = TRUE)" for name in HELPER_PACKAGES)
+    return _run("-e", f"quit(status = if ({check}) 0 else 1)").returncode == 0
+
+
 def test_example_helpers_smoke() -> None:
+    if not _has_packages():
+        pytest.skip(f"Rscript lacks {', '.join(HELPER_PACKAGES)}")
     result = _run("tests/r/test_examples_smoke.R", str(ROOT))
     assert result.returncode == 0, result.stderr
     assert "all checks passed" in result.stdout
