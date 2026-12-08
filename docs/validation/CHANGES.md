@@ -277,3 +277,10 @@ is still uncertain. Counts are memberships (term-gene pairs) unless stated other
 - **Changed.** `qc/report.md` in full and minimal outputs, rendered by `alien.reports.report_md` from the tables the
   build already wrote; each section names its table. disease_phenotype: 105 lines. Test `tests/reports/test_report_md.py`.
 - **Outputs.** One new file; nothing else changes.
+
+## C9: term IDs and display names (evaluated, not changed)
+
+- **Measured.** [c9_term_ids/](c9_term_ids/README.md): dropping the repeated MSigDB prefix changes 13,622 IDs, keeps
+  them unique, and shortens the median ID by 3 characters (48 → 45).
+- **Not changed.** IDs stay as they are: the gain is small and every downstream join would break. Needs the author's
+  decision; display names in sentence case need upstream ontology names that MSigDB does not ship.
