@@ -14,6 +14,7 @@ from typing import Annotated, Any, Literal
 from pydantic import Field, field_validator, model_validator
 
 from ..model import FAMILY_RENAMES
+from . import defaults
 from .base import Model, NonNegativeInt, PositiveInt, _reject_removed
 from .removed import REMOVED_OPTIONS
 from .sources import (
@@ -41,112 +42,13 @@ from .targets import (
     TargetSpec,
 )
 
-DEFAULT_BROAD_DISEASE_REGEX = [
-    "^disease$",
-    "^diseases$",
-    "^cancer$",
-    "^neoplasm$",
-    "^neoplasms$",
-    "^malignant neoplasm$",
-    "^malignant neoplasms$",
-    "^carcinoma$",
-    "^tumor$",
-    "^tumour$",
-    "^genetic disease$",
-    "^genetic disorder$",
-    # Top-level Disease Ontology classes (Jensen DISEASES) and their DisGeNET/MeSH counterparts.
-    "^(.+ )?system diseases?$",
-    "^disease of (anatomical entity|cellular proliferation|metabolism|mental health)$",
-    "^disease by infectious agent$",
-    "^physical disorder$",
-    "^syndromes?$",
-    # Generic processes rather than diseases.
-    "^(inflammation|hyperplasia|fibrosis|necrosis|pathologic processes|disease progression|carcinogenesis)$",
-    "^(neoplasm metastasis|neoplasm invasiveness|tumor progression|cell transformation, neoplastic)$",
-    "^(chronic disease|acute disease|disease susceptibility|genetic predisposition to disease)$",
-    "^(congenital abnormality|congenital abnormalities)$",
-    # Top-level HPO organ-system categories, as used by HPO itself and by ClinVar submissions.
-    "^(hp )?(phenotypic abnormality|abnormality of (the )?(nervous system|cardiovascular system|musculoskeletal system"
-    "|musculature|skeletal system|eye|ear|head or neck|integument|skin|genitourinary system|endocrine system"
-    "|immune system|blood and blood forming tissues|metabolism/homeostasis|metabolism homeostasis|respiratory system"
-    "|digestive system|prenatal development or birth|connective tissue|breast|voice|thoracic cavity|limbs"
-    "|cellular phenotype))$",
-]
-#: Curated term exclusions: names that describe something other than a gene programme. Matched case-insensitively
-#: with ``re.search`` against the term name with underscores read as spaces (``HP_ADULT_ONSET`` -> ``HP ADULT ONSET``).
-DEFAULT_EXCLUDE_TERMS: dict[str, dict[str, Any]] = {
-    "kegg_medicus_variant_and_pathogen": {
-        "description": "KEGG MEDICUS mutant-variant and pathogen versions of reference pathways (host genes only, "
-        "near-copies of the REFERENCE pathway).",
-        "source_tags": ["KEGG_MEDICUS"],
-        "patterns": ["^KEGG MEDICUS (VARIANT|PATHOGEN) "],
-    },
-    "pathogen_specific_pathways": {
-        "description": "Pathways named after one pathogen; they list host machinery (ribosome, interferon, actin) "
-        "that other terms already cover.",
-        "source_tags": ["REACTOME", "WIKIPATHWAYS", "KEGG_MEDICUS", "KEGG_LEGACY", "BIOCARTA", "PID"],
-        "patterns": [
-            r"\b(SARS[ -]?COV[ -]?[12]?|SARSCOV2?|COVID[ -]?19|CORONAVIRUS|HIV[ -]?1?|INFLUENZA|HCMV|CYTOMEGALOVIRUS"
-            r"|EPSTEIN[ -]?BARR"
-            r"|EBV|KSHV|HERPES|HEPATITIS [BC]|HBV|HCV|HPV|PAPILLOMAVIRUS|EBOLA|ZIKA|DENGUE|MEASLES|LEISHMANIA"
-            r"|TOXOPLASM\w*|PLASMODIUM|MALARIA|TUBERCULOSIS|MYCOBACTERI\w*|SALMONELLA|LISTERIA|LEGIONELLA|CHLAMYDIA"
-            r"|HELICOBACTER|ESCHERICHIA|E COLI|SHIGELLA|YERSINIA|STAPHYLOCOCC\w*|STREPTOCOCC\w*|ANTHRAX|CLOSTRIDI\w*"
-            r"|BOTULINUM|PERTUSSIS|VIBRIO|CHOLERA|PATHOGENIC|TRYPANOSOM\w*|AMOEBIASIS|SHIGELLOSIS|PROTOZOA\w*)\b",
-        ],
-    },
-    "hpo_modifiers": {
-        "description": "HPO modifier and inheritance terms (onset, course, mode of inheritance, age of death): they "
-        "describe how a phenotype presents, not a phenotype.",
-        "source_tags": ["HPO"],
-        "patterns": [
-            "^HP .*INHERITANCE( QUALIFIER)?$",
-            "^HP (?!.* WITH ).*ONSET$",
-            "^HP (DEATH IN [A-Z ]+|AGE OF DEATH|NEONATAL DEATH|PRENATAL DEATH|STILLBIRTH)$",
-            "^HP (NONPROGRESSIVE|RAPIDLY PROGRESSIVE|SLOWLY PROGRESSIVE|PROGRESSIVE|SPORADIC|VARIABLE EXPRESSIVITY"
-            "|GENETIC ANTICIPATION|EPISODIC|RECURRENT|CHRONIC|ACUTE|TRANSIENT|INCOMPLETE PENETRANCE"
-            "|SOMATIC MOSAICISM|SEXUAL DIMORPHISM|CONTIGUOUS GENE SYNDROME|CLINICAL MODIFIER|CLINICAL COURSE"
-            "|MORTALITY AGING|MODE OF INHERITANCE|FREQUENCY|PAST MEDICAL HISTORY)$",
-            "^HP TYPIFIED BY ",
-        ],
-    },
-    "disgenet_group_terms": {
-        "enabled": False,
-        "description": "DisGeNET grouping terms (the library's type field is `group`): broad MeSH classes such as "
-        "Bone Diseases or Bacterial Infections that pool the genes of many diseases. Off by default.",
-        "source_tags": ["DISGENET"],
-        "aspects": ["group"],
-    },
-    "experimental_disease_models": {
-        "description": "Animal-model and transplantable tumour-line terms in text-mined disease libraries.",
-        "source_tags": ["DISGENET"],
-        "patterns": [
-            r"\bexperimental\b",
-            r"^experimental organism ",
-            r"^carcinoma, (ehrlich tumor|lewis lung|walker 256|krebs 2|brown-pearce)$",
-            r"^(melanoma, (b16|cloudman s91|harding-passey)|hepatoma, (morris|novikoff)|leukemia (l1210|p388)"
-            r"|sarcoma (180|37|yoshida)|rous sarcoma|avian [a-z ]+|erythroleukemia, friend"
-            r"|mammary tumor virus, mouse)$",
-            r"^(rat|mouse|murine|canine|feline|bovine|porcine|simian|equine) ",
-        ],
-    },
-}
-DEFAULT_SOURCE_PRIORITY = {
-    "biology_process_pathway": ["H", "REACTOME", "WIKIPATHWAYS", "KEGG_MEDICUS", "GOBP"],
-    "biology_function_location": ["GOMF", "GOCC"],
-    "disease_phenotype": [
-        "HPO",
-        "DISGENET",
-        "CLINVAR",
-        "GWAS_CATALOG",
-        "JENSEN_DISEASES_CURATED",
-        "JENSEN_DISEASES_EXPERIMENTAL",
-        "JENSEN_DISEASES_TEXTMINING",
-    ],
-    "cancer_program": ["3CA", "C4_3CA", "C6", "C9", "CGN", "C4_CGN", "CM", "C4_CM", "DEPMAP", "CCLE", "NCI60"],
-    "cell_line_signature": ["DEPMAP", "CCLE", "NCI60"],
-}
+#: Curated defaults, kept with their reasons in src/alien/config/defaults/*.yml.
+DEFAULT_BROAD_DISEASE_REGEX: list[str] = defaults.load("broad_disease_regex")
+#: Term exclusions matched case-insensitively with ``re.search`` against the term name with underscores read as spaces.
+DEFAULT_EXCLUDE_TERMS: dict[str, dict[str, Any]] = defaults.load("exclude_terms")
+DEFAULT_SOURCE_PRIORITY: dict[str, list[str]] = defaults.load("source_priority")
 DEFAULT_NON_GENE_TOKENS: list[str] = []
-DEFAULT_MISSING_VALUE_TOKENS = ["NA", "N/A", "#N/A", "NaN", "NULL", "None", "nil", "-", "--", "---", ".", "?"]
+DEFAULT_MISSING_VALUE_TOKENS: list[str] = defaults.load("missing_value_tokens")
 NCBI_GENE_INFO_URL = "https://ftp.ncbi.nlm.nih.gov/gene/DATA/GENE_INFO/Mammalia/Homo_sapiens.gene_info.gz"
 NCBI_GENE_HISTORY_URL = "https://ftp.ncbi.nlm.nih.gov/gene/DATA/gene_history.gz"
 ENSEMBL_ARCHIVE_ENDPOINT = "https://rest.ensembl.org/archive/id"

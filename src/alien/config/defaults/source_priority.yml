@@ -1,0 +1,7 @@
+# Default source priority per family: the order in which a redundancy cluster picks its representative.
+families:
+  biology_process_pathway: [H, REACTOME, WIKIPATHWAYS, KEGG_MEDICUS, GOBP]
+  biology_function_location: [GOMF, GOCC]
+  disease_phenotype: [HPO, DISGENET, CLINVAR, GWAS_CATALOG, JENSEN_DISEASES_CURATED, JENSEN_DISEASES_EXPERIMENTAL, JENSEN_DISEASES_TEXTMINING]
+  cancer_program: [3CA, C4_3CA, C6, C9, CGN, C4_CGN, CM, C4_CM, DEPMAP, CCLE, NCI60]
+  cell_line_signature: [DEPMAP, CCLE, NCI60]

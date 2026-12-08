@@ -1,0 +1,15 @@
+# Tokens that stand for a missing value, not a gene (gene_mapping.missing_value_tokens); matched exactly.
+# Measured in docs/validation/a2b_missing_tokens.
+tokens:
+  - 'NA'
+  - 'N/A'
+  - '#N/A'
+  - 'NaN'
+  - 'NULL'
+  - 'None'
+  - 'nil'
+  - '-'
+  - '--'
+  - '---'
+  - '.'
+  - '?'

@@ -1,0 +1,30 @@
+# Broad disease-term names removed from the disease_phenotype family (filtering.broad_disease_regex).
+# Matched case-insensitively against the source name and the name with underscores read as spaces.
+# What each pattern removes in the bundled presets: docs/validation/exclusions/.
+patterns:
+  # Generic names.
+  - '^disease$'
+  - '^diseases$'
+  - '^cancer$'
+  - '^neoplasm$'
+  - '^neoplasms$'
+  - '^malignant neoplasm$'
+  - '^malignant neoplasms$'
+  - '^carcinoma$'
+  - '^tumor$'
+  - '^tumour$'
+  - '^genetic disease$'
+  - '^genetic disorder$'
+  # Top-level Disease Ontology classes (Jensen DISEASES) and their DisGeNET/MeSH counterparts.
+  - '^(.+ )?system diseases?$'
+  - '^disease of (anatomical entity|cellular proliferation|metabolism|mental health)$'
+  - '^disease by infectious agent$'
+  - '^physical disorder$'
+  - '^syndromes?$'
+  # Generic processes rather than diseases.
+  - '^(inflammation|hyperplasia|fibrosis|necrosis|pathologic processes|disease progression|carcinogenesis)$'
+  - '^(neoplasm metastasis|neoplasm invasiveness|tumor progression|cell transformation, neoplastic)$'
+  - '^(chronic disease|acute disease|disease susceptibility|genetic predisposition to disease)$'
+  - '^(congenital abnormality|congenital abnormalities)$'
+  # Top-level HPO organ-system categories, as used by HPO itself and by ClinVar submissions.
+  - '^(hp )?(phenotypic abnormality|abnormality of (the )?(nervous system|cardiovascular system|musculoskeletal system|musculature|skeletal system|eye|ear|head or neck|integument|skin|genitourinary system|endocrine system|immune system|blood and blood forming tissues|metabolism/homeostasis|metabolism homeostasis|respiratory system|digestive system|prenatal development or birth|connective tissue|breast|voice|thoracic cavity|limbs|cellular phenotype))$'

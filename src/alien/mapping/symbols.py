@@ -7,6 +7,7 @@ from collections.abc import Callable, Mapping, Sequence
 from dataclasses import dataclass
 from typing import Final
 
+from ..config import defaults
 from ..config.schema import GeneMappingConfig
 from ..errors import ConfigError
 from ..resources.hgnc import HgncMaps
@@ -34,25 +35,8 @@ SYMBOL_STATUSES: Final = {
 WITHDRAWN_ALIAS: Final = "ambiguous_withdrawn"
 #: Resolution status for an alias-only match shorter than ``min_alias_length`` (treated as unmapped).
 SHORT_ALIAS: Final = "short_alias_rejected"
-#: Legacy mitochondrial-genome gene names (tRNA one-letter codes, ND/COX/ATP/CYTB/RNR) -> current HGNC symbols.
-#: COX1 and COX2 are left out on purpose: in disease text they usually mean PTGS1/PTGS2.
-MITOCHONDRIAL_LEGACY: Final = {
-    # TRNA is left out: in text-mined libraries it is mostly the generic word tRNA (8 of its 15 DisGeNET terms are
-    # not mitochondrial diseases).
-    **{f"TRN{code}": f"MT-T{code}" for code in "RNDCEQGHIKMFPTWYV"},
-    "TRNL1": "MT-TL1",
-    "TRNL2": "MT-TL2",
-    "TRNS1": "MT-TS1",
-    "TRNS2": "MT-TS2",
-    **{f"ND{n}": f"MT-ND{n}" for n in range(1, 7)},
-    "ND4L": "MT-ND4L",
-    "COX3": "MT-CO3",
-    "CYTB": "MT-CYB",
-    "ATP6": "MT-ATP6",
-    "ATP8": "MT-ATP8",
-    "RNR1": "MT-RNR1",
-    "RNR2": "MT-RNR2",
-}
+#: Legacy mitochondrial-genome gene names -> current HGNC symbols (src/alien/config/defaults/mitochondrial_legacy.yml).
+MITOCHONDRIAL_LEGACY: Final[dict[str, str]] = defaults.load("mitochondrial_legacy")
 _EXCEL_DATE = re.compile(r"^(?:(\d{1,2})-(SEPT?|MAR)|(SEPT?|MAR)-(\d{1,2}))$", re.IGNORECASE)
 #: Month -> gene-family prefix; numbers listed in ``_EXCEL_DATE_AMBIGUOUS`` also name another family.
 _EXCEL_DATE_PREFIX: Final = {"SEP": ("SEPTIN",), "SEPT": ("SEPTIN",), "MAR": ("MARCHF",)}

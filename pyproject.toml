@@ -65,7 +65,7 @@ Issues = "https://github.com/deminden/alien/issues"
 where = ["src"]
 
 [tool.setuptools.package-data]
-alien = ["config/presets/*.yml", "py.typed"]
+alien = ["config/presets/*.yml", "config/defaults/*.yml", "py.typed"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
