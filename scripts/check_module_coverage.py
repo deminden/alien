@@ -11,7 +11,7 @@ import sys
 from pathlib import Path
 
 #: Package path fragment -> minimum percent covered (lines and branches) for every module in it.
-FLOORS = {"alien/mapping/": 95.0, "alien/filtering/": 95.0}  # the plan aims at 98
+FLOORS = {"alien/mapping/": 98.0, "alien/filtering/": 98.0}
 
 
 def main() -> int:

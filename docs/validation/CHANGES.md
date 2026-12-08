@@ -388,7 +388,8 @@ is still uncertain. Counts are memberships (term-gene pairs) unless stated other
   exception, kept on purpose: `TRNP` is an HGNC alias of TRNP1 but the legacy mitochondrial rule (which runs first)
   maps it to MT-TP, judged correct in A4.
 - **Coverage.** Branch coverage on (94% overall, floor 90%); `scripts/check_module_coverage.py` holds every module in
-  `mapping/` and `filtering/` at 95% or more (plan target 98%: `project.py` 96.7%, `resolver.py` 96.1%).
+  `mapping/` and `filtering/` at 98% or more, the plan's target (`tests/mapping/test_project_units.py` closed the
+  last gaps in `project.py`).
 - **CI.** Actions pinned by commit SHA; Dependabot for actions and pip; `pip-audit` job; release tests on the CI
   matrix; pre-commit ruff 0.17.6; example plugin installed and tested; every preset dry-runs in the unit suite and
   builds nightly (D6).
