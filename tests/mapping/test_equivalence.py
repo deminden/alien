@@ -21,7 +21,8 @@ import legacy_mapping
 from legacy_support import legacy_hgnc_maps
 
 GENES = [f"G{i}" for i in range(6)]
-EXTRA = ["P0", "P1", "A0", "A1", "JUNK", "disease", "", "N0", "N1", "N2"]
+# No empty or missing-value names: since A2b they are dropped as missing_value_token (test_r524), not unmapped.
+EXTRA = ["P0", "P1", "A0", "A1", "JUNK", "disease", "N0", "N1", "N2"]
 ENSEMBL = [f"ENSG0000000000{i}" for i in range(6)]
 RETIRED = ["ENSG00000000090", "ENSG00000000091"]
 TAGS = ["DEPMAP", "REACTOME"]

@@ -46,3 +46,15 @@ is still uncertain. Counts are memberships (term-gene pairs) unless stated other
   preset against a pinned slice of real HGNC rows (`tests/fixtures/real/hgnc_slice.tsv`) and, in the nightly
   network job, against live HGNC. The 0.1.x equivalence test no longer draws unresolvable repair targets.
 - **Outputs.** None on the bundled presets.
+
+## A2b: missing-value tokens
+
+- **Measured.** [a2b_missing_tokens/](a2b_missing_tokens/missing_value_tokens.tsv): across all five presets the only
+  missing-value token reaching symbol resolution is CCLE's `NA` (227 memberships, 227 terms, mapped to XK through the
+  HGNC previous symbol `NA`). No `NAN`, `NULL`, `-` or empty members occur in the current libraries.
+- **Changed.** `gene_mapping.missing_value_tokens` (default `NA`, `N/A`, `#N/A`, `NaN`, `NULL`, `None`, `nil`, `-`,
+  `--`, `---`, `.`, `?`; matched ignoring case; empty names always count) are dropped before symbol lookup with the
+  audit reason `missing_value_token`; with a source Ensembl ID the ID alone decides. Test:
+  `test_r524_missing_value_tokens.py`. The 0.1.x equivalence test no longer draws empty names.
+- **Outputs.** cell_line_signatures: XK leaves 227 CCLE terms (227 memberships move from `hgnc_previous_symbol` to
+  `non_gene_token_drop`).

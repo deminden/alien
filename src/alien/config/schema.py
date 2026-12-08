@@ -137,6 +137,7 @@ DEFAULT_SOURCE_PRIORITY = {
     "cell_line_signature": ["DEPMAP", "CCLE", "NCI60"],
 }
 DEFAULT_NON_GENE_TOKENS = ["disease", "diseases", "phenotype", "phenotypes", "group", "groups"]
+DEFAULT_MISSING_VALUE_TOKENS = ["NA", "N/A", "#N/A", "NaN", "NULL", "None", "nil", "-", "--", "---", ".", "?"]
 NCBI_GENE_INFO_URL = "https://ftp.ncbi.nlm.nih.gov/gene/DATA/GENE_INFO/Mammalia/Homo_sapiens.gene_info.gz"
 NCBI_GENE_HISTORY_URL = "https://ftp.ncbi.nlm.nih.gov/gene/DATA/gene_history.gz"
 ENSEMBL_ARCHIVE_ENDPOINT = "https://rest.ensembl.org/archive/id"
@@ -272,6 +273,10 @@ class GeneMappingConfig(Model):
     non_gene_tokens: list[str] = Field(default=DEFAULT_NON_GENE_TOKENS)
     """Member names that are not genes (such as \"disease\") and are dropped with an audit row; `extra_non_gene_tokens`
     appends."""
+    missing_value_tokens: list[str] = Field(default=DEFAULT_MISSING_VALUE_TOKENS)
+    """Member names that mean "no value" (matched ignoring case; an empty name always counts). They are dropped with
+    the reason `missing_value_token` before symbol lookup, because HGNC history can map them to genes (`NA` is a
+    previous symbol of XK); a member that also carries a source Ensembl ID is mapped by that ID alone."""
     non_gene_token_regex: list[str] = Field(default=[])
     """Patterns for non-gene member names; `extra_non_gene_token_regex` appends."""
     manual_symbol_repairs: dict[str, str] = Field(default={})

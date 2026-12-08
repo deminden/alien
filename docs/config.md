@@ -80,6 +80,7 @@ Four keys append to a list instead of replacing it: `gene_mapping.extra_non_gene
 | `case_insensitive_symbols` | boolean | `true` | When no exact current, previous or alias symbol matches, look the symbol up again ignoring letter case (`C1ORF112` finds `C1orf112`); such members get the mapping status `hgnc_case_insensitive_symbol`. |
 | `preserve_unmapped_symbols_in_symbol_gmt` | boolean | `true` | Keep source symbols that HGNC cannot resolve in `symbols.gmt` (they are always dropped from Ensembl namespaces). |
 | `non_gene_tokens` | list[string] | see `alien config show` | Member names that are not genes (such as "disease") and are dropped with an audit row; `extra_non_gene_tokens` appends. |
+| `missing_value_tokens` | list[string] | see `alien config show` | Member names that mean "no value" (matched ignoring case; an empty name always counts). They are dropped with the reason `missing_value_token` before symbol lookup, because HGNC history can map them to genes (`NA` is a previous symbol of XK); a member that also carries a source Ensembl ID is mapped by that ID alone. |
 | `non_gene_token_regex` | list[string] | `[]` | Patterns for non-gene member names; `extra_non_gene_token_regex` appends. |
 | `manual_symbol_repairs` | map[string, string] | `{}` | Source symbol -> HGNC symbol corrections; they override previous-symbol and alias matches but never an exact current symbol. |
 

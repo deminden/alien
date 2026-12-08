@@ -227,15 +227,24 @@ def short_alias_guarded(config: GeneMappingConfig, source_tags: Sequence[str]) -
     return ["*" in listed or tag in listed for tag in source_tags]
 
 
-def non_gene_matcher(config: GeneMappingConfig) -> Callable[[object], bool]:
-    """Case-insensitive exact tokens or regex prefixes that are not genes (e.g. "disease")."""
+#: Audit reasons for members that are not genes.
+CONFIGURED_NON_GENE: Final = "configured_non_gene_token"
+MISSING_VALUE: Final = "missing_value_token"
+
+
+def non_gene_matcher(config: GeneMappingConfig) -> Callable[[object], str]:
+    """The reason a member name is not a gene ("" when it may be one): a missing value (``NA``, ``-``, empty) or a
+    configured non-gene token or prefix (``disease``), both case-insensitive."""
+    missing = {token.casefold() for token in config.missing_value_tokens}
     exact = {token.casefold() for token in config.non_gene_tokens}
     patterns = [re.compile(pattern, re.IGNORECASE) for pattern in config.non_gene_token_regex]
 
-    def is_non_gene(value: object) -> bool:
+    def reason(value: object) -> str:
         text = str(value).strip()
-        if not text:
-            return False
-        return text.casefold() in exact or any(pattern.match(text) for pattern in patterns)
+        if not text or text.casefold() in missing:
+            return MISSING_VALUE
+        if text.casefold() in exact or any(pattern.match(text) for pattern in patterns):
+            return CONFIGURED_NON_GENE
+        return ""
 
-    return is_non_gene
+    return reason

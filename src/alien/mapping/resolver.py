@@ -19,7 +19,15 @@ from ..resources.ncbi import ID_STAGE as NCBI_ID_STAGE
 from ..resources.ncbi import RESCUE_STATUSES as NCBI_RESCUE_STATUSES
 from ..resources.ncbi import STAGES as NCBI_STAGES
 from ..resources.ncbi import NcbiMaps, NcbiRecord
-from .symbols import AMBIGUOUS_STAGES, SHORT_ALIAS, SYMBOL_STATUSES, SymbolOptions, SymbolResolution, resolve_symbol
+from .symbols import (
+    AMBIGUOUS_STAGES,
+    MISSING_VALUE,
+    SHORT_ALIAS,
+    SYMBOL_STATUSES,
+    SymbolOptions,
+    SymbolResolution,
+    resolve_symbol,
+)
 
 MappingKey = tuple[str, str, bool]  # (gene symbol, stable source Ensembl ID, NCBI rescue allowed)
 CANDIDATE_PRIORITY: Final = {"annotation_gtf": 0, "metadata_fallback": 1, "output_genes": 2, "HGNC": 3}
@@ -90,7 +98,7 @@ class MappingContext:
     archive_lookup: Callable[[str], dict[str, Any]] | None
     repairs: Mapping[str, str]
     use_alias: bool
-    is_non_gene: Callable[[object], bool]
+    is_non_gene: Callable[[object], str]  # the reason a member is not a gene, "" when it may be one
     case_insensitive: bool = False
     symbol_options: SymbolOptions | None = None
 
@@ -363,9 +371,11 @@ def _archive_check(key: MappingKey, ctx: MappingContext) -> tuple[dict[str, Any]
 
 def resolve(key: MappingKey, ctx: MappingContext) -> MappingOutcome:
     """Non-gene token, direct source Ensembl, archive rescue, then the symbol chain and failure classification."""
-    symbol, source, _ = key
-    if ctx.is_non_gene(symbol):
-        return MappingOutcome(MappingStatus.NON_GENE_TOKEN_DROP)
+    symbol, source, allowed = key
+    if reason := ctx.is_non_gene(symbol):
+        if reason != MISSING_VALUE or not source:
+            return MappingOutcome(MappingStatus.NON_GENE_TOKEN_DROP, failure=str(reason))
+        key = ("", source, allowed)  # a missing name with a source ID: the ID alone decides
     if source and source in ctx.target_ids:
         return MappingOutcome(MappingStatus.DIRECT_SOURCE_ENSEMBL, source)
     archive = _archive_check(key, ctx)

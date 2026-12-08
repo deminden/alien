@@ -56,7 +56,9 @@ def audit_table(
 
 
 def non_gene_fields(outcome: MappingOutcome) -> Fields | None:
-    return {"reason": "configured_non_gene_token"} if outcome.status == "non_gene_token_drop" else None
+    if outcome.status != "non_gene_token_drop":
+        return None
+    return {"reason": outcome.failure or "configured_non_gene_token"}
 
 
 def unmapped_fields(outcome: MappingOutcome) -> Fields | None:

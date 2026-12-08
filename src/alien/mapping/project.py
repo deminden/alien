@@ -145,8 +145,8 @@ def project_symbols(members: Memberships, config: AlienConfig, hgnc: HgncMaps) -
         symbol = str(raw)
         fields: dict[str, Fields | None] = dict.fromkeys(per_table)
         out = ""
-        if is_non_gene(symbol):
-            fields["non_gene"] = {"reason": "configured_non_gene_token"}
+        if reason := is_non_gene(symbol):
+            fields["non_gene"] = {"reason": reason}
         else:
             resolution = resolve_symbol(symbol, hgnc, repairs, options=options[bool(guard)])
             out = resolution.symbol

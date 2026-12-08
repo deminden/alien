@@ -10,6 +10,7 @@ All notable changes to ALIEN are documented here. The format follows [Keep a Cha
 
 ### Fixed
 
+- Missing-value member names were resolved as symbols: CCLE's `NA` (227 terms) became XK through an HGNC previous symbol. `NA`, `N/A`, `NaN`, `NULL`, `None`, `-`, `.` and similar (`gene_mapping.missing_value_tokens`, case-insensitive) and empty names are now dropped with the reason `missing_value_token` in `dropped_non_gene_tokens`; a member that also carries a source Ensembl ID is mapped by the ID alone.
 - A `manual_symbol_repairs` target that was not a current HGNC symbol silently unmapped the token. Targets are now resolved through current, previous and unambiguous alias symbols when resources load (so `ST2: IL1RL1` follows HGNC's rename to IL33R), and a target that resolves to nothing or to several genes stops the build with a configuration error naming the repair.
 
 ## [0.2.0] - 2026-11-26

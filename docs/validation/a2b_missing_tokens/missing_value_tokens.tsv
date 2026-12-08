@@ -1,0 +1,2 @@
+preset	target	source_tag	symbol	source_ensembl	status	ensembl_id	current_symbol	memberships	terms
+cell_line_signatures	gtex_v11_gencode47	CCLE	NA		hgnc_previous_symbol	ENSG00000047597	XK	227	227

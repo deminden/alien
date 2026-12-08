@@ -195,6 +195,19 @@ gene_mapping:
   - phenotypes
   - group
   - groups
+  missing_value_tokens:
+  - NA
+  - N/A
+  - '#N/A'
+  - NaN
+  - 'NULL'
+  - None
+  - nil
+  - '-'
+  - --
+  - '---'
+  - .
+  - '?'
   non_gene_token_regex: []
   manual_symbol_repairs:
     E5-BROKEN: EEE5
