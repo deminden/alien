@@ -373,4 +373,9 @@ is still uncertain. Counts are memberships (term-gene pairs) unless stated other
 - **E7.** Plugin contract checked in full; `SourcePlugin` protocol; `examples/plugin` installed and tested in CI.
 - **E9.** rdata's glue-constructor warning filtered at the call site.
 - **Outputs.** None (golden outputs unchanged).
-- **Not done.** E8 (end-to-end benchmark with peak memory per stage): see below.
+
+## E8: end-to-end benchmark
+
+- **Measured.** [e8_benchmark/](e8_benchmark/README.md): 5 M synthetic memberships build in 60 s with 7.5 GB peak;
+  redundancy (20 s) and report writing (14 s) are the largest stages; projection doubles memory.
+- **Not changed.** No optimization: the presets are 10–100 times smaller.
