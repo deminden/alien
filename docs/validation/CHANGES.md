@@ -421,3 +421,7 @@ is still uncertain. Counts are memberships (term-gene pairs) unless stated other
   and ORCID for `CITATION.cff` are not added: they must come from the author.
 - **G5.** README: exact reproducibility statement, Python 3.12+ at the install line, link to docs/sources.md, and a
   Validation section with the conclusions, including what was not shown.
+
+## Summary of GMT-changing defaults
+
+See [DEFAULT_CHANGES.md](DEFAULT_CHANGES.md): ten defaults, with before and after counts per preset and target.

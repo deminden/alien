@@ -4,6 +4,10 @@ Measurements on real builds that back ALIEN's scientific defaults. Every change 
 `scripts/review_outputs.py` on fresh builds of all five presets and commits the diff of the tables below with a short
 interpretation in [CHANGES.md](CHANGES.md).
 
+[DEFAULT_CHANGES.md](DEFAULT_CHANGES.md) lists every default that changed GMT contents since 0.2.0, with before
+and after counts. [current/](current/) and [current_v29/](current_v29/) are the review tables of this tree's builds,
+the reference for the nightly drift check.
+
 ## How the baseline was made
 
 - ALIEN 0.2.0 (`1abee1c`), all five bundled presets, two targets:
