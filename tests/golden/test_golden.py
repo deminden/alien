@@ -41,10 +41,15 @@ def _normalize_json(value: object) -> object:
 
 def _normalized_text(path: Path, root: Path) -> str:
     data = gzip.decompress(path.read_bytes()) if path.suffix == ".gz" else path.read_bytes()
-    text = data.decode("utf-8").replace(str(root), "<ROOT>")
+    # JSON writes a Windows root with escaped backslashes; replace that spelling as well.
+    text = data.decode("utf-8").replace(json.dumps(str(root))[1:-1], "<ROOT>").replace(str(root), "<ROOT>")
     text = re.sub(r"\bworkers: [0-9]+", "workers: <N>", text)
     if path.name == "source_provenance.json":
-        text = json.dumps(_normalize_json(json.loads(text)), indent=2, sort_keys=True) + "\n"
+        record = json.loads(text)
+        # The recorded roots are machine paths in the platform's own spelling.
+        if "path_roots" in record:
+            record["path_roots"] = {name: value.replace("\\", "/") for name, value in record["path_roots"].items()}
+        text = json.dumps(_normalize_json(record), indent=2, sort_keys=True) + "\n"
     if path.name == "MANIFEST.json":
         manifest = json.loads(text)
         # Hashes depend on the temporary root embedded in some files; each file's content is compared on its own.
