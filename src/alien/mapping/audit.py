@@ -2,19 +2,12 @@
 
 from __future__ import annotations
 
-from collections.abc import Callable, Sequence
+from collections.abc import Sequence
 from typing import Any
 
 import numpy as np
 import pandas as pd
 
-from ..schema import (
-    AMBIGUOUS_COLUMNS,
-    ARCHIVE_AUDIT_COLUMNS,
-    NCBI_AUDIT_COLUMNS,
-    NON_GENE_COLUMNS,
-    UNMAPPED_COLUMNS,
-)
 from .resolver import MappingOutcome
 
 Fields = dict[str, Any]
@@ -117,12 +110,3 @@ def archive_fields(outcome: MappingOutcome, source_stable: str) -> Fields | None
         "rescued_ensembl_id": outcome.ensembl_id if outcome.status.is_mapped else "",
         "rescue_status": rescue_status,
     }
-
-
-TABLES: dict[str, tuple[Callable[[MappingOutcome], Fields | None], Sequence[str]]] = {
-    "unmapped": (unmapped_fields, UNMAPPED_COLUMNS),
-    "ambiguous": (ambiguous_fields, AMBIGUOUS_COLUMNS),
-    "non_gene": (non_gene_fields, NON_GENE_COLUMNS),
-    "ncbi": (ncbi_fields, NCBI_AUDIT_COLUMNS),
-}
-ARCHIVE_COLUMNS = ARCHIVE_AUDIT_COLUMNS
