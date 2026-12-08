@@ -111,6 +111,7 @@ class Memberships:
         self.symbols = self.rows["gene_symbol"].to_numpy(dtype=object)
         self.term_ids = self.rows["term_id"].to_numpy(dtype=object)
         self.meta = {column: self.rows[column].to_numpy(dtype=object) for column in TERM_META_COLUMNS}
+        self.source_sizes = self.rows.groupby("term_id")["gene_symbol"].nunique().to_dict()
 
     def __len__(self) -> int:
         return len(self.rows)
@@ -127,6 +128,7 @@ class Memberships:
             if record is None:
                 meta = {column: values[index] for column, values in self.meta.items()}
                 record = terms[term_id] = TermRecord(term_id, description_from_meta(meta), meta)
+                record.source_size = int(self.source_sizes.get(term_id, 0))
             record.genes.add(str(gene))
             record.original_genes.add(str(self.symbols[index]))
         return terms

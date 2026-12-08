@@ -212,6 +212,10 @@ class FilteringConfig(Model):
     """Upper size limit for the `disease_phenotype` family."""
     max_size_cancer: PositiveInt = 500
     """Upper size limit for the `cancer_dependency_state` family."""
+    min_mapped_fraction: Annotated[float, Field(gt=0.0, le=1.0)] | None = None
+    """Remove terms that kept less than this fraction of their source members after mapping (reason
+    `low_mapped_fraction`): a set that lost half its genes is a different set. Off by default; see
+    `mapped_fraction` in `term_manifest` and docs/validation/a6_mapped_fraction."""
     drop_broad_disease_terms: bool = True
     """Remove disease terms whose name matches `broad_disease_regex` (such as \"cancer\" or \"disease\")."""
     broad_disease_regex: list[str] = Field(default=DEFAULT_BROAD_DISEASE_REGEX)

@@ -172,3 +172,16 @@ is still uncertain. Counts are memberships (term-gene pairs) unless stated other
   Test `test_r529_source_ensembl_disagreement.py`; the 0.1.x equivalence test switches the rule off.
 - **Outputs (v47).** pathways 7,690 → 7,688 terms, −456 memberships, −31 genes; function_location 1,839 → 1,838;
   disease_phenotype 11,831 → 11,829; cancer_programs 60 memberships move.
+
+## A5: pseudoautosomal ID spellings
+
+- **Changed.** `ensembl_stable_id` maps the pre-v25 `ENSGR…` spelling to the gene's `ENSG0…` ID; the usage guide
+  states how PAR copies collapse. Test `test_r530_par_ids.py`. No output change on the bundled presets.
+
+## A6: mapped fraction per term
+
+- **Measured.** [a6_mapped_fraction/](a6_mapped_fraction/README.md): 13 kept terms on v47 and 12 on v29 below 0.8,
+  none below 0.5.
+- **Changed.** `mapped_fraction` in `term_manifest`; `filtering.min_mapped_fraction` (off) with removal reason
+  `low_mapped_fraction`. Test `test_r531_mapped_fraction.py`.
+- **Outputs.** One new column.

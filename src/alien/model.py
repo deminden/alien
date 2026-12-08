@@ -90,6 +90,7 @@ class RemovalReason(StrEnum):
     BROAD_DISEASE_TERM = "broad_disease_term"
     TOO_SMALL = "too_small"
     TOO_LARGE = "too_large"
+    LOW_MAPPED_FRACTION = "low_mapped_fraction"
     EXACT_DUPLICATE = "exact_duplicate"
     JACCARD_DUPLICATE = "jaccard_duplicate"
     NO_MAPPED_GENES = "no_mapped_genes"
@@ -162,6 +163,12 @@ class TermRecord:
     meta: dict[str, str]
     genes: set[str] = field(default_factory=set)
     original_genes: set[str] = field(default_factory=set)
+    source_size: int = 0  # distinct source members of the term before mapping (0 when unknown)
+
+    @property
+    def mapped_fraction(self) -> float:
+        """Mapped genes / source members; can exceed 1 when one member yields several genes."""
+        return len(self.genes) / self.source_size if self.source_size else 1.0
 
     @property
     def family(self) -> str:

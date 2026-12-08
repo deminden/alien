@@ -636,6 +636,21 @@
           "title": "Max Size Disease",
           "type": "integer"
         },
+        "min_mapped_fraction": {
+          "anyOf": [
+            {
+              "exclusiveMinimum": 0.0,
+              "maximum": 1.0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Remove terms that kept less than this fraction of their source members after mapping (reason\n`low_mapped_fraction`): a set that lost half its genes is a different set. Off by default; see\n`mapped_fraction` in `term_manifest` and docs/validation/a6_mapped_fraction.",
+          "title": "Min Mapped Fraction"
+        },
         "min_size_default": {
           "default": 10,
           "description": "Remove terms with fewer mapped genes than this, per namespace.",
@@ -2097,6 +2112,7 @@
         "max_size_cancer": 500,
         "max_size_default": 500,
         "max_size_disease": 500,
+        "min_mapped_fraction": null,
         "min_size_default": 10
       },
       "description": "Size and broad-term filters."

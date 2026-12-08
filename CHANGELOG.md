@@ -20,6 +20,7 @@ All notable changes to ALIEN are documented here. The format follows [Keep a Cha
 
 ### Added
 
+- `term_manifest` reports `mapped_fraction`; `filtering.min_mapped_fraction` (off by default) removes terms that kept less than that fraction of their source members, with the reason `low_mapped_fraction`.
 - Upstream identifiers: the canonical table, `term_manifest` and the new `metadata/term_labels.tsv` (written in `full` and `minimal` mode) carry `external_id` (GO, HPO, Reactome, WikiPathways or KEGG ID from MSigDB's `gs_exact_source`, else the MSigDB M-number), `external_url`, `description` and `pmid`. Every MSigDB term in the bundled presets gets an ID; Enrichr libraries carry none. `metadata_json` records the MSigDB M-number.
 - `outputs.gmt_description`: `key_value` (default, as before), `name`, `external_id` or `url`.
 - `redundancy.overlap_cutoff` and `redundancy.min_size_ratio`: treat two terms as redundant when their overlap coefficient and size ratio reach these values (Jaccard cannot see a set nested in a similar-sized one); `redundancy.scope: across_sources` compares only terms from different sources. Both off by default; docs/validation/b1_redundancy shows what each does to the presets.
@@ -29,6 +30,7 @@ All notable changes to ALIEN are documented here. The format follows [Keep a Cha
 
 ### Fixed
 
+- The pre-v25 `ENSGR…` spelling of pseudoautosomal chrY genes is normalized to the gene's stable ID.
 - Withdrawn phenotype and locus symbols were mapped through HGNC aliases to unrelated genes (DisGeNET's `IBD2` to SEL1L in colitis terms, `COD2` to COG6 in cone dystrophy, `PCAP` to CSAD in prostatic hyperplasia). ALIEN now downloads and pins HGNC's withdrawn-symbol table (`hgnc.withdrawn_url` overrides the location), and a member named after an entry withdrawn without a successor is not mapped through an alias; it is listed in `ambiguous_gene_mappings` with the stage `withdrawn_phenotype_symbol` (`gene_mapping.withdrawn_symbol_guard`, default `true`). disease_phenotype loses 99 DisGeNET memberships; no term changes its kept status.
 - Missing-value member names were resolved as symbols: CCLE's `NA` (227 terms) became XK through an HGNC previous symbol. `NA`, `N/A`, `NaN`, `NULL`, `None`, `-`, `.` and similar (`gene_mapping.missing_value_tokens`, case-insensitive) and empty names are now dropped with the reason `missing_value_token` in `dropped_non_gene_tokens`; a member that also carries a source Ensembl ID is mapped by the ID alone.
 - A `manual_symbol_repairs` target that was not a current HGNC symbol silently unmapped the token. Targets are now resolved through current, previous and unambiguous alias symbols when resources load (so `ST2: IL1RL1` follows HGNC's rename to IL33R), and a target that resolves to nothing or to several genes stops the build with a configuration error naming the repair.

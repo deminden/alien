@@ -49,7 +49,7 @@ Every build is written to a hidden staging directory beside `project.outdir`, pr
 
 ### `metadata/term_manifest.tsv.gz`
 
-`term_id`, `target_namespace`, `original_name`, `display_name`, `description`, `external_id`, `external_url`, `pmid`, `family`, `aspect`, `source`, `source_tag`, `collection`, `subcollection`, `db_version`, `source_url`, `source_license_note`, `original_size_symbols`, `size_after_mapping`, `kept`, `removed_reason`, `representative_term_id`, `redundancy_cluster_id`
+`term_id`, `target_namespace`, `original_name`, `display_name`, `description`, `external_id`, `external_url`, `pmid`, `family`, `aspect`, `source`, `source_tag`, `collection`, `subcollection`, `db_version`, `source_url`, `source_license_note`, `original_size_symbols`, `size_after_mapping`, `mapped_fraction`, `kept`, `removed_reason`, `representative_term_id`, `redundancy_cluster_id`
 
 ### `metadata/term_labels.tsv`
 

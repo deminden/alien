@@ -7,7 +7,7 @@ from typing import Any
 
 import pandas as pd
 
-from ..model import RemovalReason, TermSet
+from ..model import RemovalReason, TermRecord, TermSet
 from ..schema import SOURCE_MANIFEST_COLUMNS, TERM_LABEL_COLUMNS, TERM_MANIFEST_COLUMNS
 
 _META_COLUMNS = TERM_MANIFEST_COLUMNS[
@@ -23,6 +23,11 @@ def _removals(*frames: pd.DataFrame) -> dict[tuple[str, str], dict[str, Any]]:
             row = {str(key): value for key, value in raw.items()}
             out.setdefault((str(row["target_namespace"]), str(row["term_id"])), row)
     return out
+
+
+def _fraction(record: TermRecord | None, original: int) -> float:
+    mapped = len(record.genes) if record is not None else 0
+    return round(mapped / original, 4) if original else 0.0
 
 
 def build_term_manifest(
@@ -52,6 +57,7 @@ def build_term_manifest(
                     **{column: term_meta.get(column, "") for column in _META_COLUMNS},
                     "original_size_symbols": original_sizes.get(term_id, 0),
                     "size_after_mapping": len(terms[term_id].genes) if term_id in terms else 0,
+                    "mapped_fraction": _fraction(terms.get(term_id), original_sizes.get(term_id, 0)),
                     "kept": kept,
                     "removed_reason": reason,
                     "representative_term_id": removal.get("representative_term_id", "") or term_id,

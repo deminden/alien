@@ -157,6 +157,7 @@ TERM_MANIFEST_COLUMNS: Final = (
     "source_license_note",
     "original_size_symbols",
     "size_after_mapping",
+    "mapped_fraction",
     "kept",
     "removed_reason",
     "representative_term_id",

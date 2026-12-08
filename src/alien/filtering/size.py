@@ -86,6 +86,8 @@ def removal_reason(
     size = len(record.genes)
     if size < config.min_size_default:
         return RemovalReason.TOO_SMALL
+    if config.min_mapped_fraction is not None and record.mapped_fraction < config.min_mapped_fraction:
+        return RemovalReason.LOW_MAPPED_FRACTION
     if size > max_size_for_family(config, record.family):
         return RemovalReason.TOO_LARGE
     return ""

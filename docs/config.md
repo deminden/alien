@@ -55,6 +55,7 @@ Four keys append to a list instead of replacing it: `gene_mapping.extra_non_gene
 | `max_size_default` | integer | `500` | Remove terms with more mapped genes than this (families without a specific limit). |
 | `max_size_disease` | integer | `500` | Upper size limit for the `disease_phenotype` family. |
 | `max_size_cancer` | integer | `500` | Upper size limit for the `cancer_dependency_state` family. |
+| `min_mapped_fraction` | number \| null | `null` | Remove terms that kept less than this fraction of their source members after mapping (reason `low_mapped_fraction`): a set that lost half its genes is a different set. Off by default; see `mapped_fraction` in `term_manifest` and docs/validation/a6_mapped_fraction. |
 | `drop_broad_disease_terms` | boolean | `true` | Remove disease terms whose name matches `broad_disease_regex` (such as "cancer" or "disease"). |
 | `broad_disease_regex` | list[string] | see `alien config show` | Case-insensitive patterns for broad disease term names; `extra_broad_disease_regex` appends to the defaults. Names are also tried with underscores read as spaces, so `^abnormality of the eye$` matches `HP_ABNORMALITY_OF_THE_EYE`. |
 | `exclude_terms` | map[string, mapping] | see `alien config show` | Named rules that remove terms by name before size filtering (reason `excluded_term`, rule name recorded in `removed_terms_size_filter`). Rules merge by name: `{rule: {enabled: false}}` turns one off, a new name adds one. |
