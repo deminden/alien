@@ -6,7 +6,7 @@ ALIEN is centered on one job: take configured source libraries, normalize their 
 
 ## Install
 
-Install ALIEN from PyPI:
+Install ALIEN from PyPI (Python 3.12 or newer):
 
 ```bash
 pip install bioalien
@@ -40,7 +40,7 @@ alien fetch config.yml           # downloads what the config needs and writes al
 alien build config.yml --frozen  # offline; fails if any cached file differs from the lock
 ```
 
-Builds are byte-for-byte reproducible apart from the provenance timestamp (which honours `SOURCE_DATE_EPOCH`), and caches are safe to share between concurrent builds.
+Two builds from one lock are byte-for-byte identical, also in different directories, except `metadata/source_provenance.json` (its timestamp, which honours `SOURCE_DATE_EPOCH`, and the absolute path roots) and that file's entry in `MANIFEST.json`. Every build also writes the lock of what it used to `metadata/alien.lock.json`, and caches are safe to share between concurrent builds.
 
 ## Presets
 
@@ -167,6 +167,19 @@ sources:
 This stores the configured MSigDB release archive under `project.source_dir/msigdb_remote/` by default, or a source-level `cache_dir` override when provided. ALIEN verifies the archive checksum, extracts the RDS files, and caches both the parsed collections and the normalized Parquet memberships for later builds.
 
 Remote caches are reused by default. ALIEN also caches normalized MSigDB memberships and prepared NCBI rescue maps, so repeated large builds avoid expensive source-format conversion. Use `alien build --force-download` or per-source `force: true` to refresh managed downloads such as MSigDB, Enrichr, GENCODE, HGNC, and NCBI resources. For publication configs, prefer exact Enrichr library names and keep `metadata/source_manifest.tsv` with the released GMTs. Enabled sources are always required; use `enabled: false` to exclude a source deliberately.
+
+## Validation
+
+Measured on the five presets, with tables under [docs/validation](docs/validation/README.md) and a summary of every
+change in [CHANGES.md](docs/validation/CHANGES.md):
+
+- MSigDB collections built by ALIEN equal their source sets except for symbol renames to current HGNC names and the
+  restriction to genes of the target annotation; every difference is listed in the audit tables.
+- Each rescue rule has a measured precision ([docs/symbol_rules.md](docs/symbol_rules.md), [method note](docs/method_note.md));
+  short aliases in text-mined sources were wrong most of the time and are now rejected.
+- Against GENCODE v29, v39 and v47 the pathways preset keeps 94-97% of its terms identical.
+- Not shown: whether ALIEN's GMTs improve enrichment results on an expression benchmark. Three of 56 common diseases
+  have no term in the disease preset at the default size limit.
 
 ## Scope
 

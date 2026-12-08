@@ -18,9 +18,31 @@ The builder creates a current-symbol namespace for display/review and any number
 
 For dataset-specific output namespaces, the primary annotation can receive metadata fallbacks without being replaced. `annotation.metadata_fallbacks` loads a secondary GTF, adds only output IDs missing from the primary annotation, and records those rows as fallback metadata. When the same symbol is present in both primary and fallback annotations, the primary annotation remains the preferred mapping candidate. This keeps official releases such as GENCODE as the mapping authority while allowing resources such as recount3 to explain measured IDs absent from the official release file.
 
-## Auditing
+## Mapping: the decision chain
 
-Each distinct (symbol, source Ensembl ID, NCBI-allowed) combination is resolved once per target by a fixed decision chain: configured non-gene tokens are dropped; a source Ensembl ID already in the target is kept; a retired source Ensembl ID with exactly one archive replacement in the target is rescued; otherwise the symbol is resolved through HGNC (exact current symbol, then manual repairs, legacy mitochondrial-genome names such as `ND1` or `TRNK` mapped to their `MT-` genes, previous symbols and aliases, with ambiguous previous symbols and aliases dropped and, for text-mined sources, alias-only matches shorter than `min_alias_length` rejected; a symbol none of these match is looked up once more ignoring letter case and, when exactly one gene matches, mapped with the status `hgnc_case_insensitive_symbol`; gene names a spreadsheet turned into dates, such as `1-Sep`, are repaired last); when HGNC's official Ensembl ID for the resolved symbol is a target ID that no annotation gene of that name has (the symbol moved between genes, or the annotation is older or newer than HGNC), that ID is used with the status `hgnc_ensembl_preferred` ([measured](validation/a1_annotation_hgnc/README.md): 1 symbol on GENCODE v47, 25 on v29, every case hand-checked); otherwise its annotation candidates are ranked (output genes first, then the primary annotation over fallbacks, then a unique protein-coding gene), the official HGNC Ensembl ID breaks remaining ties, a `LOC<GeneID>` token is resolved through the NCBI Gene ID it encodes, and NCBI Gene symbol rescue is tried last. Every member mapped by anything other than a source Ensembl ID or an exact current symbol is listed once per token in `metadata/symbol_rescues.tsv.gz`. Mapping uses HGNC current, previous, and alias symbols first. By default, source Ensembl IDs that are absent from the target annotation, any configured target output genes/filter, and HGNC's current Ensembl IDs are checked against the Ensembl archive cache. NCBI Gene history/info rescue is also enabled by default, but restricted to configured legacy source tags. Both fallback layers can be disabled in config. Ambiguous mappings are not guessed; they are written to audit tables.
+Each distinct (symbol, source Ensembl ID, NCBI-allowed) key is resolved once per target namespace. The first step
+that decides wins. Every step has an audit status written to `qc/mapping_status_summary.tsv`, and every member mapped
+by anything other than a source Ensembl ID or an exact current symbol is listed once per token in
+`metadata/symbol_rescues.tsv.gz`. Measured precision is from hand- and NCBI-judged samples of the five presets
+([a4_rescue_precision](validation/a4_rescue_precision/README.md); Wilson 95% lower bounds).
+
+| # | Step | Status (or table) | Evidence |
+|---|---|---|---|
+| 1 | Missing-value tokens (`NA`, `-`, empty, ...) and configured non-gene tokens are dropped | `non_gene_token_drop` (`dropped_non_gene_tokens`) | [a2b_missing_tokens](validation/a2b_missing_tokens/README.md): `NA` was mapped to XK in 227 CCLE terms |
+| 2 | A source Ensembl ID in the target is kept, unless HGNC's ID for the exact current symbol is another target gene | `direct_source_ensembl`; else `hgnc_ensembl_preferred` (`source_ensembl_disagreements`) | [a3_source_ensembl](validation/a3_source_ensembl/README.md): 78 pairs on v47, all HGNC right; large on recount3 v29 (alternate-haplotype copies) |
+| 3 | A retired source Ensembl ID with exactly one archive replacement in the target is rescued | `ensembl_archive_*` (`ensembl_archive_audit`) | archive replacements are unique by construction |
+| 4 | HGNC symbol rules, in the order of [symbol_rules.md](symbol_rules.md): exact, manual repair, legacy mitochondrial name; previous, alias (withdrawn symbols and short aliases of text-mined sources guarded); case-insensitive; spreadsheet dates; protein-coding tie-break | `hgnc_current_symbol`, `hgnc_previous_symbol` (≥ 0.96), `hgnc_alias_symbol` (≥ 0.96 in cell-line libraries; 4-character DisGeNET aliases 0.21, hence the 5-character minimum), `hgnc_case_insensitive_symbol` (≥ 0.96), `mitochondrial_legacy_symbol` (≥ 0.88), `excel_date_symbol` (≥ 0.92), `hgnc_protein_coding_tiebreak` (all 5 tokens right); ambiguous matches are dropped (`ambiguous_gene_mappings`) | [a4_rescue_precision](validation/a4_rescue_precision/README.md), [a2c_withdrawn](validation/a2c_withdrawn/README.md) |
+| 5 | When HGNC's Ensembl ID for the resolved symbol is in the target and no annotation gene of that name is, HGNC's ID wins | `hgnc_ensembl_preferred` | [a1_annotation_hgnc](validation/a1_annotation_hgnc/README.md): 1 symbol on v47, 25 on v29, all hand-checked |
+| 6 | Otherwise annotation candidates are ranked: output genes, primary annotation over fallbacks, a unique protein-coding gene; HGNC's ID breaks remaining ties | `hgnc_current_symbol`, `hgnc_ensembl_tiebreak` (≥ 0.96) | [a4_rescue_precision](validation/a4_rescue_precision/README.md) |
+| 7 | `LOC<GeneID>` tokens through the NCBI Gene ID they encode | `ncbi_gene_id` (≥ 0.96) | idem |
+| 8 | NCBI Gene history, then gene_info synonyms, for the configured legacy source tags | `ncbi_gene_history` (≥ 0.74, 11 of 11), `ncbi_gene_info_synonym` (≥ 0.84, 20 of 20) | idem |
+| 9 | Anything left is unmapped, with a reason: `not_in_primary_assembly`, `locus_without_gene_id`, `not_in_target`, `not_in_output_genes`, `unmapped_symbol` | `unmapped_drop`, `not_in_target` (`unmapped_genes`) | [changes_a1_to_c10](validation/changes_a1_to_c10/) |
+
+Pseudoautosomal genes: `_PAR_Y` and the older `ENSGR` spelling are reduced to the stable X-copy ID, so a GMT holds one
+ID per PAR gene; expression matrices keyed by versioned IDs keep both rows and must collapse them the same way
+([A5 in CHANGES](validation/CHANGES.md)).
+
+## Term identity, filters and redundancy
 
 Before mapping, ALIEN checks that each `term_id` refers to one source-term identity. Merging two source terms under one identifier would silently union their genes while one term's metadata wins, so by default the colliding identities are kept apart: the first keeps the ID and each other one gets a stable hash suffix. `metadata/term_id_collisions.tsv` records every case; the build can instead be configured to stop or to merge.
 
@@ -32,7 +54,7 @@ The primary GMT output is intentionally simple: one combined GMT per namespace. 
 
 ## Reproducibility
 
-ALIEN writes a compact source manifest, source provenance, package versions, target coverage summaries, mapping summaries, and warning logs. Provenance is assembled from what the build actually read: the ALIEN version, every package version, the sha256 of the effective configuration and of every input file, and every remote resource with its URL, hash and upstream version. `alien fetch` pins remote resources in `alien.lock.json`, and `alien build --frozen` reproduces a build from that lock without network access. Outputs are byte-for-byte reproducible apart from the provenance timestamp, which honours `SOURCE_DATE_EPOCH`; each output directory carries a `MANIFEST.json` that `alien verify` checks. `metadata/source_manifest.tsv` is the main article/protocol record for exact source collections: it lists each resolved source collection once, with term/member counts and Enrichr exact/regex resolution details when relevant. `metadata/target_metadata_fallbacks.tsv` records any secondary annotation files used to add metadata for missing output IDs. Enabled sources are required; missing source libraries stop the build rather than silently weakening the output. The source cache remains outside the package so license-sensitive resources can be managed by each user.
+ALIEN writes a compact source manifest, source provenance, package versions, target coverage summaries, mapping summaries, and warning logs. Provenance is assembled from what the build actually read: the ALIEN version, every package version, the sha256 of the effective configuration and of every input file, and every remote resource with its URL, hash and upstream version. `alien fetch` pins remote resources in `alien.lock.json`, and `alien build --frozen` reproduces a build from that lock without network access. Outputs are byte-for-byte reproducible, also when built in different directories, apart from `source_provenance.json` (its timestamp, which honours `SOURCE_DATE_EPOCH`, and the absolute path roots); paths under the config or source directory are written as `${config_dir}/...` and `${source_dir}/...`. Every build also writes the lock of what it used (`metadata/alien.lock.json`); each output directory carries a `MANIFEST.json` that `alien verify` checks. `metadata/source_manifest.tsv` is the main article/protocol record for exact source collections: it lists each resolved source collection once, with term/member counts and Enrichr exact/regex resolution details when relevant. `metadata/target_metadata_fallbacks.tsv` records any secondary annotation files used to add metadata for missing output IDs. Enabled sources are required; missing source libraries stop the build rather than silently weakening the output. The source cache remains outside the package so license-sensitive resources can be managed by each user.
 
 ## Cache And Performance
 
@@ -42,14 +64,19 @@ Large builds reuse those derived caches unless `--force-download` or source-leve
 
 ## Limitations
 
-ALIEN is scoped to human gene-set integration with HGNC symbols, MSigDB and Enrichr local/remote caches, optimized repeated-build caches, and Ensembl-style target namespaces. Non-Ensembl target ID systems, such as Entrez or UniProt GMT output, are future target adapters.
+What ALIEN does is measured on its own presets; what it does not do, or what was not validated:
 
-## Measured precision of the rescue rules
-
-Every mapping status other than a source Ensembl ID or an exact current symbol was sampled on real builds and judged
-(docs/validation/a4_rescue_precision): previous symbols, case-insensitive matches, the HGNC Ensembl tie-break and
-`LOC<GeneID>` tokens 0.96 or better (lower 95% bound); HGNC aliases 1.00 in the cell-line libraries but 0.21 for
-4-character tokens in DisGeNET, hence a 5-character minimum for text-mined sources; mitochondrial legacy names,
-spreadsheet dates and NCBI synonyms and history without a wrong case. Withdrawn phenotype and locus symbols are not
-mapped through aliases (docs/validation/a2c_withdrawn), and the annotation's gene name yields to HGNC's Ensembl ID
-when they disagree (docs/validation/a1_annotation_hgnc).
+- **No benefit study.** Equivalence with the MSigDB sources and annotation-version sensitivity are measured
+  ([g1_equivalence](validation/g1_equivalence/README.md), [g1_version_sensitivity](validation/g1_version_sensitivity/README.md));
+  whether ALIEN's GMTs improve the rank of a known target pathway on an expression benchmark is not shown.
+- **Redundancy is not independence.** The filter removes near-copies only; nested terms remain (86% of kept pathway
+  terms), and correlated tests must be handled at analysis time.
+- **Text-mined libraries.** DisGeNET and Jensen experimental sets are large and unscored; 3 of 56 common diseases
+  (type 2 diabetes, Huntington disease, atherosclerosis) have no kept term at the 500-gene limit
+  ([b1b_disease_acceptance](validation/b1b_disease_acceptance/README.md)).
+- **Small samples for rare statuses.** Precision of NCBI history, NCBI synonyms, manual repairs and
+  `hgnc_ensembl_preferred` rests on 2 to 20 tokens each.
+- **recount3 alternate-haplotype IDs.** Whether recount3 quantifies the alternate copies that ALIEN now maps to the
+  primary gene was not checked ([a3 addendum](validation/a3_source_ensembl/README.md)).
+- **Scope.** Human genes, HGNC symbols and Ensembl-style target namespaces only; Entrez or UniProt targets are future
+  adapters. Licences of Enrichr upstream libraries are recorded but not verified ([sources.md](sources.md)).
