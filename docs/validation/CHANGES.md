@@ -329,8 +329,8 @@ is still uncertain. Counts are memberships (term-gene pairs) unless stated other
 - **Measured.** [d4b_first_build/](d4b_first_build/README.md): MSigDB C2 54 s and C5 144 s to parse with `rdata`
   (once per release); NCBI gene history 15 s.
 - **Changed.** NCBI gene history is streamed once with a human-row filter: 4–5 s, identical maps.
-- **Not done.** A faster RDS reader or MSigDB's JSON/SQLite distribution was not evaluated (needs a new dependency;
-  left for the author).
+- **Faster reader.** pyreadr reads every MSigDB file identically and 25-27 times faster (C5: 4 s instead of 109 s);
+  used when installed via the optional `fast` extra, rdata otherwise. Test `tests/sources/test_rds_readers.py`.
 
 ## D5: lock-file semantics
 

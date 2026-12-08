@@ -36,6 +36,9 @@ dependencies = [
 ]
 
 [project.optional-dependencies]
+# pyreadr (compiled librdata) reads MSigDB's RDS files 25-27 times faster than rdata with identical results
+# (docs/validation/d4b_first_build); rdata stays the required fallback.
+fast = ["pyreadr>=0.5"]
 dev = [
   "build>=1.3",
   "pytest>=9.0",
@@ -106,7 +109,7 @@ files = ["src/alien"]
 warn_unused_ignores = true
 
 [[tool.mypy.overrides]]
-module = ["rdata", "rdata.*"]
+module = ["rdata", "rdata.*", "pyreadr", "pyreadr.*"]
 ignore_missing_imports = true
 
 [tool.coverage.run]

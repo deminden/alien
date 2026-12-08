@@ -8,9 +8,14 @@ where the 19 minutes came from).
 later builds read the per-file Parquet cache in seconds. Profiling shows the time is spent in `rdata`'s per-object
 Python parser (one call per R string), not in ALIEN. ALIEN already reads only the collection files a source needs.
 
-*Not done:* comparing a compiled reader (such as `pyreadr`) or MSigDB's own JSON/SQLite distribution term by term.
-It would add a runtime dependency or a second download format; installing a candidate reader was not possible in
-this environment, so the comparison is left for the author. A progress message per collection file is logged.
+*Compiled reader.* `pyreadr` (librdata, from conda-forge in a separate miniforge environment) was compared with
+`rdata` on every MSigDB 2026.1 file a preset reads: the tables are identical after the same string conversion, and
+reading takes H 0.0 s (rdata 0.5 s), C6 0.1 s (2.2 s), C2 1.9 s (49.6 s), C5 4.1 s (109.4 s), 25-27 times faster.
+ALIEN now uses pyreadr when it is installed (`pip install "bioalien[fast]"`) and rdata otherwise; a test checks that
+both readers agree. A cold pathways build's MSigDB step drops from about 2.7 minutes to about 6 seconds with it.
+
+MSigDB's own JSON or SQLite distribution was not evaluated: it would be a second download format, and the faster
+reader removes the reason to switch.
 
 **NCBI Gene history.** The 165 MB all-species file was read twice through pandas (about 15 s). It is now streamed
 once, keeping human rows only (166,648 of them): 4–5 s, with identical rescue maps. The maps cache stays JSON: it

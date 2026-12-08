@@ -34,6 +34,7 @@ All notable changes to ALIEN are documented here. The format follows [Keep a Cha
 
 ### Added
 
+- Optional extra `fast` (`pip install "bioalien[fast]"`): MSigDB RDS files are read with pyreadr, 25-27 times faster than rdata with identical tables (C5: 4 s instead of 109 s). rdata remains the default reader.
 - `alien fetch` prints one table of the pinned resources: key, upstream version, size, sha256 prefix and source URL.
 - `qc/report.md` (full and minimal modes): a one-page summary of the build assembled from its tables (sources and versions, terms through each filter, mapping per source, rescues per status, top unmapped and ambiguous tokens, redundancy, warnings).
 - Builds without `--frozen` warn when an Enrichr library is chosen by pattern, and update the file given with `--lock`.

@@ -12,6 +12,8 @@ Install ALIEN from PyPI (Python 3.12 or newer):
 pip install bioalien
 ```
 
+`pip install "bioalien[fast]"` adds a compiled reader for MSigDB's RDS files, which makes the first build of an MSigDB preset minutes faster.
+
 The PyPI distribution name is `bioalien`; the Python import and command-line tool are `alien`.
 
 ## Quick Start
