@@ -1,0 +1,7 @@
+source_tag	alias_tokens	alias_memberships	withdrawn_tokens	withdrawn_memberships
+CCLE	874	8841	0	0
+DEPMAP	113	3025	0	0
+DISGENET	35	217	17	99
+JENSEN_DISEASES_CURATED	6	41	0	0
+JENSEN_DISEASES_EXPERIMENTAL	109	1613	0	0
+NCI60	404	974	0	0

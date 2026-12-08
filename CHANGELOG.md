@@ -10,6 +10,7 @@ All notable changes to ALIEN are documented here. The format follows [Keep a Cha
 
 ### Fixed
 
+- Withdrawn phenotype and locus symbols were mapped through HGNC aliases to unrelated genes (DisGeNET's `IBD2` to SEL1L in colitis terms, `COD2` to COG6 in cone dystrophy, `PCAP` to CSAD in prostatic hyperplasia). ALIEN now downloads and pins HGNC's withdrawn-symbol table (`hgnc.withdrawn_url` overrides the location), and a member named after an entry withdrawn without a successor is not mapped through an alias; it is listed in `ambiguous_gene_mappings` with the stage `withdrawn_phenotype_symbol` (`gene_mapping.withdrawn_symbol_guard`, default `true`). disease_phenotype loses 99 DisGeNET memberships; no term changes its kept status.
 - Missing-value member names were resolved as symbols: CCLE's `NA` (227 terms) became XK through an HGNC previous symbol. `NA`, `N/A`, `NaN`, `NULL`, `None`, `-`, `.` and similar (`gene_mapping.missing_value_tokens`, case-insensitive) and empty names are now dropped with the reason `missing_value_token` in `dropped_non_gene_tokens`; a member that also carries a source Ensembl ID is mapped by the ID alone.
 - A `manual_symbol_repairs` target that was not a current HGNC symbol silently unmapped the token. Targets are now resolved through current, previous and unambiguous alias symbols when resources load (so `ST2: IL1RL1` follows HGNC's rename to IL33R), and a target that resolves to nothing or to several genes stops the build with a configuration error naming the repair.
 

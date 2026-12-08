@@ -17,6 +17,7 @@ AMBIGUOUS_STAGES: Final = {
     "ambiguous_previous": "hgnc_previous_symbol",
     "ambiguous_case_insensitive": "hgnc_case_insensitive_symbol",
     "ambiguous_excel_date": "excel_date_symbol",
+    "ambiguous_withdrawn": "withdrawn_phenotype_symbol",
 }
 #: resolution status -> MappingStatus value when the symbol maps to a target gene
 SYMBOL_STATUSES: Final = {
@@ -28,6 +29,8 @@ SYMBOL_STATUSES: Final = {
     "mitochondrial_legacy_symbol": "mitochondrial_legacy_symbol",
     "excel_date_symbol": "excel_date_symbol",
 }
+#: Resolution status for an alias-only match of a withdrawn phenotype or locus symbol (dropped as ambiguous).
+WITHDRAWN_ALIAS: Final = "ambiguous_withdrawn"
 #: Resolution status for an alias-only match shorter than ``min_alias_length`` (treated as unmapped).
 SHORT_ALIAS: Final = "short_alias_rejected"
 #: Legacy mitochondrial-genome gene names (tRNA one-letter codes, ND/COX/ATP/CYTB/RNR) -> current HGNC symbols.
@@ -63,6 +66,7 @@ class SymbolOptions:
     mitochondrial_legacy: bool = False
     excel_dates: bool = False
     prefer_hgnc_ensembl: bool = True
+    withdrawn_guard: bool = True
 
     @classmethod
     def from_config(cls, config: GeneMappingConfig, *, short_alias_guard: bool = True) -> SymbolOptions:
@@ -74,6 +78,7 @@ class SymbolOptions:
             mitochondrial_legacy=config.mitochondrial_legacy_symbols,
             excel_dates=config.excel_date_symbols,
             prefer_hgnc_ensembl=config.prefer_hgnc_ensembl_id,
+            withdrawn_guard=config.withdrawn_symbol_guard,
         )
 
 
@@ -100,6 +105,11 @@ def _history_tables(hgnc: HgncMaps, use_alias: bool) -> list[tuple[str, Mapping[
     return tables
 
 
+def _withdrawn(symbol: str, hgnc: HgncMaps, options: SymbolOptions) -> bool:
+    """The name is a withdrawn (not merged) HGNC symbol, compared ignoring case, and the guard is on."""
+    return options.withdrawn_guard and bool(hgnc.withdrawn) and symbol.upper() in hgnc.withdrawn_upper
+
+
 def _resolve_folded(symbol: str, hgnc: HgncMaps, options: SymbolOptions) -> SymbolResolution | None:
     """The same order ignoring letter case: current, previous, then alias symbols; several genes are ambiguous."""
     folded = symbol.casefold()
@@ -107,6 +117,8 @@ def _resolve_folded(symbol: str, hgnc: HgncMaps, options: SymbolOptions) -> Symb
         matches = hgnc.folded[kind].get(folded)
         if not matches:
             continue
+        if kind == "alias" and _withdrawn(symbol, hgnc, options):
+            return SymbolResolution("", WITHDRAWN_ALIAS, matches)
         if len(matches) == 1:
             if kind == "alias" and len(symbol) < options.min_alias_length:
                 return SymbolResolution("", SHORT_ALIAS, matches)
@@ -191,6 +203,8 @@ def _resolve_history(symbol: str, hgnc: HgncMaps, options: SymbolOptions) -> Sym
         if symbol not in table:
             continue
         match = table[symbol]
+        if status in ("ambiguous_alias", "hgnc_alias_symbol") and _withdrawn(symbol, hgnc, options):
+            return SymbolResolution("", WITHDRAWN_ALIAS, tuple(match) if isinstance(match, list) else (match,))
         if isinstance(match, list):
             return SymbolResolution("", status, tuple(match))
         if status == "hgnc_alias_symbol" and len(symbol) < options.min_alias_length:

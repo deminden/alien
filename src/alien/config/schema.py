@@ -260,6 +260,11 @@ class GeneMappingConfig(Model):
     excel_date_symbols: bool = True
     """Repair gene names that spreadsheets turned into dates (`1-Sep` -> SEPTIN1, `6-MAR` -> MARCHF6); `1-Mar` and
     `2-Mar` stay ambiguous (MARCHF1/MTARC1, MARCHF2/MTARC2)."""
+    withdrawn_symbol_guard: bool = True
+    """Do not map a member through an HGNC alias when its name is the symbol of a withdrawn HGNC entry that was not
+    merged into a gene: such names are mostly phenotype or locus symbols (`IBD2`, `COD2`, `PCAP`) that are also
+    aliases of unrelated genes. Such members are listed in `ambiguous_gene_mappings` with the stage
+    `withdrawn_phenotype_symbol`. Needs the HGNC withdrawn table (downloaded and pinned like the complete set)."""
     prefer_hgnc_ensembl_id: bool = True
     """When the target annotation names a different gene than HGNC's official Ensembl ID for a resolved symbol (the
     symbol moved between genes, or the annotation is older or newer than the HGNC snapshot) and the official ID is a
@@ -342,6 +347,8 @@ class HgncConfig(Model):
     """Override the HGNC complete-set download URL."""
     archive_date: Annotated[str, Field(pattern=r"^[0-9]{4}-[0-9]{2}-[0-9]{2}$")] | None = None
     """Use the dated monthly HGNC archive (YYYY-MM-DD) instead of the current file."""
+    withdrawn_url: str | None = None
+    """Override the HGNC withdrawn-symbol table URL (used by `gene_mapping.withdrawn_symbol_guard`)."""
 
 
 class RuntimeConfig(Model):

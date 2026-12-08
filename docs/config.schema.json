@@ -795,6 +795,12 @@
           "description": "Resolve source symbols through HGNC alias symbols (unambiguous aliases only).",
           "title": "Use Hgnc Alias Mapping",
           "type": "boolean"
+        },
+        "withdrawn_symbol_guard": {
+          "default": true,
+          "description": "Do not map a member through an HGNC alias when its name is the symbol of a withdrawn HGNC entry that was not\nmerged into a gene: such names are mostly phenotype or locus symbols (`IBD2`, `COD2`, `PCAP`) that are also\naliases of unrelated genes. Such members are listed in `ambiguous_gene_mappings` with the stage\n`withdrawn_phenotype_symbol`. Needs the HGNC withdrawn table (downloaded and pinned like the complete set).",
+          "title": "Withdrawn Symbol Guard",
+          "type": "boolean"
         }
       },
       "title": "GeneMappingConfig",
@@ -871,6 +877,19 @@
           "default": null,
           "description": "Override the HGNC complete-set download URL.",
           "title": "Url"
+        },
+        "withdrawn_url": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Override the HGNC withdrawn-symbol table URL (used by `gene_mapping.withdrawn_symbol_guard`).",
+          "title": "Withdrawn Url"
         }
       },
       "title": "HgncConfig",
@@ -2005,7 +2024,8 @@
           "DISGENET",
           "JENSEN_DISEASES_TEXTMINING"
         ],
-        "use_hgnc_alias_mapping": true
+        "use_hgnc_alias_mapping": true,
+        "withdrawn_symbol_guard": true
       },
       "description": "Symbol resolution options."
     },
@@ -2013,7 +2033,8 @@
       "$ref": "#/$defs/HgncConfig",
       "default": {
         "archive_date": null,
-        "url": null
+        "url": null,
+        "withdrawn_url": null
       },
       "description": "HGNC resource location."
     },

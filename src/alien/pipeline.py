@@ -26,7 +26,7 @@ from .outputs import StagedOutput, prune_to_mode, write_manifest
 from .reports import manifest, provenance, qc
 from .resources.annotation import prepare_targets, write_target_annotation
 from .resources.ensembl_archive import build_archive_resolver
-from .resources.hgnc import build_hgnc_maps, load_hgnc_table
+from .resources.hgnc import build_hgnc_maps, load_hgnc_table, load_withdrawn_symbols
 from .resources.ncbi import load_ncbi_maps
 from .schema import (
     AMBIGUOUS_COLUMNS,
@@ -166,6 +166,10 @@ def build(config: ConfigInput | AlienConfig | None = None, **options: Unpack[Bui
     )
 
 
+def _withdrawn(model: AlienConfig, cache: ResourceCache) -> frozenset[str]:
+    return load_withdrawn_symbols(cache, model.hgnc) if model.gene_mapping.withdrawn_symbol_guard else frozenset()
+
+
 def fetch(config: ConfigInput | AlienConfig | None = None, **options: Unpack[BuildOptions]) -> Path:
     """Download everything ``config`` needs, then write or update the lock file. Returns the lock path."""
     model = resolve_build_config(config, **options)
@@ -173,7 +177,7 @@ def fetch(config: ConfigInput | AlienConfig | None = None, **options: Unpack[Bui
     if cache.lock.path is not None and cache.lock.path.exists():
         cache.lock = LockFile.load(cache.lock.path)
     memberships = load_source_memberships(model, cache)
-    hgnc = build_hgnc_maps(load_hgnc_table(cache, model.hgnc))
+    hgnc = build_hgnc_maps(load_hgnc_table(cache, model.hgnc), _withdrawn(model, cache))
     ncbi = load_ncbi_maps(model.ncbi_gene, cache)
     targets = prepare_targets(model.targets, cache, [])
     resolver = build_archive_resolver(model.ensembl_archive, cache)
@@ -247,7 +251,7 @@ def _run(model: AlienConfig, outdir: Path, report_dir: Path, cache: ResourceCach
 
     LOGGER.info("Projecting gene sets to configured namespaces")
     resolver = build_archive_resolver(model.ensembl_archive, cache)
-    hgnc, ncbi = build_hgnc_maps(hgnc_table), load_ncbi_maps(model.ncbi_gene, cache)
+    hgnc, ncbi = build_hgnc_maps(hgnc_table, _withdrawn(model, cache)), load_ncbi_maps(model.ncbi_gene, cache)
     mapping = map_namespaces(memberships, model, targets, hgnc=hgnc, ncbi=ncbi, resolver=resolver)
     qc.log_archive_audit(mapping.archive_audit, model.ensembl_archive.unresolved_print_limit)
 

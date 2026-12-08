@@ -185,6 +185,7 @@ gene_mapping:
   - JENSEN_DISEASES_TEXTMINING
   mitochondrial_legacy_symbols: true
   excel_date_symbols: true
+  withdrawn_symbol_guard: true
   prefer_hgnc_ensembl_id: true
   case_insensitive_symbols: true
   preserve_unmapped_symbols_in_symbol_gmt: true

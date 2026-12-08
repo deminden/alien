@@ -78,8 +78,8 @@
     {
       "path": "<ROOT>/inputs/local_pathways.gmt",
       "role": "sources[2]",
-      "sha256": "38d4e766851932ba165e6f956ec5ea2acc669aaec2d05c95a8c2ae14eb19cd76",
-      "size": 143
+      "sha256": "34af82d82a42cf09ad74372d54e86be5e9444e3f1037542bfb732ccb40d538f9",
+      "size": 152
     },
     {
       "path": "<ROOT>/inputs/local_disease.gmt",
@@ -130,9 +130,15 @@
     },
     "hgnc": {
       "path": "hgnc/hgnc_complete_set.txt",
-      "sha256": "3ceee36ae7609ef4d8110ac62218ba588d138993596e9fb10a781b1e2da81427",
-      "size": 489,
+      "sha256": "803401bf216501a87a8fb38dc4ba4a4b144b89438c7ac501618d7d0f63c47be5",
+      "size": 497,
       "url": "https://storage.googleapis.com/public-download-files/hgnc/tsv/tsv/hgnc_complete_set.txt"
+    },
+    "hgnc:withdrawn": {
+      "path": "hgnc/withdrawn.txt",
+      "sha256": "503860f82e72ad5f13d22becd64cc5846c5d516802a9af10cdb29d19e5d7f5b9",
+      "size": 136,
+      "url": "https://storage.googleapis.com/public-download-files/hgnc/tsv/tsv/withdrawn.txt"
     },
     "ncbi_gene:gene_history": {
       "path": "ncbi_gene/gene_history.gz",

@@ -17,6 +17,12 @@ from ..model import ensembl_stable_id
 # HGNC moved its downloads to Google Cloud Storage; the EBI FTP path is kept as a fallback only.
 HGNC_URL: Final = "https://storage.googleapis.com/public-download-files/hgnc/tsv/tsv/hgnc_complete_set.txt"
 HGNC_FALLBACK_URLS: Final = ("https://ftp.ebi.ac.uk/pub/databases/genenames/hgnc/tsv/hgnc_complete_set.txt",)
+HGNC_WITHDRAWN_URLS: Final = (
+    "https://storage.googleapis.com/public-download-files/hgnc/tsv/tsv/withdrawn.txt",
+    "https://ftp.ebi.ac.uk/pub/databases/genenames/hgnc/tsv/withdrawn.txt",
+)
+#: Status of a withdrawn HGNC entry that was not merged into another gene (often a phenotype or locus symbol).
+ENTRY_WITHDRAWN: Final = "Entry Withdrawn"
 HGNC_ARCHIVE_URLS: Final = (
     "https://storage.googleapis.com/public-download-files/hgnc/archive/archive/monthly/tsv/hgnc_complete_set_{date}.txt",
     "https://ftp.ebi.ac.uk/pub/databases/genenames/hgnc/archive/monthly/tsv/hgnc_complete_set_{date}.txt",
@@ -33,10 +39,15 @@ class HgncMaps:
     ambiguous_previous: dict[str, list[str]] = field(default_factory=dict)
     ambiguous_alias: dict[str, list[str]] = field(default_factory=dict)
     current_to_ensembl: dict[str, str] = field(default_factory=dict)
+    withdrawn: frozenset[str] = frozenset()  # symbols of withdrawn entries that were not merged into a gene
 
     @property
     def current_ensembl_ids(self) -> frozenset[str]:
         return frozenset(stable for value in self.current_to_ensembl.values() if (stable := ensembl_stable_id(value)))
+
+    @cached_property
+    def withdrawn_upper(self) -> frozenset[str]:
+        return frozenset(symbol.upper() for symbol in self.withdrawn)
 
     @cached_property
     def folded(self) -> dict[str, dict[str, tuple[str, ...]]]:
@@ -81,6 +92,21 @@ def load_hgnc_table(cache: ResourceCache, config: HgncConfig) -> pd.DataFrame:
     return table
 
 
+def load_withdrawn_symbols(cache: ResourceCache, config: HgncConfig) -> frozenset[str]:
+    """Symbols of HGNC entries withdrawn without a successor ("Entry Withdrawn"; merged or split entries excluded).
+
+    Many are phenotype or locus symbols (IBD2, COD2, PCAP) that live on as aliases of unrelated genes.
+    """
+    urls = [config.withdrawn_url] if config.withdrawn_url else list(HGNC_WITHDRAWN_URLS)
+    path = cache.fetch("hgnc:withdrawn", urls, cache.root / "hgnc" / "withdrawn.txt")
+    table = pd.read_csv(path, sep="\t", dtype=str, keep_default_na=False)
+    columns = {name.upper(): name for name in table.columns}
+    status, symbol = columns.get("STATUS"), columns.get("WITHDRAWN_SYMBOL")
+    if status is None or symbol is None:
+        raise SourceError(f"{path} is not an HGNC withdrawn-symbol table (no STATUS / WITHDRAWN_SYMBOL columns).")
+    return frozenset(table.loc[table[status] == ENTRY_WITHDRAWN, symbol].str.strip()) - {""}
+
+
 def _split(value: object) -> list[str]:
     text = "" if value is None else str(value).strip()
     return [item.strip() for item in text.split("|") if item.strip()] if text else []
@@ -96,7 +122,7 @@ def _split_unambiguous(lookup: dict[str, set[str]]) -> tuple[dict[str, str], dic
     return unique, ambiguous
 
 
-def build_hgnc_maps(table: pd.DataFrame) -> HgncMaps:
+def build_hgnc_maps(table: pd.DataFrame, withdrawn: frozenset[str] = frozenset()) -> HgncMaps:
     current: set[str] = set()
     history: dict[str, dict[str, set[str]]] = {"prev_symbol": {}, "alias_symbol": {}}
     ensembl: dict[str, str] = {}
@@ -113,4 +139,6 @@ def build_hgnc_maps(table: pd.DataFrame) -> HgncMaps:
                 lookup.setdefault(name, set()).add(symbol)
     previous, ambiguous_previous = _split_unambiguous(history["prev_symbol"])
     alias, ambiguous_alias = _split_unambiguous(history["alias_symbol"])
-    return HgncMaps(frozenset(current), previous, alias, ambiguous_previous, ambiguous_alias, ensembl)
+    return HgncMaps(
+        frozenset(current), previous, alias, ambiguous_previous, ambiguous_alias, ensembl, withdrawn - current
+    )

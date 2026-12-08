@@ -49,6 +49,8 @@ class MiniWorld:
         rows = ["symbol\tprev_symbol\talias_symbol\tensembl_gene_id"]
         rows += [f"{s}\t{p}\t{a}\t{e}" for s, e, p, a in MINI_GENES]
         (hgnc / "hgnc_complete_set.txt").write_text("\n".join(rows) + "\n", encoding="utf-8")
+        withdrawn = "HGNC_ID\tSTATUS\tWITHDRAWN_SYMBOL\tMERGED_INTO_REPORT(S)\nHGNC:900\tEntry Withdrawn\tLOCUS9\t\n"
+        (hgnc / "withdrawn.txt").write_text(withdrawn, encoding="utf-8")
         self.gtf = root / "genes.gtf"
         self.gtf.write_text(
             "".join(
@@ -299,6 +301,7 @@ def write_hgnc(source: Path) -> Path:
             "ensembl_gene_id": ["ENSG00000141510", "ENSG000002", "ENSG000003", "ENSG00000999999", "", ""],
         }
     ).to_csv(hgnc / "hgnc_complete_set.txt", sep="\t", index=False)
+    (hgnc / "withdrawn.txt").write_text("HGNC_ID\tSTATUS\tWITHDRAWN_SYMBOL\tMERGED_INTO_REPORT(S)\n", encoding="utf-8")
     return source
 
 

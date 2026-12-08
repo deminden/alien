@@ -1,4 +1,5 @@
 target_namespace	family	source_tag	mapping_status	n_gene_members
+fixture_annotation	biology_process_pathway	LOCAL	ambiguous_drop	1
 fixture_annotation	biology_process_pathway	LOCAL	hgnc_current_symbol	12
 fixture_annotation	biology_process_pathway	LOCAL	hgnc_ensembl_preferred	1
 fixture_annotation	biology_process_pathway	LOCAL	hgnc_ensembl_tiebreak	2
@@ -21,6 +22,7 @@ fixture_annotation	cancer_dependency_state	DEPMAP	ncbi_gene_info_synonym	1
 fixture_annotation	cancer_dependency_state	DEPMAP	unmapped_drop	1
 fixture_annotation	disease_phenotype	LOCALDIS	hgnc_current_symbol	9
 fixture_annotation	disease_phenotype	LOCALDIS	hgnc_ensembl_tiebreak	2
+fixture_measured	biology_process_pathway	LOCAL	ambiguous_drop	1
 fixture_measured	biology_process_pathway	LOCAL	hgnc_current_symbol	14
 fixture_measured	biology_process_pathway	LOCAL	non_gene_token_drop	1
 fixture_measured	biology_process_pathway	LOCAL	not_in_output_genes	1

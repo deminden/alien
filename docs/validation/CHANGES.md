@@ -58,3 +58,19 @@ is still uncertain. Counts are memberships (term-gene pairs) unless stated other
   `test_r524_missing_value_tokens.py`. The 0.1.x equivalence test no longer draws empty names.
 - **Outputs.** cell_line_signatures: XK leaves 227 CCLE terms (227 memberships move from `hgnc_previous_symbol` to
   `non_gene_token_drop`).
+
+## A2c: withdrawn phenotype and locus symbols are not alias-mapped
+
+- **Measured.** [a2c_withdrawn/](a2c_withdrawn/README.md): 17 of DisGeNET's 35 alias-mapped tokens (99 memberships)
+  are HGNC "Entry Withdrawn" symbols; none in any other source. Of the 10 decidable, 2 are right (precision 0.20,
+  95% CI 0.06 to 0.51). The guard catches IBD2, COD2, PCAP and PKD3 from the review list but not AAA1, AAT1, SMA4 or
+  HPC3, which HGNC never withdrew.
+- **Changed.** HGNC `withdrawn.txt` is a pinned resource (lock key `hgnc:withdrawn`); `HgncMaps.withdrawn`;
+  `gene_mapping.withdrawn_symbol_guard` (default `true`). New ambiguity stage `withdrawn_phenotype_symbol`. Test
+  `test_r525_withdrawn_symbols.py`; golden fixture gains WRONGLOC (an alias of FFF6 and a withdrawn symbol).
+- **Outputs.** disease_phenotype v47: DisGeNET −99 mapped memberships (−30 correct, −23 wrong, −40 undecidable,
+  −6 mixed); 48 members previously rejected as short aliases are reported under the new stage instead. Kept terms
+  unchanged.
+- **Not changed.** `min_alias_length` stays at 4 until A4 measures alias precision by length.
+- **Uncertain.** The guard costs HPP1 → TMEFF2 (29 correct memberships in colorectal terms). A per-token allow list
+  would recover it; not added without a second case.

@@ -31,6 +31,7 @@ def test_fetch_writes_lock_and_frozen_build_succeeds_offline(project: Path) -> N
     lock = json.loads(lock_path.read_text(encoding="utf-8"))
     assert set(lock["resources"]) == {
         "hgnc",
+        "hgnc:withdrawn",
         "ncbi_gene:gene_info",
         "ncbi_gene:gene_history",
         "ensembl_archive:lookups:fixture_annotation",

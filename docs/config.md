@@ -76,6 +76,7 @@ Four keys append to a list instead of replacing it: `gene_mapping.extra_non_gene
 | `short_alias_source_tags` | list[string] | `["DISGENET", "JENSEN_DISEASES_TEXTMINING"]` | Source tags whose alias matches must reach `min_alias_length` (text-mined libraries); `*` applies the rule to every source. |
 | `mitochondrial_legacy_symbols` | boolean | `true` | Map legacy mitochondrial-genome names (`ND1`, `CYTB`, `ATP6`, `TRNK`, `TRNL1`, ...) to their `MT-` genes before alias lookup. `COX1` and `COX2` stay ambiguous (they are also aliases of PTGS1 and PTGS2). |
 | `excel_date_symbols` | boolean | `true` | Repair gene names that spreadsheets turned into dates (`1-Sep` -> SEPTIN1, `6-MAR` -> MARCHF6); `1-Mar` and `2-Mar` stay ambiguous (MARCHF1/MTARC1, MARCHF2/MTARC2). |
+| `withdrawn_symbol_guard` | boolean | `true` | Do not map a member through an HGNC alias when its name is the symbol of a withdrawn HGNC entry that was not merged into a gene: such names are mostly phenotype or locus symbols (`IBD2`, `COD2`, `PCAP`) that are also aliases of unrelated genes. Such members are listed in `ambiguous_gene_mappings` with the stage `withdrawn_phenotype_symbol`. Needs the HGNC withdrawn table (downloaded and pinned like the complete set). |
 | `prefer_hgnc_ensembl_id` | boolean | `true` | When the target annotation names a different gene than HGNC's official Ensembl ID for a resolved symbol (the symbol moved between genes, or the annotation is older or newer than the HGNC snapshot) and the official ID is a target ID, use HGNC's ID (status `hgnc_ensembl_preferred`); `false` keeps the annotation's gene. |
 | `case_insensitive_symbols` | boolean | `true` | When no exact current, previous or alias symbol matches, look the symbol up again ignoring letter case (`C1ORF112` finds `C1orf112`); such members get the mapping status `hgnc_case_insensitive_symbol`. |
 | `preserve_unmapped_symbols_in_symbol_gmt` | boolean | `true` | Keep source symbols that HGNC cannot resolve in `symbols.gmt` (they are always dropped from Ensembl namespaces). |
@@ -90,6 +91,7 @@ Four keys append to a list instead of replacing it: `gene_mapping.extra_non_gene
 |---|---|---|---|
 | `url` | string \| null | `null` | Override the HGNC complete-set download URL. |
 | `archive_date` | string \| null | `null` | Use the dated monthly HGNC archive (YYYY-MM-DD) instead of the current file. |
+| `withdrawn_url` | string \| null | `null` | Override the HGNC withdrawn-symbol table URL (used by `gene_mapping.withdrawn_symbol_guard`). |
 
 ## `ncbi_gene`
 

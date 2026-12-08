@@ -23,7 +23,7 @@ from alien.config.schema import AlienConfig
 from alien.mapping.project import Memberships, _guards, _ncbi_allowed, target_context
 from alien.mapping.resolver import MappingContext, MappingOutcome, resolve
 from alien.model import Target
-from alien.pipeline import make_cache, resolve_build_config
+from alien.pipeline import _withdrawn, make_cache, resolve_build_config
 from alien.resources.annotation import prepare_targets
 from alien.resources.ensembl_archive import build_archive_resolver
 from alien.resources.hgnc import HgncMaps, build_hgnc_maps, load_hgnc_table
@@ -85,7 +85,7 @@ def load_world(
     scratch = Path(cache.root) / ".validation_scratch"
     memberships = check_term_id_collisions(memberships, config.term_id_collisions.action, scratch, scratch, [])
     hgnc_table = load_hgnc_table(cache, config.hgnc)
-    hgnc = build_hgnc_maps(hgnc_table)
+    hgnc = build_hgnc_maps(hgnc_table, _withdrawn(config, cache))
     ncbi = load_ncbi_maps(config.ncbi_gene, cache)
     targets = prepare_targets(config.targets, cache, [])
     resolver = build_archive_resolver(config.ensembl_archive, cache) if archive else None
