@@ -5,6 +5,7 @@ from __future__ import annotations
 import re
 from collections.abc import Callable, Mapping, Sequence
 from dataclasses import dataclass
+from enum import StrEnum
 from typing import Final
 
 from ..config import defaults
@@ -12,29 +13,54 @@ from ..config.schema import GeneMappingConfig
 from ..errors import ConfigError
 from ..resources.hgnc import HgncMaps
 
+
+class ResolutionStatus(StrEnum):
+    """Every outcome of :func:`resolve_symbol`. Each is mapped (:data:`SYMBOL_STATUSES`), ambiguous
+    (:data:`AMBIGUOUS_STAGES`) or a failure (:data:`FAILED_STATUSES`); a test checks that the three cover the enum."""
+
+    EXACT_CURRENT = "exact_current_symbol"
+    PREVIOUS = "hgnc_previous_symbol"
+    ALIAS = "hgnc_alias_symbol"
+    MANUAL_REPAIR = "manual_symbol_repair"
+    CASE_INSENSITIVE = "hgnc_case_insensitive_symbol"
+    MITOCHONDRIAL_LEGACY = "mitochondrial_legacy_symbol"
+    EXCEL_DATE = "excel_date_symbol"
+    PROTEIN_CODING_TIEBREAK = "hgnc_protein_coding_tiebreak"
+    AMBIGUOUS_ALIAS = "ambiguous_alias"
+    AMBIGUOUS_PREVIOUS = "ambiguous_previous"
+    AMBIGUOUS_CASE_INSENSITIVE = "ambiguous_case_insensitive"
+    AMBIGUOUS_EXCEL_DATE = "ambiguous_excel_date"
+    AMBIGUOUS_WITHDRAWN = "ambiguous_withdrawn"
+    SHORT_ALIAS = "short_alias_rejected"
+    UNMAPPED = "unmapped"
+
+
+R = ResolutionStatus
 #: ambiguous resolution status -> mapping_stage written to ambiguous_gene_mappings
-AMBIGUOUS_STAGES: Final = {
-    "ambiguous_alias": "hgnc_alias_symbol",
-    "ambiguous_previous": "hgnc_previous_symbol",
-    "ambiguous_case_insensitive": "hgnc_case_insensitive_symbol",
-    "ambiguous_excel_date": "excel_date_symbol",
-    "ambiguous_withdrawn": "withdrawn_phenotype_symbol",
+AMBIGUOUS_STAGES: Final[dict[ResolutionStatus, str]] = {
+    R.AMBIGUOUS_ALIAS: "hgnc_alias_symbol",
+    R.AMBIGUOUS_PREVIOUS: "hgnc_previous_symbol",
+    R.AMBIGUOUS_CASE_INSENSITIVE: "hgnc_case_insensitive_symbol",
+    R.AMBIGUOUS_EXCEL_DATE: "excel_date_symbol",
+    R.AMBIGUOUS_WITHDRAWN: "withdrawn_phenotype_symbol",
 }
 #: resolution status -> MappingStatus value when the symbol maps to a target gene
-SYMBOL_STATUSES: Final = {
-    "exact_current_symbol": "hgnc_current_symbol",
-    "hgnc_previous_symbol": "hgnc_previous_symbol",
-    "hgnc_alias_symbol": "hgnc_alias_symbol",
-    "manual_symbol_repair": "manual_symbol_repair",
-    "hgnc_case_insensitive_symbol": "hgnc_case_insensitive_symbol",
-    "mitochondrial_legacy_symbol": "mitochondrial_legacy_symbol",
-    "excel_date_symbol": "excel_date_symbol",
-    "hgnc_protein_coding_tiebreak": "hgnc_protein_coding_tiebreak",
+SYMBOL_STATUSES: Final[dict[ResolutionStatus, str]] = {
+    R.EXACT_CURRENT: "hgnc_current_symbol",
+    R.PREVIOUS: "hgnc_previous_symbol",
+    R.ALIAS: "hgnc_alias_symbol",
+    R.MANUAL_REPAIR: "manual_symbol_repair",
+    R.CASE_INSENSITIVE: "hgnc_case_insensitive_symbol",
+    R.MITOCHONDRIAL_LEGACY: "mitochondrial_legacy_symbol",
+    R.EXCEL_DATE: "excel_date_symbol",
+    R.PROTEIN_CODING_TIEBREAK: "hgnc_protein_coding_tiebreak",
 }
+#: Resolution statuses that map nothing and are not ambiguous.
+FAILED_STATUSES: Final = frozenset({R.SHORT_ALIAS, R.UNMAPPED})
 #: Resolution status for an alias-only match of a withdrawn phenotype or locus symbol (dropped as ambiguous).
-WITHDRAWN_ALIAS: Final = "ambiguous_withdrawn"
+WITHDRAWN_ALIAS: Final = R.AMBIGUOUS_WITHDRAWN
 #: Resolution status for an alias-only match shorter than ``min_alias_length`` (treated as unmapped).
-SHORT_ALIAS: Final = "short_alias_rejected"
+SHORT_ALIAS: Final = R.SHORT_ALIAS
 #: Legacy mitochondrial-genome gene names -> current HGNC symbols (src/alien/config/defaults/mitochondrial_legacy.yml).
 MITOCHONDRIAL_LEGACY: Final[dict[str, str]] = defaults.load("mitochondrial_legacy")
 _EXCEL_DATE = re.compile(r"^(?:(\d{1,2})-(SEPT?|MAR)|(SEPT?|MAR)-(\d{1,2}))$", re.IGNORECASE)
@@ -78,7 +104,7 @@ class SymbolResolution:
     """``symbol`` is the current HGNC symbol, or "" when unmapped or ambiguous."""
 
     symbol: str
-    status: str
+    status: ResolutionStatus
     candidates: tuple[str, ...]
 
     @property
@@ -86,13 +112,13 @@ class SymbolResolution:
         return self.status in AMBIGUOUS_STAGES
 
 
-def _history_tables(hgnc: HgncMaps, use_alias: bool) -> list[tuple[str, Mapping[str, str | list[str]]]]:
-    tables: list[tuple[str, Mapping[str, str | list[str]]]] = [
-        ("hgnc_previous_symbol", hgnc.previous),
-        ("ambiguous_previous", hgnc.ambiguous_previous),
+def _history_tables(hgnc: HgncMaps, use_alias: bool) -> list[tuple[ResolutionStatus, Mapping[str, str | list[str]]]]:
+    tables: list[tuple[ResolutionStatus, Mapping[str, str | list[str]]]] = [
+        (R.PREVIOUS, hgnc.previous),
+        (R.AMBIGUOUS_PREVIOUS, hgnc.ambiguous_previous),
     ]
     if use_alias:
-        tables += [("ambiguous_alias", hgnc.ambiguous_alias), ("hgnc_alias_symbol", hgnc.alias)]
+        tables += [(R.AMBIGUOUS_ALIAS, hgnc.ambiguous_alias), (R.ALIAS, hgnc.alias)]
     return tables
 
 
@@ -113,8 +139,8 @@ def _resolve_folded(symbol: str, hgnc: HgncMaps, options: SymbolOptions) -> Symb
         if len(matches) == 1:
             if kind == "alias" and len(symbol) < options.min_alias_length:
                 return SymbolResolution("", SHORT_ALIAS, matches)
-            return SymbolResolution(matches[0], "hgnc_case_insensitive_symbol", matches)
-        return SymbolResolution("", "ambiguous_case_insensitive", matches)
+            return SymbolResolution(matches[0], R.CASE_INSENSITIVE, matches)
+        return SymbolResolution("", R.AMBIGUOUS_CASE_INSENSITIVE, matches)
     return None
 
 
@@ -134,8 +160,8 @@ def _resolve_excel_date(symbol: str, hgnc: HgncMaps) -> SymbolResolution | None:
     if not known:
         return None
     if len(known) > 1:
-        return SymbolResolution("", "ambiguous_excel_date", known)
-    return SymbolResolution(known[0], "excel_date_symbol", known)
+        return SymbolResolution("", R.AMBIGUOUS_EXCEL_DATE, known)
+    return SymbolResolution(known[0], R.EXCEL_DATE, known)
 
 
 def resolve_symbol(
@@ -159,7 +185,7 @@ def resolve_symbol(
         options = SymbolOptions(use_alias=use_alias, case_insensitive=case_insensitive)
     symbol = str(raw).strip()
     if not symbol:
-        return SymbolResolution("", "unmapped", ())
+        return SymbolResolution("", R.UNMAPPED, ())
     steps: tuple[Callable[[], SymbolResolution | None], ...] = (
         lambda: _resolve_exact(symbol, hgnc, repairs, options),
         lambda: _resolve_history(symbol, hgnc, options),
@@ -169,7 +195,7 @@ def resolve_symbol(
     for step in steps:
         if (resolution := step()) is not None:
             return _protein_coding_tiebreak(resolution, hgnc, options)
-    return SymbolResolution("", "unmapped", ())
+    return SymbolResolution("", R.UNMAPPED, ())
 
 
 def _protein_coding_tiebreak(resolution: SymbolResolution, hgnc: HgncMaps, options: SymbolOptions) -> SymbolResolution:
@@ -179,10 +205,10 @@ def _protein_coding_tiebreak(resolution: SymbolResolution, hgnc: HgncMaps, optio
     coding = [c for c in resolution.candidates if c in hgnc.protein_coding]
     if len(coding) != 1:
         return resolution
-    return SymbolResolution(coding[0], "hgnc_protein_coding_tiebreak", resolution.candidates)
+    return SymbolResolution(coding[0], R.PROTEIN_CODING_TIEBREAK, resolution.candidates)
 
 
-_TIEBREAK_STAGES: Final = frozenset({"ambiguous_previous", "ambiguous_alias", "ambiguous_case_insensitive"})
+_TIEBREAK_STAGES: Final = frozenset({R.AMBIGUOUS_PREVIOUS, R.AMBIGUOUS_ALIAS, R.AMBIGUOUS_CASE_INSENSITIVE})
 
 
 def _resolve_exact(
@@ -190,14 +216,14 @@ def _resolve_exact(
 ) -> SymbolResolution | None:
     """Exact current symbol, then a manual repair, then a legacy mitochondrial name."""
     if symbol in hgnc.current:
-        return SymbolResolution(symbol, "exact_current_symbol", (symbol,))
+        return SymbolResolution(symbol, R.EXACT_CURRENT, (symbol,))
     if repairs and symbol in repairs:
         repaired = str(repairs[symbol]).strip()
         known = repaired in hgnc.current
-        return SymbolResolution(repaired if known else "", "manual_symbol_repair" if known else "unmapped", (repaired,))
+        return SymbolResolution(repaired if known else "", R.MANUAL_REPAIR if known else R.UNMAPPED, (repaired,))
     legacy = MITOCHONDRIAL_LEGACY.get(symbol, "") if options.mitochondrial_legacy else ""
     if legacy in hgnc.current:
-        return SymbolResolution(legacy, "mitochondrial_legacy_symbol", (legacy,))
+        return SymbolResolution(legacy, R.MITOCHONDRIAL_LEGACY, (legacy,))
     return None
 
 
@@ -207,11 +233,11 @@ def _resolve_history(symbol: str, hgnc: HgncMaps, options: SymbolOptions) -> Sym
         if symbol not in table:
             continue
         match = table[symbol]
-        if status in ("ambiguous_alias", "hgnc_alias_symbol") and _withdrawn(symbol, hgnc, options):
+        if status in (R.AMBIGUOUS_ALIAS, R.ALIAS) and _withdrawn(symbol, hgnc, options):
             return SymbolResolution("", WITHDRAWN_ALIAS, tuple(match) if isinstance(match, list) else (match,))
         if isinstance(match, list):
             return SymbolResolution("", status, tuple(match))
-        if status == "hgnc_alias_symbol" and len(symbol) < options.min_alias_length:
+        if status == R.ALIAS and len(symbol) < options.min_alias_length:
             return SymbolResolution("", SHORT_ALIAS, (match,))
         return SymbolResolution(match, status, (match,))
     return None
