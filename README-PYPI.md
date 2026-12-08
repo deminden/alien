@@ -182,8 +182,10 @@ change in [CHANGES.md](https://github.com/deminden/alien/blob/v0.2.0/docs/valida
 - Each rescue rule has a measured precision ([docs/symbol_rules.md](https://github.com/deminden/alien/blob/v0.2.0/docs/symbol_rules.md), [method note](https://github.com/deminden/alien/blob/v0.2.0/docs/method_note.md));
   short aliases in text-mined sources were wrong most of the time and are now rejected.
 - Against GENCODE v29, v39 and v47 the pathways preset keeps 94-97% of its terms identical.
-- Not shown: whether ALIEN's GMTs improve enrichment results on an expression benchmark. Three of 56 common diseases
-  have no term in the disease preset at the default size limit.
+- On 38 GEO2KEGG benchmark datasets the known target KEGG pathway ranks the same with ALIEN's GMTs as with msigdbr or
+  raw Enrichr ([g1_benefit](https://github.com/deminden/alien/blob/v0.2.0/docs/validation/g1_benefit/README.md)): ALIEN keeps a few more target genes, with no
+  measurable effect on the rank. Three of 56 common diseases have no term in the disease preset at the default size
+  limit.
 
 ## Scope
 

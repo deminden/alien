@@ -406,14 +406,17 @@ is still uncertain. Counts are memberships (term-gene pairs) unless stated other
   Linux, macOS and Windows, and `PathRoots` writes forward slashes for Windows paths too (`tests/io/test_path_roots.py`).
   The Windows job has not run yet (nothing is pushed).
 
-## G1: validation study (part)
+## G1: validation study
 
 - **Equivalence** ([g1_equivalence/](g1_equivalence/README.md)): MSigDB collections match their source sets up to
   renames (all 81 one-for-one symbol swaps are HGNC successors) and the target annotation (1,588 of 1,620 missing
   Reactome IDs are alternate-haplotype copies).
 - **Version sensitivity** ([g1_version_sensitivity/](g1_version_sensitivity/README.md)): pathways on v29/v39/v47:
   7,238 and 7,475 of 7,688 terms identical to v47.
-- **Not done.** The benefit study on a benchmark compendium (needs external expression data and an R setup).
+- **Benefit** ([g1_benefit/](g1_benefit/README.md)): GSEABenchmarkeR GEO2KEGG, 38 datasets, 16 target KEGG
+  pathways, fgsea on limma t. Target relative rank: msigdbr 0.345 (mean), ALIEN 0.343, raw Enrichr 0.386, ALIEN
+  Enrichr 0.384; no pair differs more than two runs on identical sets (Wilcoxon p 0.25-0.92). ALIEN recovers 2-8
+  renamed target genes in four pathways, without effect on rank. No measurable benefit.
 
 ## G2: examples (part)
 

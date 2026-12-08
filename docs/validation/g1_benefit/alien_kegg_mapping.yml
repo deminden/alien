@@ -1,0 +1,31 @@
+project:
+  source_dir: data/alien_sources
+  outdir: results/g1_benefit/mapping
+outputs:
+  include_symbols: true
+sources:
+  - type: msigdb_remote
+    version: "2026.1"
+    db_species: HS
+    collection: C2
+    subcollection: CP:KEGG_LEGACY
+  - type: enrichr_remote
+    libraries:
+      - name: KEGG_2021_Human
+        match: "^KEGG_2021_Human$"
+        source_tag: ENRICHR_KEGG_2021
+        family: biology_process_pathway
+targets:
+  - name: human_gencode47
+    type: ensembl_gtf
+    annotation:
+      source: GENCODE
+      version: "47"
+filtering:
+  min_size_default: 1
+  max_size_default: 100000
+redundancy:
+  exact_duplicate_removal: false
+  jaccard_cutoff: 1.0
+source_priority:
+  biology_process_pathway: [KEGG_LEGACY, ENRICHR_KEGG_2021]

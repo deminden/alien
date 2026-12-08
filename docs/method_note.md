@@ -66,9 +66,10 @@ Large builds reuse those derived caches unless `--force-download` or source-leve
 
 What ALIEN does is measured on its own presets; what it does not do, or what was not validated:
 
-- **No benefit study.** Equivalence with the MSigDB sources and annotation-version sensitivity are measured
-  ([g1_equivalence](validation/g1_equivalence/README.md), [g1_version_sensitivity](validation/g1_version_sensitivity/README.md));
-  whether ALIEN's GMTs improve the rank of a known target pathway on an expression benchmark is not shown.
+- **No shown benefit for enrichment.** Equivalence with the MSigDB sources and annotation-version sensitivity are
+  measured ([g1_equivalence](validation/g1_equivalence/README.md), [g1_version_sensitivity](validation/g1_version_sensitivity/README.md)).
+  On 38 GEO2KEGG microarray datasets the target KEGG pathway ranks the same with ALIEN's GMTs as with msigdbr or raw
+  Enrichr ([g1_benefit](validation/g1_benefit/README.md)); RNA-seq with Ensembl IDs has no such benchmark here.
 - **Redundancy is not independence.** The filter removes near-copies only; nested terms remain (86% of kept pathway
   terms), and correlated tests must be handled at analysis time.
 - **Text-mined libraries.** DisGeNET and Jensen experimental sets are large and unscored; 3 of 56 common diseases

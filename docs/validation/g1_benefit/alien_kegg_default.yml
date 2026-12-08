@@ -1,0 +1,26 @@
+project:
+  source_dir: data/alien_sources
+  outdir: results/g1_benefit/default
+outputs:
+  include_symbols: true
+sources:
+  - type: msigdb_remote
+    version: "2026.1"
+    db_species: HS
+    collection: C2
+    subcollection: CP:KEGG_LEGACY
+targets:
+  - name: human_gencode47
+    type: ensembl_gtf
+    annotation:
+      source: GENCODE
+      version: "47"
+filtering:
+  min_size_default: 10
+  max_size_default: 500
+redundancy:
+  exact_duplicate_removal: true
+  jaccard_cutoff: 0.85
+  apply_per_family: true
+source_priority:
+  biology_process_pathway: [KEGG_LEGACY]
