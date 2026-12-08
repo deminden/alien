@@ -5,6 +5,7 @@ from __future__ import annotations
 import logging
 import re
 import shutil
+import warnings
 import zipfile
 from pathlib import Path
 from typing import Final
@@ -235,7 +236,10 @@ def read_rds_frame(path: Path) -> pd.DataFrame:
         import rdata  # noqa: PLC0415 - optional heavy import, only needed for remote MSigDB releases
     except ImportError as exc:
         raise ResourceError("Reading MSigDB remote releases requires the Python package 'rdata'.") from exc
-    obj = rdata.read_rds(path)
+    with warnings.catch_warnings():
+        # MSigDB tables carry glue strings; rdata reads them as plain character vectors and says so for every file.
+        warnings.filterwarnings("ignore", message=r"Missing constructor for R class", category=UserWarning)
+        obj = rdata.read_rds(path)
     if not isinstance(obj, pd.DataFrame):
         raise ResourceError(f"Expected an RDS data frame in {path}, got {type(obj).__name__}.")
     return obj.fillna("").astype(str)
