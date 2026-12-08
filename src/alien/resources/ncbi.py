@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import gzip
 import json
 import logging
 import re
@@ -130,9 +131,10 @@ def load_ncbi_maps(config: NcbiGeneConfig, cache: ResourceCache) -> NcbiMaps:
             LOGGER.warning("Ignoring unreadable NCBI Gene map cache %s: %s", cache_path, exc)
     LOGGER.info("Parsing NCBI Gene info and history rescue tables")
     gene_info = read_gene_info(info_path)
-    rows = build_rescue_rows(gene_info, history_path, config.use_gene_info_synonyms)
+    history = read_human_history(history_path)
+    rows = build_rescue_rows(gene_info, history, config.use_gene_info_synonyms)
     maps = maps_from_rows(rows)
-    maps = replace(maps, gene_ids=gene_id_records(gene_info), replaced_ids=replaced_gene_ids(history_path))
+    maps = replace(maps, gene_ids=gene_id_records(gene_info), replaced_ids=replaced_gene_ids(history))
     with cache.file_lock(cache_path):
         atomic_write_json(cache_path, maps.to_json())
     return maps
@@ -183,15 +185,21 @@ def _usable(text: str) -> bool:
     return bool(text) and text != "-"
 
 
-def _history_rows(history_path: Path, current_by_gene_id: dict[str, dict[str, str]]) -> list[dict[str, str]]:
+def read_human_history(history_path: Path) -> pd.DataFrame:
+    """The human rows of NCBI gene_history, filtered while streaming (the file holds every species, 165 MB gzipped)."""
+    with gzip.open(history_path, "rt", encoding="utf-8") as handle:
+        header = handle.readline().rstrip("\n").split("\t")
+        rows = [line.rstrip("\n").split("\t") for line in handle if line.startswith(f"{HUMAN_TAXON}\t")]
+    return pd.DataFrame(rows, columns=header, dtype=str)
+
+
+def _history_rows(history: pd.DataFrame, current_by_gene_id: dict[str, dict[str, str]]) -> list[dict[str, str]]:
     rows: list[dict[str, str]] = []
-    for chunk in pd.read_csv(history_path, sep="\t", dtype=str, keep_default_na=False, chunksize=500_000):
-        human = _human(chunk)
-        for symbol_raw, gene_id_raw in zip(human["Discontinued_Symbol"], human["GeneID"], strict=True):
-            symbol, gene_id = str(symbol_raw).strip(), str(gene_id_raw).strip()
-            current = current_by_gene_id.get(gene_id) if _usable(symbol) and _usable(gene_id) else None
-            if current:
-                rows.append({"input_symbol": symbol, "stage": "ncbi_gene_history", **current})
+    for symbol_raw, gene_id_raw in zip(history["Discontinued_Symbol"], history["GeneID"], strict=True):
+        symbol, gene_id = str(symbol_raw).strip(), str(gene_id_raw).strip()
+        current = current_by_gene_id.get(gene_id) if _usable(symbol) and _usable(gene_id) else None
+        if current:
+            rows.append({"input_symbol": symbol, "stage": "ncbi_gene_history", **current})
     return rows
 
 
@@ -206,22 +214,18 @@ def gene_id_records(gene_info: pd.DataFrame) -> dict[str, NcbiRecord]:
     }
 
 
-def replaced_gene_ids(history_path: Path) -> dict[str, str]:
+def replaced_gene_ids(history: pd.DataFrame) -> dict[str, str]:
     """Discontinued human GeneID -> replacing GeneID (``-`` when the record was withdrawn without one)."""
     replaced: dict[str, str] = {}
-    for chunk in pd.read_csv(
-        history_path, sep="\t", dtype=str, keep_default_na=False, chunksize=500_000, usecols=[0, 1, 2]
-    ):
-        human = _human(chunk)
-        for gene_id, discontinued in zip(human["GeneID"], human["Discontinued_GeneID"], strict=True):
-            if _usable(str(discontinued).strip()):
-                replaced[str(discontinued).strip()] = str(gene_id).strip() or "-"
+    for gene_id, discontinued in zip(history["GeneID"], history["Discontinued_GeneID"], strict=True):
+        if _usable(str(discontinued).strip()):
+            replaced[str(discontinued).strip()] = str(gene_id).strip() or "-"
     return replaced
 
 
-def build_rescue_rows(gene_info: pd.DataFrame, history_path: Path, use_synonyms: bool) -> pd.DataFrame:
+def build_rescue_rows(gene_info: pd.DataFrame, history: pd.DataFrame, use_synonyms: bool) -> pd.DataFrame:
     current_by_gene_id = {gene_id: record for gene_id, record, _ in _current_records(gene_info) if gene_id}
-    rows = _history_rows(history_path, current_by_gene_id)
+    rows = _history_rows(history, current_by_gene_id)
     if use_synonyms:
         for _, current, synonyms in _current_records(gene_info):
             rows.extend(

@@ -319,3 +319,11 @@ is still uncertain. Counts are memberships (term-gene pairs) unless stated other
   would only add a failure mode. `annotation.url` already lets a user point at a local or institutional copy.
   Resumable downloads are not implemented: `io.http.fetch` writes to a fresh temporary file per attempt, and
   resuming needs Range support checked per host. Left open.
+
+## D4b: first-build time
+
+- **Measured.** [d4b_first_build/](d4b_first_build/README.md): MSigDB C2 54 s and C5 144 s to parse with `rdata`
+  (once per release); NCBI gene history 15 s.
+- **Changed.** NCBI gene history is streamed once with a human-row filter: 4–5 s, identical maps.
+- **Not done.** A faster RDS reader or MSigDB's JSON/SQLite distribution was not evaluated (needs a new dependency;
+  left for the author).
