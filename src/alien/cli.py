@@ -10,6 +10,7 @@ from collections.abc import Callable, Sequence
 from pathlib import Path
 from typing import Any
 
+from .cache import LockFile
 from .config import AlienConfig, ConfigInput, is_preset_name, list_presets
 from .errors import AlienError
 from .outputs import verify_output_dir
@@ -138,8 +139,30 @@ def _cmd_build(args: argparse.Namespace, parser: argparse.ArgumentParser) -> int
     return 0
 
 
+def lock_summary(lock: LockFile) -> list[str]:
+    """One line per pinned resource: key, upstream version, size, sha256 prefix and where it came from."""
+    rows = [("resource", "version", "size", "sha256", "from")]
+    for key, entry in sorted(lock.resources.items()):
+        size = entry.get("size")
+        rows.append(
+            (
+                key,
+                str(entry.get("upstream_version", "")),
+                f"{int(size) / 1e6:.1f} MB" if size else "",
+                str(entry.get("sha256", ""))[:12],
+                str(entry.get("url", "")),
+            )
+        )
+    widths = [max(len(row[i]) for row in rows) for i in range(4)]
+    return [
+        "  ".join(cell.ljust(width) for cell, width in zip(row[:4], widths, strict=True)) + "  " + row[4]
+        for row in rows
+    ]
+
+
 def _cmd_fetch(args: argparse.Namespace, parser: argparse.ArgumentParser) -> int:
     lock = fetch(_require_config(args, parser), **_common(args), lock=args.lock, force_download=args.force_download)
+    print("\n".join(lock_summary(LockFile.load(lock))))
     print(f"Wrote {lock}")
     return 0
 

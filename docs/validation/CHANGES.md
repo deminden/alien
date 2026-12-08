@@ -308,3 +308,14 @@ is still uncertain. Counts are memberships (term-gene pairs) unless stated other
   removes `.<outdir>.staging-*` directories older than an hour. `.previous-*` directories are left alone: they can
   hold the only copy of an earlier output after a crash mid-swap. Test `test_r541_output_lock.py`.
 - **Outputs.** None.
+
+## D4: downloads
+
+- **Changed.** `alien fetch` prints a summary table of every pinned resource (function_location: 9 resources,
+  including HGNC 17.1 MB, NCBI gene history 165 MB, GENCODE v47 GTF 59 MB, MSigDB 44 MB). Test
+  `tests/project/test_fetch_summary.py`.
+- **Not done.** No second GENCODE download location was added: the plan asks for one, but no mirror could be
+  verified (EBI is the documented host; the old Sanger FTP path could not be checked), and listing an unverified URL
+  would only add a failure mode. `annotation.url` already lets a user point at a local or institutional copy.
+  Resumable downloads are not implemented: `io.http.fetch` writes to a fresh temporary file per attempt, and
+  resuming needs Range support checked per host. Left open.
