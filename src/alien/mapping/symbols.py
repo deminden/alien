@@ -61,6 +61,7 @@ class SymbolOptions:
     min_alias_length: int = 1
     mitochondrial_legacy: bool = False
     excel_dates: bool = False
+    prefer_hgnc_ensembl: bool = True
 
     @classmethod
     def from_config(cls, config: GeneMappingConfig, *, short_alias_guard: bool = True) -> SymbolOptions:
@@ -71,6 +72,7 @@ class SymbolOptions:
             min_alias_length=config.min_alias_length if short_alias_guard else 1,
             mitochondrial_legacy=config.mitochondrial_legacy_symbols,
             excel_dates=config.excel_date_symbols,
+            prefer_hgnc_ensembl=config.prefer_hgnc_ensembl_id,
         )
 
 

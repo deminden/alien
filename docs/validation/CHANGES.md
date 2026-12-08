@@ -20,3 +20,17 @@ is still uncertain. Counts are memberships (term-gene pairs) unless stated other
 - **Uncertain.** The review tables are computed from output files only; the per-source "distinct tokens" sums
   `n_unique_symbols` over collections of one tag, so a token in two collections of the same tag is counted twice
   (only C4 subcollections share a tag family, and they are separate tags).
+
+## A1: HGNC's Ensembl ID wins over a disagreeing annotation gene name
+
+- **Measured.** [a1_annotation_hgnc/](a1_annotation_hgnc/): 1 symbol (MYH16, 14 memberships) on v47 and 25 symbols
+  (197 memberships: pathways 10, function_location 8, disease_phenotype 80, cell_line_signatures 99) on v29. All 26
+  hand-checked; in every case HGNC's ID is the gene the symbol now names, and in 13 the old mapping put the token on
+  a gene with a different official symbol (LRTOMT on LRRC51, CCL3L1 and CCL3L3 swapped, DGCR5 on CELSR1P1).
+- **Changed.** New status `hgnc_ensembl_preferred`; option `gene_mapping.prefer_hgnc_ensembl_id` (default `true`).
+  Regression test `tests/regressions/test_r522_annotation_hgnc_disagreement.py`; the golden fixture gains MMM13,
+  whose HGNC ID differs from the GTF gene of that name. The equivalence test against the 0.1.x algorithm switches
+  the rule off. Outputs: the memberships above move to HGNC's gene.
+- **Not changed.** Precedence of a source Ensembl ID (A3) and the GTF fallback when HGNC has no target ID.
+- **Uncertain.** None for these 26 symbols; the rule depends on the HGNC snapshot being newer than the annotation,
+  which is the normal case.

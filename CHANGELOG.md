@@ -2,6 +2,12 @@
 
 All notable changes to ALIEN are documented here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses [Semantic Versioning](https://semver.org/).
 
+## [Unreleased]
+
+### Changed (outputs)
+
+- New mapping status `hgnc_ensembl_preferred`: when the target annotation names a different gene than HGNC's official Ensembl ID for a resolved symbol and that ID is a target ID, HGNC's ID is used (previously the annotation's gene, labelled `hgnc_current_symbol`). On the bundled presets this changes 14 memberships on GENCODE v47 (MYH16) and 197 on GENCODE v29 (25 symbols such as LRTOMT, CCL3L1/CCL3L3, DGCR5); see `docs/validation/a1_annotation_hgnc`. `gene_mapping.prefer_hgnc_ensembl_id: false` restores the old behaviour.
+
 ## [0.2.0] - 2026-11-26
 
 Hardening release: correct audit trail, reproducible and pinnable builds, typed configuration, and a modular code base. GMT contents are unchanged except where a fix below says so.

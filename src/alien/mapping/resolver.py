@@ -151,6 +151,21 @@ def symbol_candidates(symbol: str, ctx: MappingContext) -> list[AnnotationCandid
     return candidates
 
 
+def hgnc_disagreement(symbol: str, candidates: Sequence[AnnotationCandidate], ctx: MappingContext) -> str:
+    """HGNC's official Ensembl ID for ``symbol`` when it is a target ID that no annotation gene of that name has.
+
+    The annotation and the HGNC snapshot can disagree about which gene a symbol names (it moved between genes, or
+    one of them is older); HGNC is the authority for symbols, so its ID wins when the target contains it.
+    """
+    if not ctx.options.prefer_hgnc_ensembl:
+        return ""
+    official = ensembl_stable_id(ctx.hgnc.current_to_ensembl.get(symbol, ""))
+    named = [c for c in candidates if c.annotation_source != "HGNC"]
+    if not official or official not in ctx.target_ids or not named:
+        return ""
+    return "" if any(c.ensembl_gene_id == official for c in named) else official
+
+
 def _in_target(candidates: Sequence[AnnotationCandidate], ctx: MappingContext) -> list[AnnotationCandidate]:
     return [c for c in candidates if c.ensembl_gene_id in ctx.target_ids]
 
@@ -249,6 +264,8 @@ def _annotation_candidate(state: _State, ctx: MappingContext) -> MappingOutcome 
     if not state.candidates:
         state.pending = "not_in_output_genes"
         return None
+    if official := hgnc_disagreement(resolution.symbol, state.candidates, ctx):
+        return MappingOutcome(MappingStatus.HGNC_ENSEMBL_PREFERRED, official, resolution.symbol)
     chosen = choose_candidate(state.candidates)
     if chosen is None:
         state.pending = "ambiguous_gencode"

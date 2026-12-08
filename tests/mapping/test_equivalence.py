@@ -128,6 +128,7 @@ def _legacy(world: dict[str, Any]) -> dict[str, Any]:
             "min_alias_length": 1,
             "mitochondrial_legacy_symbols": False,
             "excel_date_symbols": False,
+            "prefer_hgnc_ensembl_id": False,
         },
         "ncbi_gene": {"allowed_source_tags": world["allowed"]},
     }
@@ -178,6 +179,7 @@ def _new(world: dict[str, Any]) -> dict[str, Any]:
                 "min_alias_length": 1,
                 "mitochondrial_legacy_symbols": False,
                 "excel_date_symbols": False,
+                "prefer_hgnc_ensembl_id": False,
             },
             "ncbi_gene": {"allowed_source_tags": world["allowed"]},
         }

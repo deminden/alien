@@ -78,8 +78,8 @@
     {
       "path": "<ROOT>/inputs/local_pathways.gmt",
       "role": "sources[2]",
-      "sha256": "2cce2a11f311af9956b81877aa3ab8aa75917cb5e7ba4e3dfe180a39bff6a56c",
-      "size": 137
+      "sha256": "38d4e766851932ba165e6f956ec5ea2acc669aaec2d05c95a8c2ae14eb19cd76",
+      "size": 143
     },
     {
       "path": "<ROOT>/inputs/local_disease.gmt",
@@ -90,20 +90,20 @@
     {
       "path": "<ROOT>/inputs/genes.gtf",
       "role": "target:fixture_annotation:annotation",
-      "sha256": "ebfaeb09be1195f7069c3c3bdf29e7a8524318b7bc9b261fc128aeb1a493998a",
-      "size": 2439
+      "sha256": "7d0c6feddb930434de266f0504fd62711222af6e277d102ac53a3bf6a85bd9ab",
+      "size": 2653
     },
     {
       "path": "<ROOT>/inputs/genes.gtf",
       "role": "target:fixture_measured:annotation",
-      "sha256": "ebfaeb09be1195f7069c3c3bdf29e7a8524318b7bc9b261fc128aeb1a493998a",
-      "size": 2439
+      "sha256": "7d0c6feddb930434de266f0504fd62711222af6e277d102ac53a3bf6a85bd9ab",
+      "size": 2653
     },
     {
       "path": "<ROOT>/inputs/output_genes.tsv",
       "role": "target:fixture_measured:output_genes",
-      "sha256": "60a8be9bf2f35158c339a7a442f55a946c8d7d22fbf6ebd8b4bb9cd4feffeb0f",
-      "size": 248
+      "sha256": "ea7377087919e06f10f570399be5158cd07acbde0fabbffaf9293621851cde64",
+      "size": 267
     }
   ],
   "output_schema_version": 3,
@@ -130,8 +130,8 @@
     },
     "hgnc": {
       "path": "hgnc/hgnc_complete_set.txt",
-      "sha256": "8717e4330d881b71958dc2207ab2cc4838133cbdbfb468b9571b8d7e6c36fbd5",
-      "size": 457,
+      "sha256": "3ceee36ae7609ef4d8110ac62218ba588d138993596e9fb10a781b1e2da81427",
+      "size": 489,
       "url": "https://storage.googleapis.com/public-download-files/hgnc/tsv/tsv/hgnc_complete_set.txt"
     },
     "ncbi_gene:gene_history": {

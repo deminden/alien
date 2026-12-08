@@ -1,4 +1,5 @@
 # Offline golden fixture covering every mapping status. Paths are relative to this file.
+# MMM13: HGNC names ENSG00000000013, the GTF names ENSG00000000014 (status hgnc_ensembl_preferred).
 project:
   source_dir: sources
   outdir: out

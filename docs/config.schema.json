@@ -744,6 +744,12 @@
           "title": "Non Gene Tokens",
           "type": "array"
         },
+        "prefer_hgnc_ensembl_id": {
+          "default": true,
+          "description": "When the target annotation names a different gene than HGNC's official Ensembl ID for a resolved symbol (the\nsymbol moved between genes, or the annotation is older or newer than the HGNC snapshot) and the official ID is a\ntarget ID, use HGNC's ID (status `hgnc_ensembl_preferred`); `false` keeps the annotation's gene.",
+          "title": "Prefer Hgnc Ensembl Id",
+          "type": "boolean"
+        },
         "preserve_unmapped_symbols_in_symbol_gmt": {
           "default": true,
           "description": "Keep source symbols that HGNC cannot resolve in `symbols.gmt` (they are always dropped from Ensembl\nnamespaces).",
@@ -1957,6 +1963,7 @@
           "group",
           "groups"
         ],
+        "prefer_hgnc_ensembl_id": true,
         "preserve_unmapped_symbols_in_symbol_gmt": true,
         "short_alias_source_tags": [
           "DISGENET",

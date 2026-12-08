@@ -1,13 +1,13 @@
 [
   {
     "family": "biology_process_pathway",
-    "max_size": 3,
-    "median_size": 3.0,
-    "min_size": 3,
+    "max_size": 4,
+    "median_size": 4.0,
+    "min_size": 4,
     "n_terms_after_redundancy": 1,
     "n_terms_after_size_filter": 3,
     "n_terms_before_filter": 3,
-    "n_unique_genes": 3,
+    "n_unique_genes": 4,
     "source_tag": "LOCAL",
     "target_namespace": "symbols"
   },
@@ -49,13 +49,13 @@
   },
   {
     "family": "biology_process_pathway",
-    "max_size": 3,
-    "median_size": 3.0,
-    "min_size": 3,
+    "max_size": 4,
+    "median_size": 4.0,
+    "min_size": 4,
     "n_terms_after_redundancy": 1,
     "n_terms_after_size_filter": 3,
     "n_terms_before_filter": 3,
-    "n_unique_genes": 3,
+    "n_unique_genes": 4,
     "source_tag": "LOCAL",
     "target_namespace": "fixture_annotation"
   },
@@ -97,13 +97,13 @@
   },
   {
     "family": "biology_process_pathway",
-    "max_size": 2,
-    "median_size": 2.0,
-    "min_size": 2,
+    "max_size": 3,
+    "median_size": 3.0,
+    "min_size": 3,
     "n_terms_after_redundancy": 1,
     "n_terms_after_size_filter": 3,
     "n_terms_before_filter": 3,
-    "n_unique_genes": 2,
+    "n_unique_genes": 3,
     "source_tag": "LOCAL",
     "target_namespace": "fixture_measured"
   },

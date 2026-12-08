@@ -25,3 +25,5 @@ chr1	FIX	gene	1101	1150	.	+	.	gene_id "ENSG00000000012.1"; gene_type "protein_co
 chr1	FIX	transcript	1101	1150	.	+	.	gene_id "ENSG00000000012.1"; transcript_id "T11";
 chr1	FIX	gene	1201	1250	.	+	.	gene_id "ENSG00000000044.1"; gene_type "protein_coding"; gene_name "DDD4";
 chr1	FIX	transcript	1201	1250	.	+	.	gene_id "ENSG00000000044.1"; transcript_id "T12";
+chr1	FIX	gene	1301	1350	.	+	.	gene_id "ENSG00000000013.1"; gene_type "protein_coding"; gene_name "NOVEL13";
+chr1	FIX	gene	1401	1450	.	+	.	gene_id "ENSG00000000014.1"; gene_type "protein_coding"; gene_name "MMM13";

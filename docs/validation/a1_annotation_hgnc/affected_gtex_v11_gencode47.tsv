@@ -1,0 +1,3 @@
+source_tag	current_symbol	symbol	ensembl_id	memberships	terms	preset
+GWAS_CATALOG	MYH16	MYH16	ENSG00000002079	2	2	disease_phenotype
+CCLE	MYH16	MYH16	ENSG00000002079	12	12	cell_line_signatures

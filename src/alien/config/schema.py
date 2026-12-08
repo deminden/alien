@@ -259,6 +259,10 @@ class GeneMappingConfig(Model):
     excel_date_symbols: bool = True
     """Repair gene names that spreadsheets turned into dates (`1-Sep` -> SEPTIN1, `6-MAR` -> MARCHF6); `1-Mar` and
     `2-Mar` stay ambiguous (MARCHF1/MTARC1, MARCHF2/MTARC2)."""
+    prefer_hgnc_ensembl_id: bool = True
+    """When the target annotation names a different gene than HGNC's official Ensembl ID for a resolved symbol (the
+    symbol moved between genes, or the annotation is older or newer than the HGNC snapshot) and the official ID is a
+    target ID, use HGNC's ID (status `hgnc_ensembl_preferred`); `false` keeps the annotation's gene."""
     case_insensitive_symbols: bool = True
     """When no exact current, previous or alias symbol matches, look the symbol up again ignoring letter case
     (`C1ORF112` finds `C1orf112`); such members get the mapping status `hgnc_case_insensitive_symbol`."""

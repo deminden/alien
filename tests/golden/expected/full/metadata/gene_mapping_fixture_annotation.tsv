@@ -12,3 +12,5 @@ v1	ENSG00000000010.1	ENSG00000000010	JJJ10	protein_coding	chr1	901	950	+	<ROOT>/
 v1	ENSG00000000011.1	ENSG00000000011	KKK11	protein_coding	chr1	1001	1050	+	<ROOT>/inputs/genes.gtf	annotation_gtf	True
 v1	ENSG00000000012.1	ENSG00000000012	LLL12	protein_coding	chr1	1101	1150	+	<ROOT>/inputs/genes.gtf	annotation_gtf	True
 v1	ENSG00000000044.1	ENSG00000000044	DDD4	protein_coding	chr1	1201	1250	+	<ROOT>/inputs/genes.gtf	annotation_gtf	True
+v1	ENSG00000000013.1	ENSG00000000013	NOVEL13	protein_coding	chr1	1301	1350	+	<ROOT>/inputs/genes.gtf	annotation_gtf	True
+v1	ENSG00000000014.1	ENSG00000000014	MMM13	protein_coding	chr1	1401	1450	+	<ROOT>/inputs/genes.gtf	annotation_gtf	True
