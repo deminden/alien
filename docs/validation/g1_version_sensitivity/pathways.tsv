@@ -1,0 +1,4 @@
+target	terms	memberships	genes	terms_only_here	terms_missing_vs_v47	median_jaccard_vs_v47	terms_jaccard_below_0.95	terms_identical
+GENCODE v29	7688	474563	17320	3	3	1.0	57	7238
+GENCODE v39	7688	475079	17336	2	2	1.0	37	7475
+GENCODE v47	7688	474185	17345	0	0	1.0	0	7688

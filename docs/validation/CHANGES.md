@@ -394,3 +394,12 @@ is still uncertain. Counts are memberships (term-gene pairs) unless stated other
 - **Not done.** Mutation testing was not run: installing a mutation-testing tool was not possible in this environment.
   Windows support is not decided: `pyproject.toml` still says "OS Independent" and CI has no Windows job — a decision
   for the author.
+
+## G1: validation study (part)
+
+- **Equivalence** ([g1_equivalence/](g1_equivalence/README.md)): MSigDB collections match their source sets up to
+  renames (all 81 one-for-one symbol swaps are HGNC successors) and the target annotation (1,588 of 1,620 missing
+  Reactome IDs are alternate-haplotype copies).
+- **Version sensitivity** ([g1_version_sensitivity/](g1_version_sensitivity/README.md)): pathways on v29/v39/v47:
+  7,238 and 7,475 of 7,688 terms identical to v47.
+- **Not done.** The benefit study on a benchmark compendium (needs external expression data and an R setup).

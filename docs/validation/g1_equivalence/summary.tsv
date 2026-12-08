@@ -1,0 +1,11 @@
+preset	source_tag	terms	median_jaccard_symbols	below_095_symbols	median_jaccard_ensembl	below_095_ensembl
+cancer_programs	3CA	148	1.0	0	1.0	0
+cancer_programs	C6	189	1.0	2	1.0	3
+cancer_programs	C9	62	1.0	5	1.0	0
+function_location	GOCC	690	1.0	25	1.0	20
+function_location	GOMF	1148	1.0	39	1.0	15
+pathways	GOBP	5235	1.0	89	1.0	45
+pathways	H	50	1.0	0	1.0	0
+pathways	KEGG_MEDICUS	255	1.0	0	1.0	4
+pathways	REACTOME	1386	1.0	16	0.9488	698
+pathways	WIKIPATHWAYS	764	1.0	6	1.0	0
