@@ -200,14 +200,10 @@ def resolve_symbol(
     symbol = str(raw).strip()
     if not symbol:
         return SymbolResolution("", R.UNMAPPED, ())
-    steps: tuple[Callable[[], SymbolResolution | None], ...] = (
-        lambda: _resolve_exact(symbol, hgnc, repairs, options),
-        lambda: _resolve_history(symbol, hgnc, options),
-        lambda: _resolve_folded(symbol, hgnc, options) if options.case_insensitive else None,
-        lambda: _resolve_excel_date(symbol, hgnc) if options.excel_dates else None,
-    )
-    for step in steps:
-        if (resolution := step()) is not None:
+    for rule in SYMBOL_RULES:
+        if rule.option and not getattr(options, rule.option):
+            continue
+        if (resolution := rule.run(symbol, hgnc, repairs, options)) is not None:
             return _protein_coding_tiebreak(resolution, hgnc, options)
     return SymbolResolution("", R.UNMAPPED, ())
 
@@ -306,3 +302,54 @@ def non_gene_matcher(config: GeneMappingConfig) -> Callable[[object], str]:
         return ""
 
     return reason
+
+
+@dataclass(frozen=True)
+class SymbolRule:
+    """One step of :func:`resolve_symbol`: tried in order, skipped unless ``option`` (a SymbolOptions field) is on."""
+
+    name: str
+    statuses: tuple[ResolutionStatus, ...]
+    option: str | None
+    description: str
+    run: Callable[[str, HgncMaps, Mapping[str, str] | None, SymbolOptions], SymbolResolution | None]
+
+
+#: The resolution chain, in order. Every status a rule can return is declared, so the audit vocabulary and the
+#: method note (``python scripts/generate_rules_doc.py``) follow from this table.
+SYMBOL_RULES: Final = (
+    SymbolRule(
+        "exact",
+        (R.EXACT_CURRENT, R.MANUAL_REPAIR, R.MITOCHONDRIAL_LEGACY, R.UNMAPPED),
+        None,
+        "Exact current HGNC symbol; then a manual repair (its target resolved when the config is loaded); then a "
+        "legacy mitochondrial name when `mitochondrial_legacy_symbols` is on.",
+        _resolve_exact,
+    ),
+    SymbolRule(
+        "history",
+        (R.PREVIOUS, R.AMBIGUOUS_PREVIOUS, R.AMBIGUOUS_ALIAS, R.ALIAS, R.AMBIGUOUS_WITHDRAWN, R.SHORT_ALIAS),
+        None,
+        "Previous symbol, ambiguous previous, ambiguous alias, then alias (aliases only with "
+        "`use_hgnc_alias_mapping`). An alias-only match of a withdrawn symbol is ambiguous; one shorter than "
+        "`min_alias_length` is rejected.",
+        lambda symbol, hgnc, _repairs, options: _resolve_history(symbol, hgnc, options),
+    ),
+    SymbolRule(
+        "case_insensitive",
+        (R.CASE_INSENSITIVE, R.AMBIGUOUS_CASE_INSENSITIVE, R.AMBIGUOUS_WITHDRAWN, R.SHORT_ALIAS),
+        "case_insensitive",
+        "The same order ignoring letter case: current, previous, then alias symbols.",
+        lambda symbol, hgnc, _repairs, options: _resolve_folded(symbol, hgnc, options),
+    ),
+    SymbolRule(
+        "excel_date",
+        (R.EXCEL_DATE, R.AMBIGUOUS_EXCEL_DATE),
+        "excel_dates",
+        "Gene names a spreadsheet turned into dates (`1-Sep` to SEPTIN1, `MAR-6` to MARCHF6).",
+        lambda symbol, hgnc, _repairs, _options: _resolve_excel_date(symbol, hgnc),
+    ),
+)
+#: Applied to the result of any rule: an ambiguous previous, alias or case-insensitive match with exactly one
+#: protein-coding candidate maps to it (option ``protein_coding_tiebreak``).
+TIEBREAK_STATUSES: Final = (R.PROTEIN_CODING_TIEBREAK,)

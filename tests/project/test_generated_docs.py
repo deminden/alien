@@ -79,3 +79,14 @@ def test_sources_doc_is_generated_from_presets() -> None:
         check=False,
     )
     assert result.returncode == 0, result.stderr
+
+
+def test_symbol_rules_doc_is_generated_from_the_rule_table() -> None:
+    result = subprocess.run(
+        [sys.executable, "scripts/generate_rules_doc.py", "--check"],
+        cwd=ROOT,
+        capture_output=True,
+        text=True,
+        check=False,
+    )
+    assert result.returncode == 0, result.stderr

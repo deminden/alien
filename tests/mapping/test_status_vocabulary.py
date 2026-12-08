@@ -26,3 +26,14 @@ def test_old_resolve_symbol_keywords_still_work_with_a_warning() -> None:
     with pytest.warns(DeprecationWarning, match="options=SymbolOptions"):
         old = resolve_symbol("TP53", hgnc_maps, use_alias=False)
     assert old == resolve_symbol("TP53", hgnc_maps, options=SymbolOptions(use_alias=False))
+
+
+def test_rule_table_declares_every_status_and_real_options() -> None:
+    from dataclasses import fields
+
+    from alien.mapping.symbols import SYMBOL_RULES, TIEBREAK_STATUSES, SymbolOptions
+
+    declared = {status for rule in SYMBOL_RULES for status in rule.statuses} | set(TIEBREAK_STATUSES)
+    assert declared == set(ResolutionStatus)
+    option_names = {f.name for f in fields(SymbolOptions)}
+    assert all(rule.option is None or rule.option in option_names for rule in SYMBOL_RULES)
