@@ -404,7 +404,8 @@ is still uncertain. Counts are memberships (term-gene pairs) unless stated other
   process pool and its start method, not the result.
   Windows: supported (author's decision). `windows-latest` joins the CI and release test matrices, classifiers name
   Linux, macOS and Windows, and `PathRoots` writes forward slashes for Windows paths too (`tests/io/test_path_roots.py`).
-  The Windows job has not run yet (nothing is pushed).
+  The first Windows run failed on test assumptions, not on ALIEN: a CRLF checkout of the golden fixtures (fixed with
+  `.gitattributes`) and tests comparing machine paths with forward slashes. CI passes on Linux, macOS and Windows.
 
 ## G1: validation study
 
