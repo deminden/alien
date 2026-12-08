@@ -124,6 +124,7 @@ if (any(!file.exists(gmt_paths)) && length(build_gmt_configs) > 0) {
   ensure_recount3_g029_output_genes(args[["tcga-recount3-gtf"]], args[["tcga-output-genes"]], args[["tcga-recount3-gtf-url"]])
 }
 ensure_gmt_files(gmt_paths, build_gmt_configs, workers, args[["alien"]])
+load_term_labels(gmt_paths)
 
 sample_attributes <- fread(sample_attributes_file)
 subject_phenotypes <- fread(subject_phenotypes_file)

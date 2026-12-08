@@ -403,3 +403,12 @@ is still uncertain. Counts are memberships (term-gene pairs) unless stated other
 - **Version sensitivity** ([g1_version_sensitivity/](g1_version_sensitivity/README.md)): pathways on v29/v39/v47:
   7,238 and 7,475 of 7,688 terms identical to v47.
 - **Not done.** The benefit study on a benchmark compendium (needs external expression data and an R setup).
+
+## G2: examples (part)
+
+- **Changed.** `strip_ensembl_version` in `examples/analysis/sex_contrast_common.R` also strips `_PAR_Y` (those IDs
+  never matched the GMTs); the ranking already keeps one row per ID. Plot titles and leading-term labels come from
+  `metadata/term_labels.tsv` when it is present (`load_term_labels`), with the old ID-parsing as the fallback.
+- **Not done.** R is not installed where this work ran, so the scripts were not executed after the edit; the
+  acronym tables stay as the fallback rather than being deleted untested, and the R smoke test on a tiny fixture, the
+  stated test universe and the family-wise summary across collections are left open.

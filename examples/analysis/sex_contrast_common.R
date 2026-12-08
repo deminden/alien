@@ -181,12 +181,40 @@ gmt_label <- function(path) {
   safe_name(tools::file_path_sans_ext(basename(path)))
 }
 
+# Term labels written by ALIEN (metadata/term_labels.tsv): term_id -> "SOURCE_TAG: upstream name". When loaded, they
+# are used instead of reconstructing names from term IDs.
+TERM_LABELS <- new.env()
+
+load_term_labels <- function(gmt_paths) {
+  for (path in gmt_paths) {
+    labels_path <- file.path(dirname(dirname(path)), "metadata", "term_labels.tsv")
+    if (!file.exists(labels_path)) next
+    labels <- fread(labels_path, sep = "\t", quote = "", na.strings = NULL)
+    for (i in seq_len(nrow(labels))) {
+      assign(labels$term_id[[i]], paste(labels$source_tag[[i]], labels$display_name[[i]], sep = ": "), envir = TERM_LABELS)
+    }
+  }
+  invisible(length(ls(TERM_LABELS)))
+}
+
+term_label <- function(term) {
+  vapply(as.character(term), function(one) {
+    if (!is.na(one) && exists(one, envir = TERM_LABELS, inherits = FALSE)) get(one, envir = TERM_LABELS) else NA_character_
+  }, character(1), USE.NAMES = FALSE)
+}
+
 pretty_term <- function(term) {
   parts <- split_term_id(term)
-  paste(parts$collection_name, parts$pathway, sep = ": ")
+  fallback <- paste(parts$collection_name, parts$pathway, sep = ": ")
+  labelled <- term_label(term)
+  ifelse(is.na(labelled), fallback, labelled)
 }
 
 plot_term_title <- function(term, width = 105) {
+  labelled <- term_label(term)[1]
+  if (!is.na(labelled)) {
+    return(shorten_label(labelled, width = width))
+  }
   parts <- split_term_id(term)[1]
   collection <- parts$collection_name
   if (!is.na(parts$source_type) && nzchar(parts$source_type)) {
@@ -443,7 +471,9 @@ find_sample_type_column <- function(table) {
 }
 
 strip_ensembl_version <- function(ids) {
-  sub("\\.[0-9]+$", "", ids)
+  # ENSG00000002586.20_PAR_Y -> ENSG00000002586: ALIEN GMTs carry one ID per pseudoautosomal gene, so the X and Y rows
+  # collapse; the ranking below keeps the first (highest-ranked) row of each ID.
+  sub("\\.[0-9]+(_PAR_Y)?$", "", ids)
 }
 
 # rsfgsea helpers
