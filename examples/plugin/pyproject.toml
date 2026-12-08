@@ -1,0 +1,16 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "alien-example-plugin"
+version = "0.1.0"
+description = "A minimal ALIEN source plugin: gene sets from a two-column TSV."
+requires-python = ">=3.12"
+dependencies = ["bioalien", "pandas"]
+
+[project.entry-points."alien.sources"]
+example_tsv = "alien_example_plugin:load"
+
+[tool.setuptools.packages.find]
+where = ["src"]

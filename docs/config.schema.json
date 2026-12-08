@@ -1607,6 +1607,19 @@
           "title": "Enabled",
           "type": "boolean"
         },
+        "family": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Term family for rows the plugin leaves without one.",
+          "title": "Family"
+        },
         "options": {
           "additionalProperties": true,
           "default": {},
@@ -1619,6 +1632,19 @@
           "minLength": 1,
           "title": "Plugin",
           "type": "string"
+        },
+        "source_tag": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Source tag for rows the plugin leaves without one.",
+          "title": "Source Tag"
         },
         "type": {
           "const": "plugin",

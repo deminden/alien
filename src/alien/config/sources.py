@@ -228,6 +228,10 @@ class PluginSource(SourceBase):
     """Entry-point name in the `alien.sources` group."""
     options: dict[str, Any] = Field(default={})
     """Passed to the plugin unchanged."""
+    source_tag: str | None = None
+    """Source tag for rows the plugin leaves without one."""
+    family: str | None = None
+    """Term family for rows the plugin leaves without one."""
 
 
 SourceSpec = Annotated[

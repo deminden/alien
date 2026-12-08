@@ -4,6 +4,10 @@ All notable changes to ALIEN are documented here. The format follows [Keep a Cha
 
 ## [Unreleased]
 
+### Changed (plugins)
+
+- Source plugins are checked against the full contract (`alien.sources.registry.SourcePlugin`): canonical columns only, string values, and `term_id`, `gene_symbol`, `source_tag` and `family` filled. A plugin source config can set `source_tag` and `family` for rows that leave them empty. A plugin that returned only `term_id` and `gene_symbol` now needs those two config keys. `examples/plugin` is a minimal installable plugin, tested in CI.
+
 ### Changed (outputs)
 
 - One story for defaults: the default target for configs that define none is GENCODE v47 (`human_gencode47`, was v49), the version every preset uses and the one validated; the default `project.outdir` is `results/alien_outputs` (was `data/alien_gmt`), as the presets use; presets no longer set `runtime.workers: 16` (parallelism is a property of the machine: pass `--workers`; the measured disease_phenotype build takes the same 11.5 s with 1 or 8 workers).

@@ -361,3 +361,16 @@ is still uncertain. Counts are memberships (term-gene pairs) unless stated other
 - **E6.** Default target GENCODE v49 → v47 (configs with no targets; presets unaffected); default outdir
   `results/alien_outputs`; presets drop `workers: 16` (disease_phenotype: 11.5 s with 1 or 8 workers).
 - **For the author.** The default-target change alters the GMTs of user configs that relied on the v49 default.
+
+## E1, E2, E4, E7, E9
+
+- **E1.** `ResolutionStatus` enum for symbol resolution; a test checks every status is mapped, ambiguous or failed
+  exactly once. NCBI rescue statuses still use f-strings (not changed).
+- **E2.** `SymbolOptions` is the only carrier of symbol options; `resolve_symbol(use_alias=, case_insensitive=)`
+  warns until 0.3.
+- **E4.** `SYMBOL_RULES` declares the chain (name, statuses, option, description); `docs/symbol_rules.md` is
+  generated from it.
+- **E7.** Plugin contract checked in full; `SourcePlugin` protocol; `examples/plugin` installed and tested in CI.
+- **E9.** rdata's glue-constructor warning filtered at the call site.
+- **Outputs.** None (golden outputs unchanged).
+- **Not done.** E8 (end-to-end benchmark with peak memory per stage): see below.

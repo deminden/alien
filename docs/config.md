@@ -282,6 +282,8 @@ Each entry is selected by `type`: `symbol_gmt`, `enrichr_gmt`, `msigdb_tsv`, `ca
 | `type` | `plugin` | required | `plugin`. |
 | `plugin` | string | required | Entry-point name in the `alien.sources` group. |
 | `options` | map[string, any] | `{}` | Passed to the plugin unchanged. |
+| `source_tag` | string \| null | `null` | Source tag for rows the plugin leaves without one. |
+| `family` | string \| null | `null` | Term family for rows the plugin leaves without one. |
 
 ## `targets`
 

@@ -25,7 +25,7 @@ from ..model import FAMILY_RENAMES
 from ..schema import CANONICAL_COLUMNS, TERM_ID_COLLISION_COLUMNS, TERM_ID_IDENTITY_COLUMNS
 from . import enrichr, local, msigdb  # noqa: F401  (importing them registers the built-in loaders)
 from .frames import concat_memberships, empty_memberships
-from .registry import loader_for, register, registered_types
+from .registry import SourcePlugin, loader_for, register, registered_types
 
 LOGGER = logging.getLogger("alien")
 ENTRY_POINT_GROUP = "alien.sources"
@@ -38,13 +38,37 @@ def load_plugin(spec: PluginSource, cache: ResourceCache) -> pd.DataFrame:
         raise ConfigError(
             f"No source plugin named {spec.plugin!r} is installed (entry-point group {ENTRY_POINT_GROUP})."
         )
-    frame = matches[0].load()(dict(spec.options), cache)
+    plugin: SourcePlugin = matches[0].load()
+    frame = plugin(dict(spec.options), cache)
     if not isinstance(frame, pd.DataFrame):
         raise SourceError(f"Source plugin {spec.plugin!r} did not return a DataFrame.")
-    missing = [column for column in ("term_id", "gene_symbol") if column not in frame]
-    if missing:
-        raise SourceError(f"Source plugin {spec.plugin!r} returned no {', '.join(missing)} column.")
-    return concat_memberships([frame])
+    return check_plugin_frame(frame, spec)
+
+
+#: Columns every membership row needs, after the source config's defaults are applied.
+PLUGIN_KEY_COLUMNS = ("term_id", "gene_symbol", "source_tag", "family")
+
+
+def check_plugin_frame(frame: pd.DataFrame, spec: PluginSource) -> pd.DataFrame:
+    """A plugin's rows as canonical memberships, or a SourceError naming what breaks the contract."""
+    name = spec.plugin
+    unknown = sorted(set(frame.columns) - set(CANONICAL_COLUMNS))
+    if unknown:
+        raise SourceError(f"Source plugin {name!r} returned columns that are not canonical: {', '.join(unknown)}.")
+    frame = concat_memberships([frame])
+    for column, default in (("source_tag", spec.source_tag), ("family", spec.family)):
+        if default:
+            frame[column] = frame[column].where(frame[column].astype(str).str.strip().ne(""), default)
+    for column in CANONICAL_COLUMNS:
+        bad = frame[column].map(lambda value: not isinstance(value, str))
+        if bad.any():
+            raise SourceError(f"Source plugin {name!r}: column {column} holds non-string values; convert them.")
+    for column in PLUGIN_KEY_COLUMNS:
+        empty = frame[column].str.strip().eq("")
+        if empty.any():
+            hint = f" (or set {column} in the source config)" if column in {"source_tag", "family"} else ""
+            raise SourceError(f"Source plugin {name!r}: {int(empty.sum())} row(s) have no {column}{hint}.")
+    return frame
 
 
 def load_source_memberships(config: AlienConfig, cache: ResourceCache) -> pd.DataFrame:
