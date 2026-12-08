@@ -719,3 +719,18 @@ sources:
     plugin: internal_db
     options: {release: "2026-03"}
 ```
+
+## Citing a build
+
+Cite ALIEN itself through `CITATION.cff`, and identify the gene sets you used by three values from the output
+directory, which together pin every input byte and every output byte:
+
+- the ALIEN version (`alien_version` in `MANIFEST.json`);
+- the sha256 of `metadata/alien.lock.json` (the remote resources and choices the build used);
+- the sha256 of `MANIFEST.json` (every output file's hash).
+
+For example: "GMTs built with ALIEN 0.3.0, preset pathways, lock sha256 `9f2c…`, manifest sha256 `41ab…`".
+`shasum -a 256 OUTDIR/metadata/alien.lock.json OUTDIR/MANIFEST.json` prints both. Anyone holding the same source
+directory can rebuild with `alien build pathways --frozen --lock OUTDIR/metadata/alien.lock.json` and check the result
+with `alien verify`.
+

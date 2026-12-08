@@ -412,3 +412,12 @@ is still uncertain. Counts are memberships (term-gene pairs) unless stated other
 - **Not done.** R is not installed where this work ran, so the scripts were not executed after the edit; the
   acronym tables stay as the fallback rather than being deleted untested, and the R smoke test on a tiny fixture, the
   stated test universe and the family-wise summary across collections are left open.
+
+## G3, G4, G5: method note, citation, README
+
+- **G3.** The method note gives the mapping chain as a table (order, status, measured precision, link) and a
+  limitations section.
+- **G4.** docs/usage.md explains how to cite a build (ALIEN version, lock sha256, manifest sha256). The Zenodo DOI
+  and ORCID for `CITATION.cff` are not added: they must come from the author.
+- **G5.** README: exact reproducibility statement, Python 3.12+ at the install line, link to docs/sources.md, and a
+  Validation section with the conclusions, including what was not shown.
