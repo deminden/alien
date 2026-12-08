@@ -56,8 +56,6 @@ def test_small_build_is_deterministic_and_writes_combined_gmts(tmp_path):
         "filtering": {
             "min_size_default": 1,
             "max_size_default": 10,
-            "max_size_disease": 10,
-            "max_size_cancer": 10,
         },
         "source_priority": {"biology_process_pathway": ["REACTOME", "LOCAL"]},
         "ncbi_gene": {"enabled": False},

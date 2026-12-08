@@ -7,11 +7,13 @@ offending key instead of being silently ignored.
 from __future__ import annotations
 
 import re
+import warnings
 from pathlib import Path
 from typing import Annotated, Any, Literal
 
 from pydantic import Field, field_validator, model_validator
 
+from ..model import FAMILY_RENAMES
 from .base import Model, NonNegativeInt, PositiveInt, _reject_removed
 from .removed import REMOVED_OPTIONS
 from .sources import (
@@ -140,7 +142,7 @@ DEFAULT_SOURCE_PRIORITY = {
         "JENSEN_DISEASES_EXPERIMENTAL",
         "JENSEN_DISEASES_TEXTMINING",
     ],
-    "cancer_dependency_state": ["3CA", "C4_3CA", "C6", "C9", "CGN", "C4_CGN", "CM", "C4_CM", "DEPMAP", "CCLE", "NCI60"],
+    "cancer_program": ["3CA", "C4_3CA", "C6", "C9", "CGN", "C4_CGN", "CM", "C4_CM", "DEPMAP", "CCLE", "NCI60"],
     "cell_line_signature": ["DEPMAP", "CCLE", "NCI60"],
 }
 DEFAULT_NON_GENE_TOKENS: list[str] = []
@@ -148,6 +150,40 @@ DEFAULT_MISSING_VALUE_TOKENS = ["NA", "N/A", "#N/A", "NaN", "NULL", "None", "nil
 NCBI_GENE_INFO_URL = "https://ftp.ncbi.nlm.nih.gov/gene/DATA/GENE_INFO/Mammalia/Homo_sapiens.gene_info.gz"
 NCBI_GENE_HISTORY_URL = "https://ftp.ncbi.nlm.nih.gov/gene/DATA/gene_history.gz"
 ENSEMBL_ARCHIVE_ENDPOINT = "https://rest.ensembl.org/archive/id"
+
+
+def canonical_family(name: Any) -> Any:
+    """The current name of a family, warning when a deprecated one is used."""
+    if isinstance(name, str) and name in FAMILY_RENAMES:
+        warnings.warn(
+            f"family {name!r} is renamed {FAMILY_RENAMES[name]!r}; the old name is accepted until 0.4.",
+            DeprecationWarning,
+            stacklevel=3,
+        )
+        return FAMILY_RENAMES[name]
+    return name
+
+
+def _source_families(source: Any) -> Any:
+    """A source entry with deprecated family names (its own and its Enrichr libraries') replaced."""
+    if not isinstance(source, dict):
+        return source
+    renamed = {**source, "family": canonical_family(source["family"])} if "family" in source else dict(source)
+    if isinstance(renamed.get("libraries"), list):
+        renamed["libraries"] = [_source_families(library) for library in renamed["libraries"]]
+    return renamed
+
+
+def _renamed_families(data: Any) -> Any:
+    """Deprecated family names in sources, Enrichr libraries and source_priority, replaced by current ones."""
+    if not isinstance(data, dict):
+        return data
+    data = dict(data)
+    if "sources" in data:
+        data["sources"] = [_source_families(source) for source in data["sources"] or []]
+    if isinstance(data.get("source_priority"), dict):
+        data["source_priority"] = {canonical_family(k): v for k, v in data["source_priority"].items()}
+    return data
 
 
 class ProjectConfig(Model):
@@ -207,11 +243,12 @@ class FilteringConfig(Model):
     min_size_default: NonNegativeInt = 10
     """Remove terms with fewer mapped genes than this, per namespace."""
     max_size_default: PositiveInt = 500
-    """Remove terms with more mapped genes than this (families without a specific limit)."""
-    max_size_disease: PositiveInt = 500
-    """Upper size limit for the `disease_phenotype` family."""
-    max_size_cancer: PositiveInt = 500
-    """Upper size limit for the `cancer_dependency_state` family."""
+    """Remove terms with more mapped genes than this (families without a limit in `max_size_by_family`). In the
+    bundled presets 95% of terms have at most about 400 genes before mapping; the limit removes the broad GO, HPO and
+    Reactome terms and the large text-mined disease sets (docs/validation/b5_size_limits)."""
+    max_size_by_family: dict[str, PositiveInt] = Field(default={})
+    """Upper size limit per family, such as `{disease_phenotype: 1000}`; families not listed use `max_size_default`.
+    Replaces `max_size_disease` and `max_size_cancer`, which are still read (with a deprecation warning) until 0.4."""
     isolate_common_genes: dict[str, Annotated[float, Field(gt=0.0, le=1.0)]] = Field(default={})
     """Per source tag, a share: genes found in at least that share of the source's terms are moved out of them into one
     extra term `<SOURCE>__COMMON_GENES` (applied before the size filters, target namespaces only; the extra term is
@@ -243,7 +280,24 @@ class FilteringConfig(Model):
     @model_validator(mode="before")
     @classmethod
     def _removed(cls, data: Any) -> Any:
-        return _reject_removed("filtering", data)
+        data = _reject_removed("filtering", data)
+        if not isinstance(data, dict):
+            return data
+        data = dict(data)
+        by_family = {canonical_family(k): v for k, v in dict(data.get("max_size_by_family") or {}).items()}
+        for key, family in (("max_size_disease", "disease_phenotype"), ("max_size_cancer", "cancer_program")):
+            if key in data:
+                value = data.pop(key)
+                warnings.warn(
+                    f"filtering.{key} is deprecated; use filtering.max_size_by_family.{family} (removed in 0.4).",
+                    DeprecationWarning,
+                    stacklevel=2,
+                )
+                if value is not None and value != data.get("max_size_default", 500):
+                    by_family.setdefault(family, value)
+        if by_family or "max_size_by_family" in data:
+            data["max_size_by_family"] = by_family
+        return data
 
     @field_validator("broad_disease_regex")
     @classmethod
@@ -441,7 +495,7 @@ class AlienConfig(Model):
     def _shorthands(cls, data: Any) -> Any:
         if isinstance(data, dict) and isinstance(data.get("term_id_collisions"), str):
             data = {**data, "term_id_collisions": {"action": data["term_id_collisions"]}}
-        return data
+        return _renamed_families(data)
 
     @field_validator("sources")
     @classmethod

@@ -77,7 +77,7 @@ def max_size(filtering: dict[str, object], family: str) -> int:
     by_family = filtering.get("max_size_by_family") or {}
     if isinstance(by_family, dict) and family in by_family:
         return int(by_family[family])
-    legacy = {"disease_phenotype": "max_size_disease", "cancer_dependency_state": "max_size_cancer"}
+    legacy = {"disease_phenotype": "max_size_disease", "cancer_dependency_state": "max_size_cancer"}  # 0.2 builds
     key = legacy.get(family, "max_size_default")
     return int(filtering.get(key, filtering.get("max_size_default", 10**9)))  # type: ignore[call-overload]
 

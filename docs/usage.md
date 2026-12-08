@@ -548,10 +548,18 @@ Size filters remove terms outside configured minimum and maximum mapped sizes:
 filtering:
   min_size_default: 10
   max_size_default: 500
-  max_size_disease: 500
-  max_size_cancer: 500
+  max_size_by_family:
+    disease_phenotype: 1000   # example: a wider limit for one family
   drop_broad_disease_terms: true
 ```
+
+`max_size_by_family` sets the upper limit per family; families not listed use `max_size_default`. The 10–500
+defaults are measured in [docs/validation/b5_size_limits](validation/b5_size_limits/README.md). The 0.2 options
+`max_size_disease` and `max_size_cancer` are still read, with a deprecation warning, until 0.4.
+
+Families of the bundled sources: `biology_process_pathway`, `biology_function_location`, `disease_phenotype`,
+`cancer_program` (MSigDB C4, C6, C9; named `cancer_dependency_state` before 0.3, a name still accepted with a
+deprecation warning until 0.4) and `cell_line_signature` (DepMap, CCLE, NCI-60).
 
 `broad_disease_regex` and `extra_broad_disease_regex` control broad disease-term removal (`disease_phenotype` family only). The defaults remove generic names ("disease", "cancer", "neoplasms"), top-level Disease Ontology classes ("immune system disease", "disease of cellular proliferation"), generic processes ("inflammation", "neoplasm metastasis") and top-level HPO organ-system categories ("abnormality of the eye"). Patterns are matched against the source name and against the name with underscores read as spaces, so they also reach MSigDB names such as `HP_ABNORMALITY_OF_THE_EYE`. Setting `broad_disease_regex` replaces the defaults; `extra_broad_disease_regex` adds to them.
 

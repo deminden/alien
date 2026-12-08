@@ -97,12 +97,18 @@ class RemovalReason(StrEnum):
 
 
 class Family(StrEnum):
-    """Term families with built-in behaviour; configs may use other family names too."""
+    """Term families of the bundled sources; configs may use other family names too."""
 
     BIOLOGY_PROCESS_PATHWAY = "biology_process_pathway"
     BIOLOGY_FUNCTION_LOCATION = "biology_function_location"
     DISEASE_PHENOTYPE = "disease_phenotype"
-    CANCER_DEPENDENCY_STATE = "cancer_dependency_state"
+    CANCER_PROGRAM = "cancer_program"
+    CELL_LINE_SIGNATURE = "cell_line_signature"
+    CANCER_DEPENDENCY_STATE = "cancer_program"  # deprecated name of CANCER_PROGRAM; removed in 0.4
+
+
+#: Family names renamed in 0.3 -> current name (old names are accepted with a deprecation warning until 0.4).
+FAMILY_RENAMES: Final = {"cancer_dependency_state": "cancer_program"}
 
 
 SYMBOLS_NAMESPACE: Final = "symbols"

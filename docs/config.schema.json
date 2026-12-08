@@ -642,25 +642,21 @@
           "title": "Isolate Common Genes",
           "type": "object"
         },
-        "max_size_cancer": {
-          "default": 500,
-          "description": "Upper size limit for the `cancer_dependency_state` family.",
-          "minimum": 1,
-          "title": "Max Size Cancer",
-          "type": "integer"
+        "max_size_by_family": {
+          "additionalProperties": {
+            "minimum": 1,
+            "type": "integer"
+          },
+          "default": {},
+          "description": "Upper size limit per family, such as `{disease_phenotype: 1000}`; families not listed use `max_size_default`.\nReplaces `max_size_disease` and `max_size_cancer`, which are still read (with a deprecation warning) until 0.4.",
+          "title": "Max Size By Family",
+          "type": "object"
         },
         "max_size_default": {
           "default": 500,
-          "description": "Remove terms with more mapped genes than this (families without a specific limit).",
+          "description": "Remove terms with more mapped genes than this (families without a limit in `max_size_by_family`). In the\nbundled presets 95% of terms have at most about 400 genes before mapping; the limit removes the broad GO, HPO and\nReactome terms and the large text-mined disease sets (docs/validation/b5_size_limits).",
           "minimum": 1,
           "title": "Max Size Default",
-          "type": "integer"
-        },
-        "max_size_disease": {
-          "default": 500,
-          "description": "Upper size limit for the `disease_phenotype` family.",
-          "minimum": 1,
-          "title": "Max Size Disease",
           "type": "integer"
         },
         "min_mapped_fraction": {
@@ -2138,9 +2134,8 @@
         },
         "gene_biotypes": null,
         "isolate_common_genes": {},
-        "max_size_cancer": 500,
+        "max_size_by_family": {},
         "max_size_default": 500,
-        "max_size_disease": 500,
         "min_mapped_fraction": null,
         "min_size_default": 10
       },
@@ -2264,7 +2259,7 @@
           "KEGG_MEDICUS",
           "GOBP"
         ],
-        "cancer_dependency_state": [
+        "cancer_program": [
           "3CA",
           "C4_3CA",
           "C6",

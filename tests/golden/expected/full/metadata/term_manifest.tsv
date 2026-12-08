@@ -1,10 +1,10 @@
 term_id	target_namespace	original_name	display_name	name_group	description	external_id	external_url	pmid	family	aspect	source	source_tag	collection	subcollection	db_version	source_url	source_license_note	original_size_symbols	size_after_mapping	mapped_fraction	protein_coding_fraction	kept	removed_reason	representative_term_id	redundancy_cluster_id
-DEP_ONE	symbols	DEP_ONE	DEP_ONE		DEP_ONE				cancer_dependency_state	dependency	DepMapFixture	DEPMAP	canonical					5	5	1.0		True		DEP_ONE	
-DEP_ONE	fixture_annotation	DEP_ONE	DEP_ONE		DEP_ONE				cancer_dependency_state	dependency	DepMapFixture	DEPMAP	canonical					5	5	1.0	1.0	True		DEP_ONE	
-DEP_ONE	fixture_measured	DEP_ONE	DEP_ONE		DEP_ONE				cancer_dependency_state	dependency	DepMapFixture	DEPMAP	canonical					5	4	0.8	1.0	True		DEP_ONE	
-DEP_TWO	symbols	DEP_TWO	DEP_TWO		DEP_TWO				cancer_dependency_state	dependency	DepMapFixture	DEPMAP	canonical					5	5	1.0		True		DEP_TWO	
-DEP_TWO	fixture_annotation	DEP_TWO	DEP_TWO		DEP_TWO				cancer_dependency_state	dependency	DepMapFixture	DEPMAP	canonical					5	3	0.6	1.0	True		DEP_TWO	
-DEP_TWO	fixture_measured	DEP_TWO	DEP_TWO		DEP_TWO				cancer_dependency_state	dependency	DepMapFixture	DEPMAP	canonical					5	3	0.6	1.0	True		DEP_TWO	
+DEP_ONE	symbols	DEP_ONE	DEP_ONE		DEP_ONE				cancer_program	dependency	DepMapFixture	DEPMAP	canonical					5	5	1.0		True		DEP_ONE	
+DEP_ONE	fixture_annotation	DEP_ONE	DEP_ONE		DEP_ONE				cancer_program	dependency	DepMapFixture	DEPMAP	canonical					5	5	1.0	1.0	True		DEP_ONE	
+DEP_ONE	fixture_measured	DEP_ONE	DEP_ONE		DEP_ONE				cancer_program	dependency	DepMapFixture	DEPMAP	canonical					5	4	0.8	1.0	True		DEP_ONE	
+DEP_TWO	symbols	DEP_TWO	DEP_TWO		DEP_TWO				cancer_program	dependency	DepMapFixture	DEPMAP	canonical					5	5	1.0		True		DEP_TWO	
+DEP_TWO	fixture_annotation	DEP_TWO	DEP_TWO		DEP_TWO				cancer_program	dependency	DepMapFixture	DEPMAP	canonical					5	3	0.6	1.0	True		DEP_TWO	
+DEP_TWO	fixture_measured	DEP_TWO	DEP_TWO		DEP_TWO				cancer_program	dependency	DepMapFixture	DEPMAP	canonical					5	3	0.6	1.0	True		DEP_TWO	
 LOCALDIS__Other_syndrome	symbols	Other syndrome	Other syndrome		other				disease_phenotype	phenotype	Local disease	LOCALDIS	local_disease					4	4	1.0		True		LOCALDIS__Other_syndrome	
 LOCALDIS__Other_syndrome	fixture_annotation	Other syndrome	Other syndrome		other				disease_phenotype	phenotype	Local disease	LOCALDIS	local_disease					4	4	1.0	1.0	True		LOCALDIS__Other_syndrome	
 LOCALDIS__Other_syndrome	fixture_measured	Other syndrome	Other syndrome		other				disease_phenotype	phenotype	Local disease	LOCALDIS	local_disease					4	4	1.0	1.0	True		LOCALDIS__Other_syndrome	

@@ -72,8 +72,8 @@
     {
       "path": "<ROOT>/inputs/canonical.tsv",
       "role": "sources[1]",
-      "sha256": "80756c16362e58aff0951489d92a73c26bc8b816374d5c44131f6e2071fcd862",
-      "size": 878
+      "sha256": "82039b8671e867a1f6fafe956028a9a1922e362a10af1cf7847902ae45e81b16",
+      "size": 788
     },
     {
       "path": "<ROOT>/inputs/local_pathways.gmt",

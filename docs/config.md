@@ -52,9 +52,8 @@ Four keys append to a list instead of replacing it: `gene_mapping.extra_non_gene
 | Option | Type | Default | Description |
 |---|---|---|---|
 | `min_size_default` | integer | `10` | Remove terms with fewer mapped genes than this, per namespace. |
-| `max_size_default` | integer | `500` | Remove terms with more mapped genes than this (families without a specific limit). |
-| `max_size_disease` | integer | `500` | Upper size limit for the `disease_phenotype` family. |
-| `max_size_cancer` | integer | `500` | Upper size limit for the `cancer_dependency_state` family. |
+| `max_size_default` | integer | `500` | Remove terms with more mapped genes than this (families without a limit in `max_size_by_family`). In the bundled presets 95% of terms have at most about 400 genes before mapping; the limit removes the broad GO, HPO and Reactome terms and the large text-mined disease sets (docs/validation/b5_size_limits). |
+| `max_size_by_family` | map[string, integer] | `{}` | Upper size limit per family, such as `{disease_phenotype: 1000}`; families not listed use `max_size_default`. Replaces `max_size_disease` and `max_size_cancer`, which are still read (with a deprecation warning) until 0.4. |
 | `isolate_common_genes` | map[string, number] | `{}` | Per source tag, a share: genes found in at least that share of the source's terms are moved out of them into one extra term `<SOURCE>__COMMON_GENES` (applied before the size filters, target namespaces only; the extra term is exempt from the upper size limit). Meant for per-cell-line dependency sets, where common essentials dominate (`{DEPMAP: 0.25}`). |
 | `gene_biotypes` | list[string] \| null | `null` | Keep only genes of these annotation biotypes in target namespaces (such as `[protein_coding]` for a protein-coding expression matrix), before the size filters. Off by default; `term_manifest` reports each term's `protein_coding_fraction` either way. |
 | `min_mapped_fraction` | number \| null | `null` | Remove terms that kept less than this fraction of their source members after mapping (reason `low_mapped_fraction`): a set that lost half its genes is a different set. Off by default; see `mapped_fraction` in `term_manifest` and docs/validation/a6_mapped_fraction. |
@@ -139,7 +138,7 @@ A mapping from family to the ordered list of source tags. Defaults:
 biology_process_pathway: [H, REACTOME, WIKIPATHWAYS, KEGG_MEDICUS, GOBP]
 biology_function_location: [GOMF, GOCC]
 disease_phenotype: [HPO, DISGENET, CLINVAR, GWAS_CATALOG, JENSEN_DISEASES_CURATED, JENSEN_DISEASES_EXPERIMENTAL, JENSEN_DISEASES_TEXTMINING]
-cancer_dependency_state: [3CA, C4_3CA, C6, C9, CGN, C4_CGN, CM, C4_CM, DEPMAP, CCLE, NCI60]
+cancer_program: [3CA, C4_3CA, C6, C9, CGN, C4_CGN, CM, C4_CM, DEPMAP, CCLE, NCI60]
 cell_line_signature: [DEPMAP, CCLE, NCI60]
 ```
 

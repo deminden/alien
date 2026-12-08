@@ -211,3 +211,13 @@ is still uncertain. Counts are memberships (term-gene pairs) unless stated other
   from the size invariant.
 - **Outputs.** cell_line_signatures (opt-in): 1,870 → 2,122 terms, 478,525 → 410,400 memberships. Other presets: new
   columns and table only.
+
+## B5: size limits per family, family names
+
+- **Measured.** [b5_size_limits/](b5_size_limits/README.md): 95% of terms have ≤ 407 genes before mapping; the
+  upper limit 500 removes 1,220 of 36,187 terms (3.4%), the lower limit 10 removes 9,892 (27%).
+- **Changed.** `filtering.max_size_by_family` replaces `max_size_disease`/`max_size_cancer` (deprecated aliases);
+  family `cancer_dependency_state` renamed `cancer_program` (deprecated alias); `Family.CELL_LINE_SIGNATURE`.
+  Test `test_r534_family_size_limits.py`.
+- **Outputs.** GMT contents unchanged (cancer_programs and disease_phenotype rebuilt and compared);
+  `term_manifest.family` reads `cancer_program` in cancer_programs. Defaults 10 and 500 kept.

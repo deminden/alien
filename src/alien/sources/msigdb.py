@@ -34,11 +34,11 @@ MSIGDB_SOURCES: Final = {
     "GOMF": ("C5", "GO:MF", Family.BIOLOGY_FUNCTION_LOCATION, "molecular_function"),
     "GOCC": ("C5", "GO:CC", Family.BIOLOGY_FUNCTION_LOCATION, "cellular_component"),
     "HPO": ("C5", "HPO", Family.DISEASE_PHENOTYPE, "phenotype"),
-    "C6": ("C6", "", Family.CANCER_DEPENDENCY_STATE, "oncogenic_signature"),
-    "C9": ("C9", "", Family.CANCER_DEPENDENCY_STATE, "dependency_signature"),
-    "C4_3CA": ("C4", "3CA", Family.CANCER_DEPENDENCY_STATE, "cancer_signature"),
-    "C4_CGN": ("C4", "CGN", Family.CANCER_DEPENDENCY_STATE, "cancer_signature"),
-    "C4_CM": ("C4", "CM", Family.CANCER_DEPENDENCY_STATE, "cancer_signature"),
+    "C6": ("C6", "", Family.CANCER_PROGRAM, "oncogenic_signature"),
+    "C9": ("C9", "", Family.CANCER_PROGRAM, "dependency_signature"),
+    "C4_3CA": ("C4", "3CA", Family.CANCER_PROGRAM, "cancer_signature"),
+    "C4_CGN": ("C4", "CGN", Family.CANCER_PROGRAM, "cancer_signature"),
+    "C4_CM": ("C4", "CM", Family.CANCER_PROGRAM, "cancer_signature"),
 }
 #: Remote tags (from ``remote_source_tag``) -> default family and aspect; extends MSIGDB_SOURCES with the tags the
 #: remote loader produces for Hallmark and the C4 subcollections.
@@ -70,7 +70,7 @@ _EXTERNAL_IDS: Final = (
 )
 MSIGDB_GENESET_URL: Final = "https://www.gsea-msigdb.org/gsea/msigdb/human/geneset/{name}.html"
 #: Bumped when normalize_msigdb changes its output, so normalized membership caches are rebuilt from the RDS caches.
-NORMALIZE_VERSION: Final = 2
+NORMALIZE_VERSION: Final = 3
 
 
 def external_reference(exact_source: str, gs_id: str, gs_name: str, gs_url: str = "") -> tuple[str, str]:

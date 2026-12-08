@@ -48,14 +48,12 @@ targets:
 filtering:
   min_size_default: 2
   max_size_default: 8
-  max_size_disease: 8
-  max_size_cancer: 8
 redundancy:
   jaccard_cutoff: 0.7
 source_priority:
   biology_process_pathway: [REACTOME, LOCAL]
   disease_phenotype: [LOCALDIS]
-  cancer_dependency_state: [DEPMAP]
+  cancer_program: [DEPMAP]
 gene_mapping:
   non_gene_tokens: [disease, groups]
   manual_symbol_repairs:

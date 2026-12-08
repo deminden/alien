@@ -18,8 +18,14 @@ All notable changes to ALIEN are documented here. The format follows [Keep a Cha
 
 - A source Ensembl ID that is a target ID but differs from HGNC's ID for the member's exact current symbol now yields to HGNC's ID (status `hgnc_ensembl_preferred`; `gene_mapping.prefer_hgnc_over_source_ensembl: false` restores the old rule). MSigDB puts CLN3 on an unnamed neighbouring gene and six pseudoautosomal genes on their chrY copy; 0.04-0.24% of MSigDB memberships are affected. Every such pair is listed in the new `metadata/source_ensembl_disagreements.tsv.gz`.
 
+### Deprecated
+
+- `filtering.max_size_disease` and `filtering.max_size_cancer`: use `filtering.max_size_by_family` (read with a warning until 0.4).
+- Family `cancer_dependency_state`: renamed `cancer_program` (MSigDB C4, C6, C9); DepMap, CCLE and NCI-60 use `cell_line_signature`. The old name is accepted in configs, `source_priority` and local inputs with a warning until 0.4; `term_manifest.family` of the cancer_programs preset now reads `cancer_program`.
+
 ### Added
 
+- `filtering.max_size_by_family`: upper size limit per family. The 10–500 defaults are measured in docs/validation/b5_size_limits.
 - `qc/gene_frequency.tsv.gz`: per gene and source, how many kept terms hold it and their share of the source's terms.
 - `term_manifest` reports `protein_coding_fraction`; `filtering.gene_biotypes` keeps only genes of the listed biotypes in target namespaces.
 - `filtering.isolate_common_genes`: per source tag, genes in at least the given share of the source's terms are moved into one term `<SOURCE>__COMMON_GENES` (exempt from the upper size limit). The opt-in cell_line_signatures preset sets `DEPMAP: 0.25`: DepMap keeps 1,081 terms instead of 829, and the 552 common genes form one term.

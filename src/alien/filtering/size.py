@@ -20,11 +20,7 @@ class SizeResult:
 
 
 def max_size_for_family(config: FilteringConfig, family: str) -> int:
-    if family == Family.DISEASE_PHENOTYPE:
-        return config.max_size_disease
-    if family == Family.CANCER_DEPENDENCY_STATE:
-        return config.max_size_cancer
-    return config.max_size_default
+    return config.max_size_by_family.get(family, config.max_size_default)
 
 
 @dataclass(frozen=True)

@@ -23,7 +23,7 @@ sources:
     db_species: HS
     collection: C4
     subcollection: 3CA
-    family: cancer_dependency_state
+    family: cancer_program
     aspect: cancer_signature
   # Genes whose expression tracks loss of a cancer gene.
   - type: msigdb_remote
@@ -41,7 +41,6 @@ targets:
 filtering:
   min_size_default: 10
   max_size_default: 500
-  max_size_cancer: 500
 
 redundancy:
   exact_duplicate_removal: true
@@ -49,7 +48,7 @@ redundancy:
   apply_per_family: true
 
 source_priority:
-  cancer_dependency_state:
+  cancer_program:
     - 3CA
     - C6
     - C9

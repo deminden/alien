@@ -24,7 +24,7 @@
     "target_namespace": "symbols"
   },
   {
-    "family": "cancer_dependency_state",
+    "family": "cancer_program",
     "max_size": 5,
     "median_size": 5.0,
     "min_size": 5,
@@ -72,7 +72,7 @@
     "target_namespace": "fixture_annotation"
   },
   {
-    "family": "cancer_dependency_state",
+    "family": "cancer_program",
     "max_size": 5,
     "median_size": 4.0,
     "min_size": 3,
@@ -120,7 +120,7 @@
     "target_namespace": "fixture_measured"
   },
   {
-    "family": "cancer_dependency_state",
+    "family": "cancer_program",
     "max_size": 4,
     "median_size": 3.5,
     "min_size": 3,

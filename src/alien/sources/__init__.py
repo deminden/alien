@@ -21,6 +21,7 @@ from ..config.schema import AlienConfig, PluginSource
 from ..diagnostics import warn
 from ..errors import ConfigError, SourceError, TermIdCollisionError
 from ..io.tables import write_table
+from ..model import FAMILY_RENAMES
 from ..schema import CANONICAL_COLUMNS, TERM_ID_COLLISION_COLUMNS, TERM_ID_IDENTITY_COLUMNS
 from . import enrichr, local, msigdb  # noqa: F401  (importing them registers the built-in loaders)
 from .frames import concat_memberships, empty_memberships
@@ -51,6 +52,11 @@ def load_source_memberships(config: AlienConfig, cache: ResourceCache) -> pd.Dat
     memberships = concat_memberships([loader_for(spec.type)(spec, cache) for spec in config.sources if spec.enabled])
     if memberships.empty:
         raise SourceError("No source gene-set memberships were loaded.")
+    old = memberships["family"].isin(list(FAMILY_RENAMES))
+    if old.any():
+        names = ", ".join(sorted(set(memberships.loc[old, "family"])))
+        warn("Source rows use the deprecated family name(s) %s; they are read as the current name(s).", names)
+        memberships.loc[old, "family"] = memberships.loc[old, "family"].map(FAMILY_RENAMES)
     return memberships
 
 

@@ -53,7 +53,6 @@ targets:
 filtering:
   min_size_default: 10
   max_size_default: 500
-  max_size_disease: 500
   # Broad categories ("disease", top-level Disease Ontology and HPO organ-system classes) are removed with the
   # built-in filtering.broad_disease_regex; add more with extra_broad_disease_regex.
   drop_broad_disease_terms: true

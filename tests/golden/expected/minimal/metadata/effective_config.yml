@@ -72,8 +72,7 @@ targets:
 filtering:
   min_size_default: 2
   max_size_default: 8
-  max_size_disease: 8
-  max_size_cancer: 8
+  max_size_by_family: {}
   isolate_common_genes: {}
   drop_broad_disease_terms: true
   broad_disease_regex:
@@ -189,7 +188,7 @@ source_priority:
   - GOCC
   disease_phenotype:
   - LOCALDIS
-  cancer_dependency_state:
+  cancer_program:
   - DEPMAP
   cell_line_signature:
   - DEPMAP
