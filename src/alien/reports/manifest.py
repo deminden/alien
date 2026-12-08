@@ -7,6 +7,8 @@ from typing import Any
 
 import pandas as pd
 
+from ..filtering.genes import protein_coding_fraction
+from ..filtering.redundancy import FilterResult
 from ..model import RemovalReason, TermRecord, TermSet, name_key
 from ..schema import SOURCE_MANIFEST_COLUMNS, TERM_LABEL_COLUMNS, TERM_MANIFEST_COLUMNS
 
@@ -45,11 +47,18 @@ def name_groups(meta: pd.DataFrame) -> dict[str, str]:
 def build_term_manifest(
     memberships: pd.DataFrame,
     mapped: dict[str, TermSet],
-    final: dict[str, TermSet],
-    removed_size: pd.DataFrame,
-    removed_redundancy: pd.DataFrame,
+    filtered: FilterResult,
+    biotypes: dict[str, dict[str, str]] | None = None,
+    filtered_input: dict[str, TermSet] | None = None,
 ) -> pd.DataFrame:
-    """One row per (term, namespace) with the namespace-specific outcome."""
+    """One row per (term, namespace) with the namespace-specific outcome.
+
+    ``biotypes`` maps each target namespace's genes to biotypes; ``filtered_input`` is what the filters received,
+    which may hold terms that mapping did not produce (the common-gene terms).
+    """
+    final, removed_size, removed_redundancy = filtered.filtered, filtered.removed_size, filtered.removed_redundancy
+    biotypes = biotypes or {}
+    filtered_input = filtered_input or final
     if memberships.empty:
         return pd.DataFrame(columns=list(TERM_MANIFEST_COLUMNS))
     meta = memberships.drop_duplicates("term_id").set_index("term_id")
@@ -57,9 +66,13 @@ def build_term_manifest(
     original_sizes = memberships.groupby("term_id")["gene_symbol"].nunique().to_dict()
     removed = _removals(removed_size, removed_redundancy)
     rows: list[dict[str, Any]] = []
-    for term_id in sorted(meta.index):
-        term_meta = meta.loc[term_id].to_dict()
+    derived = {t: r for terms in filtered_input.values() for t, r in terms.items() if t not in meta.index}
+    for term_id in sorted(set(meta.index) | set(derived)):
+        term_meta = meta.loc[term_id].to_dict() if term_id in meta.index else dict(derived[term_id].meta)
+        if term_id in derived:
+            original_sizes.setdefault(term_id, derived[term_id].source_size)
         for namespace, terms in mapped.items():
+            record = terms.get(term_id) or filtered_input.get(namespace, {}).get(term_id)
             removal = removed.get((namespace, term_id), {})
             kept = term_id in final.get(namespace, {})
             reason = str(removal.get("reason", "")) or ("" if kept else str(RemovalReason.NO_MAPPED_GENES))
@@ -70,8 +83,11 @@ def build_term_manifest(
                     **{column: term_meta.get(column, "") for column in _META_COLUMNS},
                     "name_group": groups.get(term_id, ""),
                     "original_size_symbols": original_sizes.get(term_id, 0),
-                    "size_after_mapping": len(terms[term_id].genes) if term_id in terms else 0,
-                    "mapped_fraction": _fraction(terms.get(term_id), original_sizes.get(term_id, 0)),
+                    "size_after_mapping": len(record.genes) if record is not None else 0,
+                    "mapped_fraction": _fraction(record, original_sizes.get(term_id, 0)),
+                    "protein_coding_fraction": protein_coding_fraction(
+                        record.genes if record is not None else (), biotypes.get(namespace, {})
+                    ),
                     "kept": kept,
                     "removed_reason": reason,
                     "representative_term_id": removal.get("representative_term_id", "") or term_id,

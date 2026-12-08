@@ -10,6 +10,7 @@ import pandas as pd
 from ..config.schema import FilteringConfig
 from ..model import Family, RemovalReason, TermRecord, TermSet
 from ..schema import SIZE_REMOVED_COLUMNS
+from .genes import COMMON_GENES_ASPECT
 
 
 @dataclass
@@ -88,7 +89,7 @@ def removal_reason(
         return RemovalReason.TOO_SMALL
     if config.min_mapped_fraction is not None and record.mapped_fraction < config.min_mapped_fraction:
         return RemovalReason.LOW_MAPPED_FRACTION
-    if size > max_size_for_family(config, record.family):
+    if size > max_size_for_family(config, record.family) and record.meta.get("aspect") != COMMON_GENES_ASPECT:
         return RemovalReason.TOO_LARGE
     return ""
 

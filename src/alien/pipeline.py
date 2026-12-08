@@ -17,12 +17,13 @@ from .diagnostics import collect, warn
 from .dryrun import dry_run_plan
 from .errors import ResourceError
 from .filtering import FilterResult, filter_namespaces
+from .filtering.genes import biotype_map, gene_frequency, isolate_common_genes, restrict_biotypes
 from .io.atomic import atomic_write_json, atomic_write_text
 from .io.gmt import write_gmt
 from .io.tables import write_table
 from .mapping import MappingResult, map_namespaces, problematic_source_ids, target_context
 from .mapping.project import Memberships
-from .model import Target
+from .model import Target, TermSet
 from .outputs import StagedOutput, prune_to_mode, write_manifest
 from .reports import manifest, provenance, qc
 from .resources.annotation import prepare_targets, write_target_annotation
@@ -196,13 +197,16 @@ def fetch(config: ConfigInput | AlienConfig | None = None, **options: Unpack[Bui
 
 
 def _report_tables(
-    memberships: pd.DataFrame, targets: Sequence[Target], mapping: MappingResult, filtered: FilterResult
+    memberships: pd.DataFrame,
+    targets: Sequence[Target],
+    mapping: MappingResult,
+    filtered: FilterResult,
+    filtered_input: dict[str, TermSet],
 ) -> dict[str, tuple[pd.DataFrame, Sequence[str] | None]]:
     """Every metadata/ and qc/ table, keyed by its path inside the output directory."""
     tables = {"unmapped": mapping.unmapped, "ambiguous": mapping.ambiguous, "non_gene": mapping.non_gene}
-    term_manifest = manifest.build_term_manifest(
-        memberships, mapping.terms, filtered.filtered, filtered.removed_size, filtered.removed_redundancy
-    )
+    biotypes = {target.name: biotype_map(target) for target in targets}
+    term_manifest = manifest.build_term_manifest(memberships, mapping.terms, filtered, biotypes, filtered_input)
     return {
         "metadata/source_manifest.tsv": (manifest.build_source_manifest(memberships), None),
         "metadata/term_manifest.tsv.gz": (term_manifest, None),
@@ -224,6 +228,7 @@ def _report_tables(
         "qc/ncbi_gene_rescue_summary.tsv": (qc.ncbi_summary(mapping.ncbi_audit), None),
         "qc/target_namespace_summary.tsv": (qc.target_namespace_summary(targets, memberships), None),
         "qc/mapping_status_summary.tsv": (mapping.status_summary, MAPPING_STATUS_COLUMNS),
+        "qc/gene_frequency.tsv.gz": (gene_frequency(filtered.filtered, targets), None),
         "qc/mapping_summary.tsv": (
             qc.mapping_summary(memberships, mapping.terms, tables, filtered.removed_size, mapping.status_summary),
             None,
@@ -234,6 +239,22 @@ def _report_tables(
             None,
         ),
     }
+
+
+def _gene_level_filters(model: AlienConfig, targets: Sequence[Target], mapping: MappingResult) -> dict[str, TermSet]:
+    """Biotype restriction and common-gene isolation on the target namespaces, before the size filters.
+
+    The mapped terms themselves are left as they are, so mapping reports still describe mapping alone.
+    """
+    out = dict(mapping.terms)
+    for target in targets:
+        terms = out[target.name]
+        if model.filtering.gene_biotypes:
+            terms = restrict_biotypes(terms, biotype_map(target), model.filtering.gene_biotypes)
+        for tag, share in sorted(model.filtering.isolate_common_genes.items()):
+            terms = isolate_common_genes(terms, tag, share)
+        out[target.name] = terms
+    return out
 
 
 def _run(model: AlienConfig, outdir: Path, report_dir: Path, cache: ResourceCache, warnings: list[str]) -> BuildResult:
@@ -260,15 +281,16 @@ def _run(model: AlienConfig, outdir: Path, report_dir: Path, cache: ResourceCach
     mapping = map_namespaces(memberships, model, targets, hgnc=hgnc, ncbi=ncbi, resolver=resolver)
     qc.log_archive_audit(mapping.archive_audit, model.ensembl_archive.unresolved_print_limit)
 
+    gene_filtered = _gene_level_filters(model, targets, mapping)
     LOGGER.info("Applying size and redundancy filters")
-    filtered = filter_namespaces(mapping.terms, model, model.runtime.workers)
+    filtered = filter_namespaces(gene_filtered, model, model.runtime.workers)
     for namespace, terms in filtered.filtered.items():
         write_gmt(terms, outdir / "gmt" / f"{namespace}.gmt", model.outputs.gmt_description)
         if not terms:
             warn("Empty output for namespace %s.", namespace)
 
     LOGGER.info("Writing metadata and QC reports")
-    reports = _report_tables(memberships, targets, mapping, filtered)
+    reports = _report_tables(memberships, targets, mapping, filtered, gene_filtered)
     for name, (frame, columns) in reports.items():
         write_table(frame, outdir / name, columns)
     atomic_write_json(

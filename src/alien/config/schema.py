@@ -212,6 +212,15 @@ class FilteringConfig(Model):
     """Upper size limit for the `disease_phenotype` family."""
     max_size_cancer: PositiveInt = 500
     """Upper size limit for the `cancer_dependency_state` family."""
+    isolate_common_genes: dict[str, Annotated[float, Field(gt=0.0, le=1.0)]] = Field(default={})
+    """Per source tag, a share: genes found in at least that share of the source's terms are moved out of them into one
+    extra term `<SOURCE>__COMMON_GENES` (applied before the size filters, target namespaces only; the extra term is
+    exempt from the upper size limit). Meant for per-cell-line dependency sets, where common essentials dominate
+    (`{DEPMAP: 0.25}`)."""
+    gene_biotypes: list[str] | None = None
+    """Keep only genes of these annotation biotypes in target namespaces (such as `[protein_coding]` for a
+    protein-coding expression matrix), before the size filters. Off by default; `term_manifest` reports each term's
+    `protein_coding_fraction` either way."""
     min_mapped_fraction: Annotated[float, Field(gt=0.0, le=1.0)] | None = None
     """Remove terms that kept less than this fraction of their source members after mapping (reason
     `low_mapped_fraction`): a set that lost half its genes is a different set. Off by default; see

@@ -198,3 +198,16 @@ is still uncertain. Counts are memberships (term-gene pairs) unless stated other
   cross-source Jaccard 0.18; pathways 100 groups, 0.14; the 16 cell lines named in both CCLE and NCI-60, 0.01.
 - **Changed.** `name_group` in `term_manifest`; `model.name_key`. Test `test_r532_name_groups.py`.
 - **Not changed.** No per-name deduplication: same-named terms are different sets.
+
+## B1e and B4: hubs, biotypes, common essentials, cell-line content
+
+- **Measured.** [b1e_gene_views/](b1e_gene_views/README.md): hub genes per source; protein-coding share (CCLE median
+  0.90, a few dozen miRNA-heavy GO and Reactome terms below 0.5); in DepMap 462 genes in ≥ 25% of kept lines carry
+  45% of memberships. Lineage-level dependency sets are unstable (0 genes for lung from 87 lines, 347 for salivary
+  gland from 2) and are not adopted.
+- **Changed.** `qc/gene_frequency.tsv.gz`, `protein_coding_fraction`, `filtering.gene_biotypes`,
+  `filtering.isolate_common_genes` (common-gene term exempt from the upper size limit); cell_line_signatures preset
+  isolates DepMap genes in ≥ 25% of lines. Tests `test_r533_gene_views.py`. Review script exempts common-gene terms
+  from the size invariant.
+- **Outputs.** cell_line_signatures (opt-in): 1,870 → 2,122 terms, 478,525 → 410,400 memberships. Other presets: new
+  columns and table only.

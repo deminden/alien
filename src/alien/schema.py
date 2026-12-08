@@ -159,6 +159,7 @@ TERM_MANIFEST_COLUMNS: Final = (
     "original_size_symbols",
     "size_after_mapping",
     "mapped_fraction",
+    "protein_coding_fraction",
     "kept",
     "removed_reason",
     "representative_term_id",
@@ -285,6 +286,16 @@ TERM_LABEL_COLUMNS: Final = (
     "external_id",
     "external_url",
     "description",
+)
+GENE_FREQUENCY_COLUMNS: Final = (
+    "target_namespace",
+    "gene",
+    "gene_symbol",
+    "source_tag",
+    "n_terms",
+    "share_of_source_terms",
+    "n_terms_all_sources",
+    "share_of_all_terms",
 )
 ARCHIVE_SUMMARY_COLUMNS: Final = ("target_namespace", "rescue_status", "n")
 NON_GENE_SUMMARY_COLUMNS: Final = ("target_namespace", "family", "source_tag", "reason", "n")
@@ -420,6 +431,12 @@ OUTPUT_FILES: Final = (
         "Mapping counts and rates per namespace, family and source.",
         MAPPING_SUMMARY_COLUMNS,
         ("full", "minimal"),
+    ),
+    OutputFile(
+        "qc/gene_frequency.tsv.gz",
+        "Per namespace, gene and source tag: how many kept terms hold the gene and their share of the source's terms "
+        "(hub genes and common essentials stand out).",
+        GENE_FREQUENCY_COLUMNS,
     ),
     OutputFile("qc/mapping_status_summary.tsv", "Membership counts per mapping status.", MAPPING_STATUS_COLUMNS),
     OutputFile(

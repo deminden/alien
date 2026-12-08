@@ -42,6 +42,10 @@ targets:
 filtering:
   min_size_default: 10
   max_size_default: 500
+  # 462 genes are in at least a quarter of the DepMap lines and make up 45% of DepMap memberships; they are moved
+  # into one term DEPMAP__COMMON_GENES so each line's term holds what distinguishes it (docs/validation/b1e_gene_views).
+  isolate_common_genes:
+    DEPMAP: 0.25
 
 redundancy:
   exact_duplicate_removal: true

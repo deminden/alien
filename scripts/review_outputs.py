@@ -98,6 +98,7 @@ def invariants(build: Build) -> pd.DataFrame:
     manifest, terms = build.manifest, build.raw_terms
     filtering = build.config.get("filtering", {})
     family = dict(zip(manifest["term_id"], manifest["family"], strict=True))
+    exempt = set(manifest.loc[manifest["aspect"] == "common_genes", "term_id"])  # reference sets, no upper limit
     kept = set(manifest.loc[manifest["kept"] == "True", "term_id"])
     lines = [
         line.split("\t", 1)[0] for line in (build.root / "gmt" / f"{build.namespace}.gmt").read_text().splitlines()
@@ -115,7 +116,11 @@ def invariants(build: Build) -> pd.DataFrame:
         _check("no_duplicate_genes_in_term", [t for t, g in terms.items() if len(g) != len(set(g))], len(terms)),
         _check(
             "sizes_within_limits",
-            [t for t, n in sizes.items() if n < low or n > max_size(filtering, family.get(t, ""))],
+            [
+                t
+                for t, n in sizes.items()
+                if n < low or (n > max_size(filtering, family.get(t, "")) and t not in exempt)
+            ],
             len(sizes),
         ),
         _check("gmt_equals_kept_manifest_rows", sorted(set(terms) ^ kept), len(kept)),

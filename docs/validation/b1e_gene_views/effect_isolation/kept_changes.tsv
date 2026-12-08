@@ -1,0 +1,4 @@
+preset	metric	before	after
+cell_line_signatures	terms	1870	2122
+cell_line_signatures	unique_genes	18655	18781
+cell_line_signatures	memberships	478525	410400

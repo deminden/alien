@@ -27,6 +27,7 @@
     "qc/collection_summary.json",
     "qc/collection_summary.tsv",
     "qc/ensembl_archive_summary.tsv",
+    "qc/gene_frequency.tsv.gz",
     "qc/mapping_status_summary.tsv",
     "qc/mapping_summary.tsv",
     "qc/ncbi_gene_rescue_summary.tsv",

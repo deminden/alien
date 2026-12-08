@@ -33,6 +33,7 @@ Every build is written to a hidden staging directory beside `project.outdir`, pr
 | `qc/collection_summary.tsv` | full | Term counts and sizes after each filter stage. |
 | `qc/collection_summary.json` | full | The same table as JSON records. |
 | `qc/mapping_summary.tsv` | full, minimal | Mapping counts and rates per namespace, family and source. |
+| `qc/gene_frequency.tsv.gz` | full | Per namespace, gene and source tag: how many kept terms hold the gene and their share of the source's terms (hub genes and common essentials stand out). |
 | `qc/mapping_status_summary.tsv` | full | Membership counts per mapping status. |
 | `qc/redundancy_summary.tsv` | full, minimal | Term counts through exact and Jaccard redundancy removal. |
 | `qc/target_namespace_summary.tsv` | full, minimal | Target ID-set sizes and annotation coverage. |
@@ -49,7 +50,7 @@ Every build is written to a hidden staging directory beside `project.outdir`, pr
 
 ### `metadata/term_manifest.tsv.gz`
 
-`term_id`, `target_namespace`, `original_name`, `display_name`, `name_group`, `description`, `external_id`, `external_url`, `pmid`, `family`, `aspect`, `source`, `source_tag`, `collection`, `subcollection`, `db_version`, `source_url`, `source_license_note`, `original_size_symbols`, `size_after_mapping`, `mapped_fraction`, `kept`, `removed_reason`, `representative_term_id`, `redundancy_cluster_id`
+`term_id`, `target_namespace`, `original_name`, `display_name`, `name_group`, `description`, `external_id`, `external_url`, `pmid`, `family`, `aspect`, `source`, `source_tag`, `collection`, `subcollection`, `db_version`, `source_url`, `source_license_note`, `original_size_symbols`, `size_after_mapping`, `mapped_fraction`, `protein_coding_fraction`, `kept`, `removed_reason`, `representative_term_id`, `redundancy_cluster_id`
 
 ### `metadata/term_labels.tsv`
 
@@ -118,6 +119,10 @@ Every build is written to a hidden staging directory beside `project.outdir`, pr
 ### `qc/mapping_summary.tsv`
 
 `target_namespace`, `family`, `source_tag`, `n_gene_members_original`, `n_non_gene_token_dropped`, `n_gene_members_considered_for_mapping`, `n_unique_pairs_considered`, `n_gene_members_mapped_raw`, `n_gene_members_mapped_unique`, `n_gene_members_collapsed_after_mapping`, `n_gene_members_unmapped`, `n_ambiguous`, `mapping_rate_raw`, `mapping_rate_unique`, `n_terms_lost_because_too_small`, `n_terms_lost_because_too_large`
+
+### `qc/gene_frequency.tsv.gz`
+
+`target_namespace`, `gene`, `gene_symbol`, `source_tag`, `n_terms`, `share_of_source_terms`, `n_terms_all_sources`, `share_of_all_terms`
 
 ### `qc/mapping_status_summary.tsv`
 

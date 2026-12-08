@@ -74,6 +74,7 @@ filtering:
   max_size_default: 8
   max_size_disease: 8
   max_size_cancer: 8
+  isolate_common_genes: {}
   drop_broad_disease_terms: true
   broad_disease_regex:
   - ^disease$

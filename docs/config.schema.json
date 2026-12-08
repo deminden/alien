@@ -615,6 +615,33 @@
           "title": "Exclude Terms",
           "type": "object"
         },
+        "gene_biotypes": {
+          "anyOf": [
+            {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Keep only genes of these annotation biotypes in target namespaces (such as `[protein_coding]` for a\nprotein-coding expression matrix), before the size filters. Off by default; `term_manifest` reports each term's\n`protein_coding_fraction` either way.",
+          "title": "Gene Biotypes"
+        },
+        "isolate_common_genes": {
+          "additionalProperties": {
+            "exclusiveMinimum": 0.0,
+            "maximum": 1.0,
+            "type": "number"
+          },
+          "default": {},
+          "description": "Per source tag, a share: genes found in at least that share of the source's terms are moved out of them into one\nextra term `<SOURCE>__COMMON_GENES` (applied before the size filters, target namespaces only; the extra term is\nexempt from the upper size limit). Meant for per-cell-line dependency sets, where common essentials dominate\n(`{DEPMAP: 0.25}`).",
+          "title": "Isolate Common Genes",
+          "type": "object"
+        },
         "max_size_cancer": {
           "default": 500,
           "description": "Upper size limit for the `cancer_dependency_state` family.",
@@ -2109,6 +2136,8 @@
             ]
           }
         },
+        "gene_biotypes": null,
+        "isolate_common_genes": {},
         "max_size_cancer": 500,
         "max_size_default": 500,
         "max_size_disease": 500,
