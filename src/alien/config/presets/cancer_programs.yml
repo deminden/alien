@@ -52,6 +52,3 @@ source_priority:
     - 3CA
     - C6
     - C9
-
-runtime:
-  workers: 16

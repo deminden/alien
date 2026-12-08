@@ -174,4 +174,4 @@ class TargetSpec(Model):
         return self
 
 
-DEFAULT_TARGETS = [{"name": "human_gencode49", "annotation": {"source": "GENCODE", "version": "49"}}]
+DEFAULT_TARGETS = [{"name": "human_gencode47", "annotation": {"source": "GENCODE", "version": "47"}}]

@@ -146,7 +146,7 @@ project:
   # Download/cache root for source libraries and mapping resources.
   source_dir: data/alien_sources
   # Output root. ALIEN creates gmt/, metadata/, and qc/ below this folder.
-  outdir: data/alien_gmt
+  outdir: results/alien_outputs
 
 outputs:
   include_symbols: true
@@ -168,7 +168,7 @@ targets:
 This downloads/caches the configured MSigDB release archive and the GENCODE v47 annotation if they are missing, then writes:
 
 ```text
-data/alien_gmt/
+results/alien_outputs/
   gmt/
     symbols.gmt
     human_gencode47.gmt
@@ -537,7 +537,7 @@ cfg = {
     ],
 }
 
-result = build(cfg, outdir="data/alien_gmt", workers=4)
+result = build(cfg, outdir="results/alien_outputs", workers=4)
 ```
 
 For code-only workflows, `output_genes` can also carry inline Ensembl IDs:

@@ -1644,7 +1644,7 @@
           "type": "string"
         },
         "outdir": {
-          "default": "data/alien_gmt",
+          "default": "results/alien_outputs",
           "description": "Output directory; a build is staged beside it and swapped in atomically.",
           "format": "path",
           "title": "Outdir",
@@ -2235,7 +2235,7 @@
       "$ref": "#/$defs/ProjectConfig",
       "default": {
         "name": "alien",
-        "outdir": "data/alien_gmt",
+        "outdir": "results/alien_outputs",
         "source_dir": "data/alien_sources"
       },
       "description": "Names and locations."

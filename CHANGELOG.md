@@ -6,6 +6,7 @@ All notable changes to ALIEN are documented here. The format follows [Keep a Cha
 
 ### Changed (outputs)
 
+- One story for defaults: the default target for configs that define none is GENCODE v47 (`human_gencode47`, was v49), the version every preset uses and the one validated; the default `project.outdir` is `results/alien_outputs` (was `data/alien_gmt`), as the presets use; presets no longer set `runtime.workers: 16` (parallelism is a property of the machine: pass `--workers`; the measured disease_phenotype build takes the same 11.5 s with 1 or 8 workers).
 - Paths under the config or source directory are written as `${config_dir}/...` and `${source_dir}/...` in `effective_config.yml`, `gene_mapping_<target>.tsv.gz`, `target_*` tables and `source_provenance.json`, which records the roots once (`path_roots`). Two builds of one configuration in different directories now differ only in `source_provenance.json` (and the manifest's hash of it). `config_sha256` is computed on the portable text.
 - Full outputs no longer copy the HGNC table (`metadata/gene_symbol_master.tsv.gz`, 4 MB); `outputs.copy_resources: true` restores it. Its URL and sha256 stay in `source_provenance.json` and `alien.lock.json`.
 - Audit tables with no rows are not written; `MANIFEST.json` lists them under `empty_tables`.

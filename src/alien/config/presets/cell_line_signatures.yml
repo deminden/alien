@@ -57,6 +57,3 @@ source_priority:
     - DEPMAP
     - CCLE
     - NCI60
-
-runtime:
-  workers: 16

@@ -66,7 +66,7 @@ class ProjectConfig(Model):
     """Project label recorded in provenance."""
     source_dir: Path = Path("data/alien_sources")
     """Cache directory for downloaded and derived resources (relative to the config file)."""
-    outdir: Path = Path("data/alien_gmt")
+    outdir: Path = Path("results/alien_outputs")
     """Output directory; a build is staged beside it and swapped in atomically."""
 
 

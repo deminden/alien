@@ -52,6 +52,3 @@ redundancy:
 
 source_priority:
   biology_process_pathway: [H, REACTOME, WIKIPATHWAYS, KEGG_MEDICUS, GOBP]
-
-runtime:
-  workers: 16

@@ -31,7 +31,7 @@ Four keys append to a list instead of replacing it: `gene_mapping.extra_non_gene
 |---|---|---|---|
 | `name` | string | `"alien"` | Project label recorded in provenance. |
 | `source_dir` | path | `"data/alien_sources"` | Cache directory for downloaded and derived resources (relative to the config file). |
-| `outdir` | path | `"data/alien_gmt"` | Output directory; a build is staged beside it and swapped in atomically. |
+| `outdir` | path | `"results/alien_outputs"` | Output directory; a build is staged beside it and swapped in atomically. |
 
 ## `outputs`
 
@@ -285,7 +285,7 @@ Each entry is selected by `type`: `symbol_gmt`, `enrichr_gmt`, `msigdb_tsv`, `ca
 
 ## `targets`
 
-Default: `[{"name": "human_gencode49", "annotation": {"source": "GENCODE", "version": "49"}}]`.
+Default: `[{"name": "human_gencode47", "annotation": {"source": "GENCODE", "version": "47"}}]`.
 
 ### `targets[]`
 

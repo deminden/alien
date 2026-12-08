@@ -350,3 +350,14 @@ is still uncertain. Counts are memberships (term-gene pairs) unless stated other
   from this tree (every invariant holds on both targets); [current_vs_baseline/](current_vs_baseline/) compares them
   with the 0.2.0 baseline.
 - **Not checked here.** The workflow has not run on GitHub yet (nothing is pushed).
+
+## E3, E5, E6: structure, dead code, defaults
+
+- **E3.** Modules over 400 lines split by pure moves: `config/schema.py` 487 → 235 (+ `config/filtering.py`,
+  `config/mapping.py`, `config/families.py`), `schema.py` 475 → 301 (+ `output_files.py`), `mapping/project.py`
+  433 → 339 (+ `mapping/rescues.py`), `mapping/resolver.py` 427 → 292 (+ `mapping/candidates.py`,
+  `mapping/ncbi_rescue.py`). Generated docs unchanged; moved functions textually identical. Largest module now 372.
+- **E5.** Unused `TABLES`/`ARCHIVE_COLUMNS` removed; [docs/deprecations.md](../deprecations.md) lists what goes in 0.3 and 0.4.
+- **E6.** Default target GENCODE v49 → v47 (configs with no targets; presets unaffected); default outdir
+  `results/alien_outputs`; presets drop `workers: 16` (disease_phenotype: 11.5 s with 1 or 8 workers).
+- **For the author.** The default-target change alters the GMTs of user configs that relied on the v49 default.

@@ -77,6 +77,3 @@ source_priority:
     - GWAS_CATALOG
     - JENSEN_DISEASES_CURATED
     - JENSEN_DISEASES_EXPERIMENTAL
-
-runtime:
-  workers: 16

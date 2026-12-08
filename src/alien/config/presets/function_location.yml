@@ -37,6 +37,3 @@ redundancy:
 
 source_priority:
   biology_function_location: [GOMF, GOCC]
-
-runtime:
-  workers: 16

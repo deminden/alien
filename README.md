@@ -89,14 +89,14 @@ The target namespace is defined in the config. For an Ensembl-style namespace, p
 
 ```yaml
 targets:
-  - name: human_gencode49
+  - name: human_gencode47
     type: ensembl_gtf
     annotation:
       source: GENCODE
-      version: "49"
+      version: "47"
 ```
 
-This writes `gmt/human_gencode49.gmt`.
+This writes `gmt/human_gencode47.gmt`.
 
 For human GENCODE releases, any numeric `version` is enough; ALIEN builds the official FTP URL and caches the GTF under `data/alien_sources/gencode/` if it is missing. You can still provide `annotation.path` to pin a local file explicitly.
 
@@ -145,7 +145,7 @@ from alien import build
 
 result = build("config.yml", workers=16)
 print(result.namespaces, result.term_counts)
-print(result.gmt_paths["human_gencode49"])
+print(result.gmt_paths["human_gencode47"])
 ```
 
 Preset names and config dictionaries work too:
