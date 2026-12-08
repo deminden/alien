@@ -8,7 +8,7 @@ ALIEN is centered on one job: take configured source libraries, normalize their 
 
 ## Install
 
-Install ALIEN from PyPI (Python 3.12 or newer):
+Install ALIEN from PyPI (Python 3.12 or newer; Linux, macOS and Windows, all tested in CI):
 
 ```bash
 pip install bioalien

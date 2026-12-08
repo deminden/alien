@@ -398,8 +398,9 @@ is still uncertain. Counts are memberships (term-gene pairs) unless stated other
   representative recorded by representative linkage. `tests/mapping/test_symbol_results.py` and
   `tests/filtering/test_redundancy_boundaries.py` kill 30 of them; the 4 left change only when `run_tasks` uses a
   process pool and its start method, not the result.
-  Windows support is not decided: `pyproject.toml` still says "OS Independent" and CI has no Windows job — a decision
-  for the author.
+  Windows: supported (author's decision). `windows-latest` joins the CI and release test matrices, classifiers name
+  Linux, macOS and Windows, and `PathRoots` writes forward slashes for Windows paths too (`tests/io/test_path_roots.py`).
+  The Windows job has not run yet (nothing is pushed).
 
 ## G1: validation study (part)
 

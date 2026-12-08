@@ -6,7 +6,8 @@ same configuration in different directories write the same bytes.
 
 from __future__ import annotations
 
-from collections.abc import Mapping
+import re
+from collections.abc import Callable, Mapping
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
@@ -15,6 +16,13 @@ import pandas as pd
 
 #: Output columns that hold input paths.
 PATH_COLUMNS = ("source_gtf", "source_path")
+
+
+def _portable(name: str) -> Callable[[re.Match[str]], str]:
+    def replace(match: re.Match[str]) -> str:
+        return "${" + name + "}/" + match.group(1).replace("\\", "/")
+
+    return replace
 
 
 @dataclass(frozen=True)
@@ -29,7 +37,7 @@ class PathRoots:
             (name, spelling) for name, path in named.items() for spelling in {str(path.absolute()), str(path.resolve())}
         }
         ordered = sorted(spellings, key=lambda item: (-len(item[1]), item[0], item[1]))
-        return cls(tuple((name, prefix.rstrip("/")) for name, prefix in ordered))
+        return cls(tuple((name, prefix.rstrip("/\\")) for name, prefix in ordered))
 
     def record(self) -> dict[str, str]:
         """Each root's absolute path, as written to provenance."""
@@ -39,10 +47,13 @@ class PathRoots:
         return dict(sorted(record.items()))
 
     def text(self, value: str) -> str:
-        """``value`` with every absolute path under a root rewritten as ``${root}/relative``."""
+        """``value`` with every absolute path under a root rewritten as ``${root}/relative``, with forward slashes on
+        every platform (Windows paths included), so outputs are the same bytes on every system."""
         for name, prefix in self.roots:
-            if prefix and prefix != "/":
-                value = value.replace(prefix + "/", "${" + name + "}/")
+            if not prefix or prefix in {"/", "\\"}:
+                continue
+            pattern = re.compile(re.escape(prefix.rstrip("/\\")) + r"[/\\]([^\s\"'\t]*)")
+            value = pattern.sub(_portable(name), value)
         return value
 
     def walk(self, value: Any) -> Any:

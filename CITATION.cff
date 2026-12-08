@@ -5,6 +5,7 @@ type: software
 authors:
   - family-names: Demin
     given-names: Denis
+    website: "https://denisdemin.com"
 repository-code: "https://github.com/deminden/alien"
 url: "https://pypi.org/project/bioalien/"
 license: MIT
