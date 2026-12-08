@@ -1,5 +1,6 @@
 import subprocess
 import sys
+import tomllib
 from pathlib import Path
 
 
@@ -19,6 +20,7 @@ def test_pypi_readme_is_generated_from_readme():
 def test_pypi_readme_uses_tagged_github_example_links():
     root = Path(__file__).resolve().parents[2]
     text = (root / "README-PYPI.md").read_text(encoding="utf-8")
+    version = tomllib.loads((root / "pyproject.toml").read_text(encoding="utf-8"))["project"]["version"]
 
-    assert "https://github.com/deminden/alien/tree/v0.2.0/examples/" in text
-    assert "https://github.com/deminden/alien/blob/v0.2.0/docs/usage.md" in text
+    assert f"https://github.com/deminden/alien/tree/v{version}/examples/" in text
+    assert f"https://github.com/deminden/alien/blob/v{version}/docs/usage.md" in text

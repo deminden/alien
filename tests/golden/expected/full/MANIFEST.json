@@ -1,5 +1,5 @@
 {
-  "alien_version": "0.2.0",
+  "alien_version": "0.3.0",
   "empty_tables": [
     "metadata/source_ensembl_disagreements.tsv.gz",
     "metadata/target_gene_filter.tsv.gz",

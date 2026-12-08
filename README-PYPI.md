@@ -33,7 +33,7 @@ The config controls which source libraries are used, which target namespace is w
 - `qc/`: collection, mapping, redundancy, target coverage, and warning summaries.
 - `MANIFEST.json`: every output file with its sha256; `alien verify OUTDIR` checks it.
 
-Every configuration option is listed in [docs/config.md](https://github.com/deminden/alien/blob/v0.2.0/docs/config.md), every output file and column in [docs/outputs.md](https://github.com/deminden/alien/blob/v0.2.0/docs/outputs.md), and every bundled source, with its pinning and licence, in [docs/sources.md](https://github.com/deminden/alien/blob/v0.2.0/docs/sources.md).
+Every configuration option is listed in [docs/config.md](https://github.com/deminden/alien/blob/v0.3.0/docs/config.md), every output file and column in [docs/outputs.md](https://github.com/deminden/alien/blob/v0.3.0/docs/outputs.md), and every bundled source, with its pinning and licence, in [docs/sources.md](https://github.com/deminden/alien/blob/v0.3.0/docs/sources.md).
 
 ## Reproducible builds
 
@@ -69,9 +69,9 @@ Presets drop terms that describe something other than a gene programme: KEGG MED
 copies of reference pathways, pathways named after one pathogen, HPO onset/inheritance/course modifiers, animal-model
 disease terms, and broad categories such as "immune system disease". Each removal is listed with its rule in
 `metadata/removed_terms_size_filter.tsv.gz`; `filtering.exclude_terms` turns rules on or off (see
-[docs/config.md](https://github.com/deminden/alien/blob/v0.2.0/docs/config.md)).
+[docs/config.md](https://github.com/deminden/alien/blob/v0.3.0/docs/config.md)).
 
-By default they write against the full GENCODE v47, the annotation GTEx v11 is quantified on. Use the GENCODE version that matches your own expression data (see [docs/usage.md](https://github.com/deminden/alien/blob/v0.2.0/docs/usage.md)).
+By default they write against the full GENCODE v47, the annotation GTEx v11 is quantified on. Use the GENCODE version that matches your own expression data (see [docs/usage.md](https://github.com/deminden/alien/blob/v0.3.0/docs/usage.md)).
 
 Override any part of a preset with an overlay YAML, or start your own config with `extends: pathways` (see `alien config show pathways` for everything a preset sets):
 
@@ -81,9 +81,9 @@ alien build cancer --override tcga-recount3.yml  # see examples/cancer_programs.
 
 Overlay mappings deep-merge; lists such as `targets` and `sources` replace the previous list. For TCGA-restricted output, the key input is an output-gene list such as `data/recount3/tcga_gencode_v29_output_genes.tsv.gz` and `data/recount3/human.gene_sums.G029.gtf.gz` as a metadata fallback.
 
-Examples with hardcoded study paths are in [examples/](https://github.com/deminden/alien/tree/v0.2.0/examples/). Report walkthroughs are in [examples/analysis/sex_contrast/gtex_thyroid/analysis.md](https://github.com/deminden/alien/blob/v0.2.0/examples/analysis/sex_contrast/gtex_thyroid/analysis.md) and [examples/analysis/sex_contrast/tcga_lung/analysis.md](https://github.com/deminden/alien/blob/v0.2.0/examples/analysis/sex_contrast/tcga_lung/analysis.md).
+Examples with hardcoded study paths are in [examples/](https://github.com/deminden/alien/tree/v0.3.0/examples/). Report walkthroughs are in [examples/analysis/sex_contrast/gtex_thyroid/analysis.md](https://github.com/deminden/alien/blob/v0.3.0/examples/analysis/sex_contrast/gtex_thyroid/analysis.md) and [examples/analysis/sex_contrast/tcga_lung/analysis.md](https://github.com/deminden/alien/blob/v0.3.0/examples/analysis/sex_contrast/tcga_lung/analysis.md).
 
-See [docs/usage.md](https://github.com/deminden/alien/blob/v0.2.0/docs/usage.md) for overlay examples, output modes, and the full configuration reference.
+See [docs/usage.md](https://github.com/deminden/alien/blob/v0.3.0/docs/usage.md) for overlay examples, output modes, and the full configuration reference.
 
 ## How It Works
 
@@ -128,7 +128,7 @@ source_priority:
   biology_process_pathway: [REACTOME, WIKIPATHWAYS, KEGG_MEDICUS, GOBP]
 ```
 
-See [docs/usage.md](https://github.com/deminden/alien/blob/v0.2.0/docs/usage.md) for the full configuration reference.
+See [docs/usage.md](https://github.com/deminden/alien/blob/v0.3.0/docs/usage.md) for the full configuration reference.
 
 ## Source Inputs
 
@@ -140,7 +140,7 @@ ALIEN supports managed MSigDB and Enrichr download/cache sources and local file 
 - `msigdb_tsv` and `canonical_tsv`: local tables.
 - `plugin`: a source type provided by another installed package through the `alien.sources` entry-point group.
 
-Additional source metadata fields are documented in [docs/usage.md](https://github.com/deminden/alien/blob/v0.2.0/docs/usage.md).
+Additional source metadata fields are documented in [docs/usage.md](https://github.com/deminden/alien/blob/v0.3.0/docs/usage.md).
 
 ## Python usage
 
@@ -174,16 +174,16 @@ Remote caches are reused by default. ALIEN also caches normalized MSigDB members
 
 ## Validation
 
-Measured on the five presets, with tables under [docs/validation](https://github.com/deminden/alien/blob/v0.2.0/docs/validation/README.md) and a summary of every
-change in [CHANGES.md](https://github.com/deminden/alien/blob/v0.2.0/docs/validation/CHANGES.md):
+Measured on the five presets, with tables under [docs/validation](https://github.com/deminden/alien/blob/v0.3.0/docs/validation/README.md) and a summary of every
+change in [CHANGES.md](https://github.com/deminden/alien/blob/v0.3.0/docs/validation/CHANGES.md):
 
 - MSigDB collections built by ALIEN equal their source sets except for symbol renames to current HGNC names and the
   restriction to genes of the target annotation; every difference is listed in the audit tables.
-- Each rescue rule has a measured precision ([docs/symbol_rules.md](https://github.com/deminden/alien/blob/v0.2.0/docs/symbol_rules.md), [method note](https://github.com/deminden/alien/blob/v0.2.0/docs/method_note.md));
+- Each rescue rule has a measured precision ([docs/symbol_rules.md](https://github.com/deminden/alien/blob/v0.3.0/docs/symbol_rules.md), [method note](https://github.com/deminden/alien/blob/v0.3.0/docs/method_note.md));
   short aliases in text-mined sources were wrong most of the time and are now rejected.
 - Against GENCODE v29, v39 and v47 the pathways preset keeps 94-97% of its terms identical.
 - On 38 GEO2KEGG benchmark datasets the known target KEGG pathway ranks the same with ALIEN's GMTs as with msigdbr or
-  raw Enrichr ([g1_benefit](https://github.com/deminden/alien/blob/v0.2.0/docs/validation/g1_benefit/README.md)): ALIEN keeps a few more target genes, with no
+  raw Enrichr ([g1_benefit](https://github.com/deminden/alien/blob/v0.3.0/docs/validation/g1_benefit/README.md)): ALIEN keeps a few more target genes, with no
   measurable effect on the rank. Three of 56 common diseases have no term in the disease preset at the default size
   limit.
 
@@ -193,4 +193,4 @@ ALIEN officially supports human gene sets using HGNC symbols, Python MSigDB and 
 
 ## Contributing
 
-Contributions are welcome. Useful areas include additional tests, documentation, source adapters, target namespace adapters, mapping-audit improvements, curated filtering/source-priority defaults, and validation against established gene-set resources. See [CONTRIBUTING.md](https://github.com/deminden/alien/blob/v0.2.0/CONTRIBUTING.md), [docs/development.md](https://github.com/deminden/alien/blob/v0.2.0/docs/development.md) and [docs/architecture.md](https://github.com/deminden/alien/blob/v0.2.0/docs/architecture.md).
+Contributions are welcome. Useful areas include additional tests, documentation, source adapters, target namespace adapters, mapping-audit improvements, curated filtering/source-priority defaults, and validation against established gene-set resources. See [CONTRIBUTING.md](https://github.com/deminden/alien/blob/v0.3.0/CONTRIBUTING.md), [docs/development.md](https://github.com/deminden/alien/blob/v0.3.0/docs/development.md) and [docs/architecture.md](https://github.com/deminden/alien/blob/v0.3.0/docs/architecture.md).
