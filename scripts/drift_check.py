@@ -4,7 +4,8 @@
     python scripts/drift_check.py REVIEW_DIR REFERENCE_DIR [--tolerance 0.05] [--report drift.md]
 
 Both directories hold the tables `scripts/review_outputs.py` writes for one preset. Drift is: a failed invariant; a
-source tag that appears or disappears; kept terms or memberships of a source changing by more than the tolerance;
+source tag that appears or disappears; kept terms or memberships of a source changing by more than the tolerance,
+or the terms removed by exclusion rules by more than 20%;
 or most frequent unmapped tokens that are new (the reference's top list is the expected set). Exit status 1 on drift.
 """
 
@@ -17,6 +18,8 @@ from pathlib import Path
 import pandas as pd
 
 NEW_UNMAPPED_LIMIT = 10
+#: Exclusion rules match term names; a change of more than this share in what they remove means upstream renamed terms.
+EXCLUSION_TOLERANCE = 0.20
 
 
 def _read(directory: Path, name: str) -> pd.DataFrame:
@@ -35,9 +38,15 @@ def source_drift(review: pd.DataFrame, reference: pd.DataFrame, tolerance: float
     findings = [f"source {tag} is missing" for tag in sorted(set(old.index) - set(new.index))]
     findings += [f"source {tag} is new" for tag in sorted(set(new.index) - set(old.index))]
     for tag in sorted(set(new.index) & set(old.index)):
-        for column in ("n_kept", "memberships"):
-            now, before = float(new.at[tag, column]), float(old.at[tag, column])
-            if _relative_change(now, before) > tolerance:
+        for column, limit in (
+            ("n_kept", tolerance),
+            ("memberships", tolerance),
+            ("removed_excluded_term", EXCLUSION_TOLERANCE),
+        ):
+            if column not in new.columns or column not in old.columns:
+                continue
+            now, before = float(new.at[tag, column] or 0), float(old.at[tag, column] or 0)
+            if _relative_change(now, before) > limit:
                 findings.append(f"{tag} {column}: {before:g} -> {now:g}")
     return findings
 

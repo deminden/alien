@@ -40,3 +40,13 @@ def test_drift_is_reported(tmp_path: Path) -> None:
     assert "source H is missing" in findings and "source NEW is new" in findings
     assert any(f.startswith("GOBP n_kept: 1000 -> 800") for f in findings)
     assert any("12 new tokens" in f for f in findings)
+
+
+def test_exclusion_counts_have_their_own_tolerance(tmp_path: Path) -> None:
+    reference = _write(tmp_path / "ref", {"KEGG_MEDICUS": 100}, ["A"])
+    review = _write(tmp_path / "now", {"KEGG_MEDICUS": 100}, ["A"])
+    for directory, excluded in ((reference, 254), (review, 180)):
+        table = pd.read_csv(directory / "source_summary.tsv", sep="\t")
+        table["removed_excluded_term"] = excluded
+        table.to_csv(directory / "source_summary.tsv", sep="\t", index=False)
+    assert drift_check.drift(review, reference, 0.05) == ["KEGG_MEDICUS removed_excluded_term: 254 -> 180"]
