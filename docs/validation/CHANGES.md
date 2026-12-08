@@ -327,3 +327,10 @@ is still uncertain. Counts are memberships (term-gene pairs) unless stated other
 - **Changed.** NCBI gene history is streamed once with a human-row filter: 4–5 s, identical maps.
 - **Not done.** A faster RDS reader or MSigDB's JSON/SQLite distribution was not evaluated (needs a new dependency;
   left for the author).
+
+## D5: lock-file semantics
+
+- **Documented and tested** (`tests/pipeline/test_lock_semantics.py`, docs/usage.md): configs sharing one lock
+  accumulate pins and each builds frozen from it; separate locks over one `source_dir` detect a cached file refreshed
+  by another project and name the resource.
+- **Outputs.** None.
