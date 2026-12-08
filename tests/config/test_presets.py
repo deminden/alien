@@ -58,3 +58,14 @@ def test_cell_line_libraries_are_opt_in_only():
         assert "C4:CGN" not in tags, name
     assert _tags(load_preset_config("cell_lines")) == cell_line_tags
     assert _tags(load_preset_config("cancer")) == {"C6:", "C4:3CA", "C9:"}
+
+
+def test_every_bundled_preset_dry_runs(tmp_path) -> None:
+    """A preset that validates but cannot plan a build fails here; the nightly workflow builds each one for real."""
+    from alien import build
+    from alien.config import list_presets
+
+    for preset in list_presets():
+        result = build(preset.name, dry_run=True, outdir=tmp_path / preset.name, source_dir=tmp_path / "sources")
+        assert result.namespaces, preset.name
+        assert any("source" in line.lower() for line in result.plan), preset.name
