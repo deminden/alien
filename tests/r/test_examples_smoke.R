@@ -31,10 +31,24 @@ check(is.character(parsed) && nzchar(parsed), "pretty_term without labels")
 loaded <- load_term_labels(gmt_path)
 check(loaded > 0, "load_term_labels found no labels")
 labels <- fread(file.path(build, "metadata", "term_labels.tsv"), sep = "\t", quote = "", na.strings = NULL)
-expected <- paste(labels[term_id == term, source_tag], labels[term_id == term, display_name], sep = ": ")
+row <- labels[term_id == term]
+expected <- paste(row$source_tag, readable_term_name(row$display_name, row$description, row$source), sep = ": ")
 check(identical(pretty_term(term), expected), sprintf("pretty_term with labels: %s vs %s", pretty_term(term), expected))
 check(identical(plot_term_title(term), shorten_label(expected, width = 105)), "plot_term_title with labels")
 check(is.na(term_label("NOT_A_TERM")), "term_label of an unknown term")
+check(identical(split_term_id(term)$source_type, row$source), "split_term_id source from labels")
+check(identical(
+  readable_term_name("REACTOME_ABC_TRANSPORTERS_IN_LIPID_HOMEOSTASIS", "ABC transporters in lipid homeostasis", "MSigDB"),
+  "ABC transporters in lipid homeostasis"
+), "readable_term_name uses a matching description")
+check(identical(
+  readable_term_name("HP_ABNORMAL_T_CELL_MORPHOLOGY", "Abnormal T cell morphology", "MSigDB"), "Abnormal T cell morphology"
+), "readable_term_name HPO")
+check(identical(
+  readable_term_name("GOBP_T_CELL_RECEPTOR_SIGNALING_PATHWAY", "The series of molecular signals initiated by ...", "MSigDB"),
+  "T CELL RECEPTOR SIGNALING PATHWAY"
+), "readable_term_name keeps the upstream name when the description is a definition")
+check(identical(readable_term_name("Alzheimer disease", "", "Enrichr"), "Alzheimer disease"), "readable_term_name Enrichr")
 
 
 

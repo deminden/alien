@@ -198,13 +198,29 @@ gmt_label <- function(path) {
 # are used instead of reconstructing names from term IDs.
 TERM_LABELS <- new.env()
 
+# MSigDB names carry their collection as a prefix (GOBP_, HP_, WP_ ...), which the report already shows as a column.
+MSIGDB_NAME_PREFIX <- "^(GOBP|GOCC|GOMF|HP|HALLMARK|KEGG_MEDICUS|KEGG|REACTOME|WP|BIOCARTA|PID)_"
+
+name_key <- function(value) gsub("[^A-Z0-9]", "", toupper(value))
+
+# A readable name from term_labels.tsv without guessing letter case: the upstream description when it is the same
+# name properly written (Reactome, WikiPathways, HPO), otherwise the upstream name without its collection prefix and
+# underscores. Enrichr names are already written for reading.
+readable_term_name <- function(display_name, description, source) {
+  stripped <- gsub("_", " ", sub(MSIGDB_NAME_PREFIX, "", display_name))
+  description[is.na(description)] <- ""
+  same <- nzchar(description) & name_key(description) == name_key(stripped)
+  ifelse(source == "MSigDB", ifelse(same, description, stripped), display_name)
+}
+
 load_term_labels <- function(gmt_paths) {
   for (path in gmt_paths) {
     labels_path <- file.path(dirname(dirname(path)), "metadata", "term_labels.tsv")
     if (!file.exists(labels_path)) next
     labels <- fread(labels_path, sep = "\t", quote = "", na.strings = NULL)
     for (i in seq_len(nrow(labels))) {
-      assign(labels$term_id[[i]], c(labels$source_tag[[i]], labels$display_name[[i]]), envir = TERM_LABELS)
+      name <- readable_term_name(labels$display_name[[i]], labels$description[[i]], labels$source[[i]])
+      assign(labels$term_id[[i]], c(labels$source_tag[[i]], name, labels$source[[i]]), envir = TERM_LABELS)
     }
   }
   invisible(length(ls(TERM_LABELS)))
@@ -336,12 +352,12 @@ split_term_id <- function(term) {
     if (is.na(one)) {
       return(data.table(source_type = NA_character_, collection_name = NA_character_, pathway = NA_character_))
     }
-    if (!grepl("__", one, fixed = TRUE)) {
-      return(data.table(source_type = NA_character_, collection_name = NA_character_, pathway = format_term_name(one)))
-    }
     labelled <- term_label_part(one, 2)
     if (!is.na(labelled)) {
-      return(data.table(source_type = NA_character_, collection_name = term_label_part(one, 1), pathway = labelled))
+      return(data.table(source_type = term_label_part(one, 3), collection_name = term_label_part(one, 1), pathway = labelled))
+    }
+    if (!grepl("__", one, fixed = TRUE)) {
+      return(data.table(source_type = NA_character_, collection_name = NA_character_, pathway = format_term_name(one)))
     }
     left <- sub("__.*$", "", one)
     right <- sub("^.*?__", "", one)
