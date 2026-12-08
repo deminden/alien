@@ -249,6 +249,11 @@ def cached_rds_frame(path: Path, cache: ResourceCache, *, force: bool = False) -
     with cache.file_lock(target):
         if target.exists() and not force:
             return pd.read_parquet(target).fillna("").astype(str)
+        LOGGER.info(
+            "Parsing %s (%.1f MB); large MSigDB collections take a few minutes, once per release",
+            path.name,
+            path.stat().st_size / 1e6,
+        )
         frame = read_rds_frame(path)
         write_parquet(frame, target)
     return frame
