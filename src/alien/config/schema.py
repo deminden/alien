@@ -106,7 +106,10 @@ class OutputsConfig(Model):
     name when there is none) or `url` (the upstream page). `metadata/term_labels.tsv` has all of them."""
     mode: Literal["full", "minimal", "gmt"] = "full"
     """`full` writes every audit table, `minimal` GMTs plus reproducibility metadata, `gmt` only GMTs and
-    the manifest."""
+    the manifest. Tables with no rows are not written; `MANIFEST.json` lists them under `empty_tables`."""
+    copy_resources: bool = False
+    """Also write `metadata/gene_symbol_master.tsv.gz`, a copy of the HGNC table used (4 MB). Its URL and sha256
+    are always recorded in `metadata/source_provenance.json` and `metadata/alien.lock.json`."""
 
 
 class TermIdCollisionsConfig(Model):

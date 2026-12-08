@@ -9,7 +9,7 @@ Every build is written to a hidden staging directory beside `project.outdir`, pr
 | File | Modes | Description |
 |---|---|---|
 | `gmt/<namespace>.gmt` | full, minimal, gmt | One GMT per namespace (symbols plus each target). Terms sorted by ID; genes sorted; empty terms omitted. |
-| `MANIFEST.json` | full, minimal, gmt | Every file in the build with sha256 and size, the ALIEN version, output schema version and mode. Written last; `alien verify` re-hashes against it. |
+| `MANIFEST.json` | full, minimal, gmt | Every file in the build with sha256 and size, the ALIEN version, output schema version and mode, and `empty_tables`: audit tables that had no rows and were therefore not written. Written last; `alien verify` re-hashes against it. |
 | `metadata/effective_config.yml` | full, minimal | The validated configuration used, without project.outdir. |
 | `metadata/source_provenance.json` | full, minimal | ALIEN version, packages, platform, config sha256, every input file and remote resource with hashes, redundancy settings, worker count and warnings. The only file with a timestamp. |
 | `metadata/alien.lock.json` | full, minimal | The remote resources (with sha256) and resolved choices this build used, in lock-file format: `alien build CONFIG --frozen --lock OUTDIR/metadata/alien.lock.json` rebuilds from the same bytes. |
@@ -20,7 +20,7 @@ Every build is written to a hidden staging directory beside `project.outdir`, pr
 | `metadata/target_output_genes.tsv.gz` | full, minimal | Configured output_genes per target. |
 | `metadata/target_gene_filter.tsv.gz` | full, minimal | Configured gene_filter IDs per target. |
 | `metadata/gene_mapping_<target>.tsv.gz` | full | The annotation helper used for one target (GTF, fallbacks and output-gene symbol rows). |
-| `metadata/gene_symbol_master.tsv.gz` | full | The HGNC complete set used for symbol resolution. |
+| `metadata/gene_symbol_master.tsv.gz` | full | The HGNC complete set used for symbol resolution; only with `outputs.copy_resources: true`. |
 | `metadata/removed_terms_size_filter.tsv.gz` | full | Terms removed by size or broad-term filters. |
 | `metadata/removed_terms_redundancy.tsv.gz` | full | Terms removed as exact or Jaccard duplicates. |
 | `metadata/unmapped_genes.tsv.gz` | full | Memberships that could not be mapped. |

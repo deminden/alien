@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import gzip
 import hashlib
 import shutil
 from dataclasses import dataclass, field
@@ -62,7 +63,27 @@ def prune_to_mode(root: Path, mode: str) -> None:
             path.rmdir()
 
 
-def write_manifest(root: Path, *, mode: str, alien_version: str, schema_version: int) -> Path:
+def _is_header_only(path: Path) -> bool:
+    with path.open("rb") as raw:
+        compressed = raw.read(2) == b"\x1f\x8b"
+    opener = gzip.open if compressed else open
+    with opener(path, "rt", encoding="utf-8") as handle:
+        return sum(1 for _, _line in zip(range(2), handle, strict=False)) <= 1
+
+
+def drop_empty_tables(root: Path) -> list[str]:
+    """Delete tables with a header and no rows; return their relative paths for the manifest."""
+    empty = []
+    for path in sorted(root.rglob("*.tsv*")):
+        if path.is_file() and path.name.endswith((".tsv", ".tsv.gz")) and _is_header_only(path):
+            empty.append(path.relative_to(root).as_posix())
+            path.unlink()
+    return empty
+
+
+def write_manifest(
+    root: Path, *, mode: str, alien_version: str, schema_version: int, empty_tables: list[str] | None = None
+) -> Path:
     files = {
         rel: {"sha256": sha256_file(root / rel), "size": (root / rel).stat().st_size}
         for rel in selected_files(root, "full")
@@ -73,6 +94,7 @@ def write_manifest(root: Path, *, mode: str, alien_version: str, schema_version:
         "output_schema_version": schema_version,
         "output_mode": mode,
         "files": files,
+        "empty_tables": sorted(empty_tables or []),
     }
     path = root / MANIFEST_NAME
     atomic_write_json(path, manifest)

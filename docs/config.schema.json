@@ -1558,6 +1558,12 @@
     "OutputsConfig": {
       "additionalProperties": false,
       "properties": {
+        "copy_resources": {
+          "default": false,
+          "description": "Also write `metadata/gene_symbol_master.tsv.gz`, a copy of the HGNC table used (4 MB). Its URL and sha256\nare always recorded in `metadata/source_provenance.json` and `metadata/alien.lock.json`.",
+          "title": "Copy Resources",
+          "type": "boolean"
+        },
         "gmt_description": {
           "default": "key_value",
           "description": "What the GMT description column holds: `key_value` (source, collection, aspect, original name and version),\n`name` (the term name as written upstream), `external_id` (GO, Reactome, WikiPathways, HPO or MSigDB ID; the\nname when there is none) or `url` (the upstream page). `metadata/term_labels.tsv` has all of them.",
@@ -1578,7 +1584,7 @@
         },
         "mode": {
           "default": "full",
-          "description": "`full` writes every audit table, `minimal` GMTs plus reproducibility metadata, `gmt` only GMTs and\nthe manifest.",
+          "description": "`full` writes every audit table, `minimal` GMTs plus reproducibility metadata, `gmt` only GMTs and\nthe manifest. Tables with no rows are not written; `MANIFEST.json` lists them under `empty_tables`.",
           "enum": [
             "full",
             "minimal",
@@ -2218,6 +2224,7 @@
     "outputs": {
       "$ref": "#/$defs/OutputsConfig",
       "default": {
+        "copy_resources": false,
         "gmt_description": "key_value",
         "include_symbols": true,
         "mode": "full"

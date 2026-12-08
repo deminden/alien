@@ -318,8 +318,9 @@ OUTPUT_FILES: Final = (
     ),
     OutputFile(
         "MANIFEST.json",
-        "Every file in the build with sha256 and size, the ALIEN version, output schema version and mode. "
-        "Written last; `alien verify` re-hashes against it.",
+        "Every file in the build with sha256 and size, the ALIEN version, output schema version and mode, and "
+        "`empty_tables`: audit tables that had no rows and were therefore not written. Written last; `alien verify` "
+        "re-hashes against it.",
         modes=("full", "minimal", "gmt"),
     ),
     OutputFile(
@@ -381,7 +382,10 @@ OUTPUT_FILES: Final = (
         "The annotation helper used for one target (GTF, fallbacks and output-gene symbol rows).",
         ANNOTATION_COLUMNS,
     ),
-    OutputFile("metadata/gene_symbol_master.tsv.gz", "The HGNC complete set used for symbol resolution."),
+    OutputFile(
+        "metadata/gene_symbol_master.tsv.gz",
+        "The HGNC complete set used for symbol resolution; only with `outputs.copy_resources: true`.",
+    ),
     OutputFile(
         "metadata/removed_terms_size_filter.tsv.gz",
         "Terms removed by size or broad-term filters.",

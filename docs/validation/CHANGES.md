@@ -261,3 +261,13 @@ is still uncertain. Counts are memberships (term-gene pairs) unless stated other
 - **Also.** An unfrozen build given `--lock` writes that file; an unfrozen build that chooses an Enrichr library by
   pattern warns, naming it (qc/warnings.txt).
 - **Outputs.** One new file; GMTs unchanged.
+
+## C5: slimmer full mode
+
+- **Measured.** pathways full output: 31 files, 18.1 MB before; 24 files, 14.4 MB after (8 header-only tables now
+  listed in `MANIFEST.json` `empty_tables`, HGNC copy no longer written). GMTs identical; `alien verify` and the
+  review invariants pass.
+- **Changed.** `outputs.copy_resources` (default false) for `gene_symbol_master.tsv.gz`; header-only tables left out
+  in every mode. Test `test_r538_slim_full_mode.py`.
+- **Not changed.** `gene_mapping_<target>.tsv.gz` (1.7 MB) stays: it carries derived fallback and output-gene rows and
+  is the target ID universe the invariants check GMT IDs against.

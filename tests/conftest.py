@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import json
 import socket
 from pathlib import Path
 from typing import Any
@@ -101,6 +102,14 @@ def mini_world(tmp_path: Path) -> MiniWorld:
 
 
 def read_tsv(path: Path) -> pd.DataFrame:
+    """A table of a build; a table the build left out because it had no rows reads as empty."""
+    if not path.exists():
+        for root in path.parents:
+            manifest = root / "MANIFEST.json"
+            if manifest.exists():
+                rel = path.relative_to(root).as_posix()
+                assert rel in json.loads(manifest.read_text(encoding="utf-8")).get("empty_tables", []), rel
+                return pd.DataFrame()
     return pd.read_csv(path, sep="\t", dtype=str, keep_default_na=False)
 
 

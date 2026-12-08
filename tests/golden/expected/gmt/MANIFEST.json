@@ -1,5 +1,6 @@
 {
   "alien_version": "0.2.0",
+  "empty_tables": [],
   "files": [
     "gmt/fixture_annotation.gmt",
     "gmt/fixture_measured.gmt",

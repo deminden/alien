@@ -5,6 +5,7 @@ outputs:
   include_symbols: true
   gmt_description: key_value
   mode: minimal
+  copy_resources: false
 term_id_collisions:
   action: rename
 sources:

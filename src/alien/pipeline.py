@@ -24,7 +24,7 @@ from .io.tables import write_table
 from .mapping import MappingResult, map_namespaces, problematic_source_ids, target_context
 from .mapping.project import Memberships
 from .model import Target, TermSet
-from .outputs import StagedOutput, prune_to_mode, write_manifest
+from .outputs import StagedOutput, drop_empty_tables, prune_to_mode, write_manifest
 from .reports import manifest, provenance, qc
 from .resources.annotation import prepare_targets, write_target_annotation
 from .resources.ensembl_archive import build_archive_resolver
@@ -145,8 +145,13 @@ def build(config: ConfigInput | AlienConfig | None = None, **options: Unpack[Bui
         with collect() as warnings:
             result = _run(model, staged.staging, staged.failed_dir / "metadata", cache, warnings)
         prune_to_mode(staged.staging, model.outputs.mode)
+        empty = drop_empty_tables(staged.staging)
         write_manifest(
-            staged.staging, mode=model.outputs.mode, alien_version=__version__, schema_version=OUTPUT_SCHEMA_VERSION
+            staged.staging,
+            mode=model.outputs.mode,
+            alien_version=__version__,
+            schema_version=OUTPUT_SCHEMA_VERSION,
+            empty_tables=empty,
         )
         staged.commit()
     except Exception:
@@ -275,7 +280,8 @@ def _run(model: AlienConfig, outdir: Path, report_dir: Path, cache: ResourceCach
     targets = prepare_targets(model.targets, cache, warnings)
     for target in targets:
         write_target_annotation(target, metadata / f"gene_mapping_{target.name}.tsv.gz")
-    write_table(hgnc_table, metadata / "gene_symbol_master.tsv.gz")
+    if model.outputs.copy_resources:
+        write_table(hgnc_table, metadata / "gene_symbol_master.tsv.gz")
 
     LOGGER.info("Projecting gene sets to configured namespaces")
     resolver = build_archive_resolver(model.ensembl_archive, cache)

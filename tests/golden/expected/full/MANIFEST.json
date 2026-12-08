@@ -1,5 +1,10 @@
 {
   "alien_version": "0.2.0",
+  "empty_tables": [
+    "metadata/source_ensembl_disagreements.tsv.gz",
+    "metadata/target_gene_filter.tsv.gz",
+    "metadata/target_metadata_fallbacks.tsv"
+  ],
   "files": [
     "gmt/fixture_annotation.gmt",
     "gmt/fixture_measured.gmt",
@@ -11,16 +16,12 @@
     "metadata/ensembl_archive_audit.tsv.gz",
     "metadata/gene_mapping_fixture_annotation.tsv.gz",
     "metadata/gene_mapping_fixture_measured.tsv.gz",
-    "metadata/gene_symbol_master.tsv.gz",
     "metadata/ncbi_gene_rescue_audit.tsv.gz",
     "metadata/removed_terms_redundancy.tsv.gz",
     "metadata/removed_terms_size_filter.tsv.gz",
-    "metadata/source_ensembl_disagreements.tsv.gz",
     "metadata/source_manifest.tsv",
     "metadata/source_provenance.json",
     "metadata/symbol_rescues.tsv.gz",
-    "metadata/target_gene_filter.tsv.gz",
-    "metadata/target_metadata_fallbacks.tsv",
     "metadata/target_output_genes.tsv.gz",
     "metadata/term_labels.tsv",
     "metadata/term_manifest.tsv.gz",

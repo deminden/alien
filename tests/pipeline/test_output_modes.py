@@ -125,7 +125,7 @@ def _fake_staged_build(model, output_dir, report_dir, cache, *_args):
     for relative_path in MINIMAL_OUTPUTS | {"metadata/gene_symbol_master.tsv.gz", "qc/extra.tsv"}:
         path = output_dir / relative_path
         path.parent.mkdir(parents=True, exist_ok=True)
-        path.write_text(relative_path, encoding="utf-8")
+        path.write_text(f"{relative_path}\nrow\n", encoding="utf-8")
     return BuildResult(
         outdir=output_dir, namespaces=("symbols",), n_source_memberships=1, n_source_terms=1, warnings=()
     )
