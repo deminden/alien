@@ -301,3 +301,10 @@ is still uncertain. Counts are memberships (term-gene pairs) unless stated other
 - **Checked.** function_location: `alien fetch` adds the pins; a frozen build with the archive moved away passes and
   gives identical GMTs.
 - **Outputs.** Lock files gain entries; GMTs unchanged.
+
+## D3: stale staging and concurrent builds
+
+- **Changed.** `outputs.output_lock` holds `.<outdir>.lock` for the whole build (a second build fails at once) and
+  removes `.<outdir>.staging-*` directories older than an hour. `.previous-*` directories are left alone: they can
+  hold the only copy of an earlier output after a crash mid-swap. Test `test_r541_output_lock.py`.
+- **Outputs.** None.

@@ -49,6 +49,7 @@ All notable changes to ALIEN are documented here. The format follows [Keep a Cha
 
 ### Fixed
 
+- A build holds a lock on its output directory (`.<outdir>.lock` beside it), so a second build targeting the same directory fails at once, and removes staging directories older than an hour left by killed builds.
 - Frozen builds verify the extracted MSigDB files they read (pinned in the lock), also when the archive has been deleted.
 - Term-ID collision renames no longer depend on the audit table's index and scale linearly with the number of colliding identities.
 - The pre-v25 `ENSGR…` spelling of pseudoautosomal chrY genes is normalized to the gene's stable ID.

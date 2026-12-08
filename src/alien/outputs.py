@@ -4,16 +4,25 @@ from __future__ import annotations
 
 import gzip
 import hashlib
+import logging
 import shutil
+import time
+from collections.abc import Iterator
+from contextlib import contextmanager
 from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Final
+
+from filelock import FileLock, Timeout
 
 from .errors import OutputDirectoryError
 from .io.atomic import atomic_dir_swap, atomic_write_json, unique_sibling
 from .schema import OUTPUT_FILES
 
+LOGGER = logging.getLogger("alien")
 MANIFEST_NAME: Final = "MANIFEST.json"
+#: Staging directories older than this, left by a killed build, are removed when the next build starts.
+STALE_STAGING_SECONDS: Final = 3600
 FAILED_DIR: Final = "failed"
 OUTPUT_MODES: Final = ("full", "minimal", "gmt")
 LEGACY_TOP_LEVEL: Final = frozenset({"gmt", "metadata", "qc", FAILED_DIR})
@@ -99,6 +108,40 @@ def write_manifest(
     path = root / MANIFEST_NAME
     atomic_write_json(path, manifest)
     return path
+
+
+def remove_stale_staging(outdir: Path, max_age_seconds: float = STALE_STAGING_SECONDS) -> list[Path]:
+    """Delete staging directories of ``outdir`` older than ``max_age_seconds``; call it holding :func:`output_lock`."""
+    if not outdir.parent.exists():
+        return []
+    now = time.time()
+    stale = [
+        path
+        for path in sorted(outdir.parent.glob(f".{outdir.name}.staging-*"))
+        if path.is_dir() and now - path.stat().st_mtime > max_age_seconds
+    ]
+    for path in stale:
+        LOGGER.info("Removing stale staging directory %s", path)
+        shutil.rmtree(path, ignore_errors=True)
+    return stale
+
+
+@contextmanager
+def output_lock(outdir: Path) -> Iterator[None]:
+    """Hold ``outdir`` for one build: a second build targeting it fails at once instead of interleaving."""
+    outdir.parent.mkdir(parents=True, exist_ok=True)
+    lock = FileLock(str(outdir.parent / f".{outdir.name}.lock"))
+    try:
+        lock.acquire(timeout=0)
+    except Timeout:
+        raise OutputDirectoryError(
+            f"Another ALIEN build is writing to {outdir}; wait for it or choose another --outdir."
+        ) from None
+    try:
+        remove_stale_staging(outdir)
+        yield
+    finally:
+        lock.release()
 
 
 @dataclass

@@ -24,7 +24,7 @@ from .io.tables import write_table
 from .mapping import MappingResult, map_namespaces, problematic_source_ids, target_context
 from .mapping.project import Memberships
 from .model import Target, TermSet
-from .outputs import StagedOutput, drop_empty_tables, prune_to_mode, write_manifest
+from .outputs import StagedOutput, drop_empty_tables, output_lock, prune_to_mode, write_manifest
 from .paths import PathRoots
 from .reports import manifest, provenance, qc, report_md
 from .resources.annotation import prepare_targets, write_target_annotation
@@ -139,19 +139,12 @@ def make_cache(config: AlienConfig, source: ConfigInput | AlienConfig | None, op
     )
 
 
-def build(config: ConfigInput | AlienConfig | None = None, **options: Unpack[BuildOptions]) -> BuildResult:
-    """Build audited GMTs for ``config`` (a preset name, YAML path, dict or AlienConfig)."""
-    model = resolve_build_config(config, **options)
-    if options.get("dry_run"):
-        plan = dry_run_plan(model)
-        for line in plan:
-            LOGGER.info("%s", line)
-        return BuildResult(model.project.outdir, tuple(model.namespaces()), 0, 0, (), tuple(plan))
-    cache = make_cache(model, config, options)
-    staged = StagedOutput(model.project.outdir, force=bool(options.get("force")))
+def _staged_build(model: AlienConfig, config_root: Path, cache: ResourceCache, *, force: bool) -> BuildResult:
+    """Run the build into a staging directory and swap it into place; on failure keep diagnostics under failed/."""
+    staged = StagedOutput(model.project.outdir, force=force)
     try:
         with collect() as warnings:
-            roots = PathRoots.of({"source_dir": model.project.source_dir, "config_dir": config_dir(config)})
+            roots = PathRoots.of({"source_dir": model.project.source_dir, "config_dir": config_root})
             result = _run(model, staged.staging, staged.failed_dir / "metadata", cache, warnings, roots)
         prune_to_mode(staged.staging, model.outputs.mode)
         empty = drop_empty_tables(staged.staging)
@@ -169,6 +162,20 @@ def build(config: ConfigInput | AlienConfig | None = None, **options: Unpack[Bui
     except BaseException:
         staged.discard()
         raise
+    return result
+
+
+def build(config: ConfigInput | AlienConfig | None = None, **options: Unpack[BuildOptions]) -> BuildResult:
+    """Build audited GMTs for ``config`` (a preset name, YAML path, dict or AlienConfig)."""
+    model = resolve_build_config(config, **options)
+    if options.get("dry_run"):
+        plan = dry_run_plan(model)
+        for line in plan:
+            LOGGER.info("%s", line)
+        return BuildResult(model.project.outdir, tuple(model.namespaces()), 0, 0, (), tuple(plan))
+    cache = make_cache(model, config, options)
+    with output_lock(model.project.outdir):
+        result = _staged_build(model, config_dir(config), cache, force=bool(options.get("force")))
     if options.get("lock") is not None and not cache.frozen:
         cache.lock.save()  # an explicit --lock on an unfrozen build is updated with what the build used
     outdir = model.project.outdir
