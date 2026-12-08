@@ -88,3 +88,17 @@ is still uncertain. Counts are memberships (term-gene pairs) unless stated other
 - **Outputs.** disease_phenotype: GMT genes unchanged on v47 and v29; 1,922 DisGeNET GMT descriptions change aspect;
   DisGeNET mapped fraction over unique pairs 0.971 → 0.987.
 - **Not changed (author's decision).** Group terms stay in by default; phenotype terms stay alongside HPO.
+
+## B1b: the disease preset and common diseases
+
+- **Measured.** [b1b_disease_acceptance/](b1b_disease_acceptance/README.md): an acceptance list of 56 common diseases
+  (`tests/fixtures/disease_acceptance.yml`). 53 have a kept term named for the disease; the review's claim that the
+  preset lacks Alzheimer's disease, asthma or schizophrenia is refuted (ClinVar, Jensen and HPO terms remain), but
+  their large DisGeNET versions are removed. Type 2 diabetes, Huntington disease and atherosclerosis have no kept
+  term. A cap of 1,000 would give 55, 2,000 gives 56. The JensenLab DISEASES filtered downloads are not a substitute
+  (non-redundant, assigned to the most specific disease). Three Jensen experimental depression terms have exactly
+  1,001 genes, probably an upstream cap; all three are removed as too large.
+- **Changed.** Acceptance list, its unit test (`tests/config/test_disease_acceptance.py`) and the measurement
+  scripts. No package code, no output change.
+- **For the author.** Whether to raise the disease size limit (option comes with B5).
+- **Not evaluated.** Open Targets, the DISEASES full downloads, GWAS Catalog with a p-value rule, OMIM, Orphanet.

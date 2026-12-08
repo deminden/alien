@@ -1,0 +1,6 @@
+rule	diseases_with_a_term	of
+current (500)	53	56
+cap 1000	55	56
+cap 2000	56	56
+cap 2000 except DisGeNET	54	56
+no cap (separate broad GMT)	56	56

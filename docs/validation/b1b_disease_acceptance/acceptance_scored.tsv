@@ -1,0 +1,169 @@
+channel	disease	doids	genes_score_ge_0	genes_score_ge_3	genes_score_ge_4	genes_score_ge_1	genes_score_ge_2	genes_score_ge_3.5
+knowledge	type 2 diabetes	DOID:9352	4.0	4.0	4.0			
+knowledge	type 1 diabetes	DOID:9744	14.0	14.0	14.0			
+knowledge	obesity	DOID:9970	66.0	66.0	66.0			
+knowledge	hypercholesterolaemia	DOID:13810	4.0	4.0	4.0			
+knowledge	gout	DOID:13189	6.0	6.0	6.0			
+knowledge	fatty liver disease	DOID:0080208	6.0	6.0	6.0			
+knowledge	metabolic syndrome		0.0	0.0	0.0			
+knowledge	alzheimer disease	DOID:10652	27.0	27.0	27.0			
+knowledge	parkinson disease	DOID:14330	54.0	54.0	54.0			
+knowledge	multiple sclerosis	DOID:2377	4.0	4.0	4.0			
+knowledge	epilepsy	DOID:1826	329.0	329.0	329.0			
+knowledge	amyotrophic lateral sclerosis	DOID:332	43.0	43.0	43.0			
+knowledge	huntington disease	DOID:12858	1.0	1.0	1.0			
+knowledge	migraine	DOID:6364	17.0	17.0	17.0			
+knowledge	stroke		0.0	0.0	0.0			
+knowledge	autism	DOID:0060041	40.0	40.0	40.0			
+knowledge	schizophrenia		0.0	0.0	0.0			
+knowledge	bipolar disorder		0.0	0.0	0.0			
+knowledge	major depressive disorder		0.0	0.0	0.0			
+knowledge	attention deficit hyperactivity disorder		0.0	0.0	0.0			
+knowledge	anxiety disorder		0.0	0.0	0.0			
+knowledge	rheumatoid arthritis	DOID:7148	4.0	4.0	3.0			
+knowledge	systemic lupus erythematosus	DOID:9074	28.0	28.0	26.0			
+knowledge	crohn disease	DOID:8778	14.0	14.0	14.0			
+knowledge	ulcerative colitis	DOID:8577	6.0	6.0	6.0			
+knowledge	psoriasis		0.0	0.0	0.0			
+knowledge	asthma	DOID:2841	13.0	13.0	13.0			
+knowledge	atopic dermatitis	DOID:3310	2.0	2.0	2.0			
+knowledge	coeliac disease	DOID:10608	2.0	2.0	2.0			
+knowledge	ankylosing spondylitis	DOID:7147	17.0	17.0	15.0			
+knowledge	coronary artery disease		0.0	0.0	0.0			
+knowledge	myocardial infarction		0.0	0.0	0.0			
+knowledge	hypertension	DOID:10763	8.0	8.0	8.0			
+knowledge	atrial fibrillation		0.0	0.0	0.0			
+knowledge	heart failure		0.0	0.0	0.0			
+knowledge	atherosclerosis	DOID:1936	8.0	8.0	8.0			
+knowledge	dilated cardiomyopathy	DOID:12930	29.0	29.0	29.0			
+knowledge	breast cancer	DOID:1612	25.0	25.0	25.0			
+knowledge	colorectal cancer		0.0	0.0	0.0			
+knowledge	lung cancer	DOID:1324	28.0	28.0	28.0			
+knowledge	prostate cancer	DOID:10283	36.0	36.0	36.0			
+knowledge	pancreatic cancer		0.0	0.0	0.0			
+knowledge	hepatocellular carcinoma		0.0	0.0	0.0			
+knowledge	gastric cancer		0.0	0.0	0.0			
+knowledge	ovarian cancer	DOID:2394	19.0	19.0	19.0			
+knowledge	melanoma	DOID:1909	30.0	30.0	30.0			
+knowledge	glioblastoma		0.0	0.0	0.0			
+knowledge	acute myeloid leukaemia		0.0	0.0	0.0			
+knowledge	renal cell carcinoma	DOID:4450	2.0	2.0	2.0			
+knowledge	thyroid cancer		0.0	0.0	0.0			
+knowledge	osteoporosis		0.0	0.0	0.0			
+knowledge	chronic kidney disease		0.0	0.0	0.0			
+knowledge	chronic obstructive pulmonary disease		0.0	0.0	0.0			
+knowledge	macular degeneration	DOID:10871,DOID:4448	37.0	37.0	37.0			
+knowledge	glaucoma	DOID:1686	15.0	15.0	15.0			
+knowledge	osteoarthritis	DOID:8398	7.0	7.0	7.0			
+experiments	type 2 diabetes		0.0			0.0	0.0	
+experiments	type 1 diabetes	DOID:9744	15.0			11.0	0.0	
+experiments	obesity		0.0			0.0	0.0	
+experiments	hypercholesterolaemia		0.0			0.0	0.0	
+experiments	gout		0.0			0.0	0.0	
+experiments	fatty liver disease		0.0			0.0	0.0	
+experiments	metabolic syndrome		0.0			0.0	0.0	
+experiments	alzheimer disease	DOID:10652	46.0			35.0	9.0	
+experiments	parkinson disease		0.0			0.0	0.0	
+experiments	multiple sclerosis		0.0			0.0	0.0	
+experiments	epilepsy		0.0			0.0	0.0	
+experiments	amyotrophic lateral sclerosis		0.0			0.0	0.0	
+experiments	huntington disease		0.0			0.0	0.0	
+experiments	migraine		0.0			0.0	0.0	
+experiments	stroke		0.0			0.0	0.0	
+experiments	autism		0.0			0.0	0.0	
+experiments	schizophrenia		0.0			0.0	0.0	
+experiments	bipolar disorder		0.0			0.0	0.0	
+experiments	major depressive disorder		0.0			0.0	0.0	
+experiments	attention deficit hyperactivity disorder		0.0			0.0	0.0	
+experiments	anxiety disorder	DOID:2030	1.0			1.0	0.0	
+experiments	rheumatoid arthritis	DOID:7148	10.0			10.0	0.0	
+experiments	systemic lupus erythematosus		0.0			0.0	0.0	
+experiments	crohn disease		0.0			0.0	0.0	
+experiments	ulcerative colitis		0.0			0.0	0.0	
+experiments	psoriasis	DOID:8893	117.0			98.0	7.0	
+experiments	asthma	DOID:2841	76.0			67.0	0.0	
+experiments	atopic dermatitis		0.0			0.0	0.0	
+experiments	coeliac disease		0.0			0.0	0.0	
+experiments	ankylosing spondylitis		0.0			0.0	0.0	
+experiments	coronary artery disease		0.0			0.0	0.0	
+experiments	myocardial infarction		0.0			0.0	0.0	
+experiments	hypertension	DOID:10763	2.0			0.0	0.0	
+experiments	atrial fibrillation		0.0			0.0	0.0	
+experiments	heart failure		0.0			0.0	0.0	
+experiments	atherosclerosis		0.0			0.0	0.0	
+experiments	dilated cardiomyopathy	DOID:12930	3.0			0.0	0.0	
+experiments	breast cancer	DOID:3459	3.0			0.0	0.0	
+experiments	colorectal cancer		0.0			0.0	0.0	
+experiments	lung cancer		0.0			0.0	0.0	
+experiments	prostate cancer		0.0			0.0	0.0	
+experiments	pancreatic cancer		0.0			0.0	0.0	
+experiments	hepatocellular carcinoma		0.0			0.0	0.0	
+experiments	gastric cancer		0.0			0.0	0.0	
+experiments	ovarian cancer	DOID:4001	75.0			48.0	0.0	
+experiments	melanoma		0.0			0.0	0.0	
+experiments	glioblastoma		0.0			0.0	0.0	
+experiments	acute myeloid leukaemia		0.0			0.0	0.0	
+experiments	renal cell carcinoma		0.0			0.0	0.0	
+experiments	thyroid cancer		0.0			0.0	0.0	
+experiments	osteoporosis		0.0			0.0	0.0	
+experiments	chronic kidney disease	DOID:784	56.0			47.0	0.0	
+experiments	chronic obstructive pulmonary disease		0.0			0.0	0.0	
+experiments	macular degeneration	DOID:10871	153.0			98.0	27.0	
+experiments	glaucoma		0.0			0.0	0.0	
+experiments	osteoarthritis		0.0			0.0	0.0	
+textmining	type 2 diabetes	DOID:9352		0.0	0.0		0.0	0.0
+textmining	type 1 diabetes			0.0	0.0		0.0	0.0
+textmining	obesity	DOID:9970		149.0	4.0		1509.0	39.0
+textmining	hypercholesterolaemia	DOID:13810		0.0	0.0		1.0	0.0
+textmining	gout	DOID:13189		6.0	0.0		34.0	3.0
+textmining	fatty liver disease	DOID:0080208		8.0	0.0		32.0	1.0
+textmining	metabolic syndrome			0.0	0.0		0.0	0.0
+textmining	alzheimer disease	DOID:10652		26.0	4.0		134.0	10.0
+textmining	parkinson disease	DOID:14330		25.0	1.0		111.0	10.0
+textmining	multiple sclerosis	DOID:2377		7.0	0.0		84.0	3.0
+textmining	epilepsy	DOID:1826		49.0	0.0		714.0	4.0
+textmining	amyotrophic lateral sclerosis	DOID:332		3.0	0.0		47.0	1.0
+textmining	huntington disease	DOID:12858		4.0	0.0		44.0	1.0
+textmining	migraine	DOID:6364		15.0	0.0		207.0	3.0
+textmining	stroke			0.0	0.0		0.0	0.0
+textmining	autism	DOID:0060041,DOID:12849		26.0	0.0		496.0	4.0
+textmining	schizophrenia	DOID:5419		38.0	0.0		659.0	6.0
+textmining	bipolar disorder	DOID:3312		11.0	0.0		321.0	1.0
+textmining	major depressive disorder	DOID:1596		90.0	1.0		1018.0	15.0
+textmining	attention deficit hyperactivity disorder	DOID:1094		10.0	0.0		230.0	2.0
+textmining	anxiety disorder	DOID:2030		30.0	0.0		339.0	5.0
+textmining	rheumatoid arthritis	DOID:7148		1.0	0.0		19.0	0.0
+textmining	systemic lupus erythematosus			0.0	0.0		0.0	0.0
+textmining	crohn disease	DOID:8778		13.0	0.0		88.0	3.0
+textmining	ulcerative colitis	DOID:8577		0.0	0.0		0.0	0.0
+textmining	psoriasis	DOID:8893		18.0	0.0		87.0	1.0
+textmining	asthma	DOID:2841		60.0	3.0		735.0	14.0
+textmining	atopic dermatitis	DOID:3310		0.0	0.0		6.0	0.0
+textmining	coeliac disease	DOID:10608		2.0	1.0		12.0	2.0
+textmining	ankylosing spondylitis	DOID:7147		2.0	0.0		19.0	0.0
+textmining	coronary artery disease	DOID:3393		97.0	2.0		974.0	24.0
+textmining	myocardial infarction	DOID:5844		3.0	0.0		35.0	0.0
+textmining	hypertension	DOID:10763		127.0	6.0		1318.0	25.0
+textmining	atrial fibrillation	DOID:0060224		6.0	0.0		41.0	1.0
+textmining	heart failure	DOID:6000		1.0	0.0		5.0	0.0
+textmining	atherosclerosis	DOID:1936		93.0	1.0		955.0	18.0
+textmining	dilated cardiomyopathy	DOID:12930		0.0	0.0		17.0	0.0
+textmining	breast cancer	DOID:1612		18.0	4.0		112.0	6.0
+textmining	colorectal cancer	DOID:9256		5.0	0.0		57.0	2.0
+textmining	lung cancer	DOID:1324		7.0	0.0		69.0	1.0
+textmining	prostate cancer	DOID:10283		14.0	3.0		69.0	4.0
+textmining	pancreatic cancer	DOID:1793		4.0	0.0		40.0	0.0
+textmining	hepatocellular carcinoma	DOID:3571,DOID:684		0.0	0.0		5.0	0.0
+textmining	gastric cancer	DOID:10534		3.0	0.0		37.0	1.0
+textmining	ovarian cancer	DOID:2394		11.0	1.0		50.0	3.0
+textmining	melanoma	DOID:1909		16.0	0.0		68.0	3.0
+textmining	glioblastoma	DOID:3068		1.0	0.0		27.0	0.0
+textmining	acute myeloid leukaemia			0.0	0.0		0.0	0.0
+textmining	renal cell carcinoma	DOID:4450		0.0	0.0		0.0	0.0
+textmining	thyroid cancer	DOID:1781		4.0	1.0		28.0	1.0
+textmining	osteoporosis	DOID:11476		36.0	3.0		416.0	11.0
+textmining	chronic kidney disease	DOID:784		10.0	0.0		25.0	4.0
+textmining	chronic obstructive pulmonary disease	DOID:3083		20.0	0.0		126.0	3.0
+textmining	macular degeneration	DOID:10871,DOID:4448		5.0	0.0		67.0	3.0
+textmining	glaucoma	DOID:1070,DOID:1686		10.0	0.0		210.0	1.0
+textmining	osteoarthritis	DOID:8398		13.0	2.0		82.0	4.0
