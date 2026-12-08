@@ -188,16 +188,24 @@ class ResourceCache:
 
         ``digest`` covers only those records, so the pin survives unrelated additions to the file.
         """
-        if self.frozen:
-            pinned = self.lock.resources.get(key)
-            if pinned is None:
-                raise ResourceError(f"{key} is not pinned in {self.lock.path}; run `alien fetch` to update the lock.")
-            if pinned.get("sha256") != digest:
-                raise ResourceError(
-                    f"{key}: the records this build reads from {dest} differ from {self.lock.path}; "
-                    "re-run `alien fetch`."
-                )
+        self._pin(key, digest, f"the records this build reads from {dest} differ")
         self._record(key, {"url": url, "sha256": digest, "n_records": n_records, "scope": "records_used"}, dest, "")
+
+    def pin_file(self, key: str, url: str, dest: Path) -> None:
+        """Pin a local file derived from a fetched resource (such as a file extracted from an archive)."""
+        digest = file_sha256(dest)
+        self._pin(key, digest, f"{dest} differs")
+        self._record(key, {"url": url, "sha256": digest, "size": dest.stat().st_size, "scope": "extracted"}, dest, "")
+
+    def _pin(self, key: str, digest: str, mismatch: str) -> None:
+        """In frozen builds, require ``key`` pinned with ``digest``; ``mismatch`` describes a difference."""
+        if not self.frozen:
+            return
+        pinned = self.lock.resources.get(key)
+        if pinned is None:
+            raise ResourceError(f"{key} is not pinned in {self.lock.path}; run `alien fetch` to update the lock.")
+        if pinned.get("sha256") != digest:
+            raise ResourceError(f"{key}: {mismatch} from {self.lock.path}; re-run `alien fetch`.")
 
     def resolve(self, key: str, compute: Callable[[], str]) -> str:
         """A pinned choice: frozen builds reuse the lock; other builds compute and record it."""

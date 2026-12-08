@@ -292,3 +292,12 @@ is still uncertain. Counts are memberships (term-gene pairs) unless stated other
   recorded once in provenance (`path_roots`). Test `test_r539_location_independent.py`: the golden fixture built in
   two directories differs only in `source_provenance.json` and its manifest entry.
 - **Outputs.** Path strings in metadata change form; GMTs unchanged.
+
+## D2: frozen builds verify extracted MSigDB files
+
+- **Changed.** Builds pin the extracted RDS files they read (`msigdb:<archive>:<file>`, scope `extracted`); a frozen
+  build verifies them even when the archive was deleted. Locks written before this are accepted while the archive is
+  present. Test `test_r540_frozen_msigdb.py`.
+- **Checked.** function_location: `alien fetch` adds the pins; a frozen build with the archive moved away passes and
+  gives identical GMTs.
+- **Outputs.** Lock files gain entries; GMTs unchanged.

@@ -314,6 +314,21 @@ def normalize_remote_frame(raw: pd.DataFrame, spec: MsigdbRemoteSource) -> pd.Da
     return concat_memberships(frames)
 
 
+def _pin_extracted(
+    spec: MsigdbRemoteSource, cache: ResourceCache, release: dict[str, str], release_dir: Path, names: list[str]
+) -> None:
+    """Pin the extracted RDS files a build reads, so a frozen build verifies them even when the archive is gone.
+
+    A lock written before these pins existed is accepted while the archive itself is present (and verified).
+    """
+    zip_present = ((spec.cache_dir or cache.root / "msigdb_remote") / release["zip_name"]).exists()
+    for name in [release["summary_rds"], *names]:
+        key = f"msigdb:{release['zip_name']}:{name}"
+        if cache.frozen and key not in cache.lock.resources and zip_present:
+            continue
+        cache.pin_file(key, f"{release['zip_url']}#{name}", release_dir / name)
+
+
 def _memberships_cache_path(spec: MsigdbRemoteSource, release: dict[str, str], release_dir: Path) -> Path:
     """Normalized memberships are cached per archive checksum and every option that shapes them."""
     options: dict[str, object] = {
@@ -335,18 +350,17 @@ def load_msigdb_remote(spec: MsigdbRemoteSource, cache: ResourceCache) -> pd.Dat
     release = release_info(spec)
     release_dir = ensure_release(spec, cache)
     force = cache.force or spec.force
+    summary = _filter_rows(_read_summary(release_dir, release, force), spec, species_column="db_target_species")
+    if summary.empty:
+        raise SourceError("No MSigDB remote collection files matched the requested filters.")
+    names = sorted(set(summary["df_rds"].astype(str)))
+    _pin_extracted(spec, cache, release, release_dir, names)
     cache_path = _memberships_cache_path(spec, release, release_dir)
     if cache_path.exists() and not force:
         LOGGER.info("Loading cached normalized MSigDB memberships from %s", cache_path)
         frame = pd.read_parquet(cache_path).fillna("").astype(str)
         return concat_memberships([frame])[list(CANONICAL_COLUMNS)]
-    summary = _filter_rows(_read_summary(release_dir, release, force), spec, species_column="db_target_species")
-    if summary.empty:
-        raise SourceError("No MSigDB remote collection files matched the requested filters.")
-    frames = [
-        normalize_remote_frame(cached_rds_frame(release_dir / name, cache, force=force), spec)
-        for name in sorted(set(summary["df_rds"].astype(str)))
-    ]
+    frames = [normalize_remote_frame(cached_rds_frame(release_dir / name, cache, force=force), spec) for name in names]
     memberships = concat_memberships(frames)
     with cache.file_lock(cache_path):
         write_parquet(memberships[list(CANONICAL_COLUMNS)], cache_path)
