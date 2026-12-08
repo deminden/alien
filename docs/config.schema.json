@@ -794,6 +794,12 @@
           "title": "Prefer Hgnc Ensembl Id",
           "type": "boolean"
         },
+        "prefer_hgnc_over_source_ensembl": {
+          "default": true,
+          "description": "When a member's source Ensembl ID is a target ID but HGNC's official ID for its (exact, current) symbol is a\ndifferent target ID, use HGNC's ID (status `hgnc_ensembl_preferred`). Such pairs are 0.04-0.24% of MSigDB\nmemberships; the source ID is mostly a pseudoautosomal Y copy, a readthrough or an unnamed neighbouring gene\n(MSigDB puts CLN3 on ENSG00000261832; docs/validation/a3_source_ensembl). Every pair is listed in\n`metadata/source_ensembl_disagreements.tsv.gz`; `false` keeps the source ID.",
+          "title": "Prefer Hgnc Over Source Ensembl",
+          "type": "boolean"
+        },
         "preserve_unmapped_symbols_in_symbol_gmt": {
           "default": true,
           "description": "Keep source symbols that HGNC cannot resolve in `symbols.gmt` (they are always dropped from Ensembl\nnamespaces).",
@@ -2120,6 +2126,7 @@
         "non_gene_token_regex": [],
         "non_gene_tokens": [],
         "prefer_hgnc_ensembl_id": true,
+        "prefer_hgnc_over_source_ensembl": true,
         "preserve_unmapped_symbols_in_symbol_gmt": true,
         "protein_coding_tiebreak": true,
         "short_alias_source_tags": [

@@ -194,6 +194,14 @@ def target_miss_reason(symbol: str, ctx: MappingContext) -> str:
     return "not_in_target"
 
 
+def source_hgnc_disagreement(symbol: str, source: str, ctx: MappingContext) -> str:
+    """HGNC's official Ensembl ID for an exact current ``symbol`` when it is a target ID other than ``source``."""
+    if symbol not in ctx.hgnc.current:
+        return ""
+    official = ensembl_stable_id(ctx.hgnc.current_to_ensembl.get(symbol, ""))
+    return official if official and official != source and official in ctx.target_ids else ""
+
+
 def _in_target(candidates: Sequence[AnnotationCandidate], ctx: MappingContext) -> list[AnnotationCandidate]:
     return [c for c in candidates if c.ensembl_gene_id in ctx.target_ids]
 
@@ -399,6 +407,9 @@ def resolve(key: MappingKey, ctx: MappingContext) -> MappingOutcome:
             return MappingOutcome(MappingStatus.NON_GENE_TOKEN_DROP, failure=str(reason))
         key = ("", source, allowed)  # a missing name with a source ID: the ID alone decides
     if source and source in ctx.target_ids:
+        official = source_hgnc_disagreement(symbol, source, ctx)
+        if official and ctx.options.prefer_hgnc_over_source:
+            return MappingOutcome(MappingStatus.HGNC_ENSEMBL_PREFERRED, official, symbol)
         return MappingOutcome(MappingStatus.DIRECT_SOURCE_ENSEMBL, source)
     archive = _archive_check(key, ctx)
     if archive is not None and len(archive[1]) == 1:

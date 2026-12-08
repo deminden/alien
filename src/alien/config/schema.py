@@ -291,6 +291,12 @@ class GeneMappingConfig(Model):
     merged into a gene: such names are mostly phenotype or locus symbols (`IBD2`, `COD2`, `PCAP`) that are also
     aliases of unrelated genes. Such members are listed in `ambiguous_gene_mappings` with the stage
     `withdrawn_phenotype_symbol`. Needs the HGNC withdrawn table (downloaded and pinned like the complete set)."""
+    prefer_hgnc_over_source_ensembl: bool = True
+    """When a member's source Ensembl ID is a target ID but HGNC's official ID for its (exact, current) symbol is a
+    different target ID, use HGNC's ID (status `hgnc_ensembl_preferred`). Such pairs are 0.04-0.24% of MSigDB
+    memberships; the source ID is mostly a pseudoautosomal Y copy, a readthrough or an unnamed neighbouring gene
+    (MSigDB puts CLN3 on ENSG00000261832; docs/validation/a3_source_ensembl). Every pair is listed in
+    `metadata/source_ensembl_disagreements.tsv.gz`; `false` keeps the source ID."""
     protein_coding_tiebreak: bool = True
     """When a previous symbol, an alias or a case-insensitive match names several genes of which exactly one is
     protein-coding (a gene and its pseudogene: `C18ORF21` is RMP24 or RMP24P1), map it to that gene with the status

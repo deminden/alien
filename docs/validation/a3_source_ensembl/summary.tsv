@@ -1,0 +1,12 @@
+source_tag	direct	disagree	preset	target	rate
+GOBP	621630	656	pathways	gtex_v11_gencode47	0.00106
+H	7331	9	pathways	gtex_v11_gencode47	0.00123
+KEGG_MEDICUS	9669	19	pathways	gtex_v11_gencode47	0.00197
+REACTOME	102384	53	pathways	gtex_v11_gencode47	0.00052
+WIKIPATHWAYS	41379	22	pathways	gtex_v11_gencode47	0.00053
+GOCC	103973	247	function_location	gtex_v11_gencode47	0.00238
+GOMF	112083	169	function_location	gtex_v11_gencode47	0.00151
+HPO	536561	382	disease_phenotype	gtex_v11_gencode47	0.00071
+3CA	7385	3	cancer_programs	gtex_v11_gencode47	0.00041
+C6	30656	52	cancer_programs	gtex_v11_gencode47	0.0017
+C9	5580	5	cancer_programs	gtex_v11_gencode47	0.0009

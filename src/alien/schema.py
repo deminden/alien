@@ -105,6 +105,17 @@ SYMBOL_RESCUE_COLUMNS: Final = (
     "n_terms",
     "example_term_id",
 )
+SOURCE_DISAGREEMENT_COLUMNS: Final = (
+    "target_namespace",
+    "source_tag",
+    "input_gene",
+    "source_ensembl_id",
+    "hgnc_ensembl_id",
+    "mapped_ensembl_id",
+    "n_memberships",
+    "n_terms",
+    "example_term_id",
+)
 REDUNDANCY_REMOVED_COLUMNS: Final = (
     "target_namespace",
     "family",
@@ -368,6 +379,12 @@ OUTPUT_FILES: Final = (
         "Each distinct source token mapped by anything other than a source Ensembl ID or an exact current symbol "
         "(previous symbol, alias, case, legacy name, NCBI, archive), with how many memberships and terms it reached.",
         SYMBOL_RESCUE_COLUMNS,
+    ),
+    OutputFile(
+        "metadata/source_ensembl_disagreements.tsv.gz",
+        "Members whose source Ensembl ID is a target ID while HGNC's ID for their exact current symbol is another "
+        "target ID; `mapped_ensembl_id` says which was used (see gene_mapping.prefer_hgnc_over_source_ensembl).",
+        SOURCE_DISAGREEMENT_COLUMNS,
     ),
     OutputFile(
         "metadata/dropped_non_gene_tokens.tsv.gz",

@@ -16,6 +16,8 @@ All notable changes to ALIEN are documented here. The format follows [Keep a Cha
 - `gene_mapping.min_alias_length` defaults to 5 (was 4) for the text-mined `short_alias_source_tags`: measured on DisGeNET, 4-character alias matches were right 4 times in 19 (AAA1, the abdominal aortic aneurysm 1 locus, went to NPSR1-AS1), longer ones 7 in 7. disease_phenotype loses 109 DisGeNET alias memberships.
 - `TRNA` is no longer read as MT-TA: in text-mined terms it is mostly the word tRNA (−15 DisGeNET memberships).
 
+- A source Ensembl ID that is a target ID but differs from HGNC's ID for the member's exact current symbol now yields to HGNC's ID (status `hgnc_ensembl_preferred`; `gene_mapping.prefer_hgnc_over_source_ensembl: false` restores the old rule). MSigDB puts CLN3 on an unnamed neighbouring gene and six pseudoautosomal genes on their chrY copy; 0.04-0.24% of MSigDB memberships are affected. Every such pair is listed in the new `metadata/source_ensembl_disagreements.tsv.gz`.
+
 ### Added
 
 - Upstream identifiers: the canonical table, `term_manifest` and the new `metadata/term_labels.tsv` (written in `full` and `minimal` mode) carry `external_id` (GO, HPO, Reactome, WikiPathways or KEGG ID from MSigDB's `gs_exact_source`, else the MSigDB M-number), `external_url`, `description` and `pmid`. Every MSigDB term in the bundled presets gets an ID; Enrichr libraries carry none. `metadata_json` records the MSigDB M-number.

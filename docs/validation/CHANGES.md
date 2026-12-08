@@ -161,3 +161,14 @@ is still uncertain. Counts are memberships (term-gene pairs) unless stated other
   fixture: its MSigDB-like table has `gs_id`, `gs_exact_source` and `gs_pmid`.
 - **For the author.** The default GMT description stays `key_value`; `name` or `external_id` may suit downstream
   tools better.
+
+## A3: source Ensembl IDs against HGNC
+
+- **Measured.** [a3_source_ensembl/](a3_source_ensembl/README.md): 78 symbol/source-ID pairs, 1,617 memberships
+  (0.04-0.24% of directly mapped MSigDB memberships per collection). In every pair checked the source ID is a chrY
+  pseudoautosomal copy, a readthrough or a neighbouring gene; HGNC's ID is the measured gene. The review's
+  *suspected* precedence risk is confirmed, but small.
+- **Changed.** `prefer_hgnc_over_source_ensembl` (default `true`); `metadata/source_ensembl_disagreements.tsv.gz`.
+  Test `test_r529_source_ensembl_disagreement.py`; the 0.1.x equivalence test switches the rule off.
+- **Outputs (v47).** pathways 7,690 → 7,688 terms, −456 memberships, −31 genes; function_location 1,839 → 1,838;
+  disease_phenotype 11,831 → 11,829; cancer_programs 60 memberships move.

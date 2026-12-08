@@ -36,6 +36,7 @@ from .schema import (
     NCBI_AUDIT_COLUMNS,
     NON_GENE_COLUMNS,
     OUTPUT_SCHEMA_VERSION,
+    SOURCE_DISAGREEMENT_COLUMNS,
     SYMBOL_RESCUE_COLUMNS,
     UNMAPPED_COLUMNS,
 )
@@ -213,6 +214,7 @@ def _report_tables(
         "metadata/removed_terms_redundancy.tsv.gz": (filtered.removed_redundancy, None),
         "metadata/unmapped_genes.tsv.gz": (mapping.unmapped, UNMAPPED_COLUMNS),
         "metadata/symbol_rescues.tsv.gz": (mapping.symbol_rescues, SYMBOL_RESCUE_COLUMNS),
+        "metadata/source_ensembl_disagreements.tsv.gz": (mapping.source_disagreements, SOURCE_DISAGREEMENT_COLUMNS),
         "metadata/dropped_non_gene_tokens.tsv.gz": (mapping.non_gene, NON_GENE_COLUMNS),
         "metadata/ambiguous_gene_mappings.tsv.gz": (mapping.ambiguous, AMBIGUOUS_COLUMNS),
         "metadata/ensembl_archive_audit.tsv.gz": (mapping.archive_audit, ARCHIVE_AUDIT_COLUMNS),

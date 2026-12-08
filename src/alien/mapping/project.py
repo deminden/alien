@@ -34,6 +34,7 @@ from ..schema import (
     MAPPING_STATUS_COLUMNS,
     NCBI_AUDIT_COLUMNS,
     NON_GENE_COLUMNS,
+    SOURCE_DISAGREEMENT_COLUMNS,
     SYMBOL_RESCUE_COLUMNS,
     TERM_META_COLUMNS,
     UNMAPPED_COLUMNS,
@@ -47,7 +48,7 @@ from .audit import (
     non_gene_fields,
     unmapped_fields,
 )
-from .resolver import MappingContext, MappingOutcome, resolve
+from .resolver import MappingContext, MappingOutcome, resolve, source_hgnc_disagreement
 from .symbols import (
     AMBIGUOUS_STAGES,
     SHORT_ALIAS,
@@ -82,6 +83,9 @@ class MappingResult:
     archive_audit: pd.DataFrame = field(default_factory=lambda: pd.DataFrame(columns=list(ARCHIVE_AUDIT_COLUMNS)))
     ncbi_audit: pd.DataFrame = field(default_factory=lambda: pd.DataFrame(columns=list(NCBI_AUDIT_COLUMNS)))
     symbol_rescues: pd.DataFrame = field(default_factory=lambda: pd.DataFrame(columns=list(SYMBOL_RESCUE_COLUMNS)))
+    source_disagreements: pd.DataFrame = field(
+        default_factory=lambda: pd.DataFrame(columns=list(SOURCE_DISAGREEMENT_COLUMNS))
+    )
     status_summary: pd.DataFrame = field(default_factory=lambda: pd.DataFrame(columns=list(MAPPING_STATUS_COLUMNS)))
 
 
@@ -91,6 +95,7 @@ class _Projection:
     tables: dict[str, pd.DataFrame]
     status: pd.DataFrame | None = None
     rescues: pd.DataFrame | None = None
+    disagreements: pd.DataFrame | None = None
 
 
 class Memberships:
@@ -266,7 +271,8 @@ def project_target(
         .reset_index(name="n_gene_members")
     )
     counts.insert(0, "target_namespace", target.name)
-    return _Projection(terms, tables, counts, rescue_table(members, target.name, codes, keys, outcomes))
+    rescues = rescue_table(members, target.name, codes, keys, outcomes)
+    return _Projection(terms, tables, counts, rescues, disagreement_table(members, target.name, codes, keys, ctx))
 
 
 def rescue_table(
@@ -318,6 +324,50 @@ def rescue_table(
     ).reset_index(drop=True)
 
 
+def disagreement_table(
+    members: Memberships, namespace: str, codes: np.ndarray, keys: Sequence[tuple[Any, ...]], ctx: MappingContext
+) -> pd.DataFrame:
+    """One row per (source tag, symbol, source ID) whose source Ensembl ID and HGNC ID are different target IDs."""
+    official = [
+        source_hgnc_disagreement(str(k[0]), str(k[1]), ctx) if str(k[1]) in ctx.target_ids else "" for k in keys
+    ]
+    flagged = np.asarray([bool(o) for o in official], dtype=bool)
+    selected = np.flatnonzero(flagged[codes]) if len(codes) else np.asarray([], dtype=int)
+    if not len(selected):
+        return pd.DataFrame(columns=list(SOURCE_DISAGREEMENT_COLUMNS))
+    frame = pd.DataFrame(
+        {
+            "code": codes[selected],
+            "source_tag": members.rows["source_tag"].to_numpy()[selected],
+            "term_id": members.term_ids[selected],
+        }
+    )
+    grouped = (
+        frame.groupby(["source_tag", "code"], sort=True)
+        .agg(n_memberships=("term_id", "size"), n_terms=("term_id", "nunique"), example_term_id=("term_id", "min"))
+        .reset_index()
+    )
+    rows = [
+        {
+            "target_namespace": namespace,
+            "source_tag": tag,
+            "input_gene": str(keys[code][0]),
+            "source_ensembl_id": str(keys[code][1]),
+            "hgnc_ensembl_id": official[code],
+            "mapped_ensembl_id": official[code] if ctx.options.prefer_hgnc_over_source else str(keys[code][1]),
+            "n_memberships": int(n),
+            "n_terms": int(t),
+            "example_term_id": example,
+        }
+        for tag, code, n, t, example in grouped.itertuples(index=False)
+    ]
+    return (
+        pd.DataFrame(rows, columns=list(SOURCE_DISAGREEMENT_COLUMNS))
+        .sort_values(["target_namespace", "source_tag", "input_gene", "source_ensembl_id"], kind="mergesort")
+        .reset_index(drop=True)
+    )
+
+
 def _ncbi_allowed(members: Memberships, config: AlienConfig, ncbi: NcbiMaps) -> np.ndarray:
     if not ncbi:
         return np.zeros(len(members), dtype=bool)
@@ -366,6 +416,9 @@ def map_namespaces(
     result.unmapped, result.ambiguous, result.non_gene = tables["unmapped"], tables["ambiguous"], tables["non_gene"]
     result.archive_audit, result.ncbi_audit = tables["archive"], tables["ncbi"]
     result.symbol_rescues = _concat([p.rescues for p in projections if p.rescues is not None], SYMBOL_RESCUE_COLUMNS)
+    result.source_disagreements = _concat(
+        [p.disagreements for p in projections if p.disagreements is not None], SOURCE_DISAGREEMENT_COLUMNS
+    )
     status = _concat([p.status for p in projections if p.status is not None], MAPPING_STATUS_COLUMNS)
     result.status_summary = status.sort_values(list(MAPPING_STATUS_COLUMNS[:4]), kind="mergesort").reset_index(
         drop=True

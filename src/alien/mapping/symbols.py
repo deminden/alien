@@ -71,6 +71,7 @@ class SymbolOptions:
     prefer_hgnc_ensembl: bool = True
     withdrawn_guard: bool = True
     protein_coding_tiebreak: bool = True
+    prefer_hgnc_over_source: bool = True
 
     @classmethod
     def from_config(cls, config: GeneMappingConfig, *, short_alias_guard: bool = True) -> SymbolOptions:
@@ -84,6 +85,7 @@ class SymbolOptions:
             prefer_hgnc_ensembl=config.prefer_hgnc_ensembl_id,
             withdrawn_guard=config.withdrawn_symbol_guard,
             protein_coding_tiebreak=config.protein_coding_tiebreak,
+            prefer_hgnc_over_source=config.prefer_hgnc_over_source_ensembl,
         )
 
 

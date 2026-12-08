@@ -24,6 +24,7 @@ Every build is written to a hidden staging directory beside `project.outdir`, pr
 | `metadata/removed_terms_redundancy.tsv.gz` | full | Terms removed as exact or Jaccard duplicates. |
 | `metadata/unmapped_genes.tsv.gz` | full | Memberships that could not be mapped. |
 | `metadata/symbol_rescues.tsv.gz` | full | Each distinct source token mapped by anything other than a source Ensembl ID or an exact current symbol (previous symbol, alias, case, legacy name, NCBI, archive), with how many memberships and terms it reached. |
+| `metadata/source_ensembl_disagreements.tsv.gz` | full | Members whose source Ensembl ID is a target ID while HGNC's ID for their exact current symbol is another target ID; `mapped_ensembl_id` says which was used (see gene_mapping.prefer_hgnc_over_source_ensembl). |
 | `metadata/dropped_non_gene_tokens.tsv.gz` | full | Memberships dropped as configured non-gene tokens. |
 | `metadata/ambiguous_gene_mappings.tsv.gz` | full | Memberships dropped because a symbol matched several genes. |
 | `metadata/ensembl_archive_audit.tsv.gz` | full | Every source Ensembl ID checked against the Ensembl archive and its outcome. |
@@ -85,6 +86,10 @@ Every build is written to a hidden staging directory beside `project.outdir`, pr
 ### `metadata/symbol_rescues.tsv.gz`
 
 `target_namespace`, `source_tag`, `input_gene`, `source_ensembl_id`, `mapping_status`, `mapped_symbol`, `ensembl_gene_id`, `n_memberships`, `n_terms`, `example_term_id`
+
+### `metadata/source_ensembl_disagreements.tsv.gz`
+
+`target_namespace`, `source_tag`, `input_gene`, `source_ensembl_id`, `hgnc_ensembl_id`, `mapped_ensembl_id`, `n_memberships`, `n_terms`, `example_term_id`
 
 ### `metadata/dropped_non_gene_tokens.tsv.gz`
 

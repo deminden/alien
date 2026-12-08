@@ -14,6 +14,7 @@
     "metadata/ncbi_gene_rescue_audit.tsv.gz",
     "metadata/removed_terms_redundancy.tsv.gz",
     "metadata/removed_terms_size_filter.tsv.gz",
+    "metadata/source_ensembl_disagreements.tsv.gz",
     "metadata/source_manifest.tsv",
     "metadata/source_provenance.json",
     "metadata/symbol_rescues.tsv.gz",

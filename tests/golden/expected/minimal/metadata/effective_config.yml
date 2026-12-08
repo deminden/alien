@@ -203,6 +203,7 @@ gene_mapping:
   mitochondrial_legacy_symbols: true
   excel_date_symbols: true
   withdrawn_symbol_guard: true
+  prefer_hgnc_over_source_ensembl: true
   protein_coding_tiebreak: true
   prefer_hgnc_ensembl_id: true
   case_insensitive_symbols: true
