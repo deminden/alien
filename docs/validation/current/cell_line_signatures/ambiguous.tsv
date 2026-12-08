@@ -1,0 +1,10 @@
+input_gene	mapping_stage	possible_symbols	memberships	terms
+1-MAR	excel_date_symbol	MARCHF1,MTARC1	33	33
+ODZ3	hgnc_previous_symbol	TENM1,TENM3	16	16
+MUM1	hgnc_previous_symbol	IRF4,PWWP3A	9	9
+MLL4	hgnc_alias_symbol	KMT2B,KMT2D	8	8
+2-MAR	excel_date_symbol	MARCHF2,MTARC2	4	4
+AK3L1	hgnc_previous_symbol	AK3,AK4	4	4
+B3GNT1	hgnc_previous_symbol	B3GNT2,B4GAT1	2	2
+C11ORF48	hgnc_case_insensitive_symbol	C11orf98,LBHD1	2	2
+STRA13	hgnc_previous_symbol	BHLHE40,CENPX	2	2

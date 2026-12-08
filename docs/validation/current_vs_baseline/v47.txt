@@ -1,0 +1,90 @@
+== cancer_programs: invariants all hold
+         preset       metric before after
+cancer_programs unique_genes  12663 12632
+cancer_programs  memberships  43573 43516
+        mapping_status source_tag  before  after  change
+ direct_source_ensembl        3CA    7385   7382      -3
+ direct_source_ensembl         C6   30656  30604     -52
+   not_in_output_genes         C6      91      0     -91
+ direct_source_ensembl         C9    5580   5575      -5
+hgnc_ensembl_preferred        3CA       0      3       3
+hgnc_ensembl_preferred         C6       0     52      52
+         not_in_target         C6       0     91      91
+hgnc_ensembl_preferred         C9       0      5       5
+== cell_line_signatures: invariants all hold
+              preset       metric before  after
+cell_line_signatures        terms   1871   2122
+cell_line_signatures unique_genes  18653  18781
+cell_line_signatures  memberships 478882 410400
+              mapping_status source_tag  before  after  change
+              ambiguous_drop       CCLE      82     59     -23
+         hgnc_current_symbol       CCLE  135255 135243     -12
+        hgnc_previous_symbol       CCLE    9295   9068    -227
+         not_in_output_genes       CCLE     376      0    -376
+              ambiguous_drop     DEPMAP     455      0    -455
+         not_in_output_genes      NCI60      71      0     -71
+      hgnc_ensembl_preferred       CCLE       0     12      12
+hgnc_protein_coding_tiebreak       CCLE       0     23      23
+         non_gene_token_drop       CCLE       0    227     227
+               not_in_target       CCLE       0    376     376
+hgnc_protein_coding_tiebreak     DEPMAP       0    455     455
+               not_in_target      NCI60       0     71      71
+== disease_phenotype: invariants all hold
+           preset       metric before  after
+disease_phenotype        terms  11831  11829
+disease_phenotype unique_genes  18362  18357
+disease_phenotype  memberships 740598 740244
+              mapping_status   source_tag  before  after  change
+         not_in_output_genes      CLINVAR       2      0      -2
+              ambiguous_drop     DISGENET     873   1013     140
+           hgnc_alias_symbol     DISGENET     215      9    -206
+hgnc_case_insensitive_symbol     DISGENET       2      0      -2
+ mitochondrial_legacy_symbol     DISGENET    2057   2042     -15
+         non_gene_token_drop     DISGENET    9828      0   -9828
+         not_in_output_genes     DISGENET    2897      0   -2897
+               unmapped_drop     DISGENET    3874   3950      76
+         hgnc_current_symbol GWAS_CATALOG  101018 101016      -2
+         not_in_output_genes GWAS_CATALOG      56      0     -56
+       direct_source_ensembl          HPO  536561 536179    -382
+               not_in_target      CLINVAR       0      2       2
+hgnc_protein_coding_tiebreak     DISGENET       0      7       7
+               not_in_target     DISGENET       0   2897    2897
+      hgnc_ensembl_preferred GWAS_CATALOG       0      2       2
+               not_in_target GWAS_CATALOG       0     56      56
+      hgnc_ensembl_preferred          HPO       0    382     382
+== function_location: invariants all hold
+           preset       metric before  after
+function_location        terms   1839   1838
+function_location unique_genes  16861  16829
+function_location  memberships 112063 111837
+        mapping_status source_tag  before  after  change
+ direct_source_ensembl       GOCC  103973 103726    -247
+   not_in_output_genes       GOCC     209      0    -209
+ direct_source_ensembl       GOMF  112083 111914    -169
+   not_in_output_genes       GOMF     239      0    -239
+hgnc_ensembl_preferred       GOCC       0    247     247
+         not_in_target       GOCC       0    209     209
+hgnc_ensembl_preferred       GOMF       0    169     169
+         not_in_target       GOMF       0    239     239
+== pathways: invariants all hold
+  preset       metric before  after
+pathways        terms   7690   7688
+pathways unique_genes  17376  17345
+pathways  memberships 474641 474185
+        mapping_status   source_tag  before  after  change
+ direct_source_ensembl         GOBP  621630 620974    -656
+   not_in_output_genes         GOBP     756      0    -756
+ direct_source_ensembl            H    7331   7322      -9
+ direct_source_ensembl KEGG_MEDICUS    9669   9650     -19
+   not_in_output_genes KEGG_MEDICUS      11      0     -11
+ direct_source_ensembl     REACTOME  102384 102331     -53
+   not_in_output_genes     REACTOME     180      0    -180
+ direct_source_ensembl WIKIPATHWAYS   41379  41357     -22
+hgnc_ensembl_preferred         GOBP       0    656     656
+         not_in_target         GOBP       0    756     756
+hgnc_ensembl_preferred            H       0      9       9
+hgnc_ensembl_preferred KEGG_MEDICUS       0     19      19
+         not_in_target KEGG_MEDICUS       0     11      11
+hgnc_ensembl_preferred     REACTOME       0     53      53
+         not_in_target     REACTOME       0    180     180
+hgnc_ensembl_preferred WIKIPATHWAYS       0     22      22

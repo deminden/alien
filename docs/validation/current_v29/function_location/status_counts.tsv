@@ -1,0 +1,9 @@
+mapping_status	GOCC	GOMF
+ambiguous_drop	3	7
+direct_source_ensembl	103769	111891
+hgnc_current_symbol	70	117
+hgnc_ensembl_preferred	252	154
+hgnc_ensembl_tiebreak	68	42
+hgnc_previous_symbol	0	8
+not_in_target	43	102
+unmapped_drop	4	6

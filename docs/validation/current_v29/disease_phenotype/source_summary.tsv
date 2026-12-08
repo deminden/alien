@@ -1,0 +1,7 @@
+source_tag	memberships	distinct_tokens	n_terms	unique_pairs_in	unique_pairs_mapped	n_kept	mapped_fraction_unique_pairs	removed_broad_disease_term	removed_exact_duplicate	removed_excluded_term	removed_jaccard_duplicate	removed_too_large	removed_too_small
+CLINVAR	10541	3481	609	10541	10509	274	0.997	8	1	0	0	0	326
+DISGENET	603919	39431	9828	603919	596021	5657	0.9869	21	421	22	325	177	3205
+GWAS_CATALOG	101360	15030	2369	101360	101321	1366	0.9996	1	3	0	22	35	942
+HPO	536561	5172	5793	536179	535919	4094	0.9995	7	0	45	15	223	1409
+JENSEN_DISEASES_CURATED	36174	3741	574	36174	36169	222	0.9999	29	64	0	28	4	227
+JENSEN_DISEASES_EXPERIMENTAL	171690	10631	500	171690	171673	213	0.9999	29	133	0	23	64	38

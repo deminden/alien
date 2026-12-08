@@ -1,0 +1,13 @@
+term_id	source_tag	original	mapped	fraction
+ENRICHR_DisGeNET__Human_immunodeficiency_virus_type_2_HIV-2_infection_in_conditions_classified_elsewhere_and_of_unspecified_site	DISGENET	40	25	0.625
+ENRICHR_DisGeNET__Oral_candidiasis	DISGENET	28	18	0.6429
+ENRICHR_DisGeNET__Anti-Neutrophil_Cytoplasmic_Antibody-Associated_Vasculitis	DISGENET	33	23	0.697
+ENRICHR_DisGeNET__Atypical_Hemolytic_Uremic_Syndrome	DISGENET	38	27	0.7105
+ENRICHR_DisGeNET__Primary_congenital_glaucoma	DISGENET	14	10	0.7143
+ENRICHR_DisGeNET__Otosclerosis	DISGENET	16	12	0.75
+ENRICHR_DisGeNET__hiv-infection_aids	DISGENET	68	51	0.75
+ENRICHR_DisGeNET__Restless_Legs_Syndrome	DISGENET	67	51	0.7612
+ENRICHR_DisGeNET__Acute_gastroenteritis	DISGENET	13	10	0.7692
+ENRICHR_DisGeNET__Extranodal_marginal_zone_B-cell_lymphoma	DISGENET	13	10	0.7692
+ENRICHR_DisGeNET__Granulomatous_disorder	DISGENET	13	10	0.7692
+ENRICHR_DisGeNET__MELORHEOSTOSIS_ISOLATED	DISGENET	14	11	0.7857

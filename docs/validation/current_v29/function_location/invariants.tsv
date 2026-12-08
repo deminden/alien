@@ -1,0 +1,9 @@
+check	passed	n_checked	n_failed	examples
+gmt_ids_in_target	True	64792	0	
+no_duplicate_term_ids	True	1837	0	
+no_duplicate_genes_in_term	True	1837	0	
+sizes_within_limits	True	1837	0	
+gmt_equals_kept_manifest_rows	True	1837	0	
+removed_rows_have_one_reason	True	1115	0	
+status_counts_sum_to_memberships	True	2	0	
+each_removed_term_listed_once	True	1115	0	

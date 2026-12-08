@@ -1,0 +1,4 @@
+source_tag	memberships	distinct_tokens	n_terms	unique_pairs_in	unique_pairs_mapped	n_kept	mapped_fraction_unique_pairs
+3CA	7385	2992	148	7372	7372	148	1.0
+C6	30747	10927	189	30586	30569	189	0.9994
+C9	5580	3396	62	5575	5575	62	1.0

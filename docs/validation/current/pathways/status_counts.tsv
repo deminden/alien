@@ -1,0 +1,7 @@
+mapping_status	GOBP	H	KEGG_MEDICUS	REACTOME	WIKIPATHWAYS
+direct_source_ensembl	620974	7322	9650	102331	41357
+hgnc_current_symbol	6	0	0	11086	0
+hgnc_ensembl_preferred	656	9	19	53	22
+hgnc_previous_symbol	0	0	0	3	0
+not_in_target	756	0	11	180	0
+unmapped_drop	5	0	5	0	0

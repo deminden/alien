@@ -1,0 +1,15 @@
+metric	value
+terms	2122
+unique_genes	18765
+memberships	410060
+size_quantiles_0_5_25_50_75_95_100	19,62,119,181,254,372,552
+genes_biotype_protein_coding	17215
+genes_biotype_lincRNA	557
+genes_biotype_antisense	442
+genes_biotype_transcribed_unprocessed_pseudogene	129
+genes_biotype_processed_transcript	122
+genes_biotype_transcribed_unitary_pseudogene	39
+genes_biotype_processed_pseudogene	38
+genes_biotype_transcribed_processed_pseudogene	37
+genes_biotype_TR_V_gene	34
+genes_biotype_unprocessed_pseudogene	29

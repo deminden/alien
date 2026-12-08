@@ -1,0 +1,15 @@
+input_gene	reason	possible_matches	memberships	terms
+ENSG00000290731	unmapped_symbol		8	8
+ENSG00000291006	unmapped_symbol		7	7
+H3C2	not_in_target		4	4
+H3C3	not_in_target		3	3
+LINC00302	not_in_target		3	3
+LINC03124	not_in_target		3	3
+DERPC	not_in_target		2	2
+DHX9-AS1	not_in_target		2	2
+H2AC18	not_in_target		2	2
+LY6S	not_in_target		2	2
+C3orf36	not_in_target		1	1
+ENSG00000290941	unmapped_symbol		1	1
+LINC03009	not_in_target		1	1
+XGY2	not_in_target		1	1
