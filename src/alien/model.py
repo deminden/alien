@@ -30,6 +30,7 @@ class MappingStatus(StrEnum):
     HGNC_CASE_INSENSITIVE_SYMBOL = "hgnc_case_insensitive_symbol"
     HGNC_ENSEMBL_TIEBREAK = "hgnc_ensembl_tiebreak"
     HGNC_ENSEMBL_PREFERRED = "hgnc_ensembl_preferred"
+    HGNC_PROTEIN_CODING_TIEBREAK = "hgnc_protein_coding_tiebreak"
     MANUAL_SYMBOL_REPAIR = "manual_symbol_repair"
     MITOCHONDRIAL_LEGACY_SYMBOL = "mitochondrial_legacy_symbol"
     EXCEL_DATE_SYMBOL = "excel_date_symbol"
@@ -63,6 +64,7 @@ _MAPPED: Final = frozenset(
         MappingStatus.HGNC_CASE_INSENSITIVE_SYMBOL,
         MappingStatus.HGNC_ENSEMBL_TIEBREAK,
         MappingStatus.HGNC_ENSEMBL_PREFERRED,
+        MappingStatus.HGNC_PROTEIN_CODING_TIEBREAK,
         MappingStatus.MANUAL_SYMBOL_REPAIR,
         MappingStatus.MITOCHONDRIAL_LEGACY_SYMBOL,
         MappingStatus.EXCEL_DATE_SYMBOL,

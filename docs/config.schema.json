@@ -736,8 +736,8 @@
           "type": "object"
         },
         "min_alias_length": {
-          "default": 4,
-          "description": "For sources in `short_alias_source_tags`, alias-only matches (HGNC alias, case-insensitive alias and NCBI\nsynonym) need at least this many characters. In text-mined libraries short aliases are mostly abbreviations\n(`HCC` is hepatocellular carcinoma, not HYCC1; `CCT`, `NT3`, `EOS`); rejected tokens are listed in\n`unmapped_genes` with reason `short_alias_rejected` and the alias match.",
+          "default": 5,
+          "description": "For sources in `short_alias_source_tags`, alias-only matches (HGNC alias, case-insensitive alias and NCBI\nsynonym) need at least this many characters. In text-mined libraries short aliases are mostly abbreviations or\ndisease-locus symbols (`HCC` is hepatocellular carcinoma, not HYCC1; `AAA1` is the abdominal aortic aneurysm 1\nlocus, not NPSR1-AS1). Measured on DisGeNET: 4-character alias matches were right 4 times in 19, longer ones 7 in\n7 (docs/validation/a4_rescue_precision). Rejected tokens are listed in `unmapped_genes` with reason\n`short_alias_rejected` and the alias match.",
           "minimum": 1,
           "title": "Min Alias Length",
           "type": "integer"
@@ -798,6 +798,12 @@
           "default": true,
           "description": "Keep source symbols that HGNC cannot resolve in `symbols.gmt` (they are always dropped from Ensembl\nnamespaces).",
           "title": "Preserve Unmapped Symbols In Symbol Gmt",
+          "type": "boolean"
+        },
+        "protein_coding_tiebreak": {
+          "default": true,
+          "description": "When a previous symbol, an alias or a case-insensitive match names several genes of which exactly one is\nprotein-coding (a gene and its pseudogene: `C18ORF21` is RMP24 or RMP24P1), map it to that gene with the status\n`hgnc_protein_coding_tiebreak`.",
+          "title": "Protein Coding Tiebreak",
           "type": "boolean"
         },
         "short_alias_source_tags": {
@@ -2050,7 +2056,7 @@
         "case_insensitive_symbols": true,
         "excel_date_symbols": true,
         "manual_symbol_repairs": {},
-        "min_alias_length": 4,
+        "min_alias_length": 5,
         "missing_value_tokens": [
           "NA",
           "N/A",
@@ -2070,6 +2076,7 @@
         "non_gene_tokens": [],
         "prefer_hgnc_ensembl_id": true,
         "preserve_unmapped_symbols_in_symbol_gmt": true,
+        "protein_coding_tiebreak": true,
         "short_alias_source_tags": [
           "DISGENET",
           "JENSEN_DISEASES_TEXTMINING"

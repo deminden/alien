@@ -28,6 +28,7 @@ SYMBOL_STATUSES: Final = {
     "hgnc_case_insensitive_symbol": "hgnc_case_insensitive_symbol",
     "mitochondrial_legacy_symbol": "mitochondrial_legacy_symbol",
     "excel_date_symbol": "excel_date_symbol",
+    "hgnc_protein_coding_tiebreak": "hgnc_protein_coding_tiebreak",
 }
 #: Resolution status for an alias-only match of a withdrawn phenotype or locus symbol (dropped as ambiguous).
 WITHDRAWN_ALIAS: Final = "ambiguous_withdrawn"
@@ -36,7 +37,9 @@ SHORT_ALIAS: Final = "short_alias_rejected"
 #: Legacy mitochondrial-genome gene names (tRNA one-letter codes, ND/COX/ATP/CYTB/RNR) -> current HGNC symbols.
 #: COX1 and COX2 are left out on purpose: in disease text they usually mean PTGS1/PTGS2.
 MITOCHONDRIAL_LEGACY: Final = {
-    **{f"TRN{code}": f"MT-T{code}" for code in "ARNDCEQGHIKMFPTWYV"},
+    # TRNA is left out: in text-mined libraries it is mostly the generic word tRNA (8 of its 15 DisGeNET terms are
+    # not mitochondrial diseases).
+    **{f"TRN{code}": f"MT-T{code}" for code in "RNDCEQGHIKMFPTWYV"},
     "TRNL1": "MT-TL1",
     "TRNL2": "MT-TL2",
     "TRNS1": "MT-TS1",
@@ -67,6 +70,7 @@ class SymbolOptions:
     excel_dates: bool = False
     prefer_hgnc_ensembl: bool = True
     withdrawn_guard: bool = True
+    protein_coding_tiebreak: bool = True
 
     @classmethod
     def from_config(cls, config: GeneMappingConfig, *, short_alias_guard: bool = True) -> SymbolOptions:
@@ -79,6 +83,7 @@ class SymbolOptions:
             excel_dates=config.excel_date_symbols,
             prefer_hgnc_ensembl=config.prefer_hgnc_ensembl_id,
             withdrawn_guard=config.withdrawn_symbol_guard,
+            protein_coding_tiebreak=config.protein_coding_tiebreak,
         )
 
 
@@ -177,8 +182,21 @@ def resolve_symbol(
     )
     for step in steps:
         if (resolution := step()) is not None:
-            return resolution
+            return _protein_coding_tiebreak(resolution, hgnc, options)
     return SymbolResolution("", "unmapped", ())
+
+
+def _protein_coding_tiebreak(resolution: SymbolResolution, hgnc: HgncMaps, options: SymbolOptions) -> SymbolResolution:
+    """An ambiguous previous, alias or case-insensitive match with exactly one protein-coding candidate maps to it."""
+    if not options.protein_coding_tiebreak or resolution.status not in _TIEBREAK_STAGES:
+        return resolution
+    coding = [c for c in resolution.candidates if c in hgnc.protein_coding]
+    if len(coding) != 1:
+        return resolution
+    return SymbolResolution(coding[0], "hgnc_protein_coding_tiebreak", resolution.candidates)
+
+
+_TIEBREAK_STAGES: Final = frozenset({"ambiguous_previous", "ambiguous_alias", "ambiguous_case_insensitive"})
 
 
 def _resolve_exact(

@@ -118,3 +118,19 @@ is still uncertain. Counts are memberships (term-gene pairs) unless stated other
   equivalence test maps the new reasons back to `not_in_output_genes`.
 - **Outputs.** GMTs unchanged by these items (the GMT changes in `changes_a1_to_c10` come from A1, A2b and A2c).
 - **Not changed.** `ensembl_archive.unresolved_print_limit` still exists; the examples now log at debug level.
+
+## A4: rescue precision
+
+- **Measured.** [a4_rescue_precision/](a4_rescue_precision/README.md): 608 sampled tokens across 11 statuses, 237
+  judged by hand. Every status has precision 1.00 (lower bound 0.84 or better where at least 20 tokens) except HGNC
+  aliases in DisGeNET: 4-character alias matches 4 right in 19, longer ones 7 in 7.
+- **Changed.** `min_alias_length` 4 → 5 (text-mined tags only); `TRNA` removed from the mitochondrial table; new
+  `protein_coding_tiebreak` with status `hgnc_protein_coding_tiebreak`. Test `test_r528_rescue_precision.py`.
+- **Outputs (v47).** disease_phenotype: DisGeNET −109 alias, −15 mitochondrial, +7 tie-break memberships.
+  cell_line_signatures: +455 DepMap and +23 CCLE tie-break memberships; one DepMap term passes 500 genes and is
+  removed (1,871 → 1,870 terms).
+- **Not changed.** NCBI synonym rescue (20/20 right); no new spreadsheet-date forms (`1-Dec` would map to the wrong
+  gene); `short_alias_source_tags` (ClinVar and GWAS Catalog have no alias matches, CCLE and NCI-60 aliases are
+  right).
+- **Uncertain.** Hand judgements rest on term names; ALL1 → KMT2A and ZASP → LDB3 (41 right memberships) are lost
+  with the 5-character rule; a curated allow list would recover them.

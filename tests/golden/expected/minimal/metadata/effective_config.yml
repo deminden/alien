@@ -193,13 +193,14 @@ source_priority:
   - NCI60
 gene_mapping:
   use_hgnc_alias_mapping: true
-  min_alias_length: 4
+  min_alias_length: 5
   short_alias_source_tags:
   - DISGENET
   - JENSEN_DISEASES_TEXTMINING
   mitochondrial_legacy_symbols: true
   excel_date_symbols: true
   withdrawn_symbol_guard: true
+  protein_coding_tiebreak: true
   prefer_hgnc_ensembl_id: true
   case_insensitive_symbols: true
   preserve_unmapped_symbols_in_symbol_gmt: true

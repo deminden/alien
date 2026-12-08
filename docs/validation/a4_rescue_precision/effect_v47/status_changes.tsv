@@ -1,0 +1,10 @@
+mapping_status	source_tag	before	after	preset	change
+ambiguous_drop	CCLE	82	59	cell_line_signatures	-23
+ambiguous_drop	DEPMAP	455	0	cell_line_signatures	-455
+hgnc_protein_coding_tiebreak	CCLE	0	23	cell_line_signatures	23
+hgnc_protein_coding_tiebreak	DEPMAP	0	455	cell_line_signatures	455
+ambiguous_drop	DISGENET	1020	1013	disease_phenotype	-7
+hgnc_alias_symbol	DISGENET	118	9	disease_phenotype	-109
+mitochondrial_legacy_symbol	DISGENET	2057	2042	disease_phenotype	-15
+unmapped_drop	DISGENET	3826	3950	disease_phenotype	124
+hgnc_protein_coding_tiebreak	DISGENET	0	7	disease_phenotype	7

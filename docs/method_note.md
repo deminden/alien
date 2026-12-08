@@ -43,3 +43,13 @@ Large builds reuse those derived caches unless `--force-download` or source-leve
 ## Limitations
 
 ALIEN is scoped to human gene-set integration with HGNC symbols, MSigDB and Enrichr local/remote caches, optimized repeated-build caches, and Ensembl-style target namespaces. Non-Ensembl target ID systems, such as Entrez or UniProt GMT output, are future target adapters.
+
+## Measured precision of the rescue rules
+
+Every mapping status other than a source Ensembl ID or an exact current symbol was sampled on real builds and judged
+(docs/validation/a4_rescue_precision): previous symbols, case-insensitive matches, the HGNC Ensembl tie-break and
+`LOC<GeneID>` tokens 0.96 or better (lower 95% bound); HGNC aliases 1.00 in the cell-line libraries but 0.21 for
+4-character tokens in DisGeNET, hence a 5-character minimum for text-mined sources; mitochondrial legacy names,
+spreadsheet dates and NCBI synonyms and history without a wrong case. Withdrawn phenotype and locus symbols are not
+mapped through aliases (docs/validation/a2c_withdrawn), and the annotation's gene name yields to HGNC's Ensembl ID
+when they disagree (docs/validation/a1_annotation_hgnc).

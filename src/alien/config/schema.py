@@ -256,11 +256,13 @@ class RedundancyConfig(Model):
 class GeneMappingConfig(Model):
     use_hgnc_alias_mapping: bool = True
     """Resolve source symbols through HGNC alias symbols (unambiguous aliases only)."""
-    min_alias_length: PositiveInt = 4
+    min_alias_length: PositiveInt = 5
     """For sources in `short_alias_source_tags`, alias-only matches (HGNC alias, case-insensitive alias and NCBI
-    synonym) need at least this many characters. In text-mined libraries short aliases are mostly abbreviations
-    (`HCC` is hepatocellular carcinoma, not HYCC1; `CCT`, `NT3`, `EOS`); rejected tokens are listed in
-    `unmapped_genes` with reason `short_alias_rejected` and the alias match."""
+    synonym) need at least this many characters. In text-mined libraries short aliases are mostly abbreviations or
+    disease-locus symbols (`HCC` is hepatocellular carcinoma, not HYCC1; `AAA1` is the abdominal aortic aneurysm 1
+    locus, not NPSR1-AS1). Measured on DisGeNET: 4-character alias matches were right 4 times in 19, longer ones 7 in
+    7 (docs/validation/a4_rescue_precision). Rejected tokens are listed in `unmapped_genes` with reason
+    `short_alias_rejected` and the alias match."""
     short_alias_source_tags: list[str] = Field(default=["DISGENET", "JENSEN_DISEASES_TEXTMINING"])
     """Source tags whose alias matches must reach `min_alias_length` (text-mined libraries); `*` applies the rule to
     every source."""
@@ -275,6 +277,10 @@ class GeneMappingConfig(Model):
     merged into a gene: such names are mostly phenotype or locus symbols (`IBD2`, `COD2`, `PCAP`) that are also
     aliases of unrelated genes. Such members are listed in `ambiguous_gene_mappings` with the stage
     `withdrawn_phenotype_symbol`. Needs the HGNC withdrawn table (downloaded and pinned like the complete set)."""
+    protein_coding_tiebreak: bool = True
+    """When a previous symbol, an alias or a case-insensitive match names several genes of which exactly one is
+    protein-coding (a gene and its pseudogene: `C18ORF21` is RMP24 or RMP24P1), map it to that gene with the status
+    `hgnc_protein_coding_tiebreak`."""
     prefer_hgnc_ensembl_id: bool = True
     """When the target annotation names a different gene than HGNC's official Ensembl ID for a resolved symbol (the
     symbol moved between genes, or the annotation is older or newer than the HGNC snapshot) and the official ID is a

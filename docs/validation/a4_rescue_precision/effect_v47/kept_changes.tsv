@@ -1,0 +1,5 @@
+preset	metric	before	after
+cell_line_signatures	terms	1871	1870
+cell_line_signatures	unique_genes	18653	18655
+cell_line_signatures	memberships	478661	478525
+disease_phenotype	memberships	740556	740521

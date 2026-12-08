@@ -1,0 +1,238 @@
+mapping_status	source_tag	input_gene	mapped_symbol	judgement	note
+excel_date_symbol	CCLE	1-SEP	SEPTIN1	correct	by construction: a spreadsheet date of a SEPTIN or MARCHF gene
+excel_date_symbol	CCLE	10-MAR	MARCHF10	correct	by construction: a spreadsheet date of a SEPTIN or MARCHF gene
+excel_date_symbol	CCLE	11-MAR	MARCHF11	correct	by construction: a spreadsheet date of a SEPTIN or MARCHF gene
+excel_date_symbol	CCLE	12-SEP	SEPTIN12	correct	by construction: a spreadsheet date of a SEPTIN or MARCHF gene
+excel_date_symbol	CCLE	3-MAR	MARCHF3	correct	by construction: a spreadsheet date of a SEPTIN or MARCHF gene
+excel_date_symbol	CCLE	3-SEP	SEPTIN3	correct	by construction: a spreadsheet date of a SEPTIN or MARCHF gene
+excel_date_symbol	CCLE	4-MAR	MARCHF4	correct	by construction: a spreadsheet date of a SEPTIN or MARCHF gene
+excel_date_symbol	CCLE	4-SEP	SEPTIN4	correct	by construction: a spreadsheet date of a SEPTIN or MARCHF gene
+excel_date_symbol	CCLE	5-MAR	MARCHF5	correct	by construction: a spreadsheet date of a SEPTIN or MARCHF gene
+excel_date_symbol	CCLE	6-MAR	MARCHF6	correct	by construction: a spreadsheet date of a SEPTIN or MARCHF gene
+excel_date_symbol	CCLE	6-SEP	SEPTIN6	correct	by construction: a spreadsheet date of a SEPTIN or MARCHF gene
+excel_date_symbol	CCLE	8-MAR	MARCHF8	correct	by construction: a spreadsheet date of a SEPTIN or MARCHF gene
+excel_date_symbol	CCLE	8-SEP	SEPTIN8	correct	by construction: a spreadsheet date of a SEPTIN or MARCHF gene
+excel_date_symbol	CCLE	9-MAR	MARCHF9	correct	by construction: a spreadsheet date of a SEPTIN or MARCHF gene
+excel_date_symbol	CCLE	9-SEP	SEPTIN9	correct	by construction: a spreadsheet date of a SEPTIN or MARCHF gene
+excel_date_symbol	DISGENET	1-Sep	SEPTIN1	correct	by construction: a spreadsheet date of a SEPTIN or MARCHF gene
+excel_date_symbol	DISGENET	10-Mar	MARCHF10	correct	by construction: a spreadsheet date of a SEPTIN or MARCHF gene
+excel_date_symbol	DISGENET	11-Sep	SEPTIN11	correct	by construction: a spreadsheet date of a SEPTIN or MARCHF gene
+excel_date_symbol	DISGENET	12-Sep	SEPTIN12	correct	by construction: a spreadsheet date of a SEPTIN or MARCHF gene
+excel_date_symbol	DISGENET	14-Sep	SEPTIN14	correct	by construction: a spreadsheet date of a SEPTIN or MARCHF gene
+excel_date_symbol	DISGENET	2-Sep	SEPTIN2	correct	by construction: a spreadsheet date of a SEPTIN or MARCHF gene
+excel_date_symbol	DISGENET	3-Mar	MARCHF3	correct	by construction: a spreadsheet date of a SEPTIN or MARCHF gene
+excel_date_symbol	DISGENET	3-Sep	SEPTIN3	correct	by construction: a spreadsheet date of a SEPTIN or MARCHF gene
+excel_date_symbol	DISGENET	4-Sep	SEPTIN4	correct	by construction: a spreadsheet date of a SEPTIN or MARCHF gene
+excel_date_symbol	DISGENET	5-Mar	MARCHF5	correct	by construction: a spreadsheet date of a SEPTIN or MARCHF gene
+excel_date_symbol	DISGENET	5-Sep	SEPTIN5	correct	by construction: a spreadsheet date of a SEPTIN or MARCHF gene
+excel_date_symbol	DISGENET	6-Mar	MARCHF6	correct	by construction: a spreadsheet date of a SEPTIN or MARCHF gene
+excel_date_symbol	DISGENET	6-Sep	SEPTIN6	correct	by construction: a spreadsheet date of a SEPTIN or MARCHF gene
+excel_date_symbol	DISGENET	7-Mar	MARCHF7	correct	by construction: a spreadsheet date of a SEPTIN or MARCHF gene
+excel_date_symbol	DISGENET	7-Sep	SEPTIN7	correct	by construction: a spreadsheet date of a SEPTIN or MARCHF gene
+excel_date_symbol	DISGENET	8-Mar	MARCHF8	correct	by construction: a spreadsheet date of a SEPTIN or MARCHF gene
+excel_date_symbol	DISGENET	9-Sep	SEPTIN9	correct	by construction: a spreadsheet date of a SEPTIN or MARCHF gene
+excel_date_symbol	NCI60	10-SEP	SEPTIN10	correct	by construction: a spreadsheet date of a SEPTIN or MARCHF gene
+excel_date_symbol	NCI60	11-SEP	SEPTIN11	correct	by construction: a spreadsheet date of a SEPTIN or MARCHF gene
+excel_date_symbol	NCI60	2-SEP	SEPTIN2	correct	by construction: a spreadsheet date of a SEPTIN or MARCHF gene
+excel_date_symbol	NCI60	3-MAR	MARCHF3	correct	by construction: a spreadsheet date of a SEPTIN or MARCHF gene
+excel_date_symbol	NCI60	4-SEP	SEPTIN4	correct	by construction: a spreadsheet date of a SEPTIN or MARCHF gene
+excel_date_symbol	NCI60	6-MAR	MARCHF6	correct	by construction: a spreadsheet date of a SEPTIN or MARCHF gene
+excel_date_symbol	NCI60	6-SEP	SEPTIN6	correct	by construction: a spreadsheet date of a SEPTIN or MARCHF gene
+excel_date_symbol	NCI60	7-MAR	MARCHF7	correct	by construction: a spreadsheet date of a SEPTIN or MARCHF gene
+excel_date_symbol	NCI60	7-SEP	SEPTIN7	correct	by construction: a spreadsheet date of a SEPTIN or MARCHF gene
+excel_date_symbol	NCI60	8-MAR	MARCHF8	correct	by construction: a spreadsheet date of a SEPTIN or MARCHF gene
+excel_date_symbol	NCI60	8-SEP	SEPTIN8	correct	by construction: a spreadsheet date of a SEPTIN or MARCHF gene
+excel_date_symbol	NCI60	9-SEP	SEPTIN9	correct	by construction: a spreadsheet date of a SEPTIN or MARCHF gene
+hgnc_alias_symbol	CCLE	AAA1	NPSR1-AS1	correct	CCLE is array expression; AAA1 was the array name of the NPSR1-AS1 transcript
+hgnc_alias_symbol	CCLE	FLJ11235	EPB41L4A-DT	correct	cDNA clone or LOC placeholder recorded by HGNC as an alias of the gene it became
+hgnc_alias_symbol	CCLE	FLJ13197	KLF3-AS1	correct	cDNA clone or LOC placeholder recorded by HGNC as an alias of the gene it became
+hgnc_alias_symbol	CCLE	FLJ20021	PPP3CA-DT	correct	cDNA clone or LOC placeholder recorded by HGNC as an alias of the gene it became
+hgnc_alias_symbol	CCLE	FLJ22763	C3orf85	correct	cDNA clone or LOC placeholder recorded by HGNC as an alias of the gene it became
+hgnc_alias_symbol	CCLE	FLJ25328	LINC00905	correct	cDNA clone or LOC placeholder recorded by HGNC as an alias of the gene it became
+hgnc_alias_symbol	CCLE	FLJ26850	ZNF473CR	correct	cDNA clone or LOC placeholder recorded by HGNC as an alias of the gene it became
+hgnc_alias_symbol	CCLE	FLJ27354	LRRC8C-DT	correct	cDNA clone or LOC placeholder recorded by HGNC as an alias of the gene it became
+hgnc_alias_symbol	CCLE	FLJ30838	LINC01122	correct	cDNA clone or LOC placeholder recorded by HGNC as an alias of the gene it became
+hgnc_alias_symbol	CCLE	FLJ31485	FZD10-AS1	correct	cDNA clone or LOC placeholder recorded by HGNC as an alias of the gene it became
+hgnc_alias_symbol	CCLE	FLJ33360	LINC02145	correct	cDNA clone or LOC placeholder recorded by HGNC as an alias of the gene it became
+hgnc_alias_symbol	CCLE	FLJ34503	LINC02880	correct	cDNA clone or LOC placeholder recorded by HGNC as an alias of the gene it became
+hgnc_alias_symbol	CCLE	FLJ35424	LINC00955	correct	cDNA clone or LOC placeholder recorded by HGNC as an alias of the gene it became
+hgnc_alias_symbol	CCLE	FLJ36644	KCNJ2-AS1	correct	cDNA clone or LOC placeholder recorded by HGNC as an alias of the gene it became
+hgnc_alias_symbol	CCLE	FLJ37453	SPEN-AS1	correct	cDNA clone or LOC placeholder recorded by HGNC as an alias of the gene it became
+hgnc_alias_symbol	CCLE	FLJ37644	SOX9-AS1	correct	cDNA clone or LOC placeholder recorded by HGNC as an alias of the gene it became
+hgnc_alias_symbol	CCLE	FLJ39534	KIF9-AS1	correct	cDNA clone or LOC placeholder recorded by HGNC as an alias of the gene it became
+hgnc_alias_symbol	CCLE	FLJ39639	LINC00921	correct	cDNA clone or LOC placeholder recorded by HGNC as an alias of the gene it became
+hgnc_alias_symbol	CCLE	FLJ40292	EHMT1	correct	cDNA clone or LOC placeholder recorded by HGNC as an alias of the gene it became
+hgnc_alias_symbol	CCLE	FLJ41350	LBX1-AS1	correct	cDNA clone or LOC placeholder recorded by HGNC as an alias of the gene it became
+hgnc_alias_symbol	CCLE	FLJ42875	PRDM16-DT	correct	cDNA clone or LOC placeholder recorded by HGNC as an alias of the gene it became
+hgnc_alias_symbol	CCLE	FLJ43663	LINC-PINT	correct	cDNA clone or LOC placeholder recorded by HGNC as an alias of the gene it became
+hgnc_alias_symbol	CCLE	FLJ45244	DICER1-AS1	correct	cDNA clone or LOC placeholder recorded by HGNC as an alias of the gene it became
+hgnc_alias_symbol	CCLE	IMP5	SPPL2C	undecidable	IMP5 is SPPL2C in HGNC; also read as an IGF2BP-family name
+hgnc_alias_symbol	CCLE	KIAA1908	PSMG3-AS1	correct	cDNA clone or LOC placeholder recorded by HGNC as an alias of the gene it became
+hgnc_alias_symbol	CCLE	LOC100130776	AGAP2-AS1	correct	cDNA clone or LOC placeholder recorded by HGNC as an alias of the gene it became
+hgnc_alias_symbol	CCLE	LOC100132354	LINC01512	correct	cDNA clone or LOC placeholder recorded by HGNC as an alias of the gene it became
+hgnc_alias_symbol	CCLE	LOC100133985	LINC01816	correct	cDNA clone or LOC placeholder recorded by HGNC as an alias of the gene it became
+hgnc_alias_symbol	CCLE	LOC100216545	KMT2E-AS1	correct	cDNA clone or LOC placeholder recorded by HGNC as an alias of the gene it became
+hgnc_alias_symbol	CCLE	LOC100506113	UVRAG-DT	correct	cDNA clone or LOC placeholder recorded by HGNC as an alias of the gene it became
+hgnc_alias_symbol	CCLE	LOC100506710	EBLN3P	correct	cDNA clone or LOC placeholder recorded by HGNC as an alias of the gene it became
+hgnc_alias_symbol	CCLE	LOC150622	SILC1	correct	cDNA clone or LOC placeholder recorded by HGNC as an alias of the gene it became
+hgnc_alias_symbol	CCLE	LOC283174	IGSF9B	correct	cDNA clone or LOC placeholder recorded by HGNC as an alias of the gene it became
+hgnc_alias_symbol	CCLE	LOC283177	B3GAT1-DT	correct	cDNA clone or LOC placeholder recorded by HGNC as an alias of the gene it became
+hgnc_alias_symbol	CCLE	LOC284454	MIR23AHG	correct	cDNA clone or LOC placeholder recorded by HGNC as an alias of the gene it became
+hgnc_alias_symbol	CCLE	LOC285556	C4orf54	correct	cDNA clone or LOC placeholder recorded by HGNC as an alias of the gene it became
+hgnc_alias_symbol	CCLE	LOC285696	BASP1-AS1	correct	cDNA clone or LOC placeholder recorded by HGNC as an alias of the gene it became
+hgnc_alias_symbol	CCLE	LOC285758	MROCKI	correct	cDNA clone or LOC placeholder recorded by HGNC as an alias of the gene it became
+hgnc_alias_symbol	CCLE	LOC401093	MBNL1-AS1	correct	cDNA clone or LOC placeholder recorded by HGNC as an alias of the gene it became
+hgnc_alias_symbol	CCLE	LOC553103	MIR3936HG	correct	cDNA clone or LOC placeholder recorded by HGNC as an alias of the gene it became
+hgnc_alias_symbol	CCLE	LOC572558	PGM5-AS1	correct	cDNA clone or LOC placeholder recorded by HGNC as an alias of the gene it became
+hgnc_alias_symbol	CCLE	LOC643714	CASC16	correct	cDNA clone or LOC placeholder recorded by HGNC as an alias of the gene it became
+hgnc_alias_symbol	CCLE	LOC646329	LINC-PINT	correct	cDNA clone or LOC placeholder recorded by HGNC as an alias of the gene it became
+hgnc_alias_symbol	CCLE	LOC728431	LITATS1	correct	cDNA clone or LOC placeholder recorded by HGNC as an alias of the gene it became
+hgnc_alias_symbol	CCLE	M1	MRLN	undecidable	two-letter alias; no context in a cell-line expression list
+hgnc_alias_symbol	CCLE	MGC11082	DLGAP1-AS2	correct	cDNA clone or LOC placeholder recorded by HGNC as an alias of the gene it became
+hgnc_alias_symbol	CCLE	MGC12982	FOXD2-AS1	correct	cDNA clone or LOC placeholder recorded by HGNC as an alias of the gene it became
+hgnc_alias_symbol	CCLE	MGC16121	MIR503HG	correct	cDNA clone or LOC placeholder recorded by HGNC as an alias of the gene it became
+hgnc_alias_symbol	CCLE	MGC23270	VESTAR	correct	cDNA clone or LOC placeholder recorded by HGNC as an alias of the gene it became
+hgnc_alias_symbol	CCLE	MGC23284	SNAI3-AS1	correct	cDNA clone or LOC placeholder recorded by HGNC as an alias of the gene it became
+hgnc_alias_symbol	CCLE	MGC39372	SERPINB9P1	correct	cDNA clone or LOC placeholder recorded by HGNC as an alias of the gene it became
+hgnc_alias_symbol	CCLE	MGC4294	LINC01711	correct	cDNA clone or LOC placeholder recorded by HGNC as an alias of the gene it became
+hgnc_alias_symbol	CCLE	MGC4473	LINC00626	correct	cDNA clone or LOC placeholder recorded by HGNC as an alias of the gene it became
+hgnc_alias_symbol	CCLE	TAKR	AKR1C6P	undecidable	no context in a cell-line expression list
+hgnc_alias_symbol	DISGENET	AAA1	NPSR1-AS1	wrong	aortic aneurysm terms: abdominal aortic aneurysm 1 locus, not NPSR1-AS1
+hgnc_alias_symbol	DISGENET	ALL1	KMT2A	correct	ALL-1 is MLL/KMT2A; acute leukaemia terms
+hgnc_alias_symbol	DISGENET	ALRH	IL13	wrong	allergic rhinitis locus symbol, not IL13
+hgnc_alias_symbol	DISGENET	HCA1	HCAR1	wrong	adenoma terms: hepatocellular adenoma 1 locus, not HCAR1
+hgnc_alias_symbol	DISGENET	LOC389641	TNFRSF10A-DT	correct	cDNA clone or LOC placeholder recorded by HGNC as an alias of the gene it became
+hgnc_alias_symbol	DISGENET	SMA4	GUSBP14	wrong	spinal muscular atrophy type 4 terms, not GUSBP14
+hgnc_alias_symbol	NCI60	CHP	CHP1	correct	calcineurin homologous protein, CHP1
+hgnc_alias_symbol	NCI60	FLJ11235	EPB41L4A-DT	correct	cDNA clone or LOC placeholder recorded by HGNC as an alias of the gene it became
+hgnc_alias_symbol	NCI60	SMA4	GUSBP14	correct	array expression: SMA4 was the array name of GUSBP14
+hgnc_ensembl_tiebreak	CCLE	DUSP13	DUSP13B	undecidable	HGNC split DUSP13 into DUSP13A and DUSP13B; the array probe may measure either
+hgnc_ensembl_tiebreak	CCLE	LOC284100	YWHAEP7	correct	cDNA clone or LOC placeholder recorded by HGNC as an alias of the gene it became
+hgnc_ensembl_tiebreak	CCLE	LOC344887	NMRAL2P	correct	cDNA clone or LOC placeholder recorded by HGNC as an alias of the gene it became
+hgnc_ensembl_tiebreak	CCLE	LOC645638	WFDC21P	correct	cDNA clone or LOC placeholder recorded by HGNC as an alias of the gene it became
+hgnc_ensembl_tiebreak	DEPMAP	DUSP13	DUSP13B	undecidable	HGNC split DUSP13 into DUSP13A and DUSP13B
+hgnc_previous_symbol	CCLE	DBC1	BRINP1	undecidable	DBC1 is a previous symbol of BRINP1 and an alias of CCAR2
+hgnc_previous_symbol	DEPMAP	CIR1	CIRSR	correct	rename of CIR1
+hgnc_previous_symbol	DEPMAP	NDUFA4	COXFA4	correct	NDUFA4 renamed COXFA4
+hgnc_previous_symbol	DISGENET	GIF	CBLIF	undecidable	GIF is CBLIF (gastric intrinsic factor) and also an MIF alias; term context is unrelated to either
+hgnc_previous_symbol	DISGENET	LOR	LORICRIN	correct	loricrin
+hgnc_previous_symbol	DISGENET	TAZ	TAFAZZIN	correct	3-methylglutaconic aciduria terms: tafazzin (Barth syndrome)
+hgnc_previous_symbol	NCI60	PMS2L11	PMS2P11	correct	rename to PMS2P11
+manual_symbol_repair	DISGENET	HRX	KMT2A	correct	checked by the author: leukaemia terms, KMT2A
+manual_symbol_repair	DISGENET	ST2	IL33R	correct	checked by the author: sST2 is IL1RL1/IL33R
+mitochondrial_legacy_symbol	DISGENET	COX3	MT-CO3	correct	terms are mitochondrial diseases (Leber optic atrophy, Leigh syndrome, lactic acidosis)
+mitochondrial_legacy_symbol	DISGENET	ND1	MT-ND1	correct	terms are mitochondrial diseases
+mitochondrial_legacy_symbol	DISGENET	TRNE	MT-TE	correct	terms are mitochondrial diseases (maternally inherited diabetes-deafness)
+mitochondrial_legacy_symbol	DISGENET	TRNP	MT-TP	correct	terms are mitochondrial diseases (MERRF)
+ncbi_gene_history	CCLE	FKSG83	VN1R10P	correct	by construction: NCBI GeneID or NCBI history record
+ncbi_gene_history	CCLE	FLJ23867	QSOX1	correct	by construction: NCBI GeneID or NCBI history record
+ncbi_gene_history	CCLE	FLJ33996	SCN8A	correct	by construction: NCBI GeneID or NCBI history record
+ncbi_gene_history	CCLE	FLJ39582	THAP7-AS1	correct	by construction: NCBI GeneID or NCBI history record
+ncbi_gene_history	CCLE	FLJ44342	SRSF1	correct	by construction: NCBI GeneID or NCBI history record
+ncbi_gene_history	CCLE	MGC16025	HDAC4	correct	by construction: NCBI GeneID or NCBI history record
+ncbi_gene_history	CCLE	MGC16142	RBM48	correct	by construction: NCBI GeneID or NCBI history record
+ncbi_gene_history	CCLE	MGC27345	RBM28	correct	by construction: NCBI GeneID or NCBI history record
+ncbi_gene_history	CCLE	MGC57346	LINC02210	correct	by construction: NCBI GeneID or NCBI history record
+ncbi_gene_history	CCLE	PALM2	PALM2AKAP2	correct	by construction: NCBI GeneID or NCBI history record
+ncbi_gene_history	NCI60	FLJ34077	ENTPD1-AS1	correct	by construction: NCBI GeneID or NCBI history record
+ncbi_gene_id	CCLE	LOC100049716	NINJ2-AS1	correct	by construction: NCBI GeneID or NCBI history record
+ncbi_gene_id	CCLE	LOC100128126	STAU2-AS1	correct	by construction: NCBI GeneID or NCBI history record
+ncbi_gene_id	CCLE	LOC100128292	DLG5-AS1	correct	by construction: NCBI GeneID or NCBI history record
+ncbi_gene_id	CCLE	LOC100129662	FGF13-AS1	correct	by construction: NCBI GeneID or NCBI history record
+ncbi_gene_id	CCLE	LOC100129716	ARRDC3-AS1	correct	by construction: NCBI GeneID or NCBI history record
+ncbi_gene_id	CCLE	LOC100130111	LCIIAR	correct	by construction: NCBI GeneID or NCBI history record
+ncbi_gene_id	CCLE	LOC100130219	RAD52	correct	by construction: NCBI GeneID or NCBI history record
+ncbi_gene_id	CCLE	LOC100130357	LOC100130357	correct	by construction: NCBI GeneID or NCBI history record
+ncbi_gene_id	CCLE	LOC100131096	TMC6	correct	by construction: NCBI GeneID or NCBI history record
+ncbi_gene_id	CCLE	LOC100131655	ZNF236-DT	correct	by construction: NCBI GeneID or NCBI history record
+ncbi_gene_id	CCLE	LOC100131691	MZF1-AS1	correct	by construction: NCBI GeneID or NCBI history record
+ncbi_gene_id	CCLE	LOC100132234	LINC00543	correct	by construction: NCBI GeneID or NCBI history record
+ncbi_gene_id	CCLE	LOC100132891	MSC-AS1	correct	by construction: NCBI GeneID or NCBI history record
+ncbi_gene_id	CCLE	LOC100133311	HOXA-AS3	correct	by construction: NCBI GeneID or NCBI history record
+ncbi_gene_id	CCLE	LOC100271722	LINC00899	correct	by construction: NCBI GeneID or NCBI history record
+ncbi_gene_id	CCLE	LOC100286925	PPM1F-AS1	correct	by construction: NCBI GeneID or NCBI history record
+ncbi_gene_id	CCLE	LOC100288432	IL10RB-DT	correct	by construction: NCBI GeneID or NCBI history record
+ncbi_gene_id	CCLE	LOC100289255	TMEM238L	correct	by construction: NCBI GeneID or NCBI history record
+ncbi_gene_id	CCLE	LOC100379224	ZNF225-AS1	correct	by construction: NCBI GeneID or NCBI history record
+ncbi_gene_id	CCLE	LOC100422737	LINC02532	correct	by construction: NCBI GeneID or NCBI history record
+ncbi_gene_id	CCLE	LOC100505570	LINC02708	correct	by construction: NCBI GeneID or NCBI history record
+ncbi_gene_id	CCLE	LOC100505592	GAPLINC	correct	by construction: NCBI GeneID or NCBI history record
+ncbi_gene_id	CCLE	LOC100505601	PARD3-DT	correct	by construction: NCBI GeneID or NCBI history record
+ncbi_gene_id	CCLE	LOC100505664	LINC03125	correct	by construction: NCBI GeneID or NCBI history record
+ncbi_gene_id	CCLE	LOC100505683	LINC01431	correct	by construction: NCBI GeneID or NCBI history record
+ncbi_gene_id	CCLE	LOC100505746	ITGB2-AS1	correct	by construction: NCBI GeneID or NCBI history record
+ncbi_gene_id	CCLE	LOC100505797	NETO1-DT	correct	by construction: NCBI GeneID or NCBI history record
+ncbi_gene_id	CCLE	LOC100505839	SH3PXD2A-AS1	correct	by construction: NCBI GeneID or NCBI history record
+ncbi_gene_id	CCLE	LOC100505878	LINC02059	correct	by construction: NCBI GeneID or NCBI history record
+ncbi_gene_id	CCLE	LOC100505933	ADD3-AS1	correct	by construction: NCBI GeneID or NCBI history record
+ncbi_gene_id	CCLE	LOC100506012	PPP5D1P	correct	by construction: NCBI GeneID or NCBI history record
+ncbi_gene_id	CCLE	LOC100506083	DDX19A-DT	correct	by construction: NCBI GeneID or NCBI history record
+ncbi_gene_id	CCLE	LOC100506115	PELATON	correct	by construction: NCBI GeneID or NCBI history record
+ncbi_gene_id	CCLE	LOC100506289	LINC03095	correct	by construction: NCBI GeneID or NCBI history record
+ncbi_gene_id	CCLE	LOC100506365	OTUD6B-AS1	correct	by construction: NCBI GeneID or NCBI history record
+ncbi_gene_id	CCLE	LOC100506428	CBR3-AS1	correct	by construction: NCBI GeneID or NCBI history record
+ncbi_gene_id	CCLE	LOC100506433	LINC00648	correct	by construction: NCBI GeneID or NCBI history record
+ncbi_gene_id	CCLE	LOC100506457	MIR3681HG	correct	by construction: NCBI GeneID or NCBI history record
+ncbi_gene_id	CCLE	LOC100506476	MIDEAS-AS1	correct	by construction: NCBI GeneID or NCBI history record
+ncbi_gene_id	CCLE	LOC100506498	LINC02274	correct	by construction: NCBI GeneID or NCBI history record
+ncbi_gene_id	CCLE	LOC100506585	PTPRN2-AS1	correct	by construction: NCBI GeneID or NCBI history record
+ncbi_gene_id	CCLE	LOC100506606	FAR2-AS1	correct	by construction: NCBI GeneID or NCBI history record
+ncbi_gene_id	CCLE	LOC100506675	LINC03031	correct	by construction: NCBI GeneID or NCBI history record
+ncbi_gene_id	CCLE	LOC100506713	ALOX12-AS1	correct	by construction: NCBI GeneID or NCBI history record
+ncbi_gene_id	CCLE	LOC100507034	PITRM1-AS1	correct	by construction: NCBI GeneID or NCBI history record
+ncbi_gene_id	CCLE	LOC100507043	TUNAR	correct	by construction: NCBI GeneID or NCBI history record
+ncbi_gene_id	CCLE	LOC100507054	FAM53A	correct	by construction: NCBI GeneID or NCBI history record
+ncbi_gene_id	CCLE	LOC100507173	LINC01012	correct	by construction: NCBI GeneID or NCBI history record
+ncbi_gene_id	CCLE	LOC100507194	LINC02525	correct	by construction: NCBI GeneID or NCBI history record
+ncbi_gene_id	CCLE	LOC100507254	LINC01013	correct	by construction: NCBI GeneID or NCBI history record
+ncbi_gene_id	CCLE	LOC100507410	C1QTNF1-AS1	correct	by construction: NCBI GeneID or NCBI history record
+ncbi_gene_id	CCLE	LOC100507468	CT66	correct	by construction: NCBI GeneID or NCBI history record
+ncbi_gene_id	CCLE	LOC100507540	LINC01504	correct	by construction: NCBI GeneID or NCBI history record
+ncbi_gene_id	CCLE	LOC100507547	LOC100507547	correct	by construction: NCBI GeneID or NCBI history record
+ncbi_gene_id	CCLE	LOC100507567	RAB11B-AS1	correct	by construction: NCBI GeneID or NCBI history record
+ncbi_gene_id	CCLE	LOC100652874	FGD5-AS1	correct	by construction: NCBI GeneID or NCBI history record
+ncbi_gene_id	CCLE	LOC126536	LINC00661	correct	by construction: NCBI GeneID or NCBI history record
+ncbi_gene_id	CCLE	LOC146336	SSTR5-AS1	correct	by construction: NCBI GeneID or NCBI history record
+ncbi_gene_id	CCLE	LOC152742	LINC01085	correct	by construction: NCBI GeneID or NCBI history record
+ncbi_gene_id	CCLE	LOC154092	LINC01010	correct	by construction: NCBI GeneID or NCBI history record
+ncbi_gene_id	CCLE	LOC221442	ADCY10P1	correct	by construction: NCBI GeneID or NCBI history record
+ncbi_gene_id	CCLE	LOC253962	CACNA1G-AS1	correct	by construction: NCBI GeneID or NCBI history record
+ncbi_gene_id	CCLE	LOC283050	ZMIZ1-AS1	correct	by construction: NCBI GeneID or NCBI history record
+ncbi_gene_id	CCLE	LOC283143	LINC00900	correct	by construction: NCBI GeneID or NCBI history record
+ncbi_gene_id	CCLE	LOC283194	GLYATL1-AS1	correct	by construction: NCBI GeneID or NCBI history record
+ncbi_gene_id	CCLE	LOC283663	LINC00926	correct	by construction: NCBI GeneID or NCBI history record
+ncbi_gene_id	CCLE	LOC284561	LINC02806	correct	by construction: NCBI GeneID or NCBI history record
+ncbi_gene_id	CCLE	LOC285441	F11-AS1	correct	by construction: NCBI GeneID or NCBI history record
+ncbi_gene_id	CCLE	LOC285547	LINC01097	correct	by construction: NCBI GeneID or NCBI history record
+ncbi_gene_id	CCLE	LOC285692	LINC02112	correct	by construction: NCBI GeneID or NCBI history record
+ncbi_gene_id	CCLE	LOC286367	NIPSNAP3B	correct	by construction: NCBI GeneID or NCBI history record
+ncbi_gene_id	CCLE	LOC286467	FIRRE	correct	by construction: NCBI GeneID or NCBI history record
+ncbi_gene_id	CCLE	LOC338579	ANKRD30BP3	correct	by construction: NCBI GeneID or NCBI history record
+ncbi_gene_id	CCLE	LOC338588	LINC00705	correct	by construction: NCBI GeneID or NCBI history record
+ncbi_gene_id	CCLE	LOC338862	LINC00550	correct	by construction: NCBI GeneID or NCBI history record
+ncbi_gene_id	CCLE	LOC339568	LINC01734	correct	by construction: NCBI GeneID or NCBI history record
+ncbi_gene_id	CCLE	LOC339593	LINC03163	correct	by construction: NCBI GeneID or NCBI history record
+ncbi_gene_id	CCLE	LOC339894	LINC00880	correct	by construction: NCBI GeneID or NCBI history record
+ncbi_gene_id	CCLE	LOC340037	PRR7-AS1	correct	by construction: NCBI GeneID or NCBI history record
+ncbi_gene_id	CCLE	LOC386597	GRASLND	correct	by construction: NCBI GeneID or NCBI history record
+ncbi_gene_id	CCLE	LOC387895	LINC00944	correct	by construction: NCBI GeneID or NCBI history record
+ncbi_gene_id	CCLE	LOC389332	SMIM32	correct	by construction: NCBI GeneID or NCBI history record
+ncbi_gene_id	CCLE	LOC390940	PINLYP	correct	by construction: NCBI GeneID or NCBI history record
+ncbi_gene_id	CCLE	LOC400236	FOXN3-AS1	correct	by construction: NCBI GeneID or NCBI history record
+ncbi_gene_id	CCLE	LOC400604	TOB1-AS1	correct	by construction: NCBI GeneID or NCBI history record
+ncbi_gene_id	CCLE	LOC400643	LINC00668	correct	by construction: NCBI GeneID or NCBI history record
+ncbi_gene_id	CCLE	LOC401022	HAGLR	correct	by construction: NCBI GeneID or NCBI history record
+ncbi_gene_id	CCLE	LOC401321	LINC00997	correct	by construction: NCBI GeneID or NCBI history record
+ncbi_gene_id	CCLE	LOC440173	LINC02893	correct	by construction: NCBI GeneID or NCBI history record
+ncbi_gene_id	CCLE	LOC503519	LINC00929	correct	by construction: NCBI GeneID or NCBI history record
+ncbi_gene_id	CCLE	LOC641364	SLC7A11-AS1	correct	by construction: NCBI GeneID or NCBI history record
+ncbi_gene_id	CCLE	LOC643355	LINC01750	correct	by construction: NCBI GeneID or NCBI history record
+ncbi_gene_id	CCLE	LOC645591	LHFPL3-AS1	correct	by construction: NCBI GeneID or NCBI history record
+ncbi_gene_id	CCLE	LOC646576	HHIP-AS1	correct	by construction: NCBI GeneID or NCBI history record
+ncbi_gene_id	CCLE	LOC646808	LAGE3P1	correct	by construction: NCBI GeneID or NCBI history record
+ncbi_gene_id	CCLE	LOC728743	LOC728743	correct	by construction: NCBI GeneID or NCBI history record
+ncbi_gene_id	CCLE	LOC728819	C1GALT1C1L	correct	by construction: NCBI GeneID or NCBI history record
+ncbi_gene_id	CCLE	LOC731779	LINC01300	correct	by construction: NCBI GeneID or NCBI history record
+ncbi_gene_id	CCLE	LOC90499	FAM95A	correct	by construction: NCBI GeneID or NCBI history record
+ncbi_gene_id	DISGENET	LOC105369230	HLA-DRB1	correct	by construction: NCBI GeneID or NCBI history record
+ncbi_gene_info_synonym	NCI60	LGTN	EIF2D	correct	ligatin is EIF2D

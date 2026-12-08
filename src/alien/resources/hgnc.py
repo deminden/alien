@@ -43,6 +43,7 @@ class HgncMaps:
     current_to_ensembl: dict[str, str] = field(default_factory=dict)
     withdrawn: frozenset[str] = frozenset()  # symbols of withdrawn entries that were not merged into a gene
     alt_locus: frozenset[str] = frozenset()  # current symbols whose gene is on an alternate reference locus only
+    protein_coding: frozenset[str] = frozenset()  # current symbols with locus group "protein-coding gene"
 
     @property
     def current_ensembl_ids(self) -> frozenset[str]:
@@ -153,4 +154,5 @@ def build_hgnc_maps(table: pd.DataFrame, withdrawn: frozenset[str] = frozenset()
         ensembl,
         withdrawn - current,
         alt_locus,
+        frozenset(table.loc[_column(table, "locus_group") == "protein-coding gene", "symbol"].str.strip()) & current,
     )

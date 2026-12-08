@@ -1,0 +1,12 @@
+mapping_status	tokens_judged	correct	wrong	undecidable	precision	ci_low	ci_high	memberships_in_sample
+excel_date_symbol	44	44	0	0	1.0	0.92	1.0	488
+hgnc_alias_symbol	100	93	4	3	0.959	0.899	0.984	1350
+hgnc_case_insensitive_symbol	100	100	0	0	1.0	0.963	1.0	3056
+hgnc_ensembl_preferred	2	2	0	0	1.0	0.342	1.0	14
+hgnc_ensembl_tiebreak	100	98	0	2	1.0	0.962	1.0	1973
+hgnc_previous_symbol	100	98	0	2	1.0	0.962	1.0	4899
+manual_symbol_repair	2	2	0	0	1.0	0.342	1.0	38
+mitochondrial_legacy_symbol	29	29	0	0	1.0	0.883	1.0	2057
+ncbi_gene_history	11	11	0	0	1.0	0.741	1.0	96
+ncbi_gene_id	100	100	0	0	1.0	0.963	1.0	1717
+ncbi_gene_info_synonym	20	20	0	0	1.0	0.839	1.0	192

@@ -1,0 +1,12 @@
+mapping_status	tokens	memberships
+excel_date_symbol	44	488
+hgnc_alias_symbol	169	1577
+hgnc_case_insensitive_symbol	1355	13035
+hgnc_ensembl_preferred	2	14
+hgnc_ensembl_tiebreak	357	3266
+hgnc_previous_symbol	2388	22630
+manual_symbol_repair	2	38
+mitochondrial_legacy_symbol	29	2057
+ncbi_gene_history	11	96
+ncbi_gene_id	963	9994
+ncbi_gene_info_synonym	20	192

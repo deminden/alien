@@ -13,8 +13,12 @@ All notable changes to ALIEN are documented here. The format follows [Keep a Cha
 - Build warnings reach `qc/warnings.txt` and `BuildResult.warnings` wherever they arise (a term name repeated in one GMT, Ensembl IDs left unchecked offline, output-gene rows without Ensembl IDs, unresolved archive IDs). Source Ensembl IDs of alternate-haplotype genes are reported as one informational log line instead of a warning with 20 example lines; only IDs that stay unexplained are a warning (2 IDs, 21 memberships in pathways on GENCODE v47, both PRAMEF22, a gene newer than the annotation).
 - `gene_mapping.non_gene_tokens` is empty by default (it held `disease`, `phenotype`, `group` and their plurals for the DisGeNET field).
 
+- `gene_mapping.min_alias_length` defaults to 5 (was 4) for the text-mined `short_alias_source_tags`: measured on DisGeNET, 4-character alias matches were right 4 times in 19 (AAA1, the abdominal aortic aneurysm 1 locus, went to NPSR1-AS1), longer ones 7 in 7. disease_phenotype loses 109 DisGeNET alias memberships.
+- `TRNA` is no longer read as MT-TA: in text-mined terms it is mostly the word tRNA (−15 DisGeNET memberships).
+
 ### Added
 
+- `gene_mapping.protein_coding_tiebreak` (default on): an ambiguous previous, alias or case-insensitive match with exactly one protein-coding candidate maps to it, status `hgnc_protein_coding_tiebreak` (C18ORF21 to RMP24 rather than its pseudogene: +455 DepMap memberships; one DepMap term then exceeds 500 genes and is removed).
 - `filtering.exclude_terms` rules can select terms by `aspects`. A rule `disgenet_group_terms` (off by default) removes DisGeNET's grouping terms (469 kept terms in disease_phenotype).
 
 ### Fixed

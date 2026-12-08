@@ -23,7 +23,6 @@ from __future__ import annotations
 
 import argparse
 import math
-import re
 from pathlib import Path
 
 import numpy as np
@@ -36,24 +35,32 @@ AUTO = {"agrees": "correct", "conflict": "wrong", "shared": "undecidable", "no_e
 
 
 def ncbi_index(path: Path) -> tuple[dict[str, set[str]], dict[str, set[str]]]:
-    """Upper-cased token -> Ensembl IDs whose NCBI symbol is it, and whose synonyms include it."""
-    info = pd.read_csv(path, sep="\t", dtype=str, keep_default_na=False, usecols=["Symbol", "Synonyms", "dbXrefs"])
+    """Upper-cased token -> HGNC symbols of the NCBI genes whose symbol is it, and whose synonyms include it.
+
+    Genes are compared by their nomenclature-authority (HGNC) symbol, so a gene with several Ensembl IDs, or none
+    (mitochondrial genes), still compares correctly.
+    """
+    columns = ["Symbol", "Synonyms", "Symbol_from_nomenclature_authority"]
+    info = pd.read_csv(path, sep="\t", dtype=str, keep_default_na=False, usecols=columns)
     symbol: dict[str, set[str]] = {}
     synonym: dict[str, set[str]] = {}
-    for sym, syns, xrefs in info.itertuples(index=False):
-        ids = set(re.findall(r"Ensembl:(ENSG[0-9]+)", xrefs)) or {f"NCBI:{sym}"}
-        symbol.setdefault(sym.upper(), set()).update(ids)
+    for sym, syns, authority in info.itertuples(index=False):
+        gene = authority if authority not in ("", "-") else sym
+        symbol.setdefault(sym.upper(), set()).add(gene)
         for name in syns.split("|") if syns != "-" else ():
-            synonym.setdefault(name.upper(), set()).update(ids)
+            synonym.setdefault(name.upper(), set()).add(gene)
     return symbol, synonym
 
 
 def verdict(token: str, gene: str, symbol: dict[str, set[str]], synonym: dict[str, set[str]]) -> str:
+    """``gene`` is the HGNC symbol ALIEN mapped the token to."""
     key = token.upper()
     own, syn = symbol.get(key, set()), synonym.get(key, set())
-    if own - {gene}:
+    if gene in own:
+        return "agrees" if not (syn - {gene}) else "shared"
+    if own:
         return "conflict"
-    if gene in own or gene in syn:
+    if gene in syn:
         return "shared" if syn - {gene} else "agrees"
     return "no_evidence"
 
@@ -134,7 +141,7 @@ def main() -> None:
     pooled = pooled_rescues(args.root)
     drawn = sample(pooled)
     drawn["ncbi_verdict"] = [
-        verdict(t, g, symbol, synonym) for t, g in zip(drawn["input_gene"], drawn["ensembl_gene_id"], strict=True)
+        verdict(t, g, symbol, synonym) for t, g in zip(drawn["input_gene"], drawn["mapped_symbol"], strict=True)
     ]
     drawn["judgement"] = drawn["ncbi_verdict"].map(AUTO)
     if args.judged is not None and args.judged.exists():
