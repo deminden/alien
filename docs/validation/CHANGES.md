@@ -379,3 +379,18 @@ is still uncertain. Counts are memberships (term-gene pairs) unless stated other
 - **Measured.** [e8_benchmark/](e8_benchmark/README.md): 5 M synthetic memberships build in 60 s with 7.5 GB peak;
   redundancy (20 s) and report writing (14 s) are the largest stages; projection doubles memory.
 - **Not changed.** No optimization: the presets are 10–100 times smaller.
+
+## F: tests and CI
+
+- **Property tests** (`tests/mapping/test_symbol_properties.py`): exact current symbol wins; later rescues never
+  change a resolved token; idempotence; case-insensitive lookup of an upper-cased symbol. They found one real
+  exception, kept on purpose: `TRNP` is an HGNC alias of TRNP1 but the legacy mitochondrial rule (which runs first)
+  maps it to MT-TP, judged correct in A4.
+- **Coverage.** Branch coverage on (94% overall, floor 90%); `scripts/check_module_coverage.py` holds every module in
+  `mapping/` and `filtering/` at 95% or more (plan target 98%: `project.py` 96.7%, `resolver.py` 96.1%).
+- **CI.** Actions pinned by commit SHA; Dependabot for actions and pip; `pip-audit` job; release tests on the CI
+  matrix; pre-commit ruff 0.17.6; example plugin installed and tested; every preset dry-runs in the unit suite and
+  builds nightly (D6).
+- **Not done.** Mutation testing was not run: installing a mutation-testing tool was not possible in this environment.
+  Windows support is not decided: `pyproject.toml` still says "OS Independent" and CI has no Windows job — a decision
+  for the author.
