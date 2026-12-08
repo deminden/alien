@@ -102,3 +102,19 @@ is still uncertain. Counts are memberships (term-gene pairs) unless stated other
   scripts. No package code, no output change.
 - **For the author.** Whether to raise the disease size limit (option comes with B5).
 - **Not evaluated.** Open Targets, the DISEASES full downloads, GWAS Catalog with a p-value rule, OMIM, Orphanet.
+
+## C2, C3, C4, C10: QC that says what happened
+
+- **Measured.** All five presets on both targets rebuilt with A1 to C10
+  ([changes_a1_to_c10/](changes_a1_to_c10/): `status_changes.tsv` and `kept_changes.tsv` against the baseline). All
+  invariants hold. On v47, the members previously called `not_in_output_genes` split into
+  `not_in_primary_assembly` (pathways 910, disease_phenotype 745), `locus_without_gene_id` (disease_phenotype 2,176:
+  IGH, TRA, UGT1A, ERVK loci) and `not_in_target` (pathways 37, disease_phenotype 34). Warnings files were empty in
+  all ten baseline builds; now pathways v47 has one real warning (PRAMEF22, ENSG00000293551, newer than GENCODE v47)
+  and the alternate-haplotype IDs behind the old 709-line warning are one informational log line.
+- **Changed.** `MappingStatus.NOT_IN_TARGET`; `resolver.target_miss_reason`; `HgncMaps.alt_locus` from HGNC's
+  `location`; `mapping_summary` counts unique pairs (schema 4); `alien.diagnostics` (`warn`, `collect`) used by
+  sources, resources and reports. Test `test_r527_qc_honesty.py`; golden fixture gains ALTL1 and CLUS1. The 0.1.x
+  equivalence test maps the new reasons back to `not_in_output_genes`.
+- **Outputs.** GMTs unchanged by these items (the GMT changes in `changes_a1_to_c10` come from A1, A2b and A2c).
+- **Not changed.** `ensembl_archive.unresolved_print_limit` still exists; the examples now log at debug level.

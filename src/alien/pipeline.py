@@ -13,6 +13,7 @@ import yaml
 
 from .cache import LOCK_FILE_NAME, LockFile, ResourceCache
 from .config import AlienConfig, ConfigInput, is_preset_name, preset_path, read_layer, validate_layers
+from .diagnostics import collect, warn
 from .dryrun import dry_run_plan
 from .errors import ResourceError
 from .filtering import FilterResult, filter_namespaces
@@ -139,7 +140,8 @@ def build(config: ConfigInput | AlienConfig | None = None, **options: Unpack[Bui
     cache = make_cache(model, config, options)
     staged = StagedOutput(model.project.outdir, force=bool(options.get("force")))
     try:
-        result = _run(model, staged.staging, staged.failed_dir / "metadata", cache)
+        with collect() as warnings:
+            result = _run(model, staged.staging, staged.failed_dir / "metadata", cache, warnings)
         prune_to_mode(staged.staging, model.outputs.mode)
         write_manifest(
             staged.staging, mode=model.outputs.mode, alien_version=__version__, schema_version=OUTPUT_SCHEMA_VERSION
@@ -231,9 +233,9 @@ def _report_tables(
     }
 
 
-def _run(model: AlienConfig, outdir: Path, report_dir: Path, cache: ResourceCache) -> BuildResult:
+def _run(model: AlienConfig, outdir: Path, report_dir: Path, cache: ResourceCache, warnings: list[str]) -> BuildResult:
+    """The build stages; ``warnings`` is the active collector (see ``alien.diagnostics``)."""
     metadata = outdir / "metadata"
-    warnings: list[str] = []
     effective = effective_config_text(model)
     atomic_write_text(metadata / "effective_config.yml", effective)
     LOGGER.info("Starting ALIEN build (%d worker process(es)); sources cached in %s", model.runtime.workers, cache.root)
@@ -260,7 +262,7 @@ def _run(model: AlienConfig, outdir: Path, report_dir: Path, cache: ResourceCach
     for namespace, terms in filtered.filtered.items():
         write_gmt(terms, outdir / "gmt" / f"{namespace}.gmt")
         if not terms:
-            warnings.append(f"Empty output for namespace {namespace}.")
+            warn("Empty output for namespace %s.", namespace)
 
     LOGGER.info("Writing metadata and QC reports")
     reports = _report_tables(memberships, targets, mapping, filtered)

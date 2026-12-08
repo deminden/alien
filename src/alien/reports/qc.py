@@ -4,9 +4,11 @@ from __future__ import annotations
 
 import logging
 from collections.abc import Sequence
+from typing import Final
 
 import pandas as pd
 
+from ..diagnostics import warn
 from ..model import SYMBOLS_NAMESPACE, MappingStatus, Target, TermSet, ensembl_stable_id
 from ..schema import (
     ARCHIVE_SUMMARY_COLUMNS,
@@ -70,6 +72,28 @@ def _counts(frame: pd.DataFrame, keys: Sequence[str]) -> dict[tuple[str, ...], i
     return {_key(key): int(n) for key, n in frame.groupby(list(keys)).size().items()}
 
 
+def _unique_pairs(memberships: pd.DataFrame) -> dict[tuple[str, ...], int]:
+    """Distinct (term, member) pairs per (family, source tag). A member is its symbol (its source ID when the symbol is
+    empty), so several source IDs listed for one gene, such as alternate-haplotype copies, count once."""
+    if memberships.empty:
+        return {}
+    frame = memberships.reindex(columns=["family", "source_tag", "term_id", "gene_symbol", "gene_ensembl_from_source"])
+    frame = frame.fillna("").astype(str)
+    member = frame["gene_symbol"].where(frame["gene_symbol"].str.strip() != "", frame["gene_ensembl_from_source"])
+    pairs = frame[["family", "source_tag", "term_id"]].assign(member=member).drop_duplicates()
+    return {_key(key): int(n) for key, n in pairs.groupby(["family", "source_tag"]).size().items()}
+
+
+def _non_gene_pairs(tables: dict[str, pd.DataFrame], key: tuple[str, str, str]) -> int:
+    frame = tables["non_gene"]
+    if frame.empty:
+        return 0
+    selected = frame[
+        (frame["target_namespace"] == key[0]) & (frame["family"] == key[1]) & (frame["source_tag"] == key[2])
+    ]
+    return int(selected[["term_id", "input_gene"]].drop_duplicates().shape[0])
+
+
 def mapping_summary(
     memberships: pd.DataFrame,
     mapped: dict[str, TermSet],
@@ -80,6 +104,7 @@ def mapping_summary(
     """Raw mapping events and unique genes per namespace, family and source tag."""
     identity = ["target_namespace", "family", "source_tag"]
     original = _counts(memberships, ["family", "source_tag"])
+    unique_in = _unique_pairs(memberships)
     unmapped, ambiguous, non_gene = (_counts(tables[name], identity) for name in ("unmapped", "ambiguous", "non_gene"))
     removed = _counts(removed_size, [*identity, "reason"])
     mapped_status = (
@@ -101,7 +126,9 @@ def mapping_summary(
             n_original = original[(family, source_tag)]
             n_non_gene = non_gene.get(key, 0)
             n_considered = max(0, n_original - n_non_gene)
-            n_raw = n_considered if namespace == SYMBOLS_NAMESPACE else mapped_raw.get(key, 0)
+            n_considered_unique = max(0, unique_in.get((family, source_tag), 0) - _non_gene_pairs(tables, key))
+            failed = unmapped.get(key, 0) + ambiguous.get(key, 0)
+            n_raw = max(0, n_considered - failed) if namespace == SYMBOLS_NAMESPACE else mapped_raw.get(key, 0)
             n_unique = sum(len(record.genes) for record in grouped.get((family, source_tag), {}).values())
             rows.append(
                 {
@@ -111,13 +138,14 @@ def mapping_summary(
                     "n_gene_members_original": n_original,
                     "n_non_gene_token_dropped": n_non_gene,
                     "n_gene_members_considered_for_mapping": n_considered,
+                    "n_unique_pairs_considered": n_considered_unique,
                     "n_gene_members_mapped_raw": n_raw,
                     "n_gene_members_mapped_unique": n_unique,
                     "n_gene_members_collapsed_after_mapping": max(0, n_raw - n_unique),
                     "n_gene_members_unmapped": unmapped.get(key, 0),
                     "n_ambiguous": ambiguous.get(key, 0),
                     "mapping_rate_raw": round(n_raw / n_considered, 6) if n_considered else 0,
-                    "mapping_rate_unique": round(n_unique / n_considered, 6) if n_considered else 0,
+                    "mapping_rate_unique": round(n_unique / n_considered_unique, 6) if n_considered_unique else 0,
                     "n_terms_lost_because_too_small": removed.get((*key, "too_small"), 0),
                     "n_terms_lost_because_too_large": removed.get((*key, "too_large"), 0),
                 }
@@ -143,7 +171,13 @@ def ncbi_summary(audit: pd.DataFrame) -> pd.DataFrame:
     return _grouped_count(audit, NCBI_SUMMARY_COLUMNS)
 
 
+#: Archive outcomes that are expected and need no action: the gene exists, just not on the primary assembly, or the
+#: symbol names a locus without an Ensembl gene.
+EXPECTED_ARCHIVE_SUFFIXES: Final = ("__not_in_primary_assembly", "__locus_without_gene_id")
+
+
 def log_archive_audit(audit: pd.DataFrame, print_limit: int) -> None:
+    """One informational line for expected outcomes; a build warning only for IDs that remain unexplained."""
     if audit.empty:
         LOGGER.info("Ensembl archive audit: no source Ensembl IDs needed archive fallback.")
         return
@@ -152,12 +186,26 @@ def log_archive_audit(audit: pd.DataFrame, print_limit: int) -> None:
         status.value for status in MappingStatus if status.is_mapped and status != MappingStatus.DIRECT_SOURCE_ENSEMBL
     }
     unresolved = audit[~audit["rescue_status"].isin(resolved)]
-    if unresolved.empty:
-        LOGGER.info("Ensembl archive audit: all %d problematic source Ensembl mappings were resolved.", len(audit))
+    expected = unresolved["rescue_status"].str.endswith(EXPECTED_ARCHIVE_SUFFIXES)
+    if expected.any():
+        LOGGER.info(
+            "Ensembl archive audit: %d memberships carry source Ensembl IDs of genes outside the primary assembly "
+            "or of loci without a gene ID (expected; see metadata/ensembl_archive_audit.tsv.gz).",
+            int(expected.sum()),
+        )
+    remaining = unresolved[~expected]
+    if remaining.empty:
         return
-    LOGGER.warning("Ensembl archive audit: %d problematic source Ensembl mappings were not resolved.", len(unresolved))
-    for row in unresolved.head(print_limit).to_dict("records"):
-        LOGGER.warning(
+    for namespace, group in remaining.groupby("target_namespace", sort=True):
+        warn(
+            "Ensembl archive audit: %d memberships (%d source Ensembl IDs) in %s were not resolved; "
+            "see metadata/ensembl_archive_audit.tsv.gz.",
+            len(group),
+            group["source_ensembl_stable"].nunique(),
+            namespace,
+        )
+    for row in remaining.head(print_limit).to_dict("records"):
+        LOGGER.debug(
             "Unrescued Ensembl ID example: namespace=%s term=%s source=%s symbol=%s ensembl=%s status=%s",
             row["target_namespace"],
             row["term_id"],

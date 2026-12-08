@@ -70,7 +70,7 @@ sources:
         encoding="utf-8",
     )
 
-    def fake_build_to_output_dir(model, output_dir, report_dir, cache):
+    def fake_build_to_output_dir(model, output_dir, report_dir, cache, *_args):
         cfg = model.model_dump(mode="json", exclude_none=True)
         captured.update(
             {"cfg": cfg, "output_dir": output_dir, "source_dir": cache.root, "worker_count": model.runtime.workers}
@@ -121,7 +121,7 @@ def test_output_mode_minimal_copies_reproducibility_pack(tmp_path, monkeypatch):
     assert _files_under(outdir) == MINIMAL_OUTPUTS | {"MANIFEST.json"}
 
 
-def _fake_staged_build(model, output_dir, report_dir, cache):
+def _fake_staged_build(model, output_dir, report_dir, cache, *_args):
     for relative_path in MINIMAL_OUTPUTS | {"metadata/gene_symbol_master.tsv.gz", "qc/extra.tsv"}:
         path = output_dir / relative_path
         path.parent.mkdir(parents=True, exist_ok=True)

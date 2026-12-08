@@ -12,6 +12,7 @@ import pandas as pd
 
 from ..cache import ResourceCache, derived_cache_path, file_sha256
 from ..config.schema import AnnotationFile, TargetSpec
+from ..diagnostics import warn
 from ..errors import ConfigError, ResourceError
 from ..io.gtf import parse_gtf_genes
 from ..io.tables import write_parquet, write_table
@@ -165,7 +166,7 @@ def mark_output_genes(annotation: pd.DataFrame, ids: frozenset[str] | None) -> p
     return annotation
 
 
-def prepare_target(target: TargetSpec, cache: ResourceCache, warnings: list[str]) -> Target:
+def prepare_target(target: TargetSpec, cache: ResourceCache, warnings: list[str] | None = None) -> Target:
     output_genes = read_gene_id_list(target.output_genes)
     gene_filter = read_gene_id_list(target.gene_filter, with_symbols=False)
     if output_genes.ids is None and gene_filter.ids is None:
@@ -186,9 +187,11 @@ def prepare_target(target: TargetSpec, cache: ResourceCache, warnings: list[str]
             )
             if str(symbol).strip()
         }
-        warnings.append(
-            f"Target {target.name}: {len(missing)} output_genes lack annotation-helper metadata; "
-            f"{len(missing & with_symbols)} have output_genes symbol metadata."
+        warn(
+            "Target %s: %d output_genes lack annotation-helper metadata; %d have output_genes symbol metadata.",
+            target.name,
+            len(missing),
+            len(missing & with_symbols),
         )
     annotation = add_output_gene_symbols(annotation, output_genes)
     annotation = mark_output_genes(annotation, output_genes.ids or gene_filter.ids)
@@ -205,7 +208,10 @@ def prepare_target(target: TargetSpec, cache: ResourceCache, warnings: list[str]
     )
 
 
-def prepare_targets(targets: Sequence[TargetSpec], cache: ResourceCache, warnings: list[str]) -> list[Target]:
+def prepare_targets(
+    targets: Sequence[TargetSpec], cache: ResourceCache, warnings: list[str] | None = None
+) -> list[Target]:
+    """``warnings`` is unused and kept for callers of 0.2; warnings go through ``alien.diagnostics.warn``."""
     return [prepare_target(target, cache, warnings) for target in targets]
 
 

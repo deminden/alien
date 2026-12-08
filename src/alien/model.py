@@ -39,6 +39,7 @@ class MappingStatus(StrEnum):
     AMBIGUOUS_DROP = "ambiguous_drop"
     UNMAPPED_DROP = "unmapped_drop"
     NOT_IN_OUTPUT_GENES = "not_in_output_genes"
+    NOT_IN_TARGET = "not_in_target"
     NON_GENE_TOKEN_DROP = "non_gene_token_drop"
 
     @property

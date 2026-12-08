@@ -11,6 +11,7 @@ from typing import Any, Final
 
 from ..cache import ResourceCache
 from ..config.schema import EnsemblArchiveConfig
+from ..diagnostics import warn
 from ..errors import ResourceError
 from ..io import http
 from ..io.atomic import atomic_write_json
@@ -134,9 +135,7 @@ class EnsemblArchiveResolver:
                 "access; run `alien fetch` to update it."
             )
         if not self.resources.network_allowed:
-            LOGGER.warning(
-                "Offline: %d Ensembl IDs%s are not in the archive cache and are left unchecked.", len(missing), label
-            )
+            warn("Offline: %d Ensembl IDs%s are not in the archive cache and are left unchecked.", len(missing), label)
             for stable_id in missing:
                 self.cache.setdefault(stable_id, {"query_id": stable_id, "found": False, "error": "offline"})
             return

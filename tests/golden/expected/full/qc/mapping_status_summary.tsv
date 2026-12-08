@@ -4,6 +4,7 @@ fixture_annotation	biology_process_pathway	LOCAL	hgnc_current_symbol	12
 fixture_annotation	biology_process_pathway	LOCAL	hgnc_ensembl_preferred	1
 fixture_annotation	biology_process_pathway	LOCAL	hgnc_ensembl_tiebreak	2
 fixture_annotation	biology_process_pathway	LOCAL	non_gene_token_drop	1
+fixture_annotation	biology_process_pathway	LOCAL	not_in_target	2
 fixture_annotation	biology_process_pathway	REACTOME	ambiguous_drop	2
 fixture_annotation	biology_process_pathway	REACTOME	direct_source_ensembl	1
 fixture_annotation	biology_process_pathway	REACTOME	hgnc_alias_symbol	1
@@ -26,6 +27,7 @@ fixture_measured	biology_process_pathway	LOCAL	ambiguous_drop	1
 fixture_measured	biology_process_pathway	LOCAL	hgnc_current_symbol	14
 fixture_measured	biology_process_pathway	LOCAL	non_gene_token_drop	1
 fixture_measured	biology_process_pathway	LOCAL	not_in_output_genes	1
+fixture_measured	biology_process_pathway	LOCAL	not_in_target	2
 fixture_measured	biology_process_pathway	REACTOME	ambiguous_drop	2
 fixture_measured	biology_process_pathway	REACTOME	direct_source_ensembl	1
 fixture_measured	biology_process_pathway	REACTOME	hgnc_alias_symbol	1

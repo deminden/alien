@@ -101,6 +101,7 @@ class MappingContext:
     is_non_gene: Callable[[object], str]  # the reason a member is not a gene, "" when it may be one
     case_insensitive: bool = False
     symbol_options: SymbolOptions | None = None
+    restricted: bool = False  # the target has an output_genes list or a gene_filter
 
     @property
     def options(self) -> SymbolOptions:
@@ -172,6 +173,25 @@ def hgnc_disagreement(symbol: str, candidates: Sequence[AnnotationCandidate], ct
     if not official or official not in ctx.target_ids or not named:
         return ""
     return "" if any(c.ensembl_gene_id == official for c in named) else official
+
+
+def target_miss_reason(symbol: str, ctx: MappingContext) -> str:
+    """Why a resolved symbol has no target gene.
+
+    ``not_in_primary_assembly``: HGNC places the gene only on an alternate reference locus (GSTT1, HLA-DRB3, KIR
+    genes), so primary-assembly annotations lack it. ``locus_without_gene_id``: an HGNC symbol for a gene cluster or
+    region with no Ensembl gene (IGH, TRA, UGT1A). ``not_in_output_genes``: the annotation has the gene but the
+    target's output_genes or gene_filter leaves it out. ``not_in_target``: anything else (for example a gene newer or
+    older than the annotation).
+    """
+    hgnc = ctx.hgnc
+    if symbol in hgnc.alt_locus:
+        return "not_in_primary_assembly"
+    if symbol in hgnc.current and not hgnc.current_to_ensembl.get(symbol) and not ctx.symbol_index.get(symbol):
+        return "locus_without_gene_id"
+    if ctx.restricted and ctx.symbol_index.get(symbol):
+        return "not_in_output_genes"
+    return "not_in_target"
 
 
 def _in_target(candidates: Sequence[AnnotationCandidate], ctx: MappingContext) -> list[AnnotationCandidate]:
@@ -330,12 +350,14 @@ def _failure(state: _State, ctx: MappingContext) -> MappingOutcome:
         )
         return MappingOutcome(MappingStatus.AMBIGUOUS_DROP, failure=state.pending, ambiguous=detail)
     if state.pending == "not_in_output_genes":
+        reason = target_miss_reason(current, ctx)
+        status = MappingStatus.NOT_IN_OUTPUT_GENES if reason == "not_in_output_genes" else MappingStatus.NOT_IN_TARGET
         return MappingOutcome(
-            MappingStatus.NOT_IN_OUTPUT_GENES,
+            status,
             current_symbol=current,
-            failure=state.pending,
-            unmapped=UnmappedDetail(current, "not_in_output_genes", ()),
-            ncbi=(rescue, "not_in_output_genes") if rescue.checked else None,
+            failure=reason,
+            unmapped=UnmappedDetail(current, reason, ()),
+            ncbi=(rescue, reason) if rescue.checked else None,
         )
     if rescue.status.startswith("ambiguous"):
         detail = AmbiguousDetail(rescue.status, rescue.possible_symbols, rescue.possible_ensembl_ids, "drop")

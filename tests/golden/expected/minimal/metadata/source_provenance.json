@@ -78,8 +78,8 @@
     {
       "path": "<ROOT>/inputs/local_pathways.gmt",
       "role": "sources[2]",
-      "sha256": "34af82d82a42cf09ad74372d54e86be5e9444e3f1037542bfb732ccb40d538f9",
-      "size": 152
+      "sha256": "63d3b28bb53ef47307ace4e771ed7f06d25f1a573593fe3e57d623cf5151faac",
+      "size": 164
     },
     {
       "path": "<ROOT>/inputs/local_disease.gmt",
@@ -106,7 +106,7 @@
       "size": 267
     }
   ],
-  "output_schema_version": 3,
+  "output_schema_version": 4,
   "redundancy": {
     "apply_per_family": true,
     "exact_duplicate_removal": true,
@@ -130,8 +130,8 @@
     },
     "hgnc": {
       "path": "hgnc/hgnc_complete_set.txt",
-      "sha256": "803401bf216501a87a8fb38dc4ba4a4b144b89438c7ac501618d7d0f63c47be5",
-      "size": 497,
+      "sha256": "b32016577af392f8449f92994844acaa965fb29ff39e91841093208f70041452",
+      "size": 641,
       "url": "https://storage.googleapis.com/public-download-files/hgnc/tsv/tsv/hgnc_complete_set.txt"
     },
     "hgnc:withdrawn": {

@@ -1,13 +1,13 @@
 [
   {
     "family": "biology_process_pathway",
-    "max_size": 5,
-    "median_size": 5.0,
-    "min_size": 5,
+    "max_size": 7,
+    "median_size": 7.0,
+    "min_size": 7,
     "n_terms_after_redundancy": 1,
     "n_terms_after_size_filter": 3,
     "n_terms_before_filter": 3,
-    "n_unique_genes": 5,
+    "n_unique_genes": 7,
     "source_tag": "LOCAL",
     "target_namespace": "symbols"
   },

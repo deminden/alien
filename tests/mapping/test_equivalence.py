@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import re
 import sys
 from pathlib import Path
 from typing import Any
@@ -213,9 +214,27 @@ def _new(world: dict[str, Any]) -> dict[str, Any]:
     }
 
 
+#: Since C3/C10 a symbol without a target gene says why; 0.1.x called every such case not_in_output_genes.
+_TARGET_MISS = re.compile(r"not_in_target|not_in_primary_assembly|locus_without_gene_id")
+
+
+def _as_legacy_names(value: Any) -> Any:
+    if isinstance(value, dict) and "status" in value:
+        summed: dict[Any, int] = {}
+        for key, n in value["status"].items():
+            renamed = _as_legacy_names(key)
+            summed[renamed] = summed.get(renamed, 0) + n
+        return {**{k: _as_legacy_names(v) for k, v in value.items() if k != "status"}, "status": summed}
+    if isinstance(value, dict):
+        return {_as_legacy_names(k): _as_legacy_names(v) for k, v in value.items()}
+    if isinstance(value, list | tuple):
+        return type(value)(_as_legacy_names(v) for v in value)
+    return _TARGET_MISS.sub("not_in_output_genes", value) if isinstance(value, str) else value
+
+
 @settings(max_examples=200, deadline=None, suppress_health_check=[HealthCheck.too_slow])
 @given(worlds())
 def test_new_projection_equals_legacy_map_ensembl(world: dict[str, Any]) -> None:
-    legacy, new = _legacy(world), _new(world)
+    legacy, new = _legacy(world), _as_legacy_names(_new(world))
     for key in legacy:
         assert new[key] == legacy[key], key

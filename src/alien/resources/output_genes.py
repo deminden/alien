@@ -9,6 +9,7 @@ from typing import Final
 import pandas as pd
 
 from ..config.schema import GeneIdSpec
+from ..diagnostics import warn
 from ..errors import SourceError
 from ..io.gtf import open_text
 from ..model import GeneIdList, ensembl_stable_id, is_ensembl_gene_id
@@ -71,7 +72,7 @@ def _check_ids(n_rows: int, n_symbol_rows: int, stable: set[str]) -> None:
             "symbol_column is optional metadata."
         )
     if n_symbol_rows:
-        LOGGER.warning(
+        warn(
             "%d output gene row(s) do not hold Ensembl gene IDs; they are kept in the audit table only.", n_symbol_rows
         )
 

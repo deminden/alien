@@ -18,6 +18,7 @@ import pandas as pd
 
 from ..cache import ResourceCache
 from ..config.schema import AlienConfig, PluginSource
+from ..diagnostics import warn
 from ..errors import ConfigError, SourceError, TermIdCollisionError
 from ..io.tables import write_table
 from ..schema import CANONICAL_COLUMNS, TERM_ID_COLLISION_COLUMNS, TERM_ID_IDENTITY_COLUMNS
@@ -145,7 +146,11 @@ def _apply_renames(memberships: pd.DataFrame, audit: pd.DataFrame) -> pd.DataFra
 
 
 def check_term_id_collisions(
-    memberships: pd.DataFrame, action: str, metadata_dir: Path, report_metadata_dir: Path, warnings: list[str]
+    memberships: pd.DataFrame,
+    action: str,
+    metadata_dir: Path,
+    report_metadata_dir: Path,
+    warnings: list[str] | None = None,  # unused; warnings go through alien.diagnostics.warn
 ) -> pd.DataFrame:
     """Write term_id_collisions.tsv when term IDs collide; rename, raise or warn per ``action``.
 
@@ -172,8 +177,7 @@ def check_term_id_collisions(
         LOGGER.info("%s Kept them apart by renaming %d; see metadata/%s.", message, renamed, name)
         return _apply_renames(memberships, audit)
     message = f"{message} See metadata/{name}."
-    warnings.append(f"{message} Continuing because term_id_collisions.action is {action!r}.")
-    LOGGER.warning("%s Continuing because term_id_collisions.action is %r.", message, action)
+    warn("%s Continuing because term_id_collisions.action is %r.", message, action)
     return memberships
 
 

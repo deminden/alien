@@ -217,6 +217,7 @@ def target_context(
         is_non_gene=non_gene_matcher(config.gene_mapping),
         case_insensitive=config.gene_mapping.case_insensitive_symbols,
         symbol_options=SymbolOptions.from_config(config.gene_mapping),
+        restricted=bool(target.output_gene_ids or target.filter_ids),
     )
 
 

@@ -21,6 +21,8 @@ HGNC_WITHDRAWN_URLS: Final = (
     "https://storage.googleapis.com/public-download-files/hgnc/tsv/tsv/withdrawn.txt",
     "https://ftp.ebi.ac.uk/pub/databases/genenames/hgnc/tsv/withdrawn.txt",
 )
+#: HGNC ``location`` text for genes annotated only on alternate haplotypes (absent from primary-assembly GTFs).
+ALT_LOCUS: Final = "alternate reference locus"
 #: Status of a withdrawn HGNC entry that was not merged into another gene (often a phenotype or locus symbol).
 ENTRY_WITHDRAWN: Final = "Entry Withdrawn"
 HGNC_ARCHIVE_URLS: Final = (
@@ -40,6 +42,7 @@ class HgncMaps:
     ambiguous_alias: dict[str, list[str]] = field(default_factory=dict)
     current_to_ensembl: dict[str, str] = field(default_factory=dict)
     withdrawn: frozenset[str] = frozenset()  # symbols of withdrawn entries that were not merged into a gene
+    alt_locus: frozenset[str] = frozenset()  # current symbols whose gene is on an alternate reference locus only
 
     @property
     def current_ensembl_ids(self) -> frozenset[str]:
@@ -139,6 +142,15 @@ def build_hgnc_maps(table: pd.DataFrame, withdrawn: frozenset[str] = frozenset()
                 lookup.setdefault(name, set()).add(symbol)
     previous, ambiguous_previous = _split_unambiguous(history["prev_symbol"])
     alias, ambiguous_alias = _split_unambiguous(history["alias_symbol"])
+    location = _column(table, "location").astype(str)
+    alt_locus = frozenset(table.loc[location.str.contains(ALT_LOCUS, regex=False), "symbol"].str.strip()) & current
     return HgncMaps(
-        frozenset(current), previous, alias, ambiguous_previous, ambiguous_alias, ensembl, withdrawn - current
+        frozenset(current),
+        previous,
+        alias,
+        ambiguous_previous,
+        ambiguous_alias,
+        ensembl,
+        withdrawn - current,
+        alt_locus,
     )

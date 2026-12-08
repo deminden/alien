@@ -1,5 +1,5 @@
 target_namespace	family	source_tag	n_terms_before_filter	n_terms_after_size_filter	n_terms_after_redundancy	median_size	min_size	max_size	n_unique_genes
-symbols	biology_process_pathway	LOCAL	3	3	1	5.0	5	5	5
+symbols	biology_process_pathway	LOCAL	3	3	1	7.0	7	7	7
 symbols	biology_process_pathway	REACTOME	7	5	4	4.5	3	6	15
 symbols	cancer_dependency_state	DEPMAP	2	2	2	5.0	5	5	9
 symbols	disease_phenotype	LOCALDIS	3	2	1	4.0	4	4	4

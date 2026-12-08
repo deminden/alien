@@ -1,6 +1,7 @@
 # Offline golden fixture covering every mapping status. Paths are relative to this file.
 # MMM13: HGNC names ENSG00000000013, the GTF names ENSG00000000014 (status hgnc_ensembl_preferred).
 # WRONGLOC: an alias of FFF6 that is also a withdrawn locus symbol (stage withdrawn_phenotype_symbol).
+# ALTL1: a gene HGNC places on an alternate reference locus only; CLUS1: an HGNC locus without an Ensembl gene.
 project:
   source_dir: sources
   outdir: out

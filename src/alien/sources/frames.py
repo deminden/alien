@@ -8,6 +8,7 @@ from pathlib import Path
 
 import pandas as pd
 
+from ..diagnostics import warn
 from ..io.gmt import parse_gmt
 from ..model import sanitize_term_id
 from ..schema import CANONICAL_COLUMNS
@@ -62,9 +63,9 @@ def rows_from_gmt(
         rows.extend({**base, "gene_symbol": gene} for gene in record.genes[n_meta:])
     repeated = sorted(name for name, count in seen.items() if count > 1)
     if repeated:
-        LOGGER.warning(
+        warn(
             "%s lists %d term name(s) more than once; their members are combined (first: %s).",
-            path,
+            path.name,
             len(repeated),
             repeated[0],
         )

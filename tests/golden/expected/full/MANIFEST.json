@@ -34,6 +34,6 @@
     "qc/warnings.txt"
   ],
   "output_mode": "full",
-  "output_schema_version": 3,
+  "output_schema_version": 4,
   "tool": "ALIEN"
 }

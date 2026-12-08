@@ -10,7 +10,7 @@ from dataclasses import dataclass
 from typing import Final
 
 #: Bumped whenever an output file or column changes incompatibly.
-OUTPUT_SCHEMA_VERSION: Final = 3
+OUTPUT_SCHEMA_VERSION: Final = 4
 
 #: Bumped whenever a derived cache (normalized MSigDB parquet, NCBI maps, parsed GTF) changes layout.
 CACHE_SCHEMA_VERSION: Final = 1
@@ -243,6 +243,7 @@ MAPPING_SUMMARY_COLUMNS: Final = (
     "n_gene_members_original",
     "n_non_gene_token_dropped",
     "n_gene_members_considered_for_mapping",
+    "n_unique_pairs_considered",
     "n_gene_members_mapped_raw",
     "n_gene_members_mapped_unique",
     "n_gene_members_collapsed_after_mapping",

@@ -137,7 +137,7 @@ def test_archive_ignores_current_hgnc_ids_absent_from_old_annotation() -> None:
     target = make_target("old", [{"gene_symbol": "INSIDE", "ensembl_gene_id": "ENSG00000000002"}], {"ENSG00000000002"})
     archive = FakeArchive()
     result = _map([membership("T", "CURRENTONLY", "ENSG00000000003.1")], target, hgnc, resolver=archive)
-    assert result.unmapped["reason"].tolist() == ["not_in_output_genes"]
+    assert result.unmapped["reason"].tolist() == ["not_in_target"]  # the old annotation lacks the gene
     assert archive.lookups == []
 
 

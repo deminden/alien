@@ -6,6 +6,6 @@
     "gmt/symbols.gmt"
   ],
   "output_mode": "gmt",
-  "output_schema_version": 3,
+  "output_schema_version": 4,
   "tool": "ALIEN"
 }
