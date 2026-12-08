@@ -172,6 +172,10 @@ is still uncertain. Counts are memberships (term-gene pairs) unless stated other
   Test `test_r529_source_ensembl_disagreement.py`; the 0.1.x equivalence test switches the rule off.
 - **Outputs (v47).** pathways 7,690 → 7,688 terms, −456 memberships, −31 genes; function_location 1,839 → 1,838;
   disease_phenotype 11,831 → 11,829; cancer_programs 60 memberships move.
+- **Outputs (v29), found in the full rebuild.** Much larger: pathways 7,723 → 7,690 terms and 18,594 → 17,365 genes,
+  because MSigDB Reactome lists alternate-haplotype copies that the recount3 v29 list contains; those memberships now
+  map to the primary gene. See the addendum in [a3_source_ensembl/](a3_source_ensembl/README.md). This was missed when
+  A3 was first recorded.
 
 ## A5: pseudoautosomal ID spellings
 
@@ -334,3 +338,15 @@ is still uncertain. Counts are memberships (term-gene pairs) unless stated other
   accumulate pins and each builds frozen from it; separate locks over one `source_dir` detect a cached file refreshed
   by another project and name the resource.
 - **Outputs.** None.
+
+## D6: nightly drift alarm
+
+- **Changed.** `.github/workflows/nightly.yml` builds all five presets from live sources each night (fetch, frozen
+  build, verify, review invariants, disease acceptance ≥ 53 of 56 for disease_phenotype) and compares each with the
+  committed reference tables in [current/](current/) using `scripts/drift_check.py` (kept terms or memberships of a
+  source moving more than 5%, a source appearing or disappearing, more than 10 new tokens among the 50 most frequent
+  unmapped). A failed or drifting scheduled run opens or comments on one issue. Tests `tests/project/test_drift_check.py`.
+- **Reference.** [current/](current/) and [current_v29/](current_v29/) are the review tables of all five presets built
+  from this tree (every invariant holds on both targets); [current_vs_baseline/](current_vs_baseline/) compares them
+  with the 0.2.0 baseline.
+- **Not checked here.** The workflow has not run on GitHub yet (nothing is pushed).
