@@ -24,6 +24,7 @@ All notable changes to ALIEN are documented here. The format follows [Keep a Cha
 
 ### Deprecated
 
+- `resolve_symbol(use_alias=..., case_insensitive=...)`: pass `options=SymbolOptions(...)`. `MappingContext` takes `options` only (its `use_alias`, `case_insensitive` and `symbol_options` fields are gone).
 - `filtering.max_size_disease` and `filtering.max_size_cancer`: use `filtering.max_size_by_family` (read with a warning until 0.4).
 - Family `cancer_dependency_state`: renamed `cancer_program` (MSigDB C4, C6, C9); DepMap, CCLE and NCI-60 use `cell_line_signature`. The old name is accepted in configs, `source_priority` and local inputs with a warning until 0.4; `term_manifest.family` of the cancer_programs preset now reads `cancer_program`.
 

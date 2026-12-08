@@ -74,17 +74,9 @@ class MappingContext:
     ncbi: NcbiMaps
     archive_lookup: Callable[[str], dict[str, Any]] | None
     repairs: Mapping[str, str]
-    use_alias: bool
     is_non_gene: Callable[[object], str]  # the reason a member is not a gene, "" when it may be one
-    case_insensitive: bool = False
-    symbol_options: SymbolOptions | None = None
+    options: SymbolOptions = field(default_factory=SymbolOptions)
     restricted: bool = False  # the target has an output_genes list or a gene_filter
-
-    @property
-    def options(self) -> SymbolOptions:
-        if self.symbol_options is not None:
-            return self.symbol_options
-        return SymbolOptions(use_alias=self.use_alias, case_insensitive=self.case_insensitive)
 
 
 @dataclass(slots=True)

@@ -7,7 +7,7 @@ from typing import Any
 
 from .project import MappingResult, Memberships, map_namespaces, problematic_source_ids, target_context
 from .resolver import MappingContext, MappingOutcome, resolve
-from .symbols import SymbolResolution, resolve_symbol
+from .symbols import SymbolOptions, SymbolResolution, resolve_symbol
 
 __all__ = [
     "MappingContext",
@@ -35,7 +35,7 @@ def resolve_current_symbol(
     warnings.warn(
         "resolve_current_symbol is deprecated; use alien.mapping.resolve_symbol.", DeprecationWarning, stacklevel=2
     )
-    result = resolve_symbol(symbol, hgnc_maps, manual_repairs, use_alias=use_alias)
+    result = resolve_symbol(symbol, hgnc_maps, manual_repairs, options=SymbolOptions(use_alias=use_alias))
     return result.symbol, result.status, list(result.candidates)
 
 

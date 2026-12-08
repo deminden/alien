@@ -26,7 +26,6 @@ def _context(target_ids: frozenset[str], hgnc_ids: dict[str, str] | None = None)
         ncbi=NcbiMaps(),
         archive_lookup=None,
         repairs={},
-        use_alias=True,
         is_non_gene=lambda _: False,
     )
 

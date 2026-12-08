@@ -3,8 +3,9 @@
 from __future__ import annotations
 
 import re
+import warnings
 from collections.abc import Callable, Mapping, Sequence
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from enum import StrEnum
 from typing import Final
 
@@ -169,9 +170,9 @@ def resolve_symbol(
     hgnc: HgncMaps,
     repairs: Mapping[str, str] | None = None,
     *,
-    use_alias: bool = True,
-    case_insensitive: bool = False,
     options: SymbolOptions | None = None,
+    use_alias: bool | None = None,
+    case_insensitive: bool | None = None,
 ) -> SymbolResolution:
     """Exact current symbol, manual repair, mitochondrial legacy name, previous symbol, ambiguous previous,
     ambiguous alias, alias, then (when enabled) a case-insensitive lookup and an Excel-date repair.
@@ -180,9 +181,22 @@ def resolve_symbol(
     ``case_insensitive``, a symbol that none of these match is looked up again ignoring letter case
     (``C1ORF112`` finds ``C1orf112``); an exact match of any kind always wins over a case-insensitive one.
     Alias-only matches shorter than ``min_alias_length`` are rejected (status ``short_alias_rejected``).
+    ``use_alias`` and ``case_insensitive`` are deprecated spellings of the same fields of ``options`` (until 0.3).
     """
-    if options is None:
-        options = SymbolOptions(use_alias=use_alias, case_insensitive=case_insensitive)
+    if use_alias is not None or case_insensitive is not None:
+        warnings.warn(
+            "resolve_symbol(use_alias=..., case_insensitive=...) is deprecated; pass options=SymbolOptions(...). "
+            "Removed in 0.3.",
+            DeprecationWarning,
+            stacklevel=2,
+        )
+        base = options or SymbolOptions()
+        options = replace(
+            base,
+            use_alias=base.use_alias if use_alias is None else use_alias,
+            case_insensitive=base.case_insensitive if case_insensitive is None else case_insensitive,
+        )
+    options = options or SymbolOptions()
     symbol = str(raw).strip()
     if not symbol:
         return SymbolResolution("", R.UNMAPPED, ())

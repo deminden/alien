@@ -219,10 +219,8 @@ def target_context(
         ncbi=ncbi,
         archive_lookup=resolver.lookup if resolver is not None else None,
         repairs=resolve_repairs(config.gene_mapping.manual_symbol_repairs, hgnc),
-        use_alias=config.gene_mapping.use_hgnc_alias_mapping,
         is_non_gene=non_gene_matcher(config.gene_mapping),
-        case_insensitive=config.gene_mapping.case_insensitive_symbols,
-        symbol_options=SymbolOptions.from_config(config.gene_mapping),
+        options=SymbolOptions.from_config(config.gene_mapping),
         restricted=bool(target.output_gene_ids or target.filter_ids),
     )
 
@@ -245,7 +243,7 @@ def project_target(
     """``guards`` marks rows whose source is subject to the short-alias rule (default: the context's own options)."""
     if guards is None:
         guards = np.ones(len(members), dtype=bool)
-    open_ctx = replace(ctx, symbol_options=replace(ctx.options, min_alias_length=1))
+    open_ctx = replace(ctx, options=replace(ctx.options, min_alias_length=1))
     codes, keys = _factorize(members.symbols, members.source_stable, allowed, guards)
     outcomes: list[MappingOutcome] = [resolve((str(s), str(e), bool(a)), ctx if g else open_ctx) for s, e, a, g in keys]
     statuses = np.asarray([outcome.status.value for outcome in outcomes], dtype=object)[codes]

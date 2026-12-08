@@ -11,8 +11,11 @@ from alien import build, cli
 from alien.errors import OutputDirectoryError, TermIdCollisionError
 from alien.io.gmt import description_from_meta, member_symbol, parse_gmt
 from alien.mapping import resolve_symbol
+from alien.mapping.symbols import SymbolOptions
 
 from conftest import MiniWorld, hgnc_maps, read_gmt, read_tsv
+
+CASE_INSENSITIVE = SymbolOptions(case_insensitive=True)
 
 
 def test_original_name_keeps_the_source_spelling(mini_world: MiniWorld) -> None:
@@ -105,21 +108,24 @@ HGNC = [  # symbol, previous symbols, alias symbols, Ensembl ID
 def test_case_insensitive_fallback_order_and_status() -> None:
     hgnc = hgnc_maps(HGNC)
     assert resolve_symbol("C1ORF112", hgnc).status == "unmapped"  # off unless requested
-    current = resolve_symbol("C1ORF112", hgnc, case_insensitive=True)
+    current = resolve_symbol("C1ORF112", hgnc, options=CASE_INSENSITIVE)
     assert (current.symbol, current.status) == ("C1orf112", "hgnc_case_insensitive_symbol")
-    assert resolve_symbol("C1ORF999", hgnc, case_insensitive=True).symbol == "FIRRM"  # previous symbol
-    assert resolve_symbol("APOLO1", hgnc, case_insensitive=True).symbol == "FIRRM"  # alias
-    assert resolve_symbol("APOLO1", hgnc, case_insensitive=True, use_alias=False).status == "unmapped"
-    assert resolve_symbol("tp53", hgnc, case_insensitive=True).symbol == "TP53"
+    assert resolve_symbol("C1ORF999", hgnc, options=CASE_INSENSITIVE).symbol == "FIRRM"  # previous symbol
+    assert resolve_symbol("APOLO1", hgnc, options=CASE_INSENSITIVE).symbol == "FIRRM"  # alias
+    assert (
+        resolve_symbol("APOLO1", hgnc, options=SymbolOptions(case_insensitive=True, use_alias=False)).status
+        == "unmapped"
+    )
+    assert resolve_symbol("tp53", hgnc, options=CASE_INSENSITIVE).symbol == "TP53"
 
 
 def test_exact_matches_win_and_folded_ties_are_ambiguous() -> None:
     hgnc = hgnc_maps(HGNC)
-    assert resolve_symbol("p53", hgnc, case_insensitive=True).status == "hgnc_alias_symbol"
-    assert resolve_symbol("Abc1", hgnc, case_insensitive=True).status == "exact_current_symbol"
-    tie = resolve_symbol("aBc1", hgnc, case_insensitive=True)
+    assert resolve_symbol("p53", hgnc, options=CASE_INSENSITIVE).status == "hgnc_alias_symbol"
+    assert resolve_symbol("Abc1", hgnc, options=CASE_INSENSITIVE).status == "exact_current_symbol"
+    tie = resolve_symbol("aBc1", hgnc, options=CASE_INSENSITIVE)
     assert (tie.symbol, tie.status, tie.candidates) == ("", "ambiguous_case_insensitive", ("ABC1", "Abc1"))
-    assert resolve_symbol("shared", hgnc, case_insensitive=True).candidates == ("AAA", "BBB")
+    assert resolve_symbol("shared", hgnc, options=CASE_INSENSITIVE).candidates == ("AAA", "BBB")
 
 
 def test_case_variants_map_in_a_build_and_are_audited(mini_world: MiniWorld) -> None:
