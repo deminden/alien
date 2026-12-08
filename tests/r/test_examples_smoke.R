@@ -36,4 +36,17 @@ check(identical(pretty_term(term), expected), sprintf("pretty_term with labels: 
 check(identical(plot_term_title(term), shorten_label(expected, width = 105)), "plot_term_title with labels")
 check(is.na(term_label("NOT_A_TERM")), "term_label of an unknown term")
 
+
+
+# Family-wise view: one BH correction over all collections can only keep or lose terms, never add them.
+runs <- list(
+  pathways = list(enrichment = data.table(pathway = c("A", "B", "C"), pval = c(0.001, 0.01, 0.2), padj = c(0.003, 0.015, 0.2), nes = c(2, -1.5, 0.3))),
+  disease_phenotype = list(enrichment = data.table(pathway = c("D", "E"), pval = c(0.04, 0.5), padj = c(0.04, 0.5), nes = c(1.8, 0.1)))
+)
+table <- across_collections_table(runs)
+check(identical(table$tests, c(3L, 2L)), "across_collections_table tests")
+check(identical(table$fdr_within, c(2L, 1L)), "across_collections_table within")
+check(all(table$fdr_across <= table$fdr_within), "pooled correction never adds terms")
+check(identical(table$fdr_across, c(2L, 0L)), "across_collections_table across")
+check(any(grepl("FDR across collections", across_collections_summary(runs))), "across_collections_summary")
 cat("R example helpers: all checks passed\n")

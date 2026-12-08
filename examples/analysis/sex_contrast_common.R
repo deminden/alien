@@ -191,16 +191,22 @@ load_term_labels <- function(gmt_paths) {
     if (!file.exists(labels_path)) next
     labels <- fread(labels_path, sep = "\t", quote = "", na.strings = NULL)
     for (i in seq_len(nrow(labels))) {
-      assign(labels$term_id[[i]], paste(labels$source_tag[[i]], labels$display_name[[i]], sep = ": "), envir = TERM_LABELS)
+      assign(labels$term_id[[i]], c(labels$source_tag[[i]], labels$display_name[[i]]), envir = TERM_LABELS)
     }
   }
   invisible(length(ls(TERM_LABELS)))
 }
 
-term_label <- function(term) {
+term_label_part <- function(term, part) {
   vapply(as.character(term), function(one) {
-    if (!is.na(one) && exists(one, envir = TERM_LABELS, inherits = FALSE)) get(one, envir = TERM_LABELS) else NA_character_
+    if (!is.na(one) && exists(one, envir = TERM_LABELS, inherits = FALSE)) get(one, envir = TERM_LABELS)[[part]] else NA_character_
   }, character(1), USE.NAMES = FALSE)
+}
+
+# "SOURCE_TAG: upstream name" from term_labels.tsv, or NA when no label is loaded for the term.
+term_label <- function(term) {
+  tag <- term_label_part(term, 1)
+  ifelse(is.na(tag), NA_character_, paste(tag, term_label_part(term, 2), sep = ": "))
 }
 
 pretty_term <- function(term) {
@@ -299,44 +305,7 @@ format_phrase <- function(value, title_case = FALSE) {
     value <- ifelse(nzchar(value), paste0(toupper(substr(value, 1, 1)), substr(value, 2, nchar(value))), value)
   }
   value <- restore_alphanumeric_tokens(value)
-  value <- restore_gene_symbols(value)
-  value <- restore_known_acronyms(value)
   value[missing] <- NA_character_
-  value
-}
-
-# Words that are HGNC symbols but read as ordinary words or abbreviations in term names.
-GENE_SYMBOL_STOPWORDS <- c(
-  "AR", "BAD", "C2", "MAX", "NODAL", "CA1", "CA2", "CA3", "CA4", "CAMP", "CS", "HP", "ITCH", "MAL", "PALM", "PC", "PGC",
-  "POLE", "REST", "SET", "TAT", "TG"
-)
-
-gene_symbol_set <- local({
-  cache <- NULL
-  function() {
-    if (!is.null(cache)) return(cache)
-    path <- Sys.getenv("ALIEN_HGNC_TABLE", unset = "data/alien_sources/hgnc/hgnc_complete_set.txt")
-    symbols <- character()
-    if (file.exists(path)) {
-      symbols <- toupper(fread(path, select = "symbol", showProgress = FALSE)$symbol)
-      symbols <- symbols[nchar(symbols) >= 3 & grepl("^[A-Z0-9-]+$", symbols)]
-    }
-    cache <<- setdiff(unique(symbols), GENE_SYMBOL_STOPWORDS)
-    cache
-  }
-})
-
-# Upper-case words that are HGNC gene symbols ("Genes correlated with rhoa deletion" -> "... RHOA ...").
-restore_gene_symbols <- function(value) {
-  symbols <- gene_symbol_set()
-  if (length(symbols) == 0) return(value)
-  for (i in seq_along(value)) {
-    if (is.na(value[[i]])) next
-    words <- strsplit(value[[i]], " ", fixed = TRUE)[[1]]
-    hit <- toupper(words) %in% symbols
-    words[hit] <- toupper(words[hit])
-    value[[i]] <- paste(words, collapse = " ")
-  }
   value
 }
 
@@ -349,70 +318,6 @@ restore_alphanumeric_tokens <- function(value) {
   value
 }
 
-restore_known_acronyms <- function(value) {
-  replacements <- c(
-    "abc" = "ABC",
-    "adp" = "ADP",
-    "akt" = "AKT",
-    "amp" = "AMP",
-    "atp" = "ATP",
-    "bcr" = "BCR",
-    "b cell" = "B cell",
-    "b cells" = "B cells",
-    "mhc ii" = "MHC II",
-    "mhc i" = "MHC I",
-    "brca1" = "BRCA1",
-    "brca2" = "BRCA2",
-    "celllines" = "cell lines",
-    "covid-19" = "COVID-19",
-    "crispr" = "CRISPR",
-    "depmap" = "DepMap",
-    "dna" = "DNA",
-    "egfr" = "EGFR",
-    "erk" = "ERK",
-    "esc" = "ESC",
-    "gdp" = "GDP",
-    "genedependency" = "gene dependency",
-    "gsu" = "GSU",
-    "gtp" = "GTP",
-    "hdacs" = "HDACs",
-    "hla" = "HLA",
-    "ifn" = "IFN",
-    "jak" = "JAK",
-    "lncrna" = "lncRNA",
-    "mapk" = "MAPK",
-    "mhc" = "MHC",
-    "mirna" = "miRNA",
-    "morf" = "MORF",
-    "mrna" = "mRNA",
-    "mtor" = "mTOR",
-    "nadh" = "NADH",
-    "nadph" = "NADPH",
-    "nf-kb" = "NF-kB",
-    "pi3k" = "PI3K",
-    "rna" = "RNA",
-    "rrna" = "rRNA",
-    "sars-cov-2" = "SARS-CoV-2",
-    "sarscov2" = "SARS-CoV-2",
-    "stat" = "STAT",
-    "t cell" = "T cell",
-    "tca" = "TCA",
-    "tcr" = "TCR",
-    "tcf" = "TCF",
-    "tgf" = "TGF",
-    "tnf" = "TNF",
-    "trna" = "tRNA",
-    "vegf" = "VEGF",
-    "vegf a" = "VEGFA",
-    "vegfa" = "VEGFA",
-    "wnt" = "WNT"
-  )
-  for (key in names(replacements)) {
-    value <- gsub(paste0("\\b", key, "\\b"), replacements[[key]], value, ignore.case = TRUE, perl = TRUE)
-  }
-  value
-}
-
 split_term_id <- function(term) {
   rbindlist(lapply(term, function(one) {
     if (is.na(one)) {
@@ -420,6 +325,10 @@ split_term_id <- function(term) {
     }
     if (!grepl("__", one, fixed = TRUE)) {
       return(data.table(source_type = NA_character_, collection_name = NA_character_, pathway = format_term_name(one)))
+    }
+    labelled <- term_label_part(one, 2)
+    if (!is.na(labelled)) {
+      return(data.table(source_type = NA_character_, collection_name = term_label_part(one, 1), pathway = labelled))
     }
     left <- sub("__.*$", "", one)
     right <- sub("^.*?__", "", one)
@@ -707,6 +616,35 @@ relative_path <- function(path, base_dir) {
 }
 
 # Write report body
+# Significance per collection and after one Benjamini-Hochberg correction over every test of every collection, so a
+# reader sees what survives when all collections are counted as one family of tests.
+across_collections_table <- function(enrichment_runs, alpha = 0.05) {
+  runs <- Filter(function(run) all(c("pval", "padj") %in% names(run$enrichment)), enrichment_runs)
+  if (length(runs) == 0) return(data.table())
+  pooled <- rbindlist(lapply(names(runs), function(label) {
+    data.table(collection = label, pval = as.numeric(runs[[label]]$enrichment$pval), padj = as.numeric(runs[[label]]$enrichment$padj))
+  }))
+  pooled[, padj_all := p.adjust(pval, method = "BH")]
+  pooled[, .(
+    tests = .N,
+    fdr_within = sum(padj <= alpha, na.rm = TRUE),
+    fdr_across = sum(padj_all <= alpha, na.rm = TRUE)
+  ), by = collection]
+}
+
+across_collections_summary <- function(enrichment_runs, alpha = 0.05) {
+  table <- across_collections_table(enrichment_runs, alpha)
+  if (nrow(table) == 0) return("_No p-values to combine across collections._")
+  rows <- sprintf("| %s | %s | %s | %s |", display_run_label(table$collection), table$tests, table$fdr_within, table$fdr_across)
+  c(
+    sprintf("Terms at FDR <= %s within each collection, and after one Benjamini-Hochberg correction over all %s tests of all collections:", alpha, sum(table$tests)),
+    "",
+    "| Collection | Tests | FDR within collection | FDR across collections |",
+    "| --- | --- | --- | --- |",
+    rows
+  )
+}
+
 write_report <- function(path, title, summary_lines, enrichment_runs, deseq_path, ranks_path, collection_plot_path, outdir, collection_note) {
   relative <- function(target) relative_path(target, outdir)
   body <- c(
@@ -730,6 +668,8 @@ write_report <- function(path, title, summary_lines, enrichment_runs, deseq_path
     sprintf("![%s](%s)", basename(collection_plot_path), relative(collection_plot_path)),
     "",
     collection_overview(enrichment_runs),
+    "",
+    across_collections_summary(enrichment_runs),
     "",
     "## Enrichment Results",
     ""

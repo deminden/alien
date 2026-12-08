@@ -422,7 +422,7 @@ write_report(
       summary_value(run_summary, "female_samples"),
       summary_value(run_summary, "male_samples")
     ),
-    sprintf("- Ranked genes: %s.", nrow(ranks)),
+    sprintf("- Tested universe: the %s genes with at least %s reads summed over all samples and a finite DESeq2 Wald statistic; gene sets are restricted to these genes before testing, and genes outside them are never in a leading edge.", nrow(ranks), min_count),
     sprintf("- DESeq2 design: `%s`.", design_formula),
     format_gmt_summary(gmt_paths),
     sprintf("- rsfgsea: `%s` in multilevel mode.", basename(rsfgsea_bin)),

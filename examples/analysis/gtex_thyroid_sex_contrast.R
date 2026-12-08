@@ -305,7 +305,7 @@ write_report(
     "GTEx v11 thyroid samples were contrasted by sex using DESeq2 on raw counts, adjusting for age group, Hardy death class, RNA integrity, tissue ischemic time, and sequencing center. Genes were ranked by the Wald statistic for Female vs Male and tested against three ALIEN GTEx/Gencode GMT collections with multilevel rsfgsea: pathways, disease/phenotype, and function/location. The cancer-programme and cell-line collections are not used for normal tissue.",
     "",
     sprintf("- Samples: %s total (%s Female, %s Male).", nrow(metadata), sum(metadata$sex == "Female"), sum(metadata$sex == "Male")),
-    sprintf("- Ranked genes: %s.", nrow(ranks)),
+    sprintf("- Tested universe: the %s genes with at least %s reads summed over all samples and a finite DESeq2 Wald statistic; gene sets are restricted to these genes before testing, and genes outside them are never in a leading edge.", nrow(ranks), min_count),
     sprintf("- DESeq2 design: `%s`.", design_formula),
     format_gmt_summary(gmt_paths),
     sprintf("- rsfgsea: `%s` in multilevel mode.", basename(rsfgsea_bin)),

@@ -424,9 +424,13 @@ is still uncertain. Counts are memberships (term-gene pairs) unless stated other
   reading and labels from `term_labels.tsv` on the golden fixture's output; `tests/project/test_r_examples.py` runs it
   and parses every example script (skipped without Rscript; `ALIEN_RSCRIPT` points to one). It passes with R 4.6.2
   (miniforge env `r462`); CI installs R from apt for it.
-- **Not done.** The full workflows need recount3, arrow and DESeq2 together, which no local environment has, so they
-  were not run end to end; the acronym tables stay as the fallback; the stated test universe and the family-wise
-  summary across collections are left open.
+- **Labels, universe, family-wise view.** Term names in tables and plots come from `term_labels.tsv` (source tag and
+  upstream name); the acronym table, the HGNC gene-symbol restoration and their stop-word list are deleted (about 110
+  lines). Each report states the tested universe (genes with at least `--min-count` reads in total and a finite Wald
+  statistic) and adds a table of terms at FDR 0.05 within each collection and after one BH correction over all
+  collections' tests. The smoke test covers both.
+- **Not run.** The full workflows need recount3, arrow and DESeq2 together, which no local environment has, so the
+  committed reports under `examples/analysis/sex_contrast/` were not regenerated.
 
 ## G3, G4, G5: method note, citation, README
 
