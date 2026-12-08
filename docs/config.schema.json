@@ -2094,7 +2094,6 @@
             "enabled": true,
             "patterns": [
               "\\bexperimental\\b",
-              "^experimental organism ",
               "^carcinoma, (ehrlich tumor|lewis lung|walker 256|krebs 2|brown-pearce)$",
               "^(melanoma, (b16|cloudman s91|harding-passey)|hepatoma, (morris|novikoff)|leukemia (l1210|p388)|sarcoma (180|37|yoshida)|rous sarcoma|avian [a-z ]+|erythroleukemia, friend|mammary tumor virus, mouse)$",
               "^(rat|mouse|murine|canine|feline|bovine|porcine|simian|equine) "

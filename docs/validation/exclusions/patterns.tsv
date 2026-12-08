@@ -1,0 +1,34 @@
+rule	pattern	n_terms
+kegg_medicus_variant_and_pathogen	^KEGG MEDICUS (VARIANT|PATHOGEN) 	254
+pathogen_specific_pathways	\b(SARS[ -]?COV[ -]?[12]?|SARSCOV2?|COVID[ -]?19|CORONAVIRUS|HIV[ -]?1?|INFLUENZA|HCMV|CYTOMEGALOVIRUS|EPSTEIN[ -]?BARR|EBV|KSHV|HERPES|HEPATITIS [BC]|HBV|HCV|HPV|PAPILLOMAVIRUS|EBOLA|ZIKA|DENGUE|MEASLES|LEISHMANIA|TOXOPLASM\w*|PLASMODIUM|MALARIA|TUBERCULOSIS|MYCOBACTERI\w*|SALMONELLA|LISTERIA|LEGIONELLA|CHLAMYDIA|HELICOBACTER|ESCHERICHIA|E COLI|SHIGELLA|YERSINIA|STAPHYLOCOCC\w*|STREPTOCOCC\w*|ANTHRAX|CLOSTRIDI\w*|BOTULINUM|PERTUSSIS|VIBRIO|CHOLERA|PATHOGENIC|TRYPANOSOM\w*|AMOEBIASIS|SHIGELLOSIS|PROTOZOA\w*)\b	96
+hpo_modifiers	^HP .*INHERITANCE( QUALIFIER)?$	9
+hpo_modifiers	^HP (?!.* WITH ).*ONSET$	19
+hpo_modifiers	^HP (DEATH IN [A-Z ]+|AGE OF DEATH|NEONATAL DEATH|PRENATAL DEATH|STILLBIRTH)$	8
+hpo_modifiers	^HP (NONPROGRESSIVE|RAPIDLY PROGRESSIVE|SLOWLY PROGRESSIVE|PROGRESSIVE|SPORADIC|VARIABLE EXPRESSIVITY|GENETIC ANTICIPATION|EPISODIC|RECURRENT|CHRONIC|ACUTE|TRANSIENT|INCOMPLETE PENETRANCE|SOMATIC MOSAICISM|SEXUAL DIMORPHISM|CONTIGUOUS GENE SYNDROME|CLINICAL MODIFIER|CLINICAL COURSE|MORTALITY AGING|MODE OF INHERITANCE|FREQUENCY|PAST MEDICAL HISTORY)$	7
+hpo_modifiers	^HP TYPIFIED BY 	2
+experimental_disease_models	\bexperimental\b	13
+experimental_disease_models	^carcinoma, (ehrlich tumor|lewis lung|walker 256|krebs 2|brown-pearce)$	2
+experimental_disease_models	^(melanoma, (b16|cloudman s91|harding-passey)|hepatoma, (morris|novikoff)|leukemia (l1210|p388)|sarcoma (180|37|yoshida)|rous sarcoma|avian [a-z ]+|erythroleukemia, friend|mammary tumor virus, mouse)$	4
+experimental_disease_models	^(rat|mouse|murine|canine|feline|bovine|porcine|simian|equine) 	3
+broad_disease_regex	^disease$	2
+broad_disease_regex	^diseases$	0
+broad_disease_regex	^cancer$	3
+broad_disease_regex	^neoplasm$	1
+broad_disease_regex	^neoplasms$	1
+broad_disease_regex	^malignant neoplasm$	0
+broad_disease_regex	^malignant neoplasms$	1
+broad_disease_regex	^carcinoma$	3
+broad_disease_regex	^tumor$	0
+broad_disease_regex	^tumour$	0
+broad_disease_regex	^genetic disease$	2
+broad_disease_regex	^genetic disorder$	0
+broad_disease_regex	^(.+ )?system diseases?$	38
+broad_disease_regex	^disease of (anatomical entity|cellular proliferation|metabolism|mental health)$	8
+broad_disease_regex	^disease by infectious agent$	2
+broad_disease_regex	^physical disorder$	2
+broad_disease_regex	^syndromes?$	2
+broad_disease_regex	^(inflammation|hyperplasia|fibrosis|necrosis|pathologic processes|disease progression|carcinogenesis)$	5
+broad_disease_regex	^(neoplasm metastasis|neoplasm invasiveness|tumor progression|cell transformation, neoplastic)$	3
+broad_disease_regex	^(chronic disease|acute disease|disease susceptibility|genetic predisposition to disease)$	0
+broad_disease_regex	^(congenital abnormality|congenital abnormalities)$	1
+broad_disease_regex	^(hp )?(phenotypic abnormality|abnormality of (the )?(nervous system|cardiovascular system|musculoskeletal system|musculature|skeletal system|eye|ear|head or neck|integument|skin|genitourinary system|endocrine system|immune system|blood and blood forming tissues|metabolism/homeostasis|metabolism homeostasis|respiratory system|digestive system|prenatal development or birth|connective tissue|breast|voice|thoracic cavity|limbs|cellular phenotype))$	21

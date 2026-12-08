@@ -230,3 +230,14 @@ is still uncertain. Counts are memberships (term-gene pairs) unless stated other
   (DisGeNET, DepMap in the bundled presets). Test `test_r535_enrichr_pinning.py`.
 - **Outputs.** None.
 - **For the author.** The licence of each Enrichr upstream (DisGeNET in particular) is not verified here.
+
+## B3: curated lists
+
+- **Changed.** Broad-disease patterns, exclusion rules, source priority, missing-value tokens and legacy
+  mitochondrial symbols moved to `src/alien/config/defaults/*.yml` (values identical). Exclusion records in
+  [exclusions/](exclusions/README.md); `tests/config/test_curated_lists.py` fails on dead patterns and on recorded
+  terms a rule no longer removes. One shadowed pattern (`^experimental organism `) removed.
+- **Measured.** 512 terms excluded (pathways 350, disease_phenotype 162); pathogen pattern reviewed, two borderline
+  WikiPathways terms left for the author.
+- **Outputs.** None (exclusions unchanged on all presets).
+- **Not done here.** Drift detection on new upstream names needs the nightly all-preset build (F).
