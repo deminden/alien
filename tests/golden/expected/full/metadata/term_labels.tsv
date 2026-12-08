@@ -1,0 +1,9 @@
+term_id	source	source_tag	collection	display_name	external_id	external_url	description
+DEP_ONE	DepMapFixture	DEPMAP	canonical	DEP_ONE			DEP_ONE
+DEP_TWO	DepMapFixture	DEPMAP	canonical	DEP_TWO			DEP_TWO
+LOCALDIS__Other_syndrome	Local disease	LOCALDIS	local_disease	Other syndrome			other
+LOCAL__LOCAL_SET_C	Local pathways	LOCAL	local_pathways	LOCAL_SET_C			local c
+MSIGDB_REACTOME__PATH_ALPHA	MSigDB	REACTOME	C2	PATH_ALPHA	R-HSA-1000	https://reactome.org/content/detail/R-HSA-1000	alpha
+MSIGDB_REACTOME__PATH_BETA	MSigDB	REACTOME	C2	PATH_BETA	GO:0000003	https://amigo.geneontology.org/amigo/term/GO:0000003	beta
+MSIGDB_REACTOME__PATH_GAMMA	MSigDB	REACTOME	C2	PATH_GAMMA	WP10	https://www.wikipathways.org/pathways/WP10.html	gamma
+MSIGDB_REACTOME__PATH_PREV	MSigDB	REACTOME	C2	PATH_PREV	M6	https://www.gsea-msigdb.org/gsea/msigdb/human/geneset/PATH_PREV.html	prev dup

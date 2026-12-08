@@ -205,6 +205,7 @@ def _report_tables(
     return {
         "metadata/source_manifest.tsv": (manifest.build_source_manifest(memberships), None),
         "metadata/term_manifest.tsv.gz": (term_manifest, None),
+        "metadata/term_labels.tsv": (manifest.build_term_labels(term_manifest), None),
         "metadata/target_metadata_fallbacks.tsv": (qc.metadata_fallback_table(targets), None),
         "metadata/target_output_genes.tsv.gz": (qc.target_gene_id_table(targets, "output_genes"), None),
         "metadata/target_gene_filter.tsv.gz": (qc.target_gene_id_table(targets, "gene_filter"), None),
@@ -260,7 +261,7 @@ def _run(model: AlienConfig, outdir: Path, report_dir: Path, cache: ResourceCach
     LOGGER.info("Applying size and redundancy filters")
     filtered = filter_namespaces(mapping.terms, model, model.runtime.workers)
     for namespace, terms in filtered.filtered.items():
-        write_gmt(terms, outdir / "gmt" / f"{namespace}.gmt")
+        write_gmt(terms, outdir / "gmt" / f"{namespace}.gmt", model.outputs.gmt_description)
         if not terms:
             warn("Empty output for namespace %s.", namespace)
 

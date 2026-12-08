@@ -14,6 +14,7 @@ Every build is written to a hidden staging directory beside `project.outdir`, pr
 | `metadata/source_provenance.json` | full, minimal | ALIEN version, packages, platform, config sha256, every input file and remote resource with hashes, redundancy settings, worker count and warnings. The only file with a timestamp. |
 | `metadata/source_manifest.tsv` | full, minimal | One row per loaded source collection. |
 | `metadata/term_manifest.tsv.gz` | full, minimal | One row per (term, namespace) with the namespace-specific outcome. |
+| `metadata/term_labels.tsv` | full, minimal | One row per term in any GMT: the name as written upstream, the upstream identifier (GO, Reactome, WikiPathways, HPO or MSigDB M-number), its URL and description, for labelling results downstream. |
 | `metadata/target_metadata_fallbacks.tsv` | full, minimal | What each annotation metadata fallback added. |
 | `metadata/target_output_genes.tsv.gz` | full, minimal | Configured output_genes per target. |
 | `metadata/target_gene_filter.tsv.gz` | full, minimal | Configured gene_filter IDs per target. |
@@ -47,7 +48,11 @@ Every build is written to a hidden staging directory beside `project.outdir`, pr
 
 ### `metadata/term_manifest.tsv.gz`
 
-`term_id`, `target_namespace`, `original_name`, `display_name`, `family`, `aspect`, `source`, `source_tag`, `collection`, `subcollection`, `db_version`, `source_url`, `source_license_note`, `original_size_symbols`, `size_after_mapping`, `kept`, `removed_reason`, `representative_term_id`, `redundancy_cluster_id`
+`term_id`, `target_namespace`, `original_name`, `display_name`, `description`, `external_id`, `external_url`, `pmid`, `family`, `aspect`, `source`, `source_tag`, `collection`, `subcollection`, `db_version`, `source_url`, `source_license_note`, `original_size_symbols`, `size_after_mapping`, `kept`, `removed_reason`, `representative_term_id`, `redundancy_cluster_id`
+
+### `metadata/term_labels.tsv`
+
+`term_id`, `source`, `source_tag`, `collection`, `display_name`, `external_id`, `external_url`, `description`
 
 ### `metadata/target_metadata_fallbacks.tsv`
 
@@ -99,7 +104,7 @@ Every build is written to a hidden staging directory beside `project.outdir`, pr
 
 ### `metadata/term_id_collisions.tsv`
 
-`term_id`, `n_identities_for_term`, `collision_identity_id`, `n_rows`, `n_gene_symbols`, `sample_gene_symbols`, `original_name`, `display_name`, `description`, `source`, `source_tag`, `collection`, `subcollection`, `family`, `aspect`, `db_version`, `source_url`, `source_license_note`, `metadata_json`, `action`, `resolved_term_id`
+`term_id`, `n_identities_for_term`, `collision_identity_id`, `n_rows`, `n_gene_symbols`, `sample_gene_symbols`, `original_name`, `display_name`, `description`, `external_id`, `external_url`, `pmid`, `source`, `source_tag`, `collection`, `subcollection`, `family`, `aspect`, `db_version`, `source_url`, `source_license_note`, `metadata_json`, `action`, `resolved_term_id`
 
 ### `qc/collection_summary.tsv`
 
@@ -137,4 +142,4 @@ Every build is written to a hidden staging directory beside `project.outdir`, pr
 
 Every source is normalized to these columns before mapping (one row per term and gene):
 
-`term_id`, `original_name`, `display_name`, `description`, `source`, `source_tag`, `collection`, `subcollection`, `family`, `aspect`, `db_version`, `source_url`, `source_license_note`, `gene_symbol`, `gene_ensembl_from_source`, `metadata_json`
+`term_id`, `original_name`, `display_name`, `description`, `external_id`, `external_url`, `pmid`, `source`, `source_tag`, `collection`, `subcollection`, `family`, `aspect`, `db_version`, `source_url`, `source_license_note`, `gene_symbol`, `gene_ensembl_from_source`, `metadata_json`

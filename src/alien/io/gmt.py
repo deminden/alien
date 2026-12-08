@@ -55,18 +55,30 @@ def _gmt_term_id(term_id: str) -> str:
     return "".join(ch if ch.isalnum() or ch in "_.-" else "_" for ch in text)
 
 
-def gmt_text(terms: Mapping[str, TermRecord]) -> str:
+def gmt_description(record: TermRecord, style: str = "key_value") -> str:
+    """The GMT description field: the ``key=value`` summary, the upstream name, its upstream ID or its URL."""
+    meta = record.meta
+    if style == "name":
+        return clean_field(meta.get("original_name") or record.term_id)
+    if style == "external_id":
+        return clean_field(meta.get("external_id") or meta.get("original_name") or record.term_id)
+    if style == "url":
+        return clean_field(meta.get("external_url") or "")
+    return clean_field(record.description)
+
+
+def gmt_text(terms: Mapping[str, TermRecord], description: str = "key_value") -> str:
     """Terms sorted by ID, genes sorted and de-duplicated, empty terms omitted."""
     lines: list[str] = []
     for term_id in sorted(terms):
         genes = sorted({str(gene) for gene in terms[term_id].genes if str(gene)})
         if genes:
-            lines.append("\t".join([_gmt_term_id(term_id), clean_field(terms[term_id].description), *genes]))
+            lines.append("\t".join([_gmt_term_id(term_id), gmt_description(terms[term_id], description), *genes]))
     return "".join(f"{line}\n" for line in lines)
 
 
-def write_gmt(terms: Mapping[str, TermRecord], path: Path) -> None:
-    atomic_write_text(path, gmt_text(terms))
+def write_gmt(terms: Mapping[str, TermRecord], path: Path, description: str = "key_value") -> None:
+    atomic_write_text(path, gmt_text(terms, description))
 
 
 def description_from_meta(meta: Mapping[str, object]) -> str:

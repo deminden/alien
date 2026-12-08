@@ -8,9 +8,11 @@ from typing import Any
 import pandas as pd
 
 from ..model import RemovalReason, TermSet
-from ..schema import SOURCE_MANIFEST_COLUMNS, TERM_MANIFEST_COLUMNS
+from ..schema import SOURCE_MANIFEST_COLUMNS, TERM_LABEL_COLUMNS, TERM_MANIFEST_COLUMNS
 
-_META_COLUMNS = TERM_MANIFEST_COLUMNS[2:13]
+_META_COLUMNS = TERM_MANIFEST_COLUMNS[
+    TERM_MANIFEST_COLUMNS.index("original_name") : TERM_MANIFEST_COLUMNS.index("source_license_note") + 1
+]
 _SOURCE_GROUP = ("source", "source_tag", "collection", "subcollection", "family", "aspect", "db_version")
 
 
@@ -57,6 +59,16 @@ def build_term_manifest(
                 }
             )
     return pd.DataFrame(rows, columns=list(TERM_MANIFEST_COLUMNS))
+
+
+def build_term_labels(term_manifest: pd.DataFrame) -> pd.DataFrame:
+    """One row per term kept in any namespace, for labelling results (display name, upstream ID and URL)."""
+    if term_manifest.empty:
+        return pd.DataFrame(columns=list(TERM_LABEL_COLUMNS))
+    kept = term_manifest[term_manifest["kept"].astype(str) == "True"]
+    labels = kept.drop_duplicates("term_id").sort_values("term_id", kind="mergesort")
+    labels = labels.reindex(columns=list(TERM_LABEL_COLUMNS)).astype(object)
+    return labels.where(labels.notna(), "").reset_index(drop=True)
 
 
 def _parse(value: object) -> dict[str, Any]:

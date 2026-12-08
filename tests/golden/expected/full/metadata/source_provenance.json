@@ -66,8 +66,8 @@
     {
       "path": "<ROOT>/inputs/msigdb_like.tsv",
       "role": "sources[0]",
-      "sha256": "e58a650d384789a7853a7c4271aa394bdf90972754a6b692e0680aec06280245",
-      "size": 950
+      "sha256": "9eceda95b45be751288ada5f4a3b38aeb3cbb04ffda40b4db4c81cd8e8986688",
+      "size": 1340
     },
     {
       "path": "<ROOT>/inputs/canonical.tsv",

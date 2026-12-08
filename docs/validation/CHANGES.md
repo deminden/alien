@@ -148,3 +148,16 @@ is still uncertain. Counts are memberships (term-gene pairs) unless stated other
 - **Outputs.** Only the two new columns (defaults unchanged).
 - **For the author.** Whether a bundled preset should use the overlap rule (pathways would keep 5,573 terms instead
   of 7,690).
+
+## C8 and C6: upstream identifiers and a labels table
+
+- **Measured.** All presets rebuilt (v47): every kept MSigDB term has an upstream ID: GOBP 5,236, GOMF 1,148 and
+  GOCC 691 GO IDs; HPO 4,098 HP IDs; Reactome 1,386 R-HSA IDs; WikiPathways 763 WP IDs (one uses its M-number);
+  KEGG MEDICUS 254 N-numbers; Hallmark, C6, C9 and 3CA their M-numbers. Enrichr terms have none (Enrichr does not
+  publish them). GMT contents unchanged.
+- **Changed.** Canonical columns `external_id`, `external_url`, `pmid`; `term_manifest` gains them and
+  `description`; `metadata/term_labels.tsv`; `outputs.gmt_description`. MSigDB normalized caches carry a
+  `normalize_version` key so they are rebuilt from the parsed RDS caches without re-reading RDS files. Golden
+  fixture: its MSigDB-like table has `gs_id`, `gs_exact_source` and `gs_pmid`.
+- **For the author.** The default GMT description stays `key_value`; `name` or `external_id` may suit downstream
+  tools better.

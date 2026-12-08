@@ -28,6 +28,8 @@ def concat_memberships(frames: Iterable[pd.DataFrame | None]) -> pd.DataFrame:
     for column in CANONICAL_COLUMNS:
         if column not in combined:
             combined[column] = ""
+        elif combined[column].isna().any():
+            combined[column] = combined[column].astype(object).where(combined[column].notna(), "")
     return combined
 
 
@@ -58,6 +60,9 @@ def rows_from_gmt(
             "display_name": name,
             "description": record.description,
             "gene_ensembl_from_source": "",
+            "external_id": "",
+            "external_url": "",
+            "pmid": "",
         }
         base.update({k: v for k, v in zip(metadata_fields, record.genes[:n_meta], strict=False) if v})
         rows.extend({**base, "gene_symbol": gene} for gene in record.genes[n_meta:])

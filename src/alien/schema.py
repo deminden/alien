@@ -20,6 +20,9 @@ CANONICAL_COLUMNS: Final = (
     "original_name",
     "display_name",
     "description",
+    "external_id",
+    "external_url",
+    "pmid",
     "source",
     "source_tag",
     "collection",
@@ -128,6 +131,10 @@ TERM_MANIFEST_COLUMNS: Final = (
     "target_namespace",
     "original_name",
     "display_name",
+    "description",
+    "external_id",
+    "external_url",
+    "pmid",
     "family",
     "aspect",
     "source",
@@ -256,6 +263,16 @@ MAPPING_SUMMARY_COLUMNS: Final = (
     "n_terms_lost_because_too_small",
     "n_terms_lost_because_too_large",
 )
+TERM_LABEL_COLUMNS: Final = (
+    "term_id",
+    "source",
+    "source_tag",
+    "collection",
+    "display_name",
+    "external_id",
+    "external_url",
+    "description",
+)
 ARCHIVE_SUMMARY_COLUMNS: Final = ("target_namespace", "rescue_status", "n")
 NON_GENE_SUMMARY_COLUMNS: Final = ("target_namespace", "family", "source_tag", "reason", "n")
 NCBI_SUMMARY_COLUMNS: Final = ("target_namespace", "ncbi_stage", "ncbi_status", "action", "n")
@@ -302,6 +319,13 @@ OUTPUT_FILES: Final = (
         "metadata/term_manifest.tsv.gz",
         "One row per (term, namespace) with the namespace-specific outcome.",
         TERM_MANIFEST_COLUMNS,
+        ("full", "minimal"),
+    ),
+    OutputFile(
+        "metadata/term_labels.tsv",
+        "One row per term in any GMT: the name as written upstream, the upstream identifier (GO, Reactome, "
+        "WikiPathways, HPO or MSigDB M-number), its URL and description, for labelling results downstream.",
+        TERM_LABEL_COLUMNS,
         ("full", "minimal"),
     ),
     OutputFile(

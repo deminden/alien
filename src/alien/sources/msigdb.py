@@ -60,18 +60,56 @@ MSIGDB_RELEASES: Final = {
 }
 
 
+#: Upstream identifiers MSigDB records in gs_exact_source, and where each resolves.
+_EXTERNAL_IDS: Final = (
+    (re.compile(r"^GO:[0-9]{7}$"), "https://amigo.geneontology.org/amigo/term/{id}"),
+    (re.compile(r"^HP:[0-9]{7}$"), "https://hpo.jax.org/browse/term/{id}"),
+    (re.compile(r"^R-HSA-[0-9]+$"), "https://reactome.org/content/detail/{id}"),
+    (re.compile(r"^WP[0-9]+$"), "https://www.wikipathways.org/pathways/{id}.html"),
+    (re.compile(r"^(hsa|N)[0-9]{5}$"), "https://www.kegg.jp/entry/{id}"),
+)
+MSIGDB_GENESET_URL: Final = "https://www.gsea-msigdb.org/gsea/msigdb/human/geneset/{name}.html"
+#: Bumped when normalize_msigdb changes its output, so normalized membership caches are rebuilt from the RDS caches.
+NORMALIZE_VERSION: Final = 2
+
+
+def external_reference(exact_source: str, gs_id: str, gs_name: str, gs_url: str = "") -> tuple[str, str]:
+    """(upstream ID, URL) for an MSigDB set: the ontology or pathway ID when MSigDB gives one, else its M-number."""
+    exact = exact_source.strip()
+    for pattern, url in _EXTERNAL_IDS:
+        if pattern.match(exact):
+            return exact, gs_url.strip() or url.format(id=exact)
+    return gs_id.strip(), gs_url.strip() or (MSIGDB_GENESET_URL.format(name=gs_name) if gs_name else "")
+
+
+def _term_references(raw: pd.DataFrame) -> tuple[pd.Series, pd.Series]:
+    per_term = raw.drop_duplicates("gs_name").set_index("gs_name")
+    refs = {
+        name: external_reference(
+            str(row.get("gs_exact_source", "")), str(row.get("gs_id", "")), str(name), str(row.get("gs_url", ""))
+        )
+        for name, row in per_term.iterrows()
+    }
+    return raw["gs_name"].map(lambda n: refs[n][0]), raw["gs_name"].map(lambda n: refs[n][1])
+
+
 def normalize_msigdb(
     raw: pd.DataFrame, tag: str, collection: str, subcollection: str, family: str, aspect: str
 ) -> pd.DataFrame:
     """msigdbr-shaped rows (gs_name, gene_symbol, ...) to canonical memberships."""
     if raw.empty:
         return empty_memberships()
+    external_id, external_url = _term_references(raw)
+    gs_id = column_or(raw, "gs_id")
     return pd.DataFrame(
         {
             "term_id": "MSIGDB_" + tag + "__" + raw["gs_name"].map(sanitize_term_id),
             "original_name": raw["gs_name"],
             "display_name": raw["gs_name"],
             "description": column_or(raw, "gs_description"),
+            "external_id": external_id,
+            "external_url": external_url,
+            "pmid": column_or(raw, "gs_pmid").astype(str),
             "source": "MSigDB",
             "source_tag": str(tag),
             "collection": column_or(raw, "gs_collection", collection).replace("", collection),
@@ -83,7 +121,7 @@ def normalize_msigdb(
             "source_license_note": MSIGDB_LICENSE,
             "gene_symbol": raw["gene_symbol"],
             "gene_ensembl_from_source": column_or(raw, "ensembl_gene"),
-            "metadata_json": "{}",
+            "metadata_json": gs_id.map(lambda m: f'{{"msigdb_id": "{m}"}}' if m else "{}"),
         },
         columns=list(CANONICAL_COLUMNS),
     )
@@ -277,7 +315,8 @@ def normalize_remote_frame(raw: pd.DataFrame, spec: MsigdbRemoteSource) -> pd.Da
 
 def _memberships_cache_path(spec: MsigdbRemoteSource, release: dict[str, str], release_dir: Path) -> Path:
     """Normalized memberships are cached per archive checksum and every option that shapes them."""
-    options = {
+    options: dict[str, object] = {
+        "normalize_version": NORMALIZE_VERSION,
         "zip": release.get("zip_sha256") or release.get("zip_md5", ""),
         "summary_rds": release["summary_rds"],
         "db_species": spec.db_species.upper(),
@@ -286,7 +325,7 @@ def _memberships_cache_path(spec: MsigdbRemoteSource, release: dict[str, str], r
         "family": spec.family or "",
         "aspect": spec.aspect or "",
     }
-    label = "__".join([options["db_species"], options["collection"] or "all", options["subcollection"] or "all"])
+    label = "__".join([spec.db_species.upper(), spec.collection or "all", spec.subcollection or "all"])
     return derived_cache_path(release_dir / "alien_cache", f"memberships__{sanitize_term_id(label)}", options)
 
 

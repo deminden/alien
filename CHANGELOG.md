@@ -18,6 +18,8 @@ All notable changes to ALIEN are documented here. The format follows [Keep a Cha
 
 ### Added
 
+- Upstream identifiers: the canonical table, `term_manifest` and the new `metadata/term_labels.tsv` (written in `full` and `minimal` mode) carry `external_id` (GO, HPO, Reactome, WikiPathways or KEGG ID from MSigDB's `gs_exact_source`, else the MSigDB M-number), `external_url`, `description` and `pmid`. Every MSigDB term in the bundled presets gets an ID; Enrichr libraries carry none. `metadata_json` records the MSigDB M-number.
+- `outputs.gmt_description`: `key_value` (default, as before), `name`, `external_id` or `url`.
 - `redundancy.overlap_cutoff` and `redundancy.min_size_ratio`: treat two terms as redundant when their overlap coefficient and size ratio reach these values (Jaccard cannot see a set nested in a similar-sized one); `redundancy.scope: across_sources` compares only terms from different sources. Both off by default; docs/validation/b1_redundancy shows what each does to the presets.
 - `removed_terms_redundancy` reports `jaccard_to_representative` and `overlap_to_representative`.
 - `gene_mapping.protein_coding_tiebreak` (default on): an ambiguous previous, alias or case-insensitive match with exactly one protein-coding candidate maps to it, status `hgnc_protein_coding_tiebreak` (C18ORF21 to RMP24 rather than its pseudogene: +455 DepMap memberships; one DepMap term then exceeds 500 genes and is removed).

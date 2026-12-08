@@ -38,6 +38,7 @@ Four keys append to a list instead of replacing it: `gene_mapping.extra_non_gene
 | Option | Type | Default | Description |
 |---|---|---|---|
 | `include_symbols` | boolean | `true` | Also write `gmt/symbols.gmt` with HGNC-resolved symbols. |
+| `gmt_description` | `key_value` \| `name` \| `external_id` \| `url` | `"key_value"` | What the GMT description column holds: `key_value` (source, collection, aspect, original name and version), `name` (the term name as written upstream), `external_id` (GO, Reactome, WikiPathways, HPO or MSigDB ID; the name when there is none) or `url` (the upstream page). `metadata/term_labels.tsv` has all of them. |
 | `mode` | `full` \| `minimal` \| `gmt` | `"full"` | `full` writes every audit table, `minimal` GMTs plus reproducibility metadata, `gmt` only GMTs and the manifest. |
 
 ## `term_id_collisions`

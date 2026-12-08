@@ -1500,6 +1500,18 @@
     "OutputsConfig": {
       "additionalProperties": false,
       "properties": {
+        "gmt_description": {
+          "default": "key_value",
+          "description": "What the GMT description column holds: `key_value` (source, collection, aspect, original name and version),\n`name` (the term name as written upstream), `external_id` (GO, Reactome, WikiPathways, HPO or MSigDB ID; the\nname when there is none) or `url` (the upstream page). `metadata/term_labels.tsv` has all of them.",
+          "enum": [
+            "key_value",
+            "name",
+            "external_id",
+            "url"
+          ],
+          "title": "Gmt Description",
+          "type": "string"
+        },
         "include_symbols": {
           "default": true,
           "description": "Also write `gmt/symbols.gmt` with HGNC-resolved symbols.",
@@ -2146,6 +2158,7 @@
     "outputs": {
       "$ref": "#/$defs/OutputsConfig",
       "default": {
+        "gmt_description": "key_value",
         "include_symbols": true,
         "mode": "full"
       },
