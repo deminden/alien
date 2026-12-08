@@ -185,3 +185,9 @@ is still uncertain. Counts are memberships (term-gene pairs) unless stated other
 - **Changed.** `mapped_fraction` in `term_manifest`; `filtering.min_mapped_fraction` (off) with removal reason
   `low_mapped_fraction`. Test `test_r531_mapped_fraction.py`.
 - **Outputs.** One new column.
+
+## A7: namespace symmetry
+
+- **Measured.** [a7_namespace_symmetry/](a7_namespace_symmetry/README.md): between the v47 and v29 namespaces of one
+  build at most 5 kept terms and 5 redundancy decisions differ (pathways, disease_phenotype).
+- **Not changed.** No `reference_namespace` option: divergence is rare.
