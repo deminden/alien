@@ -1,0 +1,39 @@
+# Smoke test for the helpers in examples/analysis/sex_contrast_common.R, on the golden fixture's build output.
+# Needs only data.table and ggplot2. Run: Rscript tests/r/test_examples_smoke.R REPO_ROOT
+
+suppressPackageStartupMessages({
+  library(data.table)
+  library(ggplot2)
+})
+
+args <- commandArgs(trailingOnly = TRUE)
+root <- if (length(args) >= 1) args[[1]] else "."
+source(file.path(root, "examples", "analysis", "sex_contrast_common.R"))
+
+check <- function(condition, message) {
+  if (!isTRUE(condition)) stop(message, call. = FALSE)
+}
+
+# Ensembl IDs: version and the pseudoautosomal Y suffix are both removed.
+ids <- strip_ensembl_version(c("ENSG00000141510.18", "ENSG00000002586.20_PAR_Y", "ENSG00000002586.20", "ENSG000002"))
+check(identical(ids, c("ENSG00000141510", "ENSG00000002586", "ENSG00000002586", "ENSG000002")), "strip_ensembl_version")
+
+# GMTs read as the examples read them.
+build <- file.path(root, "tests", "golden", "expected", "full")
+gmt_path <- file.path(build, "gmt", "fixture_annotation.gmt")
+gmt <- read_gmt(gmt_path)
+check(length(gmt) > 0, "read_gmt returned no terms")
+
+# Labels: without term_labels.tsv the ID is parsed; with it, the upstream name is used.
+term <- names(gmt)[[1]]
+parsed <- pretty_term(term)
+check(is.character(parsed) && nzchar(parsed), "pretty_term without labels")
+loaded <- load_term_labels(gmt_path)
+check(loaded > 0, "load_term_labels found no labels")
+labels <- fread(file.path(build, "metadata", "term_labels.tsv"), sep = "\t", quote = "", na.strings = NULL)
+expected <- paste(labels[term_id == term, source_tag], labels[term_id == term, display_name], sep = ": ")
+check(identical(pretty_term(term), expected), sprintf("pretty_term with labels: %s vs %s", pretty_term(term), expected))
+check(identical(plot_term_title(term), shorten_label(expected, width = 105)), "plot_term_title with labels")
+check(is.na(term_label("NOT_A_TERM")), "term_label of an unknown term")
+
+cat("R example helpers: all checks passed\n")

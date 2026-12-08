@@ -409,9 +409,13 @@ is still uncertain. Counts are memberships (term-gene pairs) unless stated other
 - **Changed.** `strip_ensembl_version` in `examples/analysis/sex_contrast_common.R` also strips `_PAR_Y` (those IDs
   never matched the GMTs); the ranking already keeps one row per ID. Plot titles and leading-term labels come from
   `metadata/term_labels.tsv` when it is present (`load_term_labels`), with the old ID-parsing as the fallback.
-- **Not done.** R is not installed where this work ran, so the scripts were not executed after the edit; the
-  acronym tables stay as the fallback rather than being deleted untested, and the R smoke test on a tiny fixture, the
-  stated test universe and the family-wise summary across collections are left open.
+- **Smoke test.** `tests/r/test_examples_smoke.R` sources the shared helpers and checks `_PAR_Y` stripping, GMT
+  reading and labels from `term_labels.tsv` on the golden fixture's output; `tests/project/test_r_examples.py` runs it
+  and parses every example script (skipped without Rscript; `ALIEN_RSCRIPT` points to one). It passes with R 4.6.2
+  (miniforge env `r462`); CI installs R from apt for it.
+- **Not done.** The full workflows need recount3, arrow and DESeq2 together, which no local environment has, so they
+  were not run end to end; the acronym tables stay as the fallback; the stated test universe and the family-wise
+  summary across collections are left open.
 
 ## G3, G4, G5: method note, citation, README
 
