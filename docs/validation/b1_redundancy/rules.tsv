@@ -1,0 +1,46 @@
+preset	family	rule	terms_in	terms_kept	genes_covered	kept_nested_pairs_oc1	kept_terms_nested	participation_ratio
+pathways	biology_process_pathway	J>0.85 single (0.2.0)	7762	7690	17376	20063	6626	2340.5
+pathways	biology_process_pathway	J>0.7 single	7762	6515	17368	12659	5405	2616.4
+pathways	biology_process_pathway	J>0.5 single	7762	4535	17323	4764	3323	2540.7
+pathways	biology_process_pathway	J>0.5 repr	7762	5355	17359	7395	4211	2615.5
+pathways	biology_process_pathway	OC>=0.9 ratio>=0.5 repr	7762	5573	17371	8007	4400	2504.3
+pathways	biology_process_pathway	OC>=0.9 ratio>=0.2 repr	7762	3918	17363	3115	2531	2179.9
+pathways	biology_process_pathway	OC>=0.95 any ratio repr	7762	2193	17321	0	0	1280.2
+pathways	biology_process_pathway	J>0.5 across repr	7762	7565	17371	19803	6534	2320.5
+pathways	biology_process_pathway	OC>=0.9 ratio>=0.5 across repr	7762	7638	17374	20022	6592	2312.3
+function_location	biology_function_location	J>0.85 single (0.2.0)	1854	1839	16861	2819	1514	1135.1
+function_location	biology_function_location	J>0.7 single	1854	1651	16859	2085	1299	1159.8
+function_location	biology_function_location	J>0.5 single	1854	1346	16833	1109	950	1116.5
+function_location	biology_function_location	J>0.5 repr	1854	1432	16852	1365	1047	1143.5
+function_location	biology_function_location	OC>=0.9 ratio>=0.5 repr	1854	1454	16857	1414	1067	1142.1
+function_location	biology_function_location	OC>=0.9 ratio>=0.2 repr	1854	1110	16841	612	622	972.7
+function_location	biology_function_location	OC>=0.95 any ratio repr	1854	673	16795	0	0	599.0
+function_location	biology_function_location	J>0.5 across repr	1854	1819	16856	2761	1501	1136.5
+function_location	biology_function_location	OC>=0.9 ratio>=0.5 across repr	1854	1822	16857	2784	1503	1133.5
+disease_phenotype	disease_phenotype	J>0.85 single (0.2.0)	12871	11831	18362	10383	5439	2858.9
+disease_phenotype	disease_phenotype	J>0.7 single	12871	10997	18361	6746	4442	3022.9
+disease_phenotype	disease_phenotype	J>0.5 single	12871	9596	18339	3595	3138	3181.2
+disease_phenotype	disease_phenotype	J>0.5 repr	12871	10090	18342	4596	3593	3125.8
+disease_phenotype	disease_phenotype	OC>=0.9 ratio>=0.5 repr	12871	10414	18359	4996	3772	3057.5
+disease_phenotype	disease_phenotype	OC>=0.9 ratio>=0.2 repr	12871	9019	18307	2357	2289	3070.8
+disease_phenotype	disease_phenotype	OC>=0.95 any ratio repr	12871	7668	18334	0	0	2719.0
+disease_phenotype	disease_phenotype	J>0.5 across repr	12871	12368	18355	12410	6299	2811.3
+disease_phenotype	disease_phenotype	OC>=0.9 ratio>=0.5 across repr	12871	12451	18361	12658	6369	2792.7
+cancer_programs	cancer_dependency_state	J>0.85 single (0.2.0)	399	399	12663	9	12	334.9
+cancer_programs	cancer_dependency_state	J>0.7 single	399	395	12662	9	12	341.8
+cancer_programs	cancer_dependency_state	J>0.5 single	399	379	12644	4	8	342.1
+cancer_programs	cancer_dependency_state	J>0.5 repr	399	382	12645	4	8	343.0
+cancer_programs	cancer_dependency_state	OC>=0.9 ratio>=0.5 repr	399	395	12663	3	6	333.9
+cancer_programs	cancer_dependency_state	OC>=0.9 ratio>=0.2 repr	399	394	12663	2	4	333.6
+cancer_programs	cancer_dependency_state	OC>=0.95 any ratio repr	399	392	12663	0	0	332.0
+cancer_programs	cancer_dependency_state	J>0.5 across repr	399	399	12663	9	12	334.9
+cancer_programs	cancer_dependency_state	OC>=0.9 ratio>=0.5 across repr	399	399	12663	9	12	334.9
+cell_line_signatures	cell_line_signature	J>0.85 single (0.2.0)	1870	1870	18655	0	0	247.9
+cell_line_signatures	cell_line_signature	J>0.7 single	1870	1870	18655	0	0	247.9
+cell_line_signatures	cell_line_signature	J>0.5 single	1870	1868	18655	0	0	247.5
+cell_line_signatures	cell_line_signature	J>0.5 repr	1870	1868	18655	0	0	247.5
+cell_line_signatures	cell_line_signature	OC>=0.9 ratio>=0.5 repr	1870	1870	18655	0	0	247.9
+cell_line_signatures	cell_line_signature	OC>=0.9 ratio>=0.2 repr	1870	1870	18655	0	0	247.9
+cell_line_signatures	cell_line_signature	OC>=0.95 any ratio repr	1870	1870	18655	0	0	247.9
+cell_line_signatures	cell_line_signature	J>0.5 across repr	1870	1870	18655	0	0	247.9
+cell_line_signatures	cell_line_signature	OC>=0.9 ratio>=0.5 across repr	1870	1870	18655	0	0	247.9

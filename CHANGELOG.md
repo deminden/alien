@@ -18,6 +18,8 @@ All notable changes to ALIEN are documented here. The format follows [Keep a Cha
 
 ### Added
 
+- `redundancy.overlap_cutoff` and `redundancy.min_size_ratio`: treat two terms as redundant when their overlap coefficient and size ratio reach these values (Jaccard cannot see a set nested in a similar-sized one); `redundancy.scope: across_sources` compares only terms from different sources. Both off by default; docs/validation/b1_redundancy shows what each does to the presets.
+- `removed_terms_redundancy` reports `jaccard_to_representative` and `overlap_to_representative`.
 - `gene_mapping.protein_coding_tiebreak` (default on): an ambiguous previous, alias or case-insensitive match with exactly one protein-coding candidate maps to it, status `hgnc_protein_coding_tiebreak` (C18ORF21 to RMP24 rather than its pseudogene: +455 DepMap memberships; one DepMap term then exceeds 500 genes and is removed).
 - `filtering.exclude_terms` rules can select terms by `aspects`. A rule `disgenet_group_terms` (off by default) removes DisGeNET's grouping terms (469 kept terms in disease_phenotype).
 

@@ -61,7 +61,11 @@ def representative_key(terms: TermSet, priority: Sequence[str]) -> Callable[[str
     return key
 
 
-def _removed(namespace: str, family: str, term_id: str, representative: str, kind: str, size: int) -> dict[str, object]:
+def _removed(terms: TermSet, namespace: str, family: str, pair: tuple[str, str], kind: str) -> dict[str, object]:
+    term_id, representative = pair
+    genes, rep_genes = terms[term_id].genes, terms[representative].genes
+    inter = len(genes & rep_genes)
+    union = len(genes) + len(rep_genes) - inter
     return {
         "target_namespace": namespace,
         "family": family,
@@ -69,7 +73,9 @@ def _removed(namespace: str, family: str, term_id: str, representative: str, kin
         "representative_term_id": representative,
         "redundancy_cluster_id": f"{namespace}:{family}:{kind}:{representative}",
         "reason": str(RemovalReason.EXACT_DUPLICATE if kind == "exact" else RemovalReason.JACCARD_DUPLICATE),
-        "mapped_size": size,
+        "mapped_size": len(genes),
+        "jaccard_to_representative": round(inter / union, 4) if union else 1.0,
+        "overlap_to_representative": round(inter / min(len(genes), len(rep_genes)), 4) if genes and rep_genes else 1.0,
     }
 
 
@@ -82,11 +88,11 @@ def remove_exact_duplicates(
     key = representative_key(terms, priority)
     kept: TermSet = {}
     removed: list[dict[str, object]] = []
-    for genes, term_ids in groups.items():
+    for term_ids in groups.values():
         representative = min(term_ids, key=key)
         kept[representative] = terms[representative]
         removed.extend(
-            _removed(namespace, family, term_id, representative, "exact", len(genes))
+            _removed(terms, namespace, family, (term_id, representative), "exact")
             for term_id in sorted(set(term_ids) - {representative})
         )
     return kept, removed
@@ -181,14 +187,39 @@ def _single_linkage(
     return kept, removed
 
 
+def overlap_pairs(gene_sets: Sequence[frozenset[str]], cutoff: float, min_ratio: float) -> list[tuple[int, int]]:
+    """Index pairs with overlap coefficient >= ``cutoff`` and size ratio >= ``min_ratio``.
+
+    Such pairs have Jaccard >= cutoff / (1 + 1/min_ratio - cutoff), so the Jaccard prefix join finds every candidate.
+    """
+    bound = cutoff / (1 + 1 / min_ratio - cutoff) - PREFIX_EPSILON
+    found = []
+    for a, b in similar_pairs(gene_sets, max(bound, 0.0)):
+        small, large = sorted((len(gene_sets[a]), len(gene_sets[b])))
+        if small and small / large >= min_ratio and len(gene_sets[a] & gene_sets[b]) / small >= cutoff:
+            found.append((a, b))
+    return found
+
+
+def redundant_pairs(terms: TermSet, term_ids: Sequence[str], config: RedundancyConfig) -> list[tuple[int, int]]:
+    """Pairs above the Jaccard cutoff, plus overlap-coefficient pairs when configured, within the configured scope."""
+    gene_sets = [frozenset(terms[t].genes) for t in term_ids]
+    pairs = set(similar_pairs(gene_sets, config.jaccard_cutoff))
+    if config.overlap_cutoff is not None:
+        pairs.update(overlap_pairs(gene_sets, config.overlap_cutoff, config.min_size_ratio))
+    if config.scope == "across_sources":
+        pairs = {(a, b) for a, b in pairs if terms[term_ids[a]].source_tag != terms[term_ids[b]].source_tag}
+    return sorted(pairs)
+
+
 def remove_jaccard(
     terms: TermSet, namespace: str, family: str, priority: Sequence[str], config: RedundancyConfig
 ) -> tuple[TermSet, list[dict[str, object]]]:
     term_ids = list(terms)
-    pairs = similar_pairs([frozenset(terms[t].genes) for t in term_ids], config.jaccard_cutoff)
+    pairs = redundant_pairs(terms, term_ids, config)
     linkage = _representative_linkage if config.linkage == "representative" else _single_linkage
     kept, removed = linkage(terms, term_ids, pairs, representative_key(terms, priority))
-    rows = [_removed(namespace, family, t, rep, "jaccard", len(terms[t].genes)) for t, rep in removed]
+    rows = [_removed(terms, namespace, family, pair, "jaccard") for pair in removed]
     return kept, rows
 
 

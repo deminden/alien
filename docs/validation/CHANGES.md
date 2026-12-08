@@ -134,3 +134,17 @@ is still uncertain. Counts are memberships (term-gene pairs) unless stated other
   right).
 - **Uncertain.** Hand judgements rest on term names; ALL1 → KMT2A and ZASP → LDB3 (41 right memberships) are lost
   with the 5-character rule; a curated allow list would recover them.
+
+## B1: redundancy
+
+- **Measured.** [b1_redundancy/](b1_redundancy/README.md): nine rules on every preset. The effective number of
+  independent pathway sets (participation ratio) moves only from 2,341 to at most 2,616 under any rule that keeps
+  specific terms; overlap ≥ 0.9 with size ratio ≥ 0.5 keeps 5,573 of 7,762 pathway terms and 27 of its 30 largest
+  clusters are sensible parent/child merges; Jaccard 0.5 single linkage chains unrelated pathways.
+- **Changed.** Options `overlap_cutoff`, `min_size_ratio`, `scope`; columns `jaccard_to_representative`,
+  `overlap_to_representative` in `removed_terms_redundancy`; method note states what the step guarantees and points
+  to test-time decorrelation. Tests `tests/filtering/test_overlap_rule.py`; the 0.1.x redundancy equivalence test
+  ignores the two new columns. Benchmark: 50,000 terms in 2.4 s, 0.52 GB.
+- **Outputs.** Only the two new columns (defaults unchanged).
+- **For the author.** Whether a bundled preset should use the overlap rule (pathways would keep 5,573 terms instead
+  of 7,690).

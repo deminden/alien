@@ -111,7 +111,10 @@
     "apply_per_family": true,
     "exact_duplicate_removal": true,
     "jaccard_cutoff": 0.7,
-    "linkage": "single"
+    "linkage": "single",
+    "min_size_ratio": 0.5,
+    "overlap_cutoff": null,
+    "scope": "all"
   },
   "resources": {
     "ensembl_archive:lookups:fixture_annotation": {

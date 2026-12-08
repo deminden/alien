@@ -110,6 +110,8 @@ REDUNDANCY_REMOVED_COLUMNS: Final = (
     "redundancy_cluster_id",
     "reason",
     "mapped_size",
+    "jaccard_to_representative",
+    "overlap_to_representative",
 )
 REDUNDANCY_SUMMARY_COLUMNS: Final = (
     "target_namespace",

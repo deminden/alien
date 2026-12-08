@@ -246,6 +246,16 @@ class RedundancyConfig(Model):
     linkage: Literal["single", "representative"] = "single"
     """`single` clusters similar terms transitively; `representative` removes a term only when it is similar to a kept,
     better-ranked term."""
+    overlap_cutoff: Annotated[float, Field(gt=0.0, le=1.0)] | None = None
+    """Also treat two terms as redundant when their overlap coefficient |A∩B|/min(|A|,|B|) is at least this and their
+    size ratio is at least `min_size_ratio`: Jaccard cannot see a set nested in a similar-sized one. Off by default;
+    see docs/validation/b1_redundancy for what 0.9 does to each preset."""
+    min_size_ratio: Annotated[float, Field(gt=0.0, le=1.0)] = 0.5
+    """Smallest size ratio (smaller / larger) for the `overlap_cutoff` rule, so a small term is not removed for lying
+    inside a much larger one."""
+    scope: Literal["all", "across_sources"] = "all"
+    """`across_sources` compares only terms from different source tags (keeps parent and child terms of one
+    ontology); `all` compares every pair within the group."""
 
     @model_validator(mode="before")
     @classmethod

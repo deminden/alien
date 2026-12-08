@@ -66,6 +66,9 @@ Four keys append to a list instead of replacing it: `gene_mapping.extra_non_gene
 | `jaccard_cutoff` | number | `0.85` | Terms with Jaccard similarity strictly above this are redundant. |
 | `apply_per_family` | boolean | `true` | Compare terms only within the same family; `false` compares across all families in a namespace. |
 | `linkage` | `single` \| `representative` | `"single"` | `single` clusters similar terms transitively; `representative` removes a term only when it is similar to a kept, better-ranked term. |
+| `overlap_cutoff` | number \| null | `null` | Also treat two terms as redundant when their overlap coefficient \|A∩B\|/min(\|A\|,\|B\|) is at least this and their size ratio is at least `min_size_ratio`: Jaccard cannot see a set nested in a similar-sized one. Off by default; see docs/validation/b1_redundancy for what 0.9 does to each preset. |
+| `min_size_ratio` | number | `0.5` | Smallest size ratio (smaller / larger) for the `overlap_cutoff` rule, so a small term is not removed for lying inside a much larger one. |
+| `scope` | `all` \| `across_sources` | `"all"` | `across_sources` compares only terms from different source tags (keeps parent and child terms of one ontology); `all` compares every pair within the group. |
 
 ## `gene_mapping`
 

@@ -78,7 +78,10 @@ def test_redundancy_matches_legacy(terms: dict[str, Any], cutoff: float, exact: 
         subset = {t: r for t, r in records.items() if family in ("*", r.family)}
         result = remove_redundancy(subset, "ns", family, config, priority)
         kept.update(result.kept)
-        removed += result.removed.to_dict("records")
+        # 0.3 adds the similarity to the representative; 0.1.x did not report it.
+        removed += result.removed.drop(columns=["jaccard_to_representative", "overlap_to_representative"]).to_dict(
+            "records"
+        )
     assert list(kept) == list(old_kept)
     old_rows = [
         {**row, "mapped_size": row.pop("mapped_size_after_output_genes", row.get("mapped_size"))}

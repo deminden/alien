@@ -71,7 +71,7 @@ Every build is written to a hidden staging directory beside `project.outdir`, pr
 
 ### `metadata/removed_terms_redundancy.tsv.gz`
 
-`target_namespace`, `family`, `term_id`, `representative_term_id`, `redundancy_cluster_id`, `reason`, `mapped_size`
+`target_namespace`, `family`, `term_id`, `representative_term_id`, `redundancy_cluster_id`, `reason`, `mapped_size`, `jaccard_to_representative`, `overlap_to_representative`
 
 ### `metadata/unmapped_genes.tsv.gz`
 

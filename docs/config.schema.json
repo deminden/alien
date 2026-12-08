@@ -1617,6 +1617,39 @@
           ],
           "title": "Linkage",
           "type": "string"
+        },
+        "min_size_ratio": {
+          "default": 0.5,
+          "description": "Smallest size ratio (smaller / larger) for the `overlap_cutoff` rule, so a small term is not removed for lying\ninside a much larger one.",
+          "exclusiveMinimum": 0.0,
+          "maximum": 1.0,
+          "title": "Min Size Ratio",
+          "type": "number"
+        },
+        "overlap_cutoff": {
+          "anyOf": [
+            {
+              "exclusiveMinimum": 0.0,
+              "maximum": 1.0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Also treat two terms as redundant when their overlap coefficient |A\u2229B|/min(|A|,|B|) is at least this and their\nsize ratio is at least `min_size_ratio`: Jaccard cannot see a set nested in a similar-sized one. Off by default;\nsee docs/validation/b1_redundancy for what 0.9 does to each preset.",
+          "title": "Overlap Cutoff"
+        },
+        "scope": {
+          "default": "all",
+          "description": "`across_sources` compares only terms from different source tags (keeps parent and child terms of one\nontology); `all` compares every pair within the group.",
+          "enum": [
+            "all",
+            "across_sources"
+          ],
+          "title": "Scope",
+          "type": "string"
         }
       },
       "title": "RedundancyConfig",
@@ -2133,7 +2166,10 @@
         "apply_per_family": true,
         "exact_duplicate_removal": true,
         "jaccard_cutoff": 0.85,
-        "linkage": "single"
+        "linkage": "single",
+        "min_size_ratio": 0.5,
+        "overlap_cutoff": null,
+        "scope": "all"
       },
       "description": "Duplicate and overlap removal."
     },
