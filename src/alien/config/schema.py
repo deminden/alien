@@ -114,7 +114,9 @@ class TermIdCollisionsConfig(Model):
     """What to do when one `term_id` carries conflicting source metadata (two source terms whose names sanitize to the
     same ID): `rename` keeps both, the first in sorted identity order keeps the ID and each other one gets a stable
     `__<hash>` suffix; `error` stops; `warn` and `merge` combine the memberships. Every case is written to
-    `metadata/term_id_collisions.tsv`."""
+    `metadata/term_id_collisions.tsv`. Suffixes depend only on each identity, but the bare ID goes to whichever
+    identity sorts first: if a source update adds one that sorts before the current holder, the bare ID changes
+    meaning, so compare that table when updating sources."""
 
 
 # --------------------------------------------------------------------------------------------- sections

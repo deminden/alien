@@ -33,3 +33,22 @@ def test_identities_sharing_tag_and_name_use_the_full_identity() -> None:
     # Rows 0 and 1 share source tag and name: row 1 needs the full-identity hash, row 2 the short one.
     assert renamed[1] != renamed[2]
     assert all(r.startswith("T__") for r in renamed[1:3])
+
+
+def test_a_new_identity_sorting_first_takes_the_bare_id() -> None:
+    """The documented limit of the rule: suffixes are stable, the bare ID goes to the first identity in sort order."""
+    before = _renamed_ids(_audit([0, 1, 2, 3]))
+    added = _audit([0, 1, 2, 3])
+    added.loc[4] = {
+        "term_id": "T",
+        "source_tag": "0",
+        "original_name": "t",
+        "description": "",
+        "collision_identity_id": 1,
+    }
+    added = added.sort_values(["term_id", "source_tag", "original_name", "description"], kind="mergesort")
+    added["collision_identity_id"] = added.groupby("term_id").cumcount() + 1
+    after = dict(zip(added["source_tag"] + added["description"], _renamed_ids(added), strict=True))
+    assert after["0"] == "T"
+    assert after["Aone"] != "T"  # the former holder of the bare ID now carries a suffix
+    assert after["B"] == before[2]  # suffixes of the others do not change

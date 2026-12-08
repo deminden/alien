@@ -2016,7 +2016,7 @@
       "properties": {
         "action": {
           "default": "rename",
-          "description": "What to do when one `term_id` carries conflicting source metadata (two source terms whose names sanitize to the\nsame ID): `rename` keeps both, the first in sorted identity order keeps the ID and each other one gets a stable\n`__<hash>` suffix; `error` stops; `warn` and `merge` combine the memberships. Every case is written to\n`metadata/term_id_collisions.tsv`.",
+          "description": "What to do when one `term_id` carries conflicting source metadata (two source terms whose names sanitize to the\nsame ID): `rename` keeps both, the first in sorted identity order keeps the ID and each other one gets a stable\n`__<hash>` suffix; `error` stops; `warn` and `merge` combine the memberships. Every case is written to\n`metadata/term_id_collisions.tsv`. Suffixes depend only on each identity, but the bare ID goes to whichever\nidentity sorts first: if a source update adds one that sorts before the current holder, the bare ID changes\nmeaning, so compare that table when updating sources.",
           "enum": [
             "rename",
             "error",
