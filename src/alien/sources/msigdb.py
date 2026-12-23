@@ -15,6 +15,7 @@ import pandas as pd
 from ..cache import ResourceCache, derived_cache_path, file_sha256
 from ..config.schema import MsigdbCacheSource, MsigdbRemoteSource, MsigdbTsvSource
 from ..errors import ConfigError, ResourceError, SourceError
+from ..io.rds import UnsupportedRds, read_rds_table
 from ..io.tables import write_parquet
 from ..model import Family, sanitize_term_id
 from ..schema import CANONICAL_COLUMNS
@@ -232,14 +233,13 @@ def ensure_release(spec: MsigdbRemoteSource, cache: ResourceCache) -> Path:
 
 
 def read_rds_frame(path: Path) -> pd.DataFrame:
-    """An RDS data frame as strings. Uses pyreadr when installed (``bioalien[fast]``), else rdata; both give the same
-    table for every MSigDB 2026.1 file, pyreadr 25-27 times faster."""
+    """An RDS data frame as strings. MSigDB's files are read by ALIEN's own streaming reader; an RDS file outside the
+    layout it covers goes to rdata, a general parser that is far slower and needs many times the memory."""
     try:
-        import pyreadr  # noqa: PLC0415 - optional, much faster reader
-    except ImportError:
+        return read_rds_table(path).fillna("").astype(str)
+    except UnsupportedRds as exc:
+        LOGGER.info("Reading %s with rdata (%s); a large file may take minutes and much memory", path.name, exc)
         return _read_rds_rdata(path)
-    frame: pd.DataFrame = pyreadr.read_r(str(path))[None]
-    return frame.fillna("").astype(str)
 
 
 def _read_rds_rdata(path: Path) -> pd.DataFrame:
@@ -265,7 +265,7 @@ def cached_rds_frame(path: Path, cache: ResourceCache, *, force: bool = False) -
         if target.exists() and not force:
             return pd.read_parquet(target).fillna("").astype(str)
         LOGGER.info(
-            "Parsing %s (%.1f MB); large MSigDB collections take a few minutes, once per release",
+            "Parsing %s (%.1f MB); once per release",
             path.name,
             path.stat().st_size / 1e6,
         )

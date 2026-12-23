@@ -475,6 +475,15 @@ is still uncertain. Counts are memberships (term-gene pairs) unless stated other
   redistributed; the directory's README carries the UMLS notice.
 - **Uncertain.** Effect on enrichment results; the data end in early 2020.
 
+## Nightly builds: memory of the MSigDB reader
+
+- **Measured.** Every nightly since the first (2026-12-09) lost pathways, function_location and disease_phenotype in
+  `alien fetch` when the runner shut down. rdata runs out of memory at 14 GB on MSigDB's C5 file on Linux; the runner
+  has 16 GB ([d4b_first_build](d4b_first_build/README.md)).
+- **Changed.** `alien.io.rds`, a streaming reader for MSigDB's layout: 10 s and 1.2 GB for C5. Tables are identical for
+  all 18 files of the release. The unreleased `fast` extra is removed.
+- **Outputs.** None.
+
 ## Summary of GMT-changing defaults
 
 See [DEFAULT_CHANGES.md](DEFAULT_CHANGES.md): ten defaults, with before and after counts per preset and target.

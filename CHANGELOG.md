@@ -46,7 +46,7 @@ All notable changes to ALIEN are documented here. The format follows [Keep a Cha
 - `qc/report.md` states the licence of sources that restrict use of the GMTs (DisGeNET: non-commercial, share alike).
 - Interrupted downloads resume: the partial file is kept and the next attempt requests the rest with an HTTP Range request.
 - Windows is supported and tested in CI (and in the release workflow) next to Linux and macOS. Portable paths in outputs use forward slashes on every platform, so a Windows build writes the same bytes as a Linux one.
-- Optional extra `fast` (`pip install "bioalien[fast]"`): MSigDB RDS files are read with pyreadr, 25-27 times faster than rdata with identical tables (C5: 4 s instead of 109 s). rdata remains the default reader.
+- MSigDB's RDS files are read by a streaming reader of ALIEN's own (`alien.io.rds`): the largest collection (C5) takes 10 s and 1.2 GB of memory, where rdata took 2 to 4 minutes and ran out of memory at 14 GB on Linux. The tables are identical. rdata remains the fallback for RDS files with another layout.
 - `alien fetch` prints one table of the pinned resources: key, upstream version, size, sha256 prefix and source URL.
 - `qc/report.md` (full and minimal modes): a one-page summary of the build assembled from its tables (sources and versions, terms through each filter, mapping per source, rescues per status, top unmapped and ambiguous tokens, redundancy, warnings).
 - Builds without `--frozen` warn when an Enrichr library is chosen by pattern, and update the file given with `--lock`.
