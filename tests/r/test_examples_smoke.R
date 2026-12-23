@@ -52,6 +52,33 @@ check(identical(readable_term_name("Alzheimer disease", "", "Enrichr"), "Alzheim
 
 
 
+# Figure themes find a term by its readable name when its ID is a bare identifier.
+assign("DISGENET__C0018213", c("DISGENET", "Graves Disease", "DisGeNET"), envir = TERM_LABELS)
+themed <- select_biological_terms(
+  data.table(pathway = c("DISGENET__C0018213", "DISGENET__C0000001"), nes = c(1.5, 2.5), padj = c(0.01, 0.001)),
+  list(theme_spec("thyroid", "GRAVES")), 1
+)
+check(identical(themed$pathway, "DISGENET__C0018213"), "select_biological_terms searches readable names")
+check(identical(pretty_term("DISGENET__C0018213"), "DisGeNET: Graves Disease"), "pretty_term of a UMLS-keyed term")
+
+# A cached enrichment table is stale once its GMT is rebuilt.
+cached <- tempfile("enrichment")
+rebuilt <- tempfile("gmt")
+check(!enrichment_is_current(cached, rebuilt), "a missing table is not current")
+file.create(cached, rebuilt)
+Sys.setFileTime(cached, Sys.time() - 60)
+check(!enrichment_is_current(cached, rebuilt), "a table older than its GMT is not current")
+Sys.setFileTime(rebuilt, Sys.time() - 120)
+check(enrichment_is_current(cached, rebuilt), "a table newer than its GMT is current")
+
+# Only licences that restrict use are reported.
+check(length(restricted_licence_lines(gmt_path)) == 0, "no licence line for unrestricted sources")
+licensed <- file.path(tempfile("build"), c("gmt", "metadata"))
+for (directory in licensed) dir.create(directory, recursive = TRUE)
+fwrite(data.table(source = c("DisGeNET", "DisGeNET", "MSigDB"), source_license_note = c("CC BY-NC-SA 4.0", "CC BY-NC-SA 4.0", "CC BY 4.0")),
+  file.path(licensed[[2]], "source_manifest.tsv"), sep = "\t")
+check(identical(restricted_licence_lines(file.path(licensed[[1]], "x.gmt")), "- Licence of the DisGeNET terms: CC BY-NC-SA 4.0"), "licence line")
+
 # Family-wise view: one BH correction over all collections can only keep or lose terms, never add them.
 runs <- list(
   pathways = list(enrichment = data.table(pathway = c("A", "B", "C"), pval = c(0.001, 0.01, 0.2), padj = c(0.003, 0.015, 0.2), nes = c(2, -1.5, 0.3))),

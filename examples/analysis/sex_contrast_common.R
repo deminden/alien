@@ -184,6 +184,18 @@ format_gmt_summary <- function(paths) {
   sprintf("- GMT files under `%s`: `%s`.", base, paste(rel, collapse = "`, `"))
 }
 
+# Licences that restrict use of the results, from the source manifest beside each GMT; none when nothing restricts it.
+restricted_licence_lines <- function(paths) {
+  notes <- rbindlist(lapply(paths, function(path) {
+    manifest <- file.path(dirname(dirname(path)), "metadata", "source_manifest.tsv")
+    if (!file.exists(manifest)) return(NULL)
+    unique(fread(manifest, sep = "\t", quote = "", na.strings = NULL)[, .(source, note = source_license_note)])
+  }))
+  if (nrow(notes) == 0) return(character())
+  notes <- unique(notes[grepl("CC BY-NC", note, fixed = TRUE)])
+  sprintf("- Licence of the %s terms: %s", notes$source, notes$note)
+}
+
 # Gene-set and term label helpers
 gmt_label <- function(path) {
   parts <- strsplit(normalizePath(path, mustWork = FALSE), .Platform$file.sep, fixed = TRUE)[[1]]
@@ -451,6 +463,11 @@ run_rsfgsea <- function(rsfgsea_bin, ranks_path, gmt_path, output_path, min_size
   }
 }
 
+# An rsfgsea table can be reused only while it is newer than the GMT and the ranks it was made from.
+enrichment_is_current <- function(enrichment_path, inputs) {
+  file.exists(enrichment_path) && all(file.mtime(inputs) <= file.mtime(enrichment_path))
+}
+
 read_gmt <- function(path) {
   lines <- readLines(path, warn = FALSE)
   terms <- list()
@@ -520,7 +537,8 @@ select_biological_terms <- function(enrichment, theme_specs, max_terms) {
   selected <- list()
   used <- character()
   for (spec in theme_specs) {
-    matches <- candidates[grepl(spec$pattern, pathway, ignore.case = TRUE)]
+    # IDs may be bare identifiers (DISGENET__C0018213), so the readable name is searched as well.
+    matches <- candidates[grepl(spec$pattern, paste(pathway, term_label(pathway)), ignore.case = TRUE)]
     if (!is.null(spec$direction)) {
       matches <- if (identical(spec$direction, "positive")) matches[nes > 0] else matches[nes < 0]
     }

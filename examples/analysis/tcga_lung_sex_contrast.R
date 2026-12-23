@@ -355,7 +355,7 @@ plot_theme_specs <- list(
 for (gmt_path in gmt_paths) {
   label <- gmt_label(gmt_path)
   enrichment_path <- file.path(tables_dir, sprintf("tcga_lung_%s_female_vs_male_rsfgsea.tsv", label))
-  if (file.exists(enrichment_path) && !force_enrichment) {
+  if (!force_enrichment && enrichment_is_current(enrichment_path, c(gmt_path, ranks_path))) {
     message(sprintf("Reusing existing rsfgsea table for %s", label))
   } else {
     message(sprintf("Running rsfgsea for %s", label))
@@ -425,6 +425,7 @@ write_report(
     sprintf("- Tested universe: the %s genes with at least %s reads summed over all samples and a finite DESeq2 Wald statistic; gene sets are restricted to these genes before testing, and genes outside them are never in a leading edge.", nrow(ranks), min_count),
     sprintf("- DESeq2 design: `%s`.", design_formula),
     format_gmt_summary(gmt_paths),
+    restricted_licence_lines(gmt_paths),
     sprintf("- rsfgsea: `%s` in multilevel mode.", basename(rsfgsea_bin)),
     "- Direction: positive NES means Female > Male; negative NES means Male > Female."
   ),
