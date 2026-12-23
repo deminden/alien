@@ -25,6 +25,7 @@ class MappingStatus(StrEnum):
     """What happened to one gene membership in one target namespace."""
 
     DIRECT_SOURCE_ENSEMBL = "direct_source_ensembl"
+    DIRECT_NCBI_GENE_ID = "direct_ncbi_gene_id"
     ARCHIVE_ENSEMBL_RESCUE = "archive_ensembl_rescue"
     HGNC_CURRENT_SYMBOL = "hgnc_current_symbol"
     HGNC_PREVIOUS_SYMBOL = "hgnc_previous_symbol"
@@ -59,6 +60,7 @@ class MappingStatus(StrEnum):
 _MAPPED: Final = frozenset(
     {
         MappingStatus.DIRECT_SOURCE_ENSEMBL,
+        MappingStatus.DIRECT_NCBI_GENE_ID,
         MappingStatus.ARCHIVE_ENSEMBL_RESCUE,
         MappingStatus.HGNC_CURRENT_SYMBOL,
         MappingStatus.HGNC_PREVIOUS_SYMBOL,
@@ -143,6 +145,20 @@ def ensembl_stable_id(value: Any) -> str:
 
 def is_ensembl_gene_id(value: Any) -> bool:
     return ensembl_stable_id(value).startswith(ENSEMBL_GENE_PREFIX)
+
+
+_NCBI_GENE_TOKEN = re.compile(r"^NCBIGene:([0-9]+)$")
+
+
+def ncbi_gene_token(gene_id: str) -> str:
+    """The member name of a gene that a source lists by NCBI Gene ID rather than by symbol."""
+    return f"NCBIGene:{gene_id}"
+
+
+def parse_ncbi_gene_token(token: str) -> str:
+    """The Gene ID of an ``NCBIGene:<GeneID>`` member, else an empty string."""
+    match = _NCBI_GENE_TOKEN.match(token.strip())
+    return match.group(1) if match else ""
 
 
 def clean_field(value: Any) -> str:

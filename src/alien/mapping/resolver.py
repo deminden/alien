@@ -11,7 +11,7 @@ from collections.abc import Callable, Mapping, Sequence
 from dataclasses import dataclass, field, replace
 from typing import Any, Final
 
-from ..model import AnnotationCandidate, MappingStatus, ensembl_stable_id
+from ..model import AnnotationCandidate, MappingStatus, ensembl_stable_id, parse_ncbi_gene_token
 from ..resources.ensembl_archive import archive_target_matches, unresolved_status
 from ..resources.hgnc import HgncMaps
 from ..resources.ncbi import NcbiMaps
@@ -21,12 +21,20 @@ from .candidates import (
     hgnc_tiebreak,
     symbol_candidates,
 )
-from .ncbi_rescue import NOT_CHECKED, NcbiRescue, ncbi_gene_id_rescue, ncbi_rescue
+from .ncbi_rescue import (
+    NOT_CHECKED,
+    NcbiRescue,
+    gene_id_symbol,
+    ncbi_candidate,
+    ncbi_gene_id_rescue,
+    ncbi_rescue,
+)
 from .symbols import (
     AMBIGUOUS_STAGES,
     MISSING_VALUE,
     SHORT_ALIAS,
     SYMBOL_STATUSES,
+    ResolutionStatus,
     SymbolOptions,
     SymbolResolution,
     resolve_symbol,
@@ -206,6 +214,12 @@ def _ncbi_rescue(state: _State, ctx: MappingContext) -> MappingOutcome | None:
     )
 
 
+def _target_miss(symbol: str, ctx: MappingContext) -> MappingOutcome:
+    reason = target_miss_reason(symbol, ctx)
+    status = MappingStatus.NOT_IN_OUTPUT_GENES if reason == "not_in_output_genes" else MappingStatus.NOT_IN_TARGET
+    return MappingOutcome(status, current_symbol=symbol, failure=reason, unmapped=UnmappedDetail(symbol, reason, ()))
+
+
 def _failure(state: _State, ctx: MappingContext) -> MappingOutcome:
     rescue, resolution = state.rescue, state.resolution
     current = resolution.symbol if resolution else ""
@@ -215,15 +229,8 @@ def _failure(state: _State, ctx: MappingContext) -> MappingOutcome:
         )
         return MappingOutcome(MappingStatus.AMBIGUOUS_DROP, failure=state.pending, ambiguous=detail)
     if state.pending == "not_in_output_genes":
-        reason = target_miss_reason(current, ctx)
-        status = MappingStatus.NOT_IN_OUTPUT_GENES if reason == "not_in_output_genes" else MappingStatus.NOT_IN_TARGET
-        return MappingOutcome(
-            status,
-            current_symbol=current,
-            failure=reason,
-            unmapped=UnmappedDetail(current, reason, ()),
-            ncbi=(rescue, reason) if rescue.checked else None,
-        )
+        missed = _target_miss(current, ctx)
+        return replace(missed, ncbi=(rescue, missed.failure)) if rescue.checked else missed
     if rescue.status.startswith("ambiguous"):
         detail = AmbiguousDetail(rescue.status, rescue.possible_symbols, rescue.possible_ensembl_ids, "drop")
         return MappingOutcome(
@@ -248,6 +255,33 @@ SYMBOL_STEPS: Final[tuple[Step, ...]] = (
 )
 
 
+def _direct_ncbi_gene_id(gene_id: str, ctx: MappingContext) -> MappingOutcome:
+    """A member that a source lists by NCBI Gene ID: looked up as an ID, never matched as a symbol.
+
+    Once the ID has named the gene, the target ID is chosen as for a member that is that current symbol, so a gene
+    listed by ID in one source and by symbol in another ends in one target ID. NCBI's Ensembl cross-reference is used
+    only when that finds none.
+    """
+    symbol, failure = gene_id_symbol(gene_id, ctx.hgnc, ctx.ncbi)
+    if not symbol:
+        return MappingOutcome(MappingStatus.UNMAPPED_DROP, failure=failure, unmapped=UnmappedDetail("", failure, ()))
+    state = _State(("", "", False), SymbolResolution(symbol, ResolutionStatus.EXACT_CURRENT, ()))
+    outcome = _annotation_candidate(state, ctx) or _hgnc_tiebreak(state, ctx)
+    if outcome is not None:
+        return replace(outcome, status=MappingStatus.DIRECT_NCBI_GENE_ID)
+    record, _ = ctx.ncbi.by_gene_id(gene_id)
+    if state.candidates or record is None:
+        return _failure(state, ctx)
+    chosen, several = ncbi_candidate(record, ctx)
+    if chosen is not None:
+        return MappingOutcome(MappingStatus.DIRECT_NCBI_GENE_ID, chosen.ensembl_gene_id, symbol)
+    if several:
+        ids = tuple(c.ensembl_gene_id for c in several)
+        detail = AmbiguousDetail("ncbi_gene_id", (symbol,), ids, "drop")
+        return MappingOutcome(MappingStatus.AMBIGUOUS_DROP, failure="ambiguous_ncbi_gene_id", ambiguous=detail)
+    return _failure(state, ctx)
+
+
 def _archive_check(key: MappingKey, ctx: MappingContext) -> tuple[dict[str, Any], list[str]] | None:
     source = key[1]
     if not source or ctx.archive_lookup is None or source in ctx.known_ids:
@@ -257,6 +291,12 @@ def _archive_check(key: MappingKey, ctx: MappingContext) -> tuple[dict[str, Any]
 
 
 def resolve(key: MappingKey, ctx: MappingContext) -> MappingOutcome:
+    """A member listed by NCBI Gene ID through that ID; any other through its source Ensembl ID or symbol."""
+    gene_id = parse_ncbi_gene_token(key[0])
+    return _direct_ncbi_gene_id(gene_id, ctx) if gene_id else _resolve_named(key, ctx)
+
+
+def _resolve_named(key: MappingKey, ctx: MappingContext) -> MappingOutcome:
     """Non-gene token, direct source Ensembl, archive rescue, then the symbol chain and failure classification."""
     symbol, source, allowed = key
     if reason := ctx.is_non_gene(symbol):

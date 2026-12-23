@@ -22,7 +22,9 @@ if TYPE_CHECKING:
     from .project import Memberships
 
 #: Statuses that are not a plain exact match; each distinct token reaching one is listed in symbol_rescues.
-_PLAIN_STATUSES = frozenset({MappingStatus.DIRECT_SOURCE_ENSEMBL, MappingStatus.HGNC_CURRENT_SYMBOL})
+_PLAIN_STATUSES = frozenset(
+    {MappingStatus.DIRECT_SOURCE_ENSEMBL, MappingStatus.DIRECT_NCBI_GENE_ID, MappingStatus.HGNC_CURRENT_SYMBOL}
+)
 
 
 def rescue_table(

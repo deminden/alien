@@ -24,6 +24,7 @@ from ..model import (
     TermRecord,
     TermSet,
     ensembl_stable_id,
+    parse_ncbi_gene_token,
 )
 from ..resources.ensembl_archive import EnsemblArchiveResolver
 from ..resources.hgnc import HgncMaps
@@ -48,6 +49,7 @@ from .audit import (
     non_gene_fields,
     unmapped_fields,
 )
+from .ncbi_rescue import gene_id_symbol
 from .rescues import disagreement_table, rescue_table
 from .resolver import MappingContext, MappingOutcome, resolve
 from .symbols import (
@@ -138,7 +140,9 @@ def _factorize(*arrays: np.ndarray) -> tuple[np.ndarray, list[tuple[Any, ...]]]:
     return np.asarray(codes), list(uniques)
 
 
-def project_symbols(members: Memberships, config: AlienConfig, hgnc: HgncMaps) -> _Projection:
+def project_symbols(
+    members: Memberships, config: AlienConfig, hgnc: HgncMaps, ncbi: NcbiMaps | None = None
+) -> _Projection:
     """The symbols namespace: current HGNC symbols, keeping unresolved tokens when configured."""
     mapping = config.gene_mapping
     options = {guard: SymbolOptions.from_config(mapping, short_alias_guard=guard) for guard in (False, True)}
@@ -148,10 +152,14 @@ def project_symbols(members: Memberships, config: AlienConfig, hgnc: HgncMaps) -
     outputs: list[str] = []
     per_table: dict[str, list[Fields | None]] = {"non_gene": [], "ambiguous": [], "unmapped": []}
     for raw, guard in uniques:
-        symbol = str(raw)
+        symbol, no_record = str(raw), ""
+        if gene_id := parse_ncbi_gene_token(symbol):
+            symbol, no_record = gene_id_symbol(gene_id, hgnc, ncbi or NcbiMaps())
         fields: dict[str, Fields | None] = dict.fromkeys(per_table)
         out = ""
-        if reason := is_non_gene(symbol):
+        if no_record:
+            fields["unmapped"] = {"attempted_current_symbol": "", "reason": no_record, "possible_matches": ""}
+        elif reason := is_non_gene(symbol):
             fields["non_gene"] = {"reason": reason}
         else:
             resolution = resolve_symbol(symbol, hgnc, repairs, options=options[bool(guard)])
@@ -301,7 +309,7 @@ def map_namespaces(
     projections: list[_Projection] = []
     result = MappingResult()
     if config.outputs.include_symbols:
-        projection = project_symbols(members, config, hgnc)
+        projection = project_symbols(members, config, hgnc, ncbi)
         result.terms[SYMBOLS_NAMESPACE] = projection.terms
         projections.append(projection)
     contexts = {target.name: target_context(target, config, hgnc, ncbi, resolver) for target in targets}
