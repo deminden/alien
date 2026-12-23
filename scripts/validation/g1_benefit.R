@@ -73,6 +73,22 @@ libraries <- list(
   enrichr_raw = list(universe = "symbol", sets = key_by(raw_enrichr, enrichr_key(names(raw_enrichr)))),
   alien_enrichr = list(universe = "symbol", sets = key_by(alien_map[enrichr_ids], alien_enrichr_key(enrichr_ids)))
 )
+# H3: the ncbi_gene namespace needs no conversion of the datasets' Entrez IDs; and the representatives of the `family`
+# clusters of the default build, where a target that is not a representative is read at its representative's rank.
+represented_by <- list()
+ncbi_path <- file.path(args[["mapping"]], "gmt", "entrez.gmt")
+if (file.exists(ncbi_path)) {
+  alien_ncbi <- read_gmt(ncbi_path)
+  ncbi_ids <- grep("^MSIGDB_KEGG_LEGACY__", names(alien_ncbi), value = TRUE)
+  libraries$alien_ncbi <- list(universe = "entrez", sets = key_by(alien_ncbi[ncbi_ids], legacy_key(ncbi_ids)))
+}
+clusters_path <- file.path(args[["default"]], "metadata", "term_clusters.tsv.gz")
+if (file.exists(clusters_path)) {
+  clusters <- fread(clusters_path)[target_namespace == "symbols"]
+  heads <- unique(clusters$family)
+  libraries$alien_family <- list(universe = "symbol", sets = key_by(alien_default[heads], legacy_key(heads)))
+  represented_by$alien_family <- setNames(legacy_key(clusters$family), legacy_key(clusters$term_id))
+}
 # The same msigdbr sets a second time: fgsea p-values are permutation-based, so this pair shows how far two runs on
 # identical gene sets differ, the noise floor for every other comparison.
 libraries$msigdbr_symbol_rerun <- libraries$msigdbr_symbol
@@ -104,6 +120,9 @@ for (dataset in names(compendium)) {
     lib <- libraries[[label]]
     ranks <- if (identical(lib$universe, "entrez")) stat else symbol_stat
     target <- targets[[dataset]]
+    if (!is.null(represented_by[[label]]) && target %in% names(represented_by[[label]])) {
+      target <- represented_by[[label]][[target]]
+    }
     res <- as.data.table(fgsea(lib$sets, ranks, minSize = 10, maxSize = 500, eps = 0))
     res[, rank := frank(pval, ties.method = "average")]
     hit <- res[pathway == target]
@@ -141,8 +160,10 @@ fwrite(summary, file.path(args[["out"]], "summary.tsv"), sep = "\t")
 pairs <- list(
   c("msigdbr_symbol_rerun", "msigdbr_symbol"),
   c("alien_legacy", "msigdbr_symbol"), c("alien_legacy", "msigdbr_entrez"),
-  c("alien_legacy_default", "alien_legacy"), c("alien_enrichr", "enrichr_raw")
+  c("alien_legacy_default", "alien_legacy"), c("alien_enrichr", "enrichr_raw"),
+  c("alien_ncbi", "msigdbr_entrez"), c("alien_family", "alien_legacy_default")
 )
+pairs <- Filter(function(p) all(p %in% names(libraries)), pairs)
 paired <- rbindlist(lapply(pairs, function(p) {
   a <- per_dataset[library == p[[1]], .(dataset, a = target_relative_rank)]
   b <- per_dataset[library == p[[2]], .(dataset, b = target_relative_rank)]

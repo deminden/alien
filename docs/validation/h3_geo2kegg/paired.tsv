@@ -1,0 +1,8 @@
+comparison	datasets	better	worse	same	median_difference	wilcoxon_p
+msigdbr_symbol_rerun vs msigdbr_symbol	38	16	12	10	0	0.412
+alien_legacy vs msigdbr_symbol	38	16	22	0	4e-04	0.873
+alien_legacy vs msigdbr_entrez	38	12	25	1	8e-04	0.106
+alien_legacy_default vs alien_legacy	38	16	9	13	0	0.36
+alien_enrichr vs enrichr_raw	38	16	14	8	0	0.918
+alien_ncbi vs msigdbr_entrez	38	14	24	0	6e-04	0.425
+alien_family vs alien_legacy_default	38	25	13	0	-0.0048	0.0575

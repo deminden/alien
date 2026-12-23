@@ -538,6 +538,16 @@ is still uncertain. Counts are memberships (term-gene pairs) unless stated other
 - **Not changed.** Projection memory: it stays well under what the benchmark reached at 5 million memberships. The layout
   is `<preset>/gmt/<namespace>.gmt`, not one directory per namespace, so tables shared by the namespaces are written once.
 
+## Evidence for open decisions
+
+- **Measured.** DisGeNET phenotypes against HPO, consensus disease sets and size limits ([decisions](decisions/README.md));
+  candidate collections ([f_candidate_collections](f_candidate_collections/README.md)); the same contrast in two cohorts
+  ([h2_reproducibility](h2_reproducibility/README.md)); the GEO2KEGG benchmark for NCBI Gene IDs and cluster
+  representatives ([h3_geo2kegg](h3_geo2kegg/README.md)).
+- **Changed.** Nothing in the outputs. `name_group` now joins possessive names spelled with and without an apostrophe.
+- **Not changed.** Minimum size 10, both DisGeNET phenotypes and HPO, no consensus collection, no new collection. Further
+  scored disease sources (Open Targets, DISEASES, Orphanet) were not evaluated: the acceptance list is already complete.
+
 ## Summary of GMT-changing defaults
 
 See [DEFAULT_CHANGES.md](DEFAULT_CHANGES.md): ten defaults, with before and after counts per preset and target.

@@ -1,0 +1,10 @@
+library	datasets	target_tested	median_universe	median_target_retention	min_target_retention	median_relative_rank	mean_relative_rank	target_p_below_0.05
+msigdbr_entrez	38	38	21358	1	0.5971	0.3145	0.3402	20
+msigdbr_symbol	38	38	20651	1	0.5971	0.3118	0.3444	19
+alien_legacy	38	38	20651	1	0.5971	0.3214	0.344	19
+alien_legacy_default	38	38	20651	1	0.5971	0.3132	0.34	20
+enrichr_raw	38	38	20651	1	0.5852	0.4773	0.387	18
+alien_enrichr	38	38	20651	1	0.6	0.4536	0.3843	17
+alien_ncbi	38	38	21358	1	0.5971	0.3242	0.3432	20
+alien_family	38	38	20651	0.9969	0.5971	0.2665	0.3014	21
+msigdbr_symbol_rerun	38	38	20651	1	0.5971	0.3065	0.3419	18

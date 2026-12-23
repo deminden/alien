@@ -21,6 +21,7 @@ targets:
     annotation:
       source: GENCODE
       version: "47"
+  - {name: entrez, type: ncbi_gene}
 filtering:
   min_size_default: 1
   max_size_default: 100000

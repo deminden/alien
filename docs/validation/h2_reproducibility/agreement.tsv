@@ -1,0 +1,17 @@
+universe	preset	tier	terms	tested_in_one_only	spearman	same_direction
+all ranked genes	cancer_programs	full	399	0	0.444	0.637
+all ranked genes	cancer_programs	family	380	0	0.46	0.639
+all ranked genes	disease_phenotype	full	7926	13	0.328	0.592
+all ranked genes	disease_phenotype	family	5456	6	0.335	0.59
+all ranked genes	function_location	full	1822	13	0.406	0.643
+all ranked genes	function_location	family	1085	6	0.415	0.646
+all ranked genes	pathways	full	7620	51	0.464	0.637
+all ranked genes	pathways	family	3717	24	0.445	0.633
+measured in both	cancer_programs	full	399	0	0.458	0.642
+measured in both	cancer_programs	family	380	0	0.475	0.642
+measured in both	disease_phenotype	full	7373	1	0.345	0.598
+measured in both	disease_phenotype	family	5065	0	0.356	0.599
+measured in both	function_location	full	1703	1	0.369	0.611
+measured in both	function_location	family	1017	0	0.38	0.607
+measured in both	pathways	full	7166	2	0.461	0.644
+measured in both	pathways	family	3495	0	0.446	0.641
