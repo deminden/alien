@@ -174,14 +174,15 @@ _NAME_PREFIX = re.compile(
 
 
 def name_key(name: Any) -> str:
-    """A source-independent key for a term name: source prefix dropped, case and punctuation ignored, and a MeSH-style
-    inversion read back (``Cardiomyopathy, Dilated`` -> ``dilated cardiomyopathy``)."""
+    """A source-independent key for a term name: source prefix and apostrophes dropped, case and punctuation ignored,
+    and a MeSH-style inversion read back (``Cardiomyopathy, Dilated`` -> ``dilated cardiomyopathy``)."""
     text = clean_field(name)
-    text = _NAME_PREFIX.sub("", text).replace("_", " ")
+    text = re.sub("['\u2019]", "", _NAME_PREFIX.sub("", text)).replace("_", " ")
     head, sep, tail = text.partition(", ")
     if sep and "," not in tail and len(tail.split()) <= 3:  # noqa: PLR2004 - a short qualifier, not a list
         text = f"{tail} {head}"
-    return re.sub(r"[^a-z0-9]+", " ", text.lower()).strip()
+    text = re.sub(r"[^a-z0-9]+", " ", text.lower()).strip()
+    return re.sub(r"(?<=[a-z]) s(?= |$)", "s", text)  # MSigDB writes the possessive as ALZHEIMER_S
 
 
 def sanitize_term_id(value: Any) -> str:

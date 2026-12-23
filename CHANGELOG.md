@@ -11,6 +11,7 @@ All notable changes to ALIEN are documented here. The format follows [Keep a Cha
 
 - One term list for several annotations: `filtering.decision_namespace` decides which terms are kept in one namespace and applies that to all, and `alien build --terms-from OUTDIR` (config: `filtering.term_set`) keeps exactly the terms of an earlier build, pinned in the lock. Terms that a namespace's own limits would have removed are listed in `qc/term_set_exceptions.tsv`. Off by default.
 
+- `name_group` ignores apostrophes, so "Alzheimer's Disease" and "Alzheimers Disease" from different sources are joined.
 - `term_manifest` and `term_labels.tsv` gain `evidence_type` (curated, experimental, computed, association_study, text_mined; per source in `config/defaults/evidence_types.yml`, per term for DisGeNET). `term_labels.tsv` gains `direction` and `pair_id` for `_UP`/`_DN` halves, and `name_group`, `name_group_n_sources` and `name_group_min_jaccard` for names that several sources share. `term_manifest` gains `hub_fraction`, the share of a term's genes among the 1% of genes with the most terms in its source.
 
 - Overlap between terms is shipped as data: `metadata/term_similarity.parquet` (pairs with Jaccard ≥ 0.2 or overlap coefficient ≥ 0.8), `metadata/term_clusters.tsv.gz` (a representative per term at the levels `near_copy`, `family` and `theme`) and `qc/multiplicity.tsv` (terms, clusters and effective number of terms per source). No term is removed by them.
