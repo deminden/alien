@@ -34,6 +34,8 @@ from .schema import (
     TERM_LABEL_COLUMNS,
     TERM_MANIFEST_COLUMNS,
     TERM_UNIVERSE_COLUMNS,
+    UNIVERSE_SENSITIVITY_COLUMNS,
+    UNIVERSE_SUMMARY_COLUMNS,
     UNMAPPED_COLUMNS,
 )
 
@@ -91,7 +93,8 @@ OUTPUT_FILES: Final = (
     OutputFile(
         "metadata/term_labels.tsv",
         "One row per term in any GMT: the name as written upstream, the upstream identifier (GO, Reactome, "
-        "WikiPathways, HPO or MSigDB M-number), its URL and description, for labelling results downstream.",
+        "WikiPathways, HPO or MSigDB M-number), its URL and description, for labelling results downstream, "
+        "and its sizes in the first target namespace that keeps it.",
         TERM_LABEL_COLUMNS,
         ("full", "minimal"),
     ),
@@ -190,6 +193,19 @@ OUTPUT_FILES: Final = (
         "Per namespace, gene and source tag: how many kept terms hold the gene and their share of the source's terms "
         "(hub genes and common essentials stand out).",
         GENE_FREQUENCY_COLUMNS,
+    ),
+    OutputFile(
+        "qc/universe_sensitivity.tsv.gz",
+        "Size of every kept term within the protein-coding genes of the target and within each configured "
+        "`targets[].reference_universes` list, and whether it falls below the minimum size there.",
+        UNIVERSE_SENSITIVITY_COLUMNS,
+    ),
+    OutputFile(
+        "qc/universe_summary.tsv",
+        "The same per universe and source tag: terms below the minimum size, and terms that lose more than 20% of "
+        "their genes.",
+        UNIVERSE_SUMMARY_COLUMNS,
+        ("full", "minimal"),
     ),
     OutputFile("qc/mapping_status_summary.tsv", "Membership counts per mapping status.", MAPPING_STATUS_COLUMNS),
     OutputFile(

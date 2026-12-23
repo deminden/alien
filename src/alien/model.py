@@ -255,6 +255,7 @@ class Target:
     primary_annotation_ids: frozenset[str]
     helper_ids: frozenset[str]  # GTF plus metadata fallbacks, before output-gene symbol rows are added
     metadata_fallbacks: tuple[dict[str, Any], ...] = ()
+    reference_universes: dict[str, frozenset[str]] = field(default_factory=dict)
 
     @property
     def annotation_ids(self) -> frozenset[str]:

@@ -159,6 +159,7 @@ TERM_MANIFEST_COLUMNS: Final = (
     "size_after_mapping",
     "mapped_fraction",
     "protein_coding_fraction",
+    "size_protein_coding",
     "kept",
     "removed_reason",
     "representative_term_id",
@@ -285,6 +286,8 @@ TERM_LABEL_COLUMNS: Final = (
     "external_id",
     "external_url",
     "description",
+    "size_after_mapping",
+    "size_protein_coding",
 )
 GENE_FREQUENCY_COLUMNS: Final = (
     "target_namespace",
@@ -295,6 +298,25 @@ GENE_FREQUENCY_COLUMNS: Final = (
     "share_of_source_terms",
     "n_terms_all_sources",
     "share_of_all_terms",
+)
+UNIVERSE_SENSITIVITY_COLUMNS: Final = (
+    "target_namespace",
+    "source_tag",
+    "term_id",
+    "universe",
+    "size_full",
+    "size_in_universe",
+    "fraction_in_universe",
+    "below_minimum",
+)
+UNIVERSE_SUMMARY_COLUMNS: Final = (
+    "target_namespace",
+    "universe",
+    "universe_size",
+    "source_tag",
+    "n_terms",
+    "n_below_minimum",
+    "n_losing_over_20pct",
 )
 TERM_UNIVERSE_COLUMNS: Final = (
     "target_namespace",

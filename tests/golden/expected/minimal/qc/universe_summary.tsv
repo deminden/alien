@@ -1,0 +1,9 @@
+target_namespace	universe	universe_size	source_tag	n_terms	n_below_minimum	n_losing_over_20pct
+fixture_annotation	protein_coding	15	DEPMAP	2	0	0
+fixture_annotation	protein_coding	15	LOCAL	1	0	0
+fixture_annotation	protein_coding	15	LOCALDIS	1	0	0
+fixture_annotation	protein_coding	15	REACTOME	4	0	0
+fixture_measured	protein_coding	12	DEPMAP	2	0	0
+fixture_measured	protein_coding	12	LOCAL	1	0	0
+fixture_measured	protein_coding	12	LOCALDIS	1	0	0
+fixture_measured	protein_coding	12	REACTOME	4	0	0

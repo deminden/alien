@@ -26,7 +26,7 @@ from .mapping.project import Memberships
 from .model import Target, TermSet
 from .outputs import StagedOutput, drop_empty_tables, output_lock, prune_to_mode, write_manifest
 from .paths import PathRoots
-from .reports import manifest, provenance, qc, report_md
+from .reports import manifest, provenance, qc, report_md, universes
 from .resources.annotation import prepare_targets, write_target_annotation
 from .resources.ensembl_archive import build_archive_resolver
 from .resources.hgnc import build_hgnc_maps, load_hgnc_table, load_withdrawn_symbols
@@ -225,11 +225,13 @@ def _report_tables(
     mapping: MappingResult,
     filtered: FilterResult,
     filtered_input: dict[str, TermSet],
+    minimum_size: int,
 ) -> dict[str, tuple[pd.DataFrame, Sequence[str] | None]]:
     """Every metadata/ and qc/ table, keyed by its path inside the output directory."""
     tables = {"unmapped": mapping.unmapped, "ambiguous": mapping.ambiguous, "non_gene": mapping.non_gene}
     biotypes = {target.name: biotype_map(target) for target in targets}
     term_manifest = manifest.build_term_manifest(memberships, mapping.terms, filtered, biotypes, filtered_input)
+    sensitivity = universes.universe_sensitivity(filtered.filtered, targets, minimum_size)
     return {
         "metadata/source_manifest.tsv": (manifest.build_source_manifest(memberships), None),
         "metadata/term_manifest.tsv.gz": (term_manifest, None),
@@ -252,6 +254,8 @@ def _report_tables(
         "qc/target_namespace_summary.tsv": (qc.target_namespace_summary(targets, memberships), None),
         "qc/mapping_status_summary.tsv": (mapping.status_summary, MAPPING_STATUS_COLUMNS),
         "qc/gene_frequency.tsv.gz": (gene_frequency(filtered.filtered, targets), None),
+        "qc/universe_sensitivity.tsv.gz": (sensitivity, None),
+        "qc/universe_summary.tsv": (universes.universe_summary(sensitivity, targets), None),
         "qc/mapping_summary.tsv": (
             qc.mapping_summary(memberships, mapping.terms, tables, filtered.removed_size, mapping.status_summary),
             None,
@@ -323,7 +327,7 @@ def _run(
             warn("Empty output for namespace %s.", namespace)
 
     LOGGER.info("Writing metadata and QC reports")
-    reports = _report_tables(memberships, targets, mapping, filtered, gene_filtered)
+    reports = _report_tables(memberships, targets, mapping, filtered, gene_filtered, model.filtering.min_size_default)
     for name, (frame, columns) in reports.items():
         write_table(roots.frame(frame), outdir / name, columns)
     atomic_write_json(

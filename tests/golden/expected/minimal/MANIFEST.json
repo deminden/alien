@@ -19,6 +19,7 @@
     "qc/redundancy_summary.tsv",
     "qc/report.md",
     "qc/target_namespace_summary.tsv",
+    "qc/universe_summary.tsv",
     "qc/warnings.txt"
   ],
   "output_mode": "minimal",

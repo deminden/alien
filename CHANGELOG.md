@@ -7,6 +7,7 @@ All notable changes to ALIEN are documented here. The format follows [Keep a Cha
 ### Added (large-scale use)
 
 - `alien subset BUILD --genes LIST --outdir DIR` restricts a finished build to the genes a data set measured, in under a second and without the network. `metadata/term_universe.tsv` gives each term's size before and after; `--keep-all-terms` keeps one term list across cohorts. In Python: `alien.load(outdir)` and `.restrict(genes)`.
+- Fragile terms are named: `qc/universe_sensitivity.tsv.gz` has each kept term's size among protein-coding genes and in any gene list given as `targets[].reference_universes`; `qc/universe_summary.tsv` and `qc/report.md` count the terms that fall below the minimum. `term_manifest` and `term_labels.tsv` gain `size_protein_coding`, and `term_labels.tsv` gains `size_after_mapping`. Output schema version 5.
 
 ### Changed (disease preset)
 

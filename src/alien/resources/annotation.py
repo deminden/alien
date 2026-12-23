@@ -205,6 +205,10 @@ def prepare_target(target: TargetSpec, cache: ResourceCache, warnings: list[str]
         primary_annotation_ids=primary_ids,
         helper_ids=helper_ids,
         metadata_fallbacks=tuple(fallback_records),
+        reference_universes={
+            name: read_gene_id_list(spec, with_symbols=False).ids or frozenset()
+            for name, spec in target.reference_universes.items()
+        },
     )
 
 

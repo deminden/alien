@@ -51,6 +51,7 @@ targets:
       - gene_type
       - gene_biotype
     metadata_fallbacks: []
+  reference_universes: {}
 - name: fixture_measured
   type: ensembl_gtf
   annotation:
@@ -70,6 +71,7 @@ targets:
     path: ${config_dir}/inputs/output_genes.tsv
     id_column: feature
     symbol_column: symbol
+  reference_universes: {}
 filtering:
   min_size_default: 2
   max_size_default: 8

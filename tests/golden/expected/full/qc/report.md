@@ -42,6 +42,21 @@ Removed terms by reason (metadata/removed_terms_size_filter.tsv.gz):
 | symbols | too_large | 1 |
 | symbols | too_small | 1 |
 
+## Terms within smaller gene universes (qc/universe_summary.tsv)
+
+Terms below the minimum size there would drop out of a test on those genes; `alien subset` applies a gene list to this build.
+
+| target_namespace | universe | universe_size | source_tag | n_terms | n_below_minimum | n_losing_over_20pct |
+|---|---|---|---|---|---|---|
+| fixture_annotation | protein_coding | 15 | DEPMAP | 2 | 0 | 0 |
+| fixture_annotation | protein_coding | 15 | LOCAL | 1 | 0 | 0 |
+| fixture_annotation | protein_coding | 15 | LOCALDIS | 1 | 0 | 0 |
+| fixture_annotation | protein_coding | 15 | REACTOME | 4 | 0 | 0 |
+| fixture_measured | protein_coding | 12 | DEPMAP | 2 | 0 | 0 |
+| fixture_measured | protein_coding | 12 | LOCAL | 1 | 0 | 0 |
+| fixture_measured | protein_coding | 12 | LOCALDIS | 1 | 0 | 0 |
+| fixture_measured | protein_coding | 12 | REACTOME | 4 | 0 | 0 |
+
 ## Redundancy (qc/redundancy_summary.tsv)
 
 | target_namespace | family | n_input | n_after_exact | n_after_jaccard | n_removed_exact | n_removed_jaccard | jaccard_cutoff |

@@ -116,6 +116,13 @@ def render(tables: Mapping[str, pd.DataFrame], provenance: Mapping[str, Any], wa
         "",
         *markdown_table(_removed(table("metadata/removed_terms_size_filter.tsv.gz"))),
         "",
+        "## Terms within smaller gene universes (qc/universe_summary.tsv)",
+        "",
+        "Terms below the minimum size there would drop out of a test on those genes; `alien subset` applies a gene "
+        "list to this build.",
+        "",
+        *markdown_table(table("qc/universe_summary.tsv")),
+        "",
         "## Redundancy (qc/redundancy_summary.tsv)",
         "",
         *markdown_table(table("qc/redundancy_summary.tsv")),

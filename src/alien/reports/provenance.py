@@ -67,11 +67,15 @@ def _file_record(role: str, path: Path) -> dict[str, Any]:
 def input_files(config: AlienConfig, targets: Sequence[Target]) -> list[dict[str, Any]]:
     """Every local (non-downloaded) input with its sha256 and size."""
     records: list[dict[str, Any]] = []
-    for index, spec in enumerate(config.sources):
-        if spec.enabled and isinstance(spec, LocalSourceBase):
+    for index, source in enumerate(config.sources):
+        if source.enabled and isinstance(source, LocalSourceBase):
             records += [
-                _file_record(f"sources[{index}]", path) for path in source_paths(spec, config.project.source_dir)
+                _file_record(f"sources[{index}]", path) for path in source_paths(source, config.project.source_dir)
             ]
+    for spec in config.targets:
+        for name, ids in spec.reference_universes.items():
+            if ids.path is not None:
+                records.append(_file_record(f"target:{spec.name}:reference_universe:{name}", ids.path))
     for target in targets:
         if not target.annotation_path.resolve().is_relative_to(config.project.source_dir.resolve()):
             records.append(_file_record(f"target:{target.name}:annotation", target.annotation_path))

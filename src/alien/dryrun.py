@@ -54,6 +54,7 @@ def _target_inputs(index: int, target: TargetSpec) -> list[tuple[str, Path]]:
         (f"{prefix}.{key}.path", ids.path if ids is not None else None)
         for key, ids in (("output_genes", target.output_genes), ("gene_filter", target.gene_filter))
     ]
+    candidates += [(f"{prefix}.reference_universes.{k}.path", v.path) for k, v in target.reference_universes.items()]
     return [(label, path) for label, path in candidates if path is not None]
 
 

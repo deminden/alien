@@ -137,6 +137,10 @@ class TargetSpec(Model):
     `symbol_column`."""
     gene_filter: GeneIdSpec | None = None
     """Restrict annotation IDs to this list. Like `output_genes`, a file path or a list of IDs is shorthand."""
+    reference_universes: dict[str, GeneIdSpec] = Field(default={})
+    """Named gene lists, such as `{expressed_in_lung: lung_genes.txt}`, to measure every kept term against: each
+    term's size within the list is written to `qc/universe_sensitivity.tsv.gz` and summarized in `qc/report.md`. The
+    GMT is not changed; `alien subset` restricts it."""
 
     @model_validator(mode="before")
     @classmethod

@@ -298,6 +298,7 @@ Default: `[{"name": "human_gencode47", "annotation": {"source": "GENCODE", "vers
 | `annotation` | mapping | required | Primary annotation that maps symbols to Ensembl IDs. |
 | `output_genes` | mapping \| null | `null` | The final ID set: only these IDs are written, and IDs absent from the annotation can still be mapped through `symbol_column`. |
 | `gene_filter` | mapping \| null | `null` | Restrict annotation IDs to this list. Like `output_genes`, a file path or a list of IDs is shorthand. |
+| `reference_universes` | map[string, mapping] | `{}` | Named gene lists, such as `{expressed_in_lung: lung_genes.txt}`, to measure every kept term against: each term's size within the list is written to `qc/universe_sensitivity.tsv.gz` and summarized in `qc/report.md`. The GMT is not changed; `alien subset` restricts it. |
 
 ### `targets[].annotation`
 

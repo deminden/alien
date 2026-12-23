@@ -1,0 +1,17 @@
+target_namespace	source_tag	term_id	universe	size_full	size_in_universe	fraction_in_universe	below_minimum
+fixture_annotation	DEPMAP	DEP_ONE	protein_coding	5	5	1.0	False
+fixture_annotation	DEPMAP	DEP_TWO	protein_coding	3	3	1.0	False
+fixture_annotation	LOCALDIS	LOCALDIS__Other_syndrome	protein_coding	4	4	1.0	False
+fixture_annotation	LOCAL	LOCAL__LOCAL_SET_C	protein_coding	4	4	1.0	False
+fixture_annotation	REACTOME	MSIGDB_REACTOME__PATH_ALPHA	protein_coding	4	4	1.0	False
+fixture_annotation	REACTOME	MSIGDB_REACTOME__PATH_BETA	protein_coding	5	5	1.0	False
+fixture_annotation	REACTOME	MSIGDB_REACTOME__PATH_GAMMA	protein_coding	4	4	1.0	False
+fixture_annotation	REACTOME	MSIGDB_REACTOME__PATH_PREV	protein_coding	2	2	1.0	False
+fixture_measured	DEPMAP	DEP_ONE	protein_coding	4	4	1.0	False
+fixture_measured	DEPMAP	DEP_TWO	protein_coding	3	3	1.0	False
+fixture_measured	LOCALDIS	LOCALDIS__Other_syndrome	protein_coding	4	4	1.0	False
+fixture_measured	LOCAL	LOCAL__LOCAL_SET_C	protein_coding	3	3	1.0	False
+fixture_measured	REACTOME	MSIGDB_REACTOME__PATH_ALPHA	protein_coding	4	4	1.0	False
+fixture_measured	REACTOME	MSIGDB_REACTOME__PATH_BETA	protein_coding	4	4	1.0	False
+fixture_measured	REACTOME	MSIGDB_REACTOME__PATH_GAMMA	protein_coding	4	4	1.0	False
+fixture_measured	REACTOME	MSIGDB_REACTOME__PATH_PREV	protein_coding	2	2	1.0	False

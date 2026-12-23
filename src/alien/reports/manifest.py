@@ -7,9 +7,9 @@ from typing import Any
 
 import pandas as pd
 
-from ..filtering.genes import protein_coding_fraction
+from ..filtering.genes import protein_coding_fraction, protein_coding_size
 from ..filtering.redundancy import FilterResult
-from ..model import RemovalReason, TermRecord, TermSet, name_key
+from ..model import SYMBOLS_NAMESPACE, RemovalReason, TermRecord, TermSet, name_key
 from ..schema import SOURCE_MANIFEST_COLUMNS, TERM_LABEL_COLUMNS, TERM_MANIFEST_COLUMNS
 
 _META_COLUMNS = tuple(
@@ -74,6 +74,8 @@ def build_term_manifest(
         for namespace, terms in mapped.items():
             record = terms.get(term_id) or filtered_input.get(namespace, {}).get(term_id)
             removal = removed.get((namespace, term_id), {})
+            genes = record.genes if record is not None else set()
+            coding = biotypes.get(namespace, {})
             kept = term_id in final.get(namespace, {})
             reason = str(removal.get("reason", "")) or ("" if kept else str(RemovalReason.NO_MAPPED_GENES))
             rows.append(
@@ -83,11 +85,10 @@ def build_term_manifest(
                     **{column: term_meta.get(column, "") for column in _META_COLUMNS},
                     "name_group": groups.get(term_id, ""),
                     "original_size_symbols": original_sizes.get(term_id, 0),
-                    "size_after_mapping": len(record.genes) if record is not None else 0,
+                    "size_after_mapping": len(genes),
                     "mapped_fraction": _fraction(record, original_sizes.get(term_id, 0)),
-                    "protein_coding_fraction": protein_coding_fraction(
-                        record.genes if record is not None else (), biotypes.get(namespace, {})
-                    ),
+                    "protein_coding_fraction": protein_coding_fraction(genes, coding),
+                    "size_protein_coding": protein_coding_size(genes, coding),
                     "kept": kept,
                     "removed_reason": reason,
                     "representative_term_id": removal.get("representative_term_id", "") or term_id,
@@ -98,11 +99,15 @@ def build_term_manifest(
 
 
 def build_term_labels(term_manifest: pd.DataFrame) -> pd.DataFrame:
-    """One row per term kept in any namespace, for labelling results (display name, upstream ID and URL)."""
+    """One row per term kept in any namespace, for labelling results (display name, upstream ID and URL).
+
+    Sizes are those in the first namespace that keeps the term, target namespaces before symbols."""
     if term_manifest.empty:
         return pd.DataFrame(columns=list(TERM_LABEL_COLUMNS))
     kept = term_manifest[term_manifest["kept"].astype(str) == "True"]
-    labels = kept.drop_duplicates("term_id").sort_values("term_id", kind="mergesort")
+    symbols_last = kept.assign(last=kept["target_namespace"] == SYMBOLS_NAMESPACE)
+    ordered = symbols_last.sort_values(["term_id", "last"], kind="mergesort")
+    labels = ordered.drop_duplicates("term_id")
     labels = labels.reindex(columns=list(TERM_LABEL_COLUMNS)).astype(object)
     return labels.where(labels.notna(), "").reset_index(drop=True)
 

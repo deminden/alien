@@ -199,6 +199,10 @@ def _resolve_target_paths(target: dict[str, Any], base_dir: Path) -> None:
         if isinstance(target.get(key), str):
             target[key] = _resolve_path_value(target[key], base_dir)
         _resolve_keys(target.get(key), ["path", "file"], base_dir)
+    if isinstance(lists := target.get("reference_universes"), dict):
+        _resolve_keys(lists, [name for name, spec in lists.items() if isinstance(spec, str)], base_dir)
+        for spec in lists.values():
+            _resolve_keys(spec, ["path", "file"], base_dir)
     annotation = target.get("annotation")
     _resolve_keys(annotation, ["path"], base_dir)
     if isinstance(annotation, dict):

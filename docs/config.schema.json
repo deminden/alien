@@ -2348,6 +2348,15 @@
           "default": null,
           "description": "The final ID set: only these IDs are written, and IDs absent from the annotation can still be mapped through\n`symbol_column`."
         },
+        "reference_universes": {
+          "additionalProperties": {
+            "$ref": "#/$defs/GeneIdSpec"
+          },
+          "default": {},
+          "description": "Named gene lists, such as `{expressed_in_lung: lung_genes.txt}`, to measure every kept term against: each\nterm's size within the list is written to `qc/universe_sensitivity.tsv.gz` and summarized in `qc/report.md`. The\nGMT is not changed; `alien subset` restricts it.",
+          "title": "Reference Universes",
+          "type": "object"
+        },
         "type": {
           "const": "ensembl_gtf",
           "default": "ensembl_gtf",

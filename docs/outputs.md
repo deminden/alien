@@ -15,7 +15,7 @@ Every build is written to a hidden staging directory beside `project.outdir`, pr
 | `metadata/alien.lock.json` | full, minimal | The remote resources (with sha256) and resolved choices this build used, in lock-file format: `alien build CONFIG --frozen --lock OUTDIR/metadata/alien.lock.json` rebuilds from the same bytes. |
 | `metadata/source_manifest.tsv` | full, minimal | One row per loaded source collection. |
 | `metadata/term_manifest.tsv.gz` | full, minimal | One row per (term, namespace) with the namespace-specific outcome. |
-| `metadata/term_labels.tsv` | full, minimal | One row per term in any GMT: the name as written upstream, the upstream identifier (GO, Reactome, WikiPathways, HPO or MSigDB M-number), its URL and description, for labelling results downstream. |
+| `metadata/term_labels.tsv` | full, minimal | One row per term in any GMT: the name as written upstream, the upstream identifier (GO, Reactome, WikiPathways, HPO or MSigDB M-number), its URL and description, for labelling results downstream, and its sizes in the first target namespace that keeps it. |
 | `metadata/target_metadata_fallbacks.tsv` | full, minimal | What each annotation metadata fallback added. |
 | `metadata/target_output_genes.tsv.gz` | full, minimal | Configured output_genes per target. |
 | `metadata/target_gene_filter.tsv.gz` | full, minimal | Configured gene_filter IDs per target. |
@@ -36,6 +36,8 @@ Every build is written to a hidden staging directory beside `project.outdir`, pr
 | `qc/report.md` | full, minimal | One page for a lab notebook: sources and versions, terms through each filter, mapping rate per source over unique pairs, rescues per status, the most frequent unmapped and ambiguous tokens, redundancy and warnings. Assembled from the other tables; each section names its table. |
 | `qc/mapping_summary.tsv` | full, minimal | Mapping counts and rates per namespace, family and source. |
 | `qc/gene_frequency.tsv.gz` | full | Per namespace, gene and source tag: how many kept terms hold the gene and their share of the source's terms (hub genes and common essentials stand out). |
+| `qc/universe_sensitivity.tsv.gz` | full | Size of every kept term within the protein-coding genes of the target and within each configured `targets[].reference_universes` list, and whether it falls below the minimum size there. |
+| `qc/universe_summary.tsv` | full, minimal | The same per universe and source tag: terms below the minimum size, and terms that lose more than 20% of their genes. |
 | `qc/mapping_status_summary.tsv` | full | Membership counts per mapping status. |
 | `qc/redundancy_summary.tsv` | full, minimal | Term counts through exact and Jaccard redundancy removal. |
 | `qc/target_namespace_summary.tsv` | full, minimal | Target ID-set sizes and annotation coverage. |
@@ -54,11 +56,11 @@ Every build is written to a hidden staging directory beside `project.outdir`, pr
 
 ### `metadata/term_manifest.tsv.gz`
 
-`term_id`, `target_namespace`, `original_name`, `display_name`, `name_group`, `description`, `external_id`, `external_url`, `pmid`, `family`, `aspect`, `source`, `source_tag`, `collection`, `subcollection`, `db_version`, `source_url`, `source_license_note`, `original_size_symbols`, `size_after_mapping`, `mapped_fraction`, `protein_coding_fraction`, `kept`, `removed_reason`, `representative_term_id`, `redundancy_cluster_id`
+`term_id`, `target_namespace`, `original_name`, `display_name`, `name_group`, `description`, `external_id`, `external_url`, `pmid`, `family`, `aspect`, `source`, `source_tag`, `collection`, `subcollection`, `db_version`, `source_url`, `source_license_note`, `original_size_symbols`, `size_after_mapping`, `mapped_fraction`, `protein_coding_fraction`, `size_protein_coding`, `kept`, `removed_reason`, `representative_term_id`, `redundancy_cluster_id`
 
 ### `metadata/term_labels.tsv`
 
-`term_id`, `source`, `source_tag`, `collection`, `display_name`, `external_id`, `external_url`, `description`
+`term_id`, `source`, `source_tag`, `collection`, `display_name`, `external_id`, `external_url`, `description`, `size_after_mapping`, `size_protein_coding`
 
 ### `metadata/target_metadata_fallbacks.tsv`
 
@@ -127,6 +129,14 @@ Every build is written to a hidden staging directory beside `project.outdir`, pr
 ### `qc/gene_frequency.tsv.gz`
 
 `target_namespace`, `gene`, `gene_symbol`, `source_tag`, `n_terms`, `share_of_source_terms`, `n_terms_all_sources`, `share_of_all_terms`
+
+### `qc/universe_sensitivity.tsv.gz`
+
+`target_namespace`, `source_tag`, `term_id`, `universe`, `size_full`, `size_in_universe`, `fraction_in_universe`, `below_minimum`
+
+### `qc/universe_summary.tsv`
+
+`target_namespace`, `universe`, `universe_size`, `source_tag`, `n_terms`, `n_below_minimum`, `n_losing_over_20pct`
 
 ### `qc/mapping_status_summary.tsv`
 

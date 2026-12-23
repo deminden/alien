@@ -648,6 +648,17 @@ result = library.restrict(genes)
 result.library.terms(), result.universe
 ```
 
+To see before testing which terms are fragile, name the gene lists in the config. Every kept term is then measured
+against them, and `qc/report.md` counts the terms that would fall below the minimum:
+
+```yaml
+targets:
+  - name: tcga_gencode29
+    annotation: {source: GENCODE, version: "29"}
+    reference_universes:
+      expressed_in_lung: lung_genes.txt
+```
+
 ## Mapping
 
 ALIEN maps source symbols through audited human mapping resources:

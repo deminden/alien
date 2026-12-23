@@ -70,6 +70,11 @@ def protein_coding_fraction(genes: Collection[str], biotypes: dict[str, str]) ->
     return round(sum(biotypes.get(g, "") == PROTEIN_CODING for g in genes) / len(genes), 4) if genes else 0.0
 
 
+def protein_coding_size(genes: Collection[str], biotypes: dict[str, str]) -> int | str:
+    """Genes of protein-coding biotype; blank for a namespace without biotypes (symbols)."""
+    return sum(biotypes.get(g, "") == PROTEIN_CODING for g in genes) if biotypes else ""
+
+
 def gene_frequency(final: dict[str, TermSet], targets: Sequence[Target]) -> pd.DataFrame:
     """Per namespace, gene and source tag: kept terms holding the gene and their share of that source's terms."""
     symbols = {
