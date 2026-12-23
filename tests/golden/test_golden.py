@@ -47,6 +47,7 @@ def _normalized_text(path: Path, root: Path) -> str:
     # JSON writes a Windows root with escaped backslashes; replace that spelling as well.
     text = data.decode("utf-8").replace(json.dumps(str(root))[1:-1], "<ROOT>").replace(str(root), "<ROOT>")
     text = re.sub(r"\bworkers: [0-9]+", "workers: <N>", text)
+    text = re.sub(r" \(development tree [^)]*\)", "", text)
     if path.name == "source_provenance.json":
         record = json.loads(text)
         # The recorded roots are machine paths in the platform's own spelling.
@@ -56,6 +57,7 @@ def _normalized_text(path: Path, root: Path) -> str:
     if path.name == "MANIFEST.json":
         manifest = json.loads(text)
         # Hashes depend on the temporary root embedded in some files; each file's content is compared on its own.
+        manifest["source_revision"] = "<REVISION>"
         manifest["files"] = sorted(manifest.get("files", {}))
         text = json.dumps(manifest, indent=2, sort_keys=True) + "\n"
     return text

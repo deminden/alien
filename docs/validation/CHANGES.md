@@ -524,10 +524,19 @@ is still uncertain. Counts are memberships (term-gene pairs) unless stated other
 
 ## Symbol and NCBI Gene ID namespaces
 
-- **Measured.** Against MSigDB's own columns ([e1_gene_ids](e1_gene_ids/README.md)): 99.97% of NCBI Gene ID memberships
+- **Measured.** Against MSigDB's own columns ([e1_gene_ids](e1_gene_ids/README.md)): 99.98% of NCBI Gene ID memberships
   and 99.8% of symbol memberships are shared; the symbol differences are renames.
 - **Changed.** `targets[].type: hgnc_symbol | ncbi_gene`, using the existing mapping chain.
 - **Not changed.** Presets still write GENCODE v47 only; whether they write all three is the author's choice.
+
+## Presets and namespaces in one command; version of development builds
+
+- **Measured.** `alien build-all` for the four default presets by GENCODE v47, HGNC symbols and NCBI Gene IDs: 53 s and
+  5.5 GB peak resident memory on an M-series Mac with a warm source cache. All three namespaces keep the same 17,865
+  terms.
+- **Changed.** The command, `builds.tsv`, and the revision of a development tree in `qc/report.md` and `MANIFEST.json`.
+- **Not changed.** Projection memory: it stays well under what the benchmark reached at 5 million memberships. The layout
+  is `<preset>/gmt/<namespace>.gmt`, not one directory per namespace, so tables shared by the namespaces are written once.
 
 ## Summary of GMT-changing defaults
 

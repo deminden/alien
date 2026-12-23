@@ -637,6 +637,19 @@ source_priority:
   biology_function_location: [GOMF, GOCC]
 ```
 
+## Several Presets and Namespaces at Once
+
+```bash
+alien build-all pathways function_location disease_phenotype cancer_programs \
+      --targets gencode47.yml gencode29.yml entrez.yml --outdir results/alien
+```
+
+Each targets file is YAML with a `targets:` list; the lists are joined. The result has one build directory per preset,
+`results/alien/<preset>/gmt/<namespace>.gmt`, and `builds.tsv` with every GMT, its terms, genes and sha256. Without preset
+names the four default presets are built, and without `--targets` each preset's own. `--decide NAME` keeps one term list
+per preset, decided in that namespace. Lock files are read from and written to `--lock-dir` (default
+`OUTDIR/locks/<preset>.lock.json`), so `--frozen` rebuilds everything.
+
 ## Names and Identifiers
 
 `metadata/term_labels.tsv` gives each term a readable name and, where one exists, an identifier to join on. Names come
@@ -800,6 +813,8 @@ alien build CONFIG_OR_PRESET [--override FILE]... [--source-dir DIR] [--outdir D
             [--offline | --frozen] [--lock FILE] [--terms-from OUTDIR]
 alien fetch CONFIG_OR_PRESET [--override FILE]... [--source-dir DIR] [--lock FILE] [--force-download]
 alien validate CONFIG_OR_PRESET [--override FILE]...
+alien build-all [PRESET]... [--targets FILE]... --outdir DIR [--decide NAMESPACE] [--lock-dir DIR]
+            [--source-dir DIR] [--workers N] [--output-mode full|minimal|gmt] [--frozen]
 alien verify OUTDIR
 alien subset OUTDIR --genes LIST --outdir SUBSET_DIR
 alien config show [CONFIG_OR_PRESET] [--override FILE]...

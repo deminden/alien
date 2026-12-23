@@ -91,8 +91,15 @@ def drop_empty_tables(root: Path) -> list[str]:
 
 
 def write_manifest(
-    root: Path, *, mode: str, alien_version: str, schema_version: int, empty_tables: list[str] | None = None
+    root: Path,
+    *,
+    mode: str,
+    alien_version: str,
+    schema_version: int,
+    source_revision: str = "",
+    empty_tables: list[str] | None = None,
 ) -> Path:
+    """``source_revision`` is ``git describe`` of a development tree, else empty."""
     files = {
         rel: {"sha256": sha256_file(root / rel), "size": (root / rel).stat().st_size}
         for rel in selected_files(root, "full")
@@ -100,6 +107,7 @@ def write_manifest(
     manifest = {
         "tool": "ALIEN",
         "alien_version": alien_version,
+        "source_revision": source_revision,
         "output_schema_version": schema_version,
         "output_mode": mode,
         "files": files,

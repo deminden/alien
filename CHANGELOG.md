@@ -21,6 +21,9 @@ All notable changes to ALIEN are documented here. The format follows [Keep a Cha
 
 - Targets of type `hgnc_symbol` and `ncbi_gene` write GMTs with current HGNC symbols or NCBI Gene (Entrez) IDs, mapped, filtered and audited like an annotation target. Symbols whose NCBI Gene ID differs between HGNC and NCBI are listed in `metadata/ncbi_gene_id_disagreements.tsv`.
 
+- `alien build-all [PRESET...] --targets FILE... --outdir DIR` builds several presets for several namespaces in one command.
+- A build from a development tree says so: `qc/report.md` and `MANIFEST.json` (`source_revision`) give `git describe`.
+
 ### Changed (disease preset)
 
 - `disease_phenotype` takes DisGeNET from the scored v7.0 release instead of Enrichr's unscored library: score at least 0.05 (five text-mined publications, or stronger evidence), at most 300 genes per disease, without pairs that rest only on animal models or on HPO, ClinVar and GWAS Catalog, which the preset has as sources of their own. On GENCODE v47 it goes from 11,829 to 7,940 terms; type 2 diabetes, Huntington disease and atherosclerosis are back. See docs/validation/c1_disgenet.

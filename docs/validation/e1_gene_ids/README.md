@@ -16,5 +16,5 @@ MSigDB 2026.1 itself. Script: `scripts/validation/e1_gene_ids.py`; [summary.tsv]
   for a gene without a symbol, in 64 terms) and merged genes (RSC1A1, 6248, is now part of DDI2, 84301, in 34 terms).
 - **Term lists.** With one deciding namespace all three hold the same terms. At most 2 terms per preset have 9 genes in the
   new namespaces.
-- **HGNC against NCBI Gene.** 7 symbols have different IDs in the two resources, all of them non-coding or
-  read-through loci except SLCO1B7. HGNC's ID is live in NCBI Gene in each case and is used.
+- **HGNC against NCBI Gene.** 7 symbols have different IDs in the two resources, all of them non-coding
+  except SLCO1B7. HGNC's ID is live in NCBI Gene in each case and is used.

@@ -71,5 +71,6 @@
   ],
   "output_mode": "full",
   "output_schema_version": 5,
+  "source_revision": "<REVISION>",
   "tool": "ALIEN"
 }

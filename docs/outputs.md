@@ -11,7 +11,7 @@ Every build is written to a hidden staging directory beside `project.outdir`, pr
 | `gmt/<namespace>.gmt` | full, minimal, gmt | One GMT per namespace (symbols plus each target). Terms sorted by ID; genes sorted; empty terms omitted. |
 | `gmt_by_source/<namespace>/<SOURCE_TAG>.gmt` | full, minimal, gmt | Only with `outputs.split_by: source_tag`: the same terms, one GMT per source. |
 | `gmt_slim/<namespace>.gmt` | full, minimal, gmt | Only with `outputs.slim`: the representative of each cluster at the chosen level of `term_clusters`. |
-| `MANIFEST.json` | full, minimal, gmt | Every file in the build with sha256 and size, the ALIEN version, output schema version and mode, and `empty_tables`: audit tables that had no rows and were therefore not written. Written last; `alien verify` re-hashes against it. |
+| `MANIFEST.json` | full, minimal, gmt | Every file in the build with sha256 and size, the ALIEN version (with `source_revision` when built from a development tree), output schema version and mode, and `empty_tables`: audit tables that had no rows and were therefore not written. Written last; `alien verify` re-hashes against it. |
 | `metadata/effective_config.yml` | full, minimal | The validated configuration used, without project.outdir. |
 | `metadata/source_provenance.json` | full, minimal | ALIEN version, packages, platform, config sha256, every input file and remote resource with hashes, redundancy settings, worker count and warnings. The only file with a timestamp. |
 | `metadata/alien.lock.json` | full, minimal | The remote resources (with sha256) and resolved choices this build used, in lock-file format: `alien build CONFIG --frozen --lock OUTDIR/metadata/alien.lock.json` rebuilds from the same bytes. |

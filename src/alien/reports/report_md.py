@@ -8,6 +8,7 @@ from typing import Any
 import pandas as pd
 
 from ..model import MappingStatus
+from .provenance import development_version
 
 #: Statuses left out of the rescue summary: the normal path, and memberships that were not mapped.
 NOT_RESCUES = frozenset(
@@ -52,6 +53,12 @@ def _sources(manifest: pd.DataFrame) -> list[str]:
     return markdown_table(
         frame, ["source", "source_tag", "library or collection", "db_version", "n_terms", "n_memberships"]
     )
+
+
+def _development(provenance: Mapping[str, Any]) -> str:
+    """The exact source revision when the build did not come from a tagged release."""
+    revision = development_version(str(provenance.get("git_describe", "")))
+    return f" (development tree {revision})" if revision else ""
 
 
 def _licence_notices(manifest: pd.DataFrame) -> list[str]:
@@ -111,8 +118,9 @@ def render(tables: Mapping[str, pd.DataFrame], provenance: Mapping[str, Any], wa
     lines = [
         "# ALIEN build report",
         "",
-        f"ALIEN {provenance.get('alien_version', '')}, output schema {provenance.get('output_schema_version', '')}, "
-        f"cache mode {provenance.get('cache_mode', '')}. Versions, hashes and the configuration are in "
+        f"ALIEN {provenance.get('alien_version', '')}{_development(provenance)}, "
+        f"output schema {provenance.get('output_schema_version', '')}, "
+        "cache mode {provenance.get('cache_mode', '')}. Versions, hashes and the configuration are in "
         "metadata/source_provenance.json and metadata/alien.lock.json. Every number below comes from a table in this "
         "output directory; the file is named in each heading.",
         "",

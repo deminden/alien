@@ -74,7 +74,8 @@ OUTPUT_FILES: Final = (
     ),
     OutputFile(
         "MANIFEST.json",
-        "Every file in the build with sha256 and size, the ALIEN version, output schema version and mode, and "
+        "Every file in the build with sha256 and size, the ALIEN version (with `source_revision` when built from "
+        "a development tree), output schema version and mode, and "
         "`empty_tables`: audit tables that had no rows and were therefore not written. Written last; `alien verify` "
         "re-hashes against it.",
         modes=("full", "minimal", "gmt"),

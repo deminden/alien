@@ -151,6 +151,7 @@ def _staged_build(model: AlienConfig, config_root: Path, cache: ResourceCache, *
             mode=model.outputs.mode,
             alien_version=__version__,
             schema_version=OUTPUT_SCHEMA_VERSION,
+            source_revision=provenance.development_version(provenance.git_describe()),
             empty_tables=empty,
         )
         staged.commit()

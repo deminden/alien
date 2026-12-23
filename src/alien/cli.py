@@ -14,6 +14,7 @@ from .cache import LockFile
 from .config import AlienConfig, ConfigInput, is_preset_name, list_presets
 from .errors import AlienError
 from .library import load, read_gene_list, subset_summary, write_subset
+from .matrix import build_all
 from .outputs import verify_output_dir
 from .pipeline import build, effective_config_text, fetch, resolve_build_config
 from .version import __version__
@@ -71,6 +72,19 @@ def _add_subset_command(sub: argparse._SubParsersAction[argparse.ArgumentParser]
     cmd.add_argument("--force", action="store_true", help="Replace --outdir even if it is not an ALIEN output")
 
 
+def _add_build_all_command(sub: argparse._SubParsersAction[argparse.ArgumentParser]) -> None:
+    cmd = sub.add_parser("build-all", help="Build several presets for several gene namespaces")
+    cmd.add_argument("presets", nargs="*", help="Bundled presets (default: the four default presets)")
+    cmd.add_argument("--targets", type=Path, nargs="+", default=[], help="YAML files with a targets: list; joined")
+    cmd.add_argument("--outdir", type=Path, required=True, help="One build directory per preset is written here")
+    cmd.add_argument("--decide", default=None, help="Namespace whose kept terms every other namespace follows")
+    cmd.add_argument("--lock-dir", type=Path, default=None, help="Lock files, one per preset (default: OUTDIR/locks)")
+    cmd.add_argument("--source-dir", type=Path, default=None, help="Override project.source_dir")
+    cmd.add_argument("--workers", type=_positive_int, default=None, help="Number of local worker processes")
+    cmd.add_argument("--output-mode", choices=["full", "minimal", "gmt"], default=None, help="Override outputs.mode")
+    cmd.add_argument("--frozen", action="store_true", help="Offline, and every resource must match the lock files")
+
+
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
         prog="alien", description="ALIEN: Audited Library Integration for External Namespaces"
@@ -111,6 +125,7 @@ def build_parser() -> argparse.ArgumentParser:
     verify_cmd.add_argument("outdir", type=Path)
 
     _add_subset_command(sub)
+    _add_build_all_command(sub)
 
     config_cmd = sub.add_parser("config", help="Inspect configuration")
     config_sub = config_cmd.add_subparsers(dest="config_command", required=True)
@@ -229,6 +244,24 @@ def _cmd_subset(args: argparse.Namespace, parser: argparse.ArgumentParser) -> in
     return 0
 
 
+def _cmd_build_all(args: argparse.Namespace, parser: argparse.ArgumentParser) -> int:
+    table = build_all(
+        args.presets,
+        args.targets,
+        args.outdir,
+        decide=args.decide,
+        lock_dir=args.lock_dir,
+        options={
+            "source_dir": args.source_dir,
+            "workers": args.workers,
+            "output_mode": args.output_mode,
+            "frozen": args.frozen,
+        },
+    )
+    print(table.drop(columns="sha256").to_string(index=False))
+    return 0
+
+
 def _cmd_config(args: argparse.Namespace, parser: argparse.ArgumentParser) -> int:
     if args.config_command == "schema":
         print(json.dumps(AlienConfig.model_json_schema(), indent=2, sort_keys=True))
@@ -252,6 +285,7 @@ COMMANDS: dict[str, Callable[[argparse.Namespace, argparse.ArgumentParser], int]
     "validate": _cmd_validate,
     "verify": _cmd_verify,
     "subset": _cmd_subset,
+    "build-all": _cmd_build_all,
     "config": _cmd_config,
     "presets": _cmd_presets,
 }

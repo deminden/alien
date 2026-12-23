@@ -1,6 +1,6 @@
 # ALIEN build report
 
-ALIEN 0.3.0, output schema 5, cache mode online. Versions, hashes and the configuration are in metadata/source_provenance.json and metadata/alien.lock.json. Every number below comes from a table in this output directory; the file is named in each heading.
+ALIEN 0.3.0, output schema 5, cache mode {provenance.get('cache_mode', '')}. Versions, hashes and the configuration are in metadata/source_provenance.json and metadata/alien.lock.json. Every number below comes from a table in this output directory; the file is named in each heading.
 
 ## Sources (metadata/source_manifest.tsv)
 

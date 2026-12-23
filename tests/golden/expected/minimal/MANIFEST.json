@@ -43,5 +43,6 @@
   ],
   "output_mode": "minimal",
   "output_schema_version": 5,
+  "source_revision": "<REVISION>",
   "tool": "ALIEN"
 }

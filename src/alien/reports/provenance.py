@@ -57,6 +57,11 @@ def git_describe() -> str:
     return result.stdout.strip()
 
 
+def development_version(describe: str) -> str:
+    """``describe`` when the program does not run from the tagged release it is versioned as, else ``""``."""
+    return "" if describe in {"", f"v{__version__}"} else describe
+
+
 def _file_record(role: str, path: Path) -> dict[str, Any]:
     record: dict[str, Any] = {"role": role, "path": str(path)}
     if path.is_file():
