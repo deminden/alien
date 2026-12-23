@@ -13,6 +13,7 @@ from pydantic import Field, field_validator, model_validator
 
 from . import defaults
 from .base import Model, PositiveInt
+from .disgenet import DisgenetRules, DisgenetSource, DisgenetSqliteSource
 from .families import _renamed_families, canonical_family
 from .filtering import (
     DEFAULT_BROAD_DISEASE_REGEX,
@@ -159,6 +160,13 @@ class AlienConfig(Model):
             raise ValueError("target name 'symbols' is reserved for the symbols namespace")
         return self
 
+    @model_validator(mode="after")
+    def _ncbi_gene_ids(self) -> AlienConfig:
+        by_id = [spec.type for spec in self.sources if spec.enabled and isinstance(spec, DisgenetRules)]
+        if by_id and not self.ncbi_gene.enabled:
+            raise ValueError(f"source type {by_id[0]} lists genes by NCBI Gene ID and needs ncbi_gene.enabled: true")
+        return self
+
     def namespaces(self) -> list[str]:
         return (["symbols"] if self.outputs.include_symbols else []) + [target.name for target in self.targets]
 
@@ -200,6 +208,9 @@ __all__ = [
     "AnnotationFile",
     "AnnotationSpec",
     "CanonicalTsvSource",
+    "DisgenetRules",
+    "DisgenetSource",
+    "DisgenetSqliteSource",
     "EnrichrLibrary",
     "EnrichrRemoteSource",
     "EnsemblArchiveConfig",

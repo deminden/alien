@@ -23,7 +23,7 @@ from ..errors import ConfigError, SourceError, TermIdCollisionError
 from ..io.tables import write_table
 from ..model import FAMILY_RENAMES
 from ..schema import CANONICAL_COLUMNS, TERM_ID_COLLISION_COLUMNS, TERM_ID_IDENTITY_COLUMNS
-from . import enrichr, local, msigdb  # noqa: F401  (importing them registers the built-in loaders)
+from . import disgenet, enrichr, local, msigdb  # noqa: F401  (importing them registers the built-in loaders)
 from .frames import concat_memberships, empty_memberships
 from .registry import SourcePlugin, loader_for, register, registered_types
 

@@ -13,6 +13,7 @@ from ..model import MappingStatus
 NOT_RESCUES = frozenset(
     {
         MappingStatus.DIRECT_SOURCE_ENSEMBL,
+        MappingStatus.DIRECT_NCBI_GENE_ID,
         MappingStatus.HGNC_CURRENT_SYMBOL,
         MappingStatus.AMBIGUOUS_DROP,
         MappingStatus.UNMAPPED_DROP,
@@ -51,6 +52,18 @@ def _sources(manifest: pd.DataFrame) -> list[str]:
     return markdown_table(
         frame, ["source", "source_tag", "library or collection", "db_version", "n_terms", "n_memberships"]
     )
+
+
+def _licence_notices(manifest: pd.DataFrame) -> list[str]:
+    """One line per source whose licence restricts what may be done with the GMTs (non-commercial, share alike)."""
+    if manifest.empty:
+        return []
+    noted = manifest.fillna("").drop_duplicates(["source", "source_license_note"])
+    restricted = noted[noted["source_license_note"].str.contains("CC BY-NC", regex=False)]
+    return [
+        f"**Licence:** this build contains {source} terms, and GMTs that include them carry their terms: {note}"
+        for source, note in zip(restricted["source"], restricted["source_license_note"], strict=True)
+    ]
 
 
 def _top_tokens(frame: pd.DataFrame, detail: str) -> pd.DataFrame:
@@ -94,6 +107,7 @@ def render(tables: Mapping[str, pd.DataFrame], provenance: Mapping[str, Any], wa
         "",
         *_sources(table("metadata/source_manifest.tsv")),
         "",
+        *(line for notice in _licence_notices(table("metadata/source_manifest.tsv")) for line in (notice, "")),
         "## Terms through the filters (qc/collection_summary.tsv)",
         "",
         *markdown_table(table("qc/collection_summary.tsv")),

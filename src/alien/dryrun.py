@@ -6,6 +6,8 @@ from pathlib import Path
 
 from .config.schema import (
     AlienConfig,
+    DisgenetSource,
+    DisgenetSqliteSource,
     EnrichrRemoteSource,
     LocalSourceBase,
     MsigdbCacheSource,
@@ -18,6 +20,7 @@ from .model import sanitize_term_id
 from .outputs import MINIMAL_FILES
 from .resources.annotation import annotation_location
 from .resources.hgnc import hgnc_path, hgnc_urls
+from .sources.disgenet import DISEASES_FILE, PAIRS_FILE, checkout_file
 from .sources.msigdb import release_info
 
 
@@ -35,6 +38,8 @@ def _source_inputs(config: AlienConfig) -> list[tuple[str, Path]]:
             inputs += [(f"sources[{index}]", path) for path in paths]
         elif isinstance(spec, MsigdbCacheSource) and spec.enabled:
             inputs.append((f"sources[{index}].path", spec.path or config.project.source_dir / "msigdb"))
+        elif isinstance(spec, DisgenetSource | DisgenetSqliteSource) and spec.enabled and spec.path is not None:
+            inputs.append((f"sources[{index}].path", spec.path))
     return inputs
 
 
@@ -82,6 +87,15 @@ def _enrichr_lines(spec: EnrichrRemoteSource, source_dir: Path) -> list[str]:
     return lines
 
 
+def _disgenet_lines(source_dir: Path) -> list[str]:
+    lines = []
+    for name in (PAIRS_FILE, DISEASES_FILE):
+        path = source_dir / "disgenet" / name
+        state = "in this checkout" if checkout_file(name) is not None else _status(path)
+        lines.append(f"DisGeNET v7.0 {name} -> {path} ({state})")
+    return lines
+
+
 def _remote_sources(config: AlienConfig, source_dir: Path) -> list[str]:
     lines: list[str] = []
     for spec in (spec for spec in config.sources if spec.enabled):
@@ -89,6 +103,8 @@ def _remote_sources(config: AlienConfig, source_dir: Path) -> list[str]:
             lines.append(_msigdb_line(spec, source_dir))
         elif isinstance(spec, EnrichrRemoteSource):
             lines += _enrichr_lines(spec, source_dir)
+        elif isinstance(spec, DisgenetSource) and spec.path is None:
+            lines += _disgenet_lines(source_dir)
     return lines
 
 

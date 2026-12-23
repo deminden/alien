@@ -243,6 +243,326 @@
       "title": "CanonicalTsvSource",
       "type": "object"
     },
+    "DisgenetSource": {
+      "additionalProperties": false,
+      "description": "DisGeNET gene-disease pairs from the table ALIEN's repository carries under CC BY-NC-SA 4.0.",
+      "properties": {
+        "adaptive_min_genes": {
+          "default": 10,
+          "description": "Genes a disease should reach before `adaptive_score` is relaxed for it.",
+          "minimum": 1,
+          "title": "Adaptive Min Genes",
+          "type": "integer"
+        },
+        "adaptive_score": {
+          "anyOf": [
+            {
+              "maximum": 1.0,
+              "minimum": 0.0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Per-disease threshold: use this score where it leaves at least `adaptive_min_genes` genes, otherwise the\nhighest score that does, never below `min_score`. Unset: `min_score` applies to every disease.",
+          "title": "Adaptive Score"
+        },
+        "cap_ties": {
+          "default": "stable_rank",
+          "description": "How the cap cuts genes of equal score: `stable_rank` orders them by number of publications, then evidence\nindex, then NCBI Gene ID and fills the cap; `score_boundary` drops the whole tied group that crosses the cap\n(falling back to `stable_rank` when the best-scored group alone exceeds it).",
+          "enum": [
+            "score_boundary",
+            "stable_rank"
+          ],
+          "title": "Cap Ties",
+          "type": "string"
+        },
+        "enabled": {
+          "default": true,
+          "description": "Include this source; `false` keeps it in the file but skips it.",
+          "title": "Enabled",
+          "type": "boolean"
+        },
+        "exclude_pairs_only_from": {
+          "default": [],
+          "description": "Drop pairs whose every supporting database is in this list, for example the animal-model databases or those\nloaded as sources of their own (HPO, CLINVAR, GWASCAT). DisGeNET's score is an aggregate over databases and is\nnot recomputed: this removes pairs, it does not rescore the others.",
+          "items": {
+            "enum": [
+              "BEFREE",
+              "CGI",
+              "CLINGEN",
+              "CLINVAR",
+              "CTD_human",
+              "CTD_mouse",
+              "CTD_rat",
+              "GENOMICS_ENGLAND",
+              "GWASCAT",
+              "GWASDB",
+              "HPO",
+              "LHGDN",
+              "MGD",
+              "ORPHANET",
+              "PSYGENET",
+              "RGD",
+              "UNIPROT"
+            ],
+            "type": "string"
+          },
+          "title": "Exclude Pairs Only From",
+          "type": "array"
+        },
+        "family": {
+          "default": "disease_phenotype",
+          "description": "Term family.",
+          "title": "Family",
+          "type": "string"
+        },
+        "max_genes_per_term": {
+          "anyOf": [
+            {
+              "minimum": 1,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Keep at most this many genes per disease, best score first (counted before mapping to the target).",
+          "title": "Max Genes Per Term"
+        },
+        "min_score": {
+          "default": 0.0,
+          "description": "Lowest DisGeNET score of a member.",
+          "maximum": 1.0,
+          "minimum": 0.0,
+          "title": "Min Score",
+          "type": "number"
+        },
+        "path": {
+          "anyOf": [
+            {
+              "format": "path",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Directory with a pair table and a disease table of your own (made by `scripts/derive_disgenet.py`), read\ninstead of the pinned files.",
+          "title": "Path"
+        },
+        "source_tag": {
+          "default": "DISGENET",
+          "description": "Tag for the terms; term IDs are `<source_tag>__<UMLS CUI>`.",
+          "title": "Source Tag",
+          "type": "string"
+        },
+        "type": {
+          "const": "disgenet",
+          "description": "`disgenet`.",
+          "title": "Type",
+          "type": "string"
+        },
+        "types": {
+          "default": [
+            "disease",
+            "phenotype",
+            "group"
+          ],
+          "description": "DisGeNET entry types to build; the type becomes the term's `aspect`.",
+          "items": {
+            "enum": [
+              "disease",
+              "phenotype",
+              "group"
+            ],
+            "type": "string"
+          },
+          "minItems": 1,
+          "title": "Types",
+          "type": "array"
+        },
+        "version": {
+          "const": "7.0",
+          "default": "7.0",
+          "description": "DisGeNET release.",
+          "title": "Version",
+          "type": "string"
+        }
+      },
+      "required": [
+        "type"
+      ],
+      "title": "DisgenetSource",
+      "type": "object"
+    },
+    "DisgenetSqliteSource": {
+      "additionalProperties": false,
+      "description": "DisGeNET's own SQLite release, for rules that need every pair (animal-model databases included).",
+      "properties": {
+        "adaptive_min_genes": {
+          "default": 10,
+          "description": "Genes a disease should reach before `adaptive_score` is relaxed for it.",
+          "minimum": 1,
+          "title": "Adaptive Min Genes",
+          "type": "integer"
+        },
+        "adaptive_score": {
+          "anyOf": [
+            {
+              "maximum": 1.0,
+              "minimum": 0.0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Per-disease threshold: use this score where it leaves at least `adaptive_min_genes` genes, otherwise the\nhighest score that does, never below `min_score`. Unset: `min_score` applies to every disease.",
+          "title": "Adaptive Score"
+        },
+        "cap_ties": {
+          "default": "stable_rank",
+          "description": "How the cap cuts genes of equal score: `stable_rank` orders them by number of publications, then evidence\nindex, then NCBI Gene ID and fills the cap; `score_boundary` drops the whole tied group that crosses the cap\n(falling back to `stable_rank` when the best-scored group alone exceeds it).",
+          "enum": [
+            "score_boundary",
+            "stable_rank"
+          ],
+          "title": "Cap Ties",
+          "type": "string"
+        },
+        "db_version": {
+          "default": "DisGeNET v7.0",
+          "description": "Release recorded in the manifest.",
+          "title": "Db Version",
+          "type": "string"
+        },
+        "enabled": {
+          "default": true,
+          "description": "Include this source; `false` keeps it in the file but skips it.",
+          "title": "Enabled",
+          "type": "boolean"
+        },
+        "exclude_pairs_only_from": {
+          "default": [],
+          "description": "Drop pairs whose every supporting database is in this list, for example the animal-model databases or those\nloaded as sources of their own (HPO, CLINVAR, GWASCAT). DisGeNET's score is an aggregate over databases and is\nnot recomputed: this removes pairs, it does not rescore the others.",
+          "items": {
+            "enum": [
+              "BEFREE",
+              "CGI",
+              "CLINGEN",
+              "CLINVAR",
+              "CTD_human",
+              "CTD_mouse",
+              "CTD_rat",
+              "GENOMICS_ENGLAND",
+              "GWASCAT",
+              "GWASDB",
+              "HPO",
+              "LHGDN",
+              "MGD",
+              "ORPHANET",
+              "PSYGENET",
+              "RGD",
+              "UNIPROT"
+            ],
+            "type": "string"
+          },
+          "title": "Exclude Pairs Only From",
+          "type": "array"
+        },
+        "family": {
+          "default": "disease_phenotype",
+          "description": "Term family.",
+          "title": "Family",
+          "type": "string"
+        },
+        "max_genes_per_term": {
+          "anyOf": [
+            {
+              "minimum": 1,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Keep at most this many genes per disease, best score first (counted before mapping to the target).",
+          "title": "Max Genes Per Term"
+        },
+        "min_score": {
+          "default": 0.0,
+          "description": "Lowest DisGeNET score of a member.",
+          "maximum": 1.0,
+          "minimum": 0.0,
+          "title": "Min Score",
+          "type": "number"
+        },
+        "path": {
+          "description": "The SQLite file (`disgenet_2020.db` for v7.0).",
+          "format": "path",
+          "title": "Path",
+          "type": "string"
+        },
+        "sha256": {
+          "anyOf": [
+            {
+              "pattern": "^[0-9a-fA-F]{64}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Expected sha256 of the file; another file is refused.",
+          "title": "Sha256"
+        },
+        "source_tag": {
+          "default": "DISGENET",
+          "description": "Tag for the terms; term IDs are `<source_tag>__<UMLS CUI>`.",
+          "title": "Source Tag",
+          "type": "string"
+        },
+        "type": {
+          "const": "disgenet_sqlite",
+          "description": "`disgenet_sqlite`.",
+          "title": "Type",
+          "type": "string"
+        },
+        "types": {
+          "default": [
+            "disease",
+            "phenotype",
+            "group"
+          ],
+          "description": "DisGeNET entry types to build; the type becomes the term's `aspect`.",
+          "items": {
+            "enum": [
+              "disease",
+              "phenotype",
+              "group"
+            ],
+            "type": "string"
+          },
+          "minItems": 1,
+          "title": "Types",
+          "type": "array"
+        }
+      },
+      "required": [
+        "type",
+        "path"
+      ],
+      "title": "DisgenetSqliteSource",
+      "type": "object"
+    },
     "EnrichrLibrary": {
       "additionalProperties": false,
       "properties": {
@@ -2343,6 +2663,8 @@
         "discriminator": {
           "mapping": {
             "canonical_tsv": "#/$defs/CanonicalTsvSource",
+            "disgenet": "#/$defs/DisgenetSource",
+            "disgenet_sqlite": "#/$defs/DisgenetSqliteSource",
             "enrichr_gmt": "#/$defs/SymbolGmtSource",
             "enrichr_remote": "#/$defs/EnrichrRemoteSource",
             "msigdb_cache": "#/$defs/MsigdbCacheSource",
@@ -2371,6 +2693,12 @@
           },
           {
             "$ref": "#/$defs/EnrichrRemoteSource"
+          },
+          {
+            "$ref": "#/$defs/DisgenetSource"
+          },
+          {
+            "$ref": "#/$defs/DisgenetSqliteSource"
           },
           {
             "$ref": "#/$defs/PluginSource"

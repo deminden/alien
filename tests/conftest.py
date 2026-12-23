@@ -365,3 +365,71 @@ def base_config(hgnc_dir: Path, tiny_gtf: Path, tiny_gmt: Path) -> dict[str, Any
         "ncbi_gene": {"enabled": False},
         "ensembl_archive": {"enabled": False},
     }
+
+
+# ----------------------------------------------------------------------------------------------- DisGeNET
+
+#: (CUI, name, type, MeSH classes) of an invented DisGeNET release.
+DISGENET_DISEASES: tuple[tuple[str, str, str, tuple[str, ...]], ...] = (
+    ("C0000001", "Alpha Disease, Familial", "disease", ("C10", "C16")),
+    ("C0000002", "Beta sign", "phenotype", ()),
+    ("C0000003", "Gamma Diseases", "group", ("C04",)),
+    ("C0000004", "Delta mouse disease", "disease", ()),
+)
+#: (CUI, NCBI Gene ID, score, evidence index, evidence level, {source: PubMed IDs}) per pair.
+DISGENET_PAIRS: tuple[tuple[str, int, float, float | None, str | None, dict[str, tuple[int | None, ...]]], ...] = (
+    ("C0000001", 1, 0.9, 1.0, "definitive", {"CTD_human": (11, 12), "BEFREE": (12, 13)}),
+    ("C0000001", 2, 0.3, 0.9, None, {"UNIPROT": (None,)}),
+    ("C0000001", 10, 0.1, 0.5, None, {"BEFREE": (14, 15)}),
+    ("C0000001", 9, 0.1, 0.5, None, {"BEFREE": (14, 15)}),
+    ("C0000001", 3, 0.1, 1.0, None, {"BEFREE": (16,)}),
+    ("C0000001", 4, 0.02, None, None, {"HPO": (None,), "GWASCAT": (17,)}),
+    ("C0000002", 1, 0.1, None, None, {"HPO": (None,)}),
+    ("C0000002", 2, 0.02, 0.123456789, None, {"LHGDN": (18,), "HPO": (None,)}),
+    ("C0000003", 5, 0.4, 1.0, None, {"CTD_human": (19,)}),
+    ("C0000003", 6, 0.4, 1.0, None, {"RGD": (20,), "MGD": (21,)}),
+    ("C0000004", 6, 0.2, 1.0, None, {"MGD": (22,)}),
+)
+
+
+def write_disgenet_db(path: Path) -> Path:
+    """A SQLite file with the tables and columns of DisGeNET's release and invented content."""
+    import sqlite3
+    from contextlib import closing
+
+    genes = sorted({pair[1] for pair in DISGENET_PAIRS})
+    classes = sorted({c for *_, mesh in DISGENET_DISEASES for c in mesh})
+    nid = {cui: i for i, (cui, *_) in enumerate(DISGENET_DISEASES, start=1)}
+    rows = [
+        (nid[cui], genes.index(gene) + 1, source, pmid, score, level, index)
+        for cui, gene, score, index, level, support in DISGENET_PAIRS
+        for source, pmids in support.items()
+        for pmid in pmids
+    ]
+    with closing(sqlite3.connect(path)) as db:
+        db.executescript(
+            "CREATE TABLE diseaseAttributes (diseaseNID, diseaseId, diseaseName, type);"
+            "CREATE TABLE geneAttributes (geneNID, geneId, geneName);"
+            "CREATE TABLE diseaseClass (diseaseClassNID, vocabulary, diseaseClass, diseaseClassName);"
+            "CREATE TABLE disease2class (diseaseNID, diseaseClassNID);"
+            "CREATE TABLE geneDiseaseNetwork (diseaseNID, geneNID, source, pmid, score, EL, EI);"
+        )
+        db.executemany(
+            "INSERT INTO diseaseAttributes VALUES (?,?,?,?)", [(nid[c], c, n, t) for c, n, t, _ in DISGENET_DISEASES]
+        )
+        db.executemany("INSERT INTO geneAttributes VALUES (?,?,?)", [(i, g, f"S{g}") for i, g in enumerate(genes, 1)])
+        db.executemany(
+            "INSERT INTO diseaseClass VALUES (?,'MSH',?,?)", [(i, c, c) for i, c in enumerate(classes, start=1)]
+        )
+        db.executemany(
+            "INSERT INTO disease2class VALUES (?,?)",
+            [(nid[cui], classes.index(c) + 1) for cui, _, _, mesh in DISGENET_DISEASES for c in mesh],
+        )
+        db.executemany("INSERT INTO geneDiseaseNetwork VALUES (?,?,?,?,?,?,?)", rows)
+        db.commit()
+    return path
+
+
+@pytest.fixture
+def disgenet_db(tmp_path: Path) -> Path:
+    return write_disgenet_db(tmp_path / "disgenet.db")

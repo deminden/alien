@@ -157,7 +157,7 @@ Bundled exclusion rules. Each removes matching terms of the listed source tags b
 
 ## `sources`
 
-Each entry is selected by `type`: `symbol_gmt`, `enrichr_gmt`, `msigdb_tsv`, `canonical_tsv`, `msigdb_cache`, `msigdb_remote`, `enrichr_remote`, `plugin`. Every source also accepts `enabled` (default `true`).
+Each entry is selected by `type`: `symbol_gmt`, `enrichr_gmt`, `msigdb_tsv`, `canonical_tsv`, `msigdb_cache`, `msigdb_remote`, `enrichr_remote`, `disgenet`, `disgenet_sqlite`, `plugin`. Every source also accepts `enabled` (default `true`).
 
 ### `msigdb_remote`
 

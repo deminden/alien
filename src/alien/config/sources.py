@@ -9,6 +9,7 @@ from typing import Annotated, Any, Literal
 from pydantic import Field, field_validator, model_validator
 
 from .base import Model, PositiveInt
+from .disgenet import DisgenetSource, DisgenetSqliteSource
 
 
 class SourceBase(Model):
@@ -241,6 +242,8 @@ SourceSpec = Annotated[
     | MsigdbCacheSource
     | MsigdbRemoteSource
     | EnrichrRemoteSource
+    | DisgenetSource
+    | DisgenetSqliteSource
     | PluginSource,
     Field(discriminator="type"),
 ]
@@ -252,5 +255,7 @@ SOURCE_TYPES = (
     "msigdb_cache",
     "msigdb_remote",
     "enrichr_remote",
+    "disgenet",
+    "disgenet_sqlite",
     "plugin",
 )
