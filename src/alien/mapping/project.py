@@ -27,6 +27,7 @@ from ..model import (
     parse_ncbi_gene_token,
 )
 from ..resources.ensembl_archive import EnsemblArchiveResolver
+from ..resources.gene_ids import ENSEMBL_GTF, own_ids
 from ..resources.hgnc import HgncMaps
 from ..resources.ncbi import NcbiMaps
 from ..schema import (
@@ -217,6 +218,9 @@ def symbol_index(annotation: pd.DataFrame) -> dict[str, list[AnnotationCandidate
 def target_context(
     target: Target, config: AlienConfig, hgnc: HgncMaps, ncbi: NcbiMaps, resolver: EnsemblArchiveResolver | None
 ) -> MappingContext:
+    if target.kind != ENSEMBL_GTF:
+        hgnc, ncbi = own_ids(target, hgnc, ncbi)
+        resolver = None
     target_ids = target.effective_ids
     known = target.annotation_ids | target_ids | target.output_gene_ids | target.filter_ids | hgnc.current_ensembl_ids
     return MappingContext(
@@ -314,7 +318,7 @@ def map_namespaces(
         projections.append(projection)
     contexts = {target.name: target_context(target, config, hgnc, ncbi, resolver) for target in targets}
     if resolver is not None:
-        for target in targets:
+        for target in (t for t in targets if t.kind == ENSEMBL_GTF):
             resolver.prefetch(problematic_source_ids(members, contexts[target.name].known_ids), target.name)
     allowed = _ncbi_allowed(members, config, ncbi)
     guards = _guards(members, config)

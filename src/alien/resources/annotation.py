@@ -17,7 +17,7 @@ from ..errors import ConfigError, ResourceError
 from ..io.gtf import parse_gtf_genes
 from ..io.tables import write_parquet, write_table
 from ..model import GeneIdList, Target, sanitize_term_id
-from ..schema import ANNOTATION_COLUMNS
+from ..schema import ANNOTATION_COLUMNS, GENE_ID_HELPER_COLUMNS
 from .output_genes import read_gene_id_list
 
 LOGGER = logging.getLogger("alien")
@@ -98,7 +98,7 @@ def load_metadata_fallbacks(
     records: list[dict[str, Any]] = []
     frames: list[pd.DataFrame] = []
     covered = set(primary_ids)
-    for index, spec in enumerate(target.annotation.metadata_fallbacks, start=1):
+    for index, spec in enumerate(target.gtf.metadata_fallbacks, start=1):
         frame, label, path = load_annotation_file(target.name, spec, f"metadata_fallback_{index}", cache)
         fallback_ids = set(frame["ensembl_gene_id"].astype(str))
         missing_before = output_ids - covered if output_ids else set()
@@ -173,7 +173,7 @@ def prepare_target(target: TargetSpec, cache: ResourceCache, warnings: list[str]
         LOGGER.info("No output_genes or gene_filter supplied for %s; using all annotation genes.", target.name)
     LOGGER.info("%s output_genes ID type: %s", target.name, output_genes.id_type)
     LOGGER.info("%s gene_filter ID type: %s", target.name, gene_filter.id_type)
-    annotation, label, path = load_annotation_file(target.name, target.annotation, "annotation", cache)
+    annotation, label, path = load_annotation_file(target.name, target.gtf, "annotation", cache)
     primary_ids = frozenset(annotation["ensembl_gene_id"].astype(str))
     fallback, fallback_records = load_metadata_fallbacks(target, output_genes.ids or frozenset(), primary_ids, cache)
     if not fallback.empty:
@@ -223,4 +223,8 @@ def write_target_annotation(
     target: Target, path: Path, transform: Callable[[pd.DataFrame], pd.DataFrame] | None = None
 ) -> None:
     """The target's annotation helper; ``transform`` (such as portable paths) is applied before writing."""
+    if target.kind != "ensembl_gtf":
+        helper = target.annotation.rename(columns={"ensembl_gene_id": "target_gene_id"})
+        write_table(helper, path, GENE_ID_HELPER_COLUMNS)
+        return
     write_table(transform(target.annotation) if transform else target.annotation, path, ANNOTATION_COLUMNS)

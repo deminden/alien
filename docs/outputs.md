@@ -28,7 +28,8 @@ Every build is written to a hidden staging directory beside `project.outdir`, pr
 | `metadata/target_metadata_fallbacks.tsv` | full, minimal | What each annotation metadata fallback added. |
 | `metadata/target_output_genes.tsv.gz` | full, minimal | Configured output_genes per target. |
 | `metadata/target_gene_filter.tsv.gz` | full, minimal | Configured gene_filter IDs per target. |
-| `metadata/gene_mapping_<target>.tsv.gz` | full | The annotation helper used for one target (GTF, fallbacks and output-gene symbol rows). |
+| `metadata/gene_mapping_<target>.tsv.gz` | full | The annotation helper used for one target (GTF, fallbacks and output-gene symbol rows). For `hgnc_symbol` and `ncbi_gene` targets it has the columns `target_gene_id`, `gene_symbol` and `gene_biotype`. |
+| `metadata/ncbi_gene_id_disagreements.tsv` | full | Only for `ncbi_gene` targets: symbols whose NCBI Gene ID differs between HGNC and NCBI Gene, and the ID used. |
 | `metadata/gene_symbol_master.tsv.gz` | full | The HGNC complete set used for symbol resolution; only with `outputs.copy_resources: true`. |
 | `metadata/removed_terms_size_filter.tsv.gz` | full | Terms removed by size or broad-term filters. |
 | `metadata/removed_terms_redundancy.tsv.gz` | full | Terms removed as exact or Jaccard duplicates. |
@@ -108,6 +109,10 @@ Every build is written to a hidden staging directory beside `project.outdir`, pr
 ### `metadata/gene_mapping_<target>.tsv.gz`
 
 `gencode_version`, `ensembl_gene_id_versioned`, `ensembl_gene_id`, `gene_symbol`, `gene_biotype`, `seqname`, `start`, `end`, `strand`, `source_gtf`, `target_id_metadata_source`, `is_in_output_genes`
+
+### `metadata/ncbi_gene_id_disagreements.tsv`
+
+`target_namespace`, `gene_symbol`, `hgnc_ncbi_gene_id`, `ncbi_gene_id`, `used_gene_id`
 
 ### `metadata/removed_terms_size_filter.tsv.gz`
 

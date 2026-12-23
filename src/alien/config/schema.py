@@ -174,6 +174,8 @@ class AlienConfig(Model):
     @model_validator(mode="after")
     def _ncbi_gene_ids(self) -> AlienConfig:
         by_id = [spec.type for spec in self.sources if spec.enabled and isinstance(spec, DisgenetRules)]
+        if any(target.type == "ncbi_gene" for target in self.targets) and not self.ncbi_gene.enabled:
+            raise ValueError("a target of type ncbi_gene needs ncbi_gene.enabled: true")
         if by_id and not self.ncbi_gene.enabled:
             raise ValueError(f"source type {by_id[0]} lists genes by NCBI Gene ID and needs ncbi_gene.enabled: true")
         return self

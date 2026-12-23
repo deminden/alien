@@ -12,6 +12,7 @@ from ..filtering import FilterResult
 from ..filtering.genes import biotype_map, gene_frequency
 from ..mapping import MappingResult
 from ..model import Target, TermSet
+from ..resources.gene_ids import disagreement_rows
 from ..resources.term_annotation import TermAnnotations
 from ..schema import (
     AMBIGUOUS_COLUMNS,
@@ -59,6 +60,7 @@ def report_tables(data: BuildData, config: AlienConfig) -> dict[str, tuple[pd.Da
         "metadata/term_relations.tsv.gz": (relations.term_relations(filtered.filtered, annotations), None),
         "metadata/unmatched_term_names.tsv": (annotations.unmatched_table(), None),
         "qc/multiplicity.tsv": (similarity.multiplicity(filtered.filtered, found, clusters), None),
+        "metadata/ncbi_gene_id_disagreements.tsv": (disagreement_rows(targets), None),
         "metadata/target_metadata_fallbacks.tsv": (qc.metadata_fallback_table(targets), None),
         "metadata/target_output_genes.tsv.gz": (qc.target_gene_id_table(targets, "output_genes"), None),
         "metadata/target_gene_filter.tsv.gz": (qc.target_gene_id_table(targets, "gene_filter"), None),

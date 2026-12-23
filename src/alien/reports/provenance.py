@@ -91,7 +91,7 @@ def input_files(config: AlienConfig, targets: Sequence[Target]) -> list[dict[str
 def _target_record(target: Target) -> dict[str, Any]:
     return {
         "name": target.name,
-        "type": "ensembl_gtf",
+        "type": target.kind,
         "annotation": target.annotation_label,
         "annotation_path": str(target.annotation_path),
         "metadata_fallbacks": list(target.metadata_fallbacks),

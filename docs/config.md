@@ -304,9 +304,9 @@ Default: `[{"name": "human_gencode47", "annotation": {"source": "GENCODE", "vers
 
 | Option | Type | Default | Description |
 |---|---|---|---|
-| `type` | `ensembl_gtf` | `"ensembl_gtf"` | Target adapter; only `ensembl_gtf`. |
+| `type` | `ensembl_gtf` \| `hgnc_symbol` \| `ncbi_gene` | `"ensembl_gtf"` | Gene IDs of the namespace: Ensembl IDs of an annotation (`ensembl_gtf`), current HGNC symbols (`hgnc_symbol`) or NCBI Gene (Entrez) IDs (`ncbi_gene`, needs `ncbi_gene.enabled`). The last two take only a `name`; restrict their GMTs to measured genes with `alien subset`. |
 | `name` | string | required | Namespace name; the GMT is written to `gmt/<name>.gmt`. |
-| `annotation` | mapping | required | Primary annotation that maps symbols to Ensembl IDs. |
+| `annotation` | mapping \| null | `null` | Primary annotation that maps symbols to Ensembl IDs; required for `ensembl_gtf`. |
 | `output_genes` | mapping \| null | `null` | The final ID set: only these IDs are written, and IDs absent from the annotation can still be mapped through `symbol_column`. |
 | `gene_filter` | mapping \| null | `null` | Restrict annotation IDs to this list. Like `output_genes`, a file path or a list of IDs is shorthand. |
 | `reference_universes` | map[string, mapping] | `{}` | Named gene lists, such as `{expressed_in_lung: lung_genes.txt}`, to measure every kept term against: each term's size within the list is written to `qc/universe_sensitivity.tsv.gz` and summarized in `qc/report.md`. The GMT is not changed; `alien subset` restricts it. |

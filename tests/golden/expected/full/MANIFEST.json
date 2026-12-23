@@ -1,6 +1,7 @@
 {
   "alien_version": "0.3.0",
   "empty_tables": [
+    "metadata/ncbi_gene_id_disagreements.tsv",
     "metadata/source_ensembl_disagreements.tsv.gz",
     "metadata/target_gene_filter.tsv.gz",
     "metadata/target_metadata_fallbacks.tsv",

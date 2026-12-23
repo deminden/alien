@@ -128,10 +128,12 @@ class GeneIdSpec(Model):
 class TargetSpec(Model):
     name: str = Field(min_length=1)
     """Namespace name; the GMT is written to `gmt/<name>.gmt`."""
-    type: Literal["ensembl_gtf"] = "ensembl_gtf"
-    """Target adapter; only `ensembl_gtf`."""
-    annotation: AnnotationSpec
-    """Primary annotation that maps symbols to Ensembl IDs."""
+    type: Literal["ensembl_gtf", "hgnc_symbol", "ncbi_gene"] = "ensembl_gtf"
+    """Gene IDs of the namespace: Ensembl IDs of an annotation (`ensembl_gtf`), current HGNC symbols (`hgnc_symbol`) or
+    NCBI Gene (Entrez) IDs (`ncbi_gene`, needs `ncbi_gene.enabled`). The last two take only a `name`; restrict their
+    GMTs to measured genes with `alien subset`."""
+    annotation: AnnotationSpec | None = None
+    """Primary annotation that maps symbols to Ensembl IDs; required for `ensembl_gtf`."""
     output_genes: GeneIdSpec | None = None
     """The final ID set: only these IDs are written, and IDs absent from the annotation can still be mapped through
     `symbol_column`."""
@@ -170,6 +172,24 @@ class TargetSpec(Model):
         for key in ("output_genes", "gene_filter"):
             data[key] = _blank_to_none(data.get(key))
         return data
+
+    @property
+    def gtf(self) -> AnnotationSpec:
+        """The annotation of an ``ensembl_gtf`` target."""
+        if self.annotation is None:
+            raise ValueError(f"target {self.name} of type {self.type} has no annotation")
+        return self.annotation
+
+    @model_validator(mode="after")
+    def _fits_type(self) -> TargetSpec:
+        if self.type == "ensembl_gtf":
+            if self.annotation is None:
+                raise ValueError(f"target {self.name} needs an annotation")
+            return self
+        given = [k for k in ("annotation", "output_genes", "gene_filter", "reference_universes") if getattr(self, k)]
+        if given:
+            raise ValueError(f"target {self.name} of type {self.type} does not take: {', '.join(given)}")
+        return self
 
     @model_validator(mode="after")
     def _one_gene_list(self) -> TargetSpec:

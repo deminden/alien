@@ -2383,8 +2383,16 @@
       "additionalProperties": false,
       "properties": {
         "annotation": {
-          "$ref": "#/$defs/AnnotationSpec",
-          "description": "Primary annotation that maps symbols to Ensembl IDs."
+          "anyOf": [
+            {
+              "$ref": "#/$defs/AnnotationSpec"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Primary annotation that maps symbols to Ensembl IDs; required for `ensembl_gtf`."
         },
         "gene_filter": {
           "anyOf": [
@@ -2426,16 +2434,19 @@
           "type": "object"
         },
         "type": {
-          "const": "ensembl_gtf",
           "default": "ensembl_gtf",
-          "description": "Target adapter; only `ensembl_gtf`.",
+          "description": "Gene IDs of the namespace: Ensembl IDs of an annotation (`ensembl_gtf`), current HGNC symbols (`hgnc_symbol`) or\nNCBI Gene (Entrez) IDs (`ncbi_gene`, needs `ncbi_gene.enabled`). The last two take only a `name`; restrict their\nGMTs to measured genes with `alien subset`.",
+          "enum": [
+            "ensembl_gtf",
+            "hgnc_symbol",
+            "ncbi_gene"
+          ],
           "title": "Type",
           "type": "string"
         }
       },
       "required": [
-        "name",
-        "annotation"
+        "name"
       ],
       "title": "TargetSpec",
       "type": "object"

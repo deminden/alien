@@ -517,10 +517,17 @@ is still uncertain. Counts are memberships (term-gene pairs) unless stated other
 - **Changed.** `display_name`, `external_id` and `trait_category` from pinned ontology releases;
   `metadata/term_relations.tsv.gz` and `metadata/unmatched_term_names.tsv`; `trait_categories` in `exclude_terms` rules;
   `evidence_type`, `direction`, `pair_id`, `name_group_min_jaccard` and `hub_fraction` columns.
-- **Not changed.** GMTs (byte-identical on all presets) and term IDs. The 849 GWAS terms that are not about a disease
+- **Not changed.** GMTs (byte-identical on all presets) and term IDs. The 855 GWAS terms that are not about a disease
   alone or in part stay in the preset, pending the author. No separate compact-identifier column: `external_id` already is
   one, unique within each MSigDB source.
 - **Uncertain.** Names are only as current as the releases MSigDB used.
+
+## Symbol and NCBI Gene ID namespaces
+
+- **Measured.** Against MSigDB's own columns ([e1_gene_ids](e1_gene_ids/README.md)): 99.97% of NCBI Gene ID memberships
+  and 99.8% of symbol memberships are shared; the symbol differences are renames.
+- **Changed.** `targets[].type: hgnc_symbol | ncbi_gene`, using the existing mapping chain.
+- **Not changed.** Presets still write GENCODE v47 only; whether they write all three is the author's choice.
 
 ## Summary of GMT-changing defaults
 

@@ -257,6 +257,8 @@ class Target:
     helper_ids: frozenset[str]  # GTF plus metadata fallbacks, before output-gene symbol rows are added
     metadata_fallbacks: tuple[dict[str, Any], ...] = ()
     reference_universes: dict[str, frozenset[str]] = field(default_factory=dict)
+    kind: str = "ensembl_gtf"  # the target's type; other types hold symbols or NCBI Gene IDs as gene IDs
+    id_disagreements: pd.DataFrame = field(default_factory=pd.DataFrame)
 
     @property
     def annotation_ids(self) -> frozenset[str]:

@@ -21,6 +21,7 @@ from .schema import (
     METADATA_FALLBACK_COLUMNS,
     MULTIPLICITY_COLUMNS,
     NCBI_AUDIT_COLUMNS,
+    NCBI_ID_DISAGREEMENT_COLUMNS,
     NCBI_SUMMARY_COLUMNS,
     NON_GENE_COLUMNS,
     NON_GENE_SUMMARY_COLUMNS,
@@ -172,8 +173,14 @@ OUTPUT_FILES: Final = (
     ),
     OutputFile(
         "metadata/gene_mapping_<target>.tsv.gz",
-        "The annotation helper used for one target (GTF, fallbacks and output-gene symbol rows).",
+        "The annotation helper used for one target (GTF, fallbacks and output-gene symbol rows). For `hgnc_symbol` and "
+        "`ncbi_gene` targets it has the columns `target_gene_id`, `gene_symbol` and `gene_biotype`.",
         ANNOTATION_COLUMNS,
+    ),
+    OutputFile(
+        "metadata/ncbi_gene_id_disagreements.tsv",
+        "Only for `ncbi_gene` targets: symbols whose NCBI Gene ID differs between HGNC and NCBI Gene, and the ID used.",
+        NCBI_ID_DISAGREEMENT_COLUMNS,
     ),
     OutputFile(
         "metadata/gene_symbol_master.tsv.gz",

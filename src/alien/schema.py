@@ -350,6 +350,14 @@ MULTIPLICITY_COLUMNS: Final = (
 MEMBERSHIP_COLUMNS: Final = ("target_namespace", "term_id", "gene")
 UNMATCHED_NAME_COLUMNS: Final = ("term_id", "source_tag", "original_name", "reason", "candidates")
 TERM_RELATION_COLUMNS: Final = ("target_namespace", "term_id", "parent_term_id", "ontology", "n_steps")
+NCBI_ID_DISAGREEMENT_COLUMNS: Final = (
+    "target_namespace",
+    "gene_symbol",
+    "hgnc_ncbi_gene_id",
+    "ncbi_gene_id",
+    "used_gene_id",
+)
+GENE_ID_HELPER_COLUMNS: Final = ("target_gene_id", "gene_symbol", "gene_biotype")
 TERM_CLUSTER_COLUMNS: Final = (
     "target_namespace",
     "term_id",

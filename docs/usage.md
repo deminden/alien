@@ -377,7 +377,21 @@ term_id_collisions:
 
 ## Targets
 
-The implemented target adapter is `ensembl_gtf`. It projects source terms into Ensembl stable gene IDs using a target annotation GTF. The GTF must contain `gene` records with `gene_id` and `gene_name` attributes.
+A target is one gene namespace, and a config can list several; each gets its own GMT:
+
+```yaml
+targets:
+  - {name: gencode47, annotation: {source: GENCODE, version: "47"}}   # Ensembl gene IDs
+  - {name: symbols_hgnc, type: hgnc_symbol}                            # current HGNC symbols
+  - {name: entrez, type: ncbi_gene}                                    # NCBI Gene (Entrez) IDs
+```
+
+`hgnc_symbol` and `ncbi_gene` need nothing but a name and hold every gene HGNC lists (`ncbi_gene` also those that only
+NCBI Gene names). NCBI Gene IDs come from HGNC; where NCBI Gene has another live ID for the symbol, the pair is listed
+in `metadata/ncbi_gene_id_disagreements.tsv`. To limit these GMTs to measured genes, use `alien subset`. The older
+`outputs.include_symbols` writes a similar symbols GMT without audit rows per mapping status.
+
+The rest of this section is about the default type, `ensembl_gtf`. It projects source terms into Ensembl stable gene IDs using a target annotation GTF. The GTF must contain `gene` records with `gene_id` and `gene_name` attributes.
 
 Each target has two separate roles:
 

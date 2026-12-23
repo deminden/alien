@@ -45,6 +45,8 @@ def _source_inputs(config: AlienConfig) -> list[tuple[str, Path]]:
 
 
 def _target_inputs(index: int, target: TargetSpec) -> list[tuple[str, Path]]:
+    if target.annotation is None:
+        return []
     prefix = f"targets[{index}]"
     candidates = [(f"{prefix}.annotation.path", target.annotation.path)]
     candidates += [
@@ -113,6 +115,8 @@ def _remote_sources(config: AlienConfig, source_dir: Path) -> list[str]:
 
 
 def _annotation_resource(target: TargetSpec, source_dir: Path) -> list[str]:
+    if target.annotation is None:
+        return []
     files = [("annotation", target.annotation)] + [
         (f"metadata_fallback_{i}", fallback) for i, fallback in enumerate(target.annotation.metadata_fallbacks, start=1)
     ]

@@ -30,8 +30,9 @@ from .paths import PathRoots
 from .reports import provenance, qc, report_md
 from .reports.formats import write_formats
 from .reports.tables import BuildData, report_tables
-from .resources.annotation import prepare_targets, write_target_annotation
+from .resources.annotation import write_target_annotation
 from .resources.ensembl_archive import build_archive_resolver
+from .resources.gene_ids import ENSEMBL_GTF, prepare_all_targets
 from .resources.hgnc import build_hgnc_maps, load_hgnc_table, load_withdrawn_symbols
 from .resources.ncbi import load_ncbi_maps
 from .resources.term_annotation import annotate_terms
@@ -210,11 +211,11 @@ def fetch(config: ConfigInput | AlienConfig | None = None, **options: Unpack[Bui
     annotate_terms(memberships, model, cache)
     hgnc = build_hgnc_maps(load_hgnc_table(cache, model.hgnc), _withdrawn(model, cache))
     ncbi = load_ncbi_maps(model.ncbi_gene, cache)
-    targets = prepare_targets(model.targets, cache, [])
+    targets = prepare_all_targets(model, cache, hgnc, ncbi)
     resolver = build_archive_resolver(model.ensembl_archive, cache)
     if resolver is not None:
         members = Memberships(memberships)
-        for target in targets:
+        for target in (t for t in targets if t.kind == ENSEMBL_GTF):
             known = target_context(target, model, hgnc, ncbi, resolver).known_ids
             resolver.prefetch(problematic_source_ids(members, known), target.name)
     cache.lock.save()
@@ -262,7 +263,8 @@ def _run(
 
     LOGGER.info("Loading mapping resources")
     hgnc_table = load_hgnc_table(cache, model.hgnc)
-    targets = prepare_targets(model.targets, cache, warnings)
+    hgnc, ncbi = build_hgnc_maps(hgnc_table, _withdrawn(model, cache)), load_ncbi_maps(model.ncbi_gene, cache)
+    targets = prepare_all_targets(model, cache, hgnc, ncbi)
     for target in targets:
         write_target_annotation(target, metadata / f"gene_mapping_{target.name}.tsv.gz", roots.frame)
     if model.outputs.copy_resources:
@@ -270,7 +272,6 @@ def _run(
 
     LOGGER.info("Projecting gene sets to configured namespaces")
     resolver = build_archive_resolver(model.ensembl_archive, cache)
-    hgnc, ncbi = build_hgnc_maps(hgnc_table, _withdrawn(model, cache)), load_ncbi_maps(model.ncbi_gene, cache)
     mapping = map_namespaces(memberships, model, targets, hgnc=hgnc, ncbi=ncbi, resolver=resolver)
     qc.log_archive_audit(mapping.archive_audit, model.ensembl_archive.unresolved_print_limit)
 
