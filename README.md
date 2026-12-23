@@ -31,6 +31,10 @@ The config controls which source libraries are used, which target namespace is w
 
 Every configuration option is listed in [docs/config.md](docs/config.md), every output file and column in [docs/outputs.md](docs/outputs.md), and every bundled source, with its pinning and licence, in [docs/sources.md](docs/sources.md).
 
+For many contrasts or several cohorts, see [docs/large_scale.md](docs/large_scale.md): one term list on every annotation,
+`alien subset` to restrict a build to the genes you measured, cluster and relation tables to collapse results, and
+GMTs with HGNC symbols or NCBI Gene IDs.
+
 ## Reproducible builds
 
 Remote resources (HGNC, NCBI Gene, GENCODE, MSigDB, Enrichr) change over time. Pin them once and rebuild without network access:
@@ -189,7 +193,7 @@ change in [CHANGES.md](docs/validation/CHANGES.md):
 
 ## Scope
 
-ALIEN officially supports human gene sets using HGNC symbols, Python MSigDB and Enrichr cache integration, optimized repeated-build caches, and Ensembl-style target namespaces. The code is organized so broader namespace integrations can be added later without tying the package to any single downstream analysis project.
+ALIEN supports human genes only, with Ensembl gene IDs of any GENCODE-style annotation, HGNC symbols or NCBI Gene IDs as output namespaces. Other species are not planned. The code is organized so broader namespace integrations can be added later without tying the package to any single downstream analysis project.
 
 ## Licences
 
