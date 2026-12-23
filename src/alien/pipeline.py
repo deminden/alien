@@ -27,7 +27,7 @@ from .mapping.project import Memberships
 from .model import Target, TermSet
 from .outputs import StagedOutput, drop_empty_tables, output_lock, prune_to_mode, write_manifest
 from .paths import PathRoots
-from .reports import manifest, provenance, qc, report_md, universes
+from .reports import labels, manifest, provenance, qc, report_md, universes
 from .resources.annotation import prepare_targets, write_target_annotation
 from .resources.ensembl_archive import build_archive_resolver
 from .resources.hgnc import build_hgnc_maps, load_hgnc_table, load_withdrawn_symbols
@@ -245,7 +245,7 @@ def _report_tables(
     return {
         "metadata/source_manifest.tsv": (manifest.build_source_manifest(memberships), None),
         "metadata/term_manifest.tsv.gz": (term_manifest, None),
-        "metadata/term_labels.tsv": (manifest.build_term_labels(term_manifest), None),
+        "metadata/term_labels.tsv": (labels.build_term_labels(term_manifest, filtered.filtered), None),
         "metadata/target_metadata_fallbacks.tsv": (qc.metadata_fallback_table(targets), None),
         "metadata/target_output_genes.tsv.gz": (qc.target_gene_id_table(targets, "output_genes"), None),
         "metadata/target_gene_filter.tsv.gz": (qc.target_gene_id_table(targets, "gene_filter"), None),

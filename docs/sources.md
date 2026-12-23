@@ -107,3 +107,28 @@ Opt-in per-cell-line sets: DepMap CRISPR dependencies, CCLE and NCI-60 expressio
 | Enrichr: DepMap | `DepMap`, else newest match of `DepMap.*(CRISPR\|Dependency)\|DepMap` | upstream; see [Enrichr](https://maayanlab.cloud/Enrichr). No year in the library name: contents can change between downloads. |
 | Enrichr: Cancer Cell Line Encyclopedia | `Cancer Cell Line Encyclopedia`, else newest match of `^Cancer_Cell_Line_Encyclopedia$\|Cancer.*Cell.*Line.*Encyclopedia` | upstream; see [Enrichr](https://maayanlab.cloud/Enrichr). |
 | Enrichr: NCI-60 | `NCI-60`, else newest match of `^NCI-60_Cancer_Cell_Lines$\|NCI-60` | upstream; see [Enrichr](https://maayanlab.cloud/Enrichr). |
+
+## Evidence type per source
+
+Written to `evidence_type` in `term_manifest` and `term_labels.tsv`. DisGeNET is decided per term: `curated` when at least half of its genes have a curated database behind them, else `text_mined`.
+
+| Source tag | Evidence type |
+|---|---|
+| `H` | computed |
+| `REACTOME` | curated |
+| `WIKIPATHWAYS` | curated |
+| `KEGG_MEDICUS` | curated |
+| `GOBP` | curated |
+| `GOMF` | curated |
+| `GOCC` | curated |
+| `HPO` | curated |
+| `CLINVAR` | curated |
+| `JENSEN_DISEASES_CURATED` | curated |
+| `JENSEN_DISEASES_EXPERIMENTAL` | experimental |
+| `GWAS_CATALOG` | association_study |
+| `C6` | experimental |
+| `C9` | experimental |
+| `3CA` | computed |
+| `CCLE` | experimental |
+| `DEPMAP` | experimental |
+| `NCI60` | experimental |

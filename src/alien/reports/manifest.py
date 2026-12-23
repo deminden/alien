@@ -7,17 +7,18 @@ from typing import Any
 
 import pandas as pd
 
-from ..filtering.genes import protein_coding_fraction, protein_coding_size
+from ..filtering.genes import hub_fraction, hub_genes, protein_coding_fraction, protein_coding_size
 from ..filtering.stage import FilterResult
-from ..model import SYMBOLS_NAMESPACE, RemovalReason, TermRecord, TermSet, name_key
-from ..schema import SOURCE_MANIFEST_COLUMNS, TERM_LABEL_COLUMNS, TERM_MANIFEST_COLUMNS
+from ..model import RemovalReason, TermRecord, TermSet, name_key
+from ..schema import SOURCE_MANIFEST_COLUMNS, TERM_MANIFEST_COLUMNS
+from .labels import evidence_type
 
 _META_COLUMNS = tuple(
     column
     for column in TERM_MANIFEST_COLUMNS[
         TERM_MANIFEST_COLUMNS.index("original_name") : TERM_MANIFEST_COLUMNS.index("source_license_note") + 1
     ]
-    if column != "name_group"
+    if column not in {"name_group", "evidence_type"}
 )
 _SOURCE_GROUP = ("source", "source_tag", "collection", "subcollection", "family", "aspect", "db_version")
 
@@ -66,11 +67,13 @@ def build_term_manifest(
     original_sizes = memberships.groupby("term_id")["gene_symbol"].nunique().to_dict()
     removed = _removals(removed_size, removed_redundancy)
     rows: list[dict[str, Any]] = []
+    hubs = {namespace: hub_genes(terms) for namespace, terms in final.items()}
     derived = {t: r for terms in filtered_input.values() for t, r in terms.items() if t not in meta.index}
     for term_id in sorted(set(meta.index) | set(derived)):
         term_meta = meta.loc[term_id].to_dict() if term_id in meta.index else dict(derived[term_id].meta)
         if term_id in derived:
             original_sizes.setdefault(term_id, derived[term_id].source_size)
+        evidence = evidence_type({str(key): value for key, value in term_meta.items()})
         for namespace, terms in mapped.items():
             record = terms.get(term_id) or filtered_input.get(namespace, {}).get(term_id)
             removal = removed.get((namespace, term_id), {})
@@ -83,12 +86,14 @@ def build_term_manifest(
                     "term_id": term_id,
                     "target_namespace": namespace,
                     **{column: term_meta.get(column, "") for column in _META_COLUMNS},
+                    "evidence_type": evidence,
                     "name_group": groups.get(term_id, ""),
                     "original_size_symbols": original_sizes.get(term_id, 0),
                     "size_after_mapping": len(genes),
                     "mapped_fraction": _fraction(record, original_sizes.get(term_id, 0)),
                     "protein_coding_fraction": protein_coding_fraction(genes, coding),
                     "size_protein_coding": protein_coding_size(genes, coding),
+                    "hub_fraction": hub_fraction(genes, hubs[namespace][term_meta["source_tag"]]) if kept else "",
                     "kept": kept,
                     "removed_reason": reason,
                     "representative_term_id": removal.get("representative_term_id", "") or term_id,
@@ -96,20 +101,6 @@ def build_term_manifest(
                 }
             )
     return pd.DataFrame(rows, columns=list(TERM_MANIFEST_COLUMNS))
-
-
-def build_term_labels(term_manifest: pd.DataFrame) -> pd.DataFrame:
-    """One row per term kept in any namespace, for labelling results (display name, upstream ID and URL).
-
-    Sizes are those in the first namespace that keeps the term, target namespaces before symbols."""
-    if term_manifest.empty:
-        return pd.DataFrame(columns=list(TERM_LABEL_COLUMNS))
-    kept = term_manifest[term_manifest["kept"].astype(str) == "True"]
-    symbols_last = kept.assign(last=kept["target_namespace"] == SYMBOLS_NAMESPACE)
-    ordered = symbols_last.sort_values(["term_id", "last"], kind="mergesort")
-    labels = ordered.drop_duplicates("term_id")
-    labels = labels.reindex(columns=list(TERM_LABEL_COLUMNS)).astype(object)
-    return labels.where(labels.notna(), "").reset_index(drop=True)
 
 
 def _parse(value: object) -> dict[str, Any]:

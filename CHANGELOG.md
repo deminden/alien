@@ -11,6 +11,8 @@ All notable changes to ALIEN are documented here. The format follows [Keep a Cha
 
 - One term list for several annotations: `filtering.decision_namespace` decides which terms are kept in one namespace and applies that to all, and `alien build --terms-from OUTDIR` (config: `filtering.term_set`) keeps exactly the terms of an earlier build, pinned in the lock. Terms that a namespace's own limits would have removed are listed in `qc/term_set_exceptions.tsv`. Off by default.
 
+- `term_manifest` and `term_labels.tsv` gain `evidence_type` (curated, experimental, computed, association_study, text_mined; per source in `config/defaults/evidence_types.yml`, per term for DisGeNET). `term_labels.tsv` gains `direction` and `pair_id` for `_UP`/`_DN` halves, and `name_group`, `name_group_n_sources` and `name_group_min_jaccard` for names that several sources share. `term_manifest` gains `hub_fraction`, the share of a term's genes among the 1% of genes with the most terms in its source.
+
 ### Changed (disease preset)
 
 - `disease_phenotype` takes DisGeNET from the scored v7.0 release instead of Enrichr's unscored library: score at least 0.05 (five text-mined publications, or stronger evidence), at most 300 genes per disease, without pairs that rest only on animal models or on HPO, ClinVar and GWAS Catalog, which the preset has as sources of their own. On GENCODE v47 it goes from 11,829 to 7,940 terms; type 2 diabetes, Huntington disease and atherosclerosis are back. See docs/validation/c1_disgenet.

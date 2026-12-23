@@ -9,6 +9,7 @@ from pathlib import Path
 
 from alien.config.presets import list_presets, load_preset_config
 from alien.config.schema import DisgenetSource, EnrichrRemoteSource, MsigdbRemoteSource
+from alien.reports.labels import EVIDENCE_TYPES
 from alien.sources.enrichr import ENRICHR_BASE_URL
 from alien.sources.msigdb import MSIGDB_RELEASES
 
@@ -122,6 +123,17 @@ def render() -> str:
             else:
                 rows = [(spec.type, "", "")]
             lines += [f"| {a} | {b} | {c} |" for a, b, c in rows]
+    lines += [
+        "",
+        "## Evidence type per source",
+        "",
+        "Written to `evidence_type` in `term_manifest` and `term_labels.tsv`. DisGeNET is decided per term: `curated` "
+        "when at least half of its genes have a curated database behind them, else `text_mined`.",
+        "",
+        "| Source tag | Evidence type |",
+        "|---|---|",
+        *(f"| `{tag}` | {evidence} |" for tag, evidence in EVIDENCE_TYPES.items()),
+    ]
     return "\n".join(lines) + "\n"
 
 

@@ -95,7 +95,9 @@ OUTPUT_FILES: Final = (
         "metadata/term_labels.tsv",
         "One row per term in any GMT: the name as written upstream, the upstream identifier (GO, Reactome, "
         "WikiPathways, HPO or MSigDB M-number), its URL and description, for labelling results downstream, "
-        "and its sizes in the first target namespace that keeps it.",
+        "and its sizes in the first target namespace that keeps it. `evidence_type` says what the memberships rest on; "
+        "`direction` and `pair_id` join the up and down halves of a signature; `name_group` joins terms of the same "
+        "name from several sources, with the lowest Jaccard similarity between their gene sets.",
         TERM_LABEL_COLUMNS,
         ("full", "minimal"),
     ),

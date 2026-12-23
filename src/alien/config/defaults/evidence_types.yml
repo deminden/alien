@@ -1,0 +1,28 @@
+# What a source's gene memberships rest on, per source tag. Written to term_manifest.evidence_type and
+# term_labels.evidence_type so that results can be filtered by it, and listed in docs/sources.md.
+#   curated            assembled by curators from the literature or from submitted records
+#   experimental       read off an experiment or a screen
+#   computed           derived from expression data by an algorithm
+#   association_study  genes reported for a trait by genome-wide association studies
+#   text_mined         co-mention in publications
+# DisGeNET is decided per term: `curated` when at least half of the term's genes have a curated database behind them,
+# else `text_mined`. A source without an entry has an empty evidence type.
+source_tags:
+  H: computed  # MSigDB Hallmark: refined by expression coherence from overlapping founder sets
+  REACTOME: curated
+  WIKIPATHWAYS: curated
+  KEGG_MEDICUS: curated
+  GOBP: curated  # GO annotations include computational inferences reviewed by curators
+  GOMF: curated
+  GOCC: curated
+  HPO: curated
+  CLINVAR: curated
+  JENSEN_DISEASES_CURATED: curated
+  JENSEN_DISEASES_EXPERIMENTAL: experimental
+  GWAS_CATALOG: association_study
+  C6: experimental  # MSigDB oncogenic signatures: expression after perturbing a cancer gene
+  C9: experimental  # MSigDB cell and drug perturbation signatures
+  3CA: computed  # Curated Cancer Cell Atlas metaprograms
+  CCLE: experimental
+  DEPMAP: experimental
+  NCI60: experimental

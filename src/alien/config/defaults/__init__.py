@@ -16,6 +16,7 @@ import yaml
 #: File stem -> top-level key.
 FILES = {
     "broad_disease_regex": "patterns",
+    "evidence_types": "source_tags",
     "exclude_terms": "rules",
     "source_priority": "families",
     "missing_value_tokens": "tokens",

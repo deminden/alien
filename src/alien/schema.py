@@ -148,6 +148,7 @@ TERM_MANIFEST_COLUMNS: Final = (
     "pmid",
     "family",
     "aspect",
+    "evidence_type",
     "source",
     "source_tag",
     "collection",
@@ -160,6 +161,7 @@ TERM_MANIFEST_COLUMNS: Final = (
     "mapped_fraction",
     "protein_coding_fraction",
     "size_protein_coding",
+    "hub_fraction",
     "kept",
     "removed_reason",
     "representative_term_id",
@@ -288,6 +290,12 @@ TERM_LABEL_COLUMNS: Final = (
     "description",
     "size_after_mapping",
     "size_protein_coding",
+    "evidence_type",
+    "direction",
+    "pair_id",
+    "name_group",
+    "name_group_n_sources",
+    "name_group_min_jaccard",
 )
 GENE_FREQUENCY_COLUMNS: Final = (
     "target_namespace",

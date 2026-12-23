@@ -75,6 +75,27 @@ def protein_coding_size(genes: Collection[str], biotypes: dict[str, str]) -> int
     return sum(biotypes.get(g, "") == PROTEIN_CODING for g in genes) if biotypes else ""
 
 
+#: Hub genes are the genes with the most terms in a source, this share of its genes.
+HUB_SHARE = 0.01
+
+
+def hub_genes(terms: TermSet) -> dict[str, frozenset[str]]:
+    """Per source tag, the top 1% of its genes by number of kept terms; genes tied at the cut are left out."""
+    counts: dict[str, Counter[str]] = {}
+    for record in terms.values():
+        counts.setdefault(record.source_tag, Counter()).update(record.genes)
+    hubs = {}
+    for tag, genes in counts.items():
+        ranked = sorted(genes.values(), reverse=True)
+        limit = ranked[int(HUB_SHARE * len(ranked))]
+        hubs[tag] = frozenset(gene for gene, n in genes.items() if n > limit)
+    return hubs
+
+
+def hub_fraction(genes: Collection[str], hubs: frozenset[str]) -> float:
+    return round(sum(gene in hubs for gene in genes) / len(genes), 4) if genes else 0.0
+
+
 def gene_frequency(final: dict[str, TermSet], targets: Sequence[Target]) -> pd.DataFrame:
     """Per namespace, gene and source tag: kept terms holding the gene and their share of that source's terms."""
     symbols = {
