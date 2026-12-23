@@ -6,12 +6,13 @@ GTEx v11 thyroid samples were contrasted by sex using DESeq2 on raw counts, adju
 - Tested universe: the 65295 genes with at least 10 reads summed over all samples and a finite DESeq2 Wald statistic; gene sets are restricted to these genes before testing, and genes outside them are never in a leading edge.
 - DESeq2 design: `~ AGE + DTHHRDY + SMRIN + SMTSISCH + SMCENTER + sex`.
 - GMT files under `results/alien_outputs`: `pathways/gmt/gtex_v11_gencode47.gmt`, `disease_phenotype/gmt/gtex_v11_gencode47.gmt`, `function_location/gmt/gtex_v11_gencode47.gmt`.
+- Licence of the DisGeNET terms: CC BY-NC-SA 4.0 (DisGeNET v7.0): non-commercial use, share alike, cite DisGeNET with its version.
 - rsfgsea: `rsfgsea` in multilevel mode.
 - Direction: positive NES means Female > Male; negative NES means Male > Female.
 
 ## Main Result
 
-FDR-significant enrichment was present in 3 of 3 collections. The broadest signal was in `Disease/phenotype` (274 Female > Male terms, 16 Male > Female terms), with the larger directional count in Female > Male sets.
+FDR-significant enrichment was present in 3 of 3 collections. The broadest signal was in `Disease/phenotype` (257 Female > Male terms, 13 Male > Female terms), with the larger directional count in Female > Male sets.
 
 ## Data Products
 
@@ -27,16 +28,16 @@ The figure below gives a collection-level view of significant enrichment. Detail
 Collection | Tested terms | FDR <= 0.05 | Strongest Female > Male | Strongest Male > Female
 --- | --- | --- | --- | ---
 Pathways | 7623 | 247 | GOBP: IMMUNE RESPONSE REGULATING CELL SURFACE RECEPTOR SIGNALING PATHWAY (NES 2.21, FDR 5.76e-16) | GOBP: CELLULAR PROCESS INVOLVED IN REPRODUCTION IN MULTICELLULAR ORGANISM (NES -1.91, FDR 0.00562)
-Disease/phenotype | 11795 | 290 | HPO: Abnormal lymphocyte morphology (NES 2.15, FDR 4.82e-11) | Jensen Diseases Experimental: AUTISTIC DISORDER (NES -2.33, FDR 1.84e-05)
+Disease/phenotype | 7929 | 270 | HPO: Abnormal lymphocyte morphology (NES 2.15, FDR 1.13e-09) | Jensen Diseases Experimental: AUTISTIC DISORDER (NES -2.33, FDR 2.95e-06)
 Function/location | 1823 | 26 | GOCC: T CELL RECEPTOR COMPLEX (NES 2.5, FDR 2.04e-13) | GOCC: AXONEME (NES -2.23, FDR 0.00445)
 
-Terms at FDR <= 0.05 within each collection, and after one Benjamini-Hochberg correction over all 21241 tests of all collections:
+Terms at FDR <= 0.05 within each collection, and after one Benjamini-Hochberg correction over all 17375 tests of all collections:
 
 | Collection | Tests | FDR within collection | FDR across collections |
 | --- | --- | --- | --- |
-| Pathways | 7623 | 247 | 241 |
-| Disease/phenotype | 11795 | 290 | 306 |
-| Function/location | 1823 | 26 | 30 |
+| Pathways | 7623 | 247 | 247 |
+| Disease/phenotype | 7929 | 270 | 260 |
+| Function/location | 1823 | 26 | 31 |
 
 ## Enrichment Results
 
@@ -69,22 +70,22 @@ Selected figure:
 
 - GMT: `results/alien_outputs/disease_phenotype/gmt/gtex_v11_gencode47.gmt`.
 - rsfgsea table: [gtex_thyroid_disease_phenotype_female_vs_male_rsfgsea.tsv](../../../../results/sex_contrast/gtex_thyroid/tables/gtex_thyroid_disease_phenotype_female_vs_male_rsfgsea.tsv)
-- Tested 11795 terms; 290 had FDR <= 0.05.
-- Strongest Female > Male signal: HPO: Abnormal lymphocyte morphology (NES 2.15, FDR 4.82e-11).
-- Strongest Male > Female signal: Jensen Diseases Experimental: AUTISTIC DISORDER (NES -2.33, FDR 1.84e-05).
+- Tested 7929 terms; 270 had FDR <= 0.05.
+- Strongest Female > Male signal: HPO: Abnormal lymphocyte morphology (NES 2.15, FDR 1.13e-09).
+- Strongest Male > Female signal: Jensen Diseases Experimental: AUTISTIC DISORDER (NES -2.33, FDR 2.95e-06).
 
 Top enrichment rows:
 
 Source | Collection | Term | NES | P value | FDR | Genes
 --- | --- | --- | --- | --- | --- | ---
-MSigDB | HPO | Abnormal lymphocyte morphology | 2.152 | 4.087e-15 | 4.821e-11 | 263
-MSigDB | HPO | Abnormal T cell morphology | 2.255 | 3.353e-13 | 1.978e-09 | 133
-MSigDB | HPO | Abnormality of humoral immunity | 1.9 | 1.031e-11 | 4.053e-08 | 359
-MSigDB | HPO | Abnormal leukocyte physiology | 1.934 | 1.523e-11 | 4.491e-08 | 353
-Enrichr | DisGeNET | Lupus Erythematosus, Discoid | 1.916 | 2.112e-10 | 4.982e-07 | 290
-MSigDB | HPO | Abnormal B cell morphology | 2.22 | 9.495e-10 | 1.754e-06 | 112
-Enrichr | Jensen Diseases Curated | PRIMARY IMMUNODEFICIENCY DISEASE | 2.021 | 1.041e-09 | 1.754e-06 | 215
-MSigDB | HPO | Decreased circulating IgG concentration | 2.034 | 2.897e-09 | 4.271e-06 | 118
+MSigDB | HPO | Abnormal lymphocyte morphology | 2.152 | 1.422e-13 | 1.127e-09 | 263
+MSigDB | HPO | Abnormal T cell morphology | 2.255 | 4.718e-13 | 1.871e-09 | 133
+DisGeNET | DisGeNET | Rheumatoid Arthritis | 2.003 | 2.148e-11 | 5.678e-08 | 298
+MSigDB | HPO | Abnormal B cell morphology | 2.22 | 5.876e-11 | 7.789e-08 | 112
+MSigDB | HPO | Abnormal lymphocyte count | 2.009 | 5.177e-11 | 7.789e-08 | 209
+DisGeNET | DisGeNET | Autoimmune Diseases | 2.001 | 7.859e-11 | 7.789e-08 | 291
+MSigDB | HPO | Abnormal leukocyte physiology | 1.934 | 7.099e-11 | 7.789e-08 | 353
+MSigDB | HPO | Abnormality of humoral immunity | 1.9 | 7.761e-11 | 7.789e-08 | 359
 
 Selected figure:
 

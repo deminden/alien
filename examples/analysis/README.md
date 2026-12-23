@@ -10,7 +10,7 @@ Rscript examples/analysis/gtex_thyroid_sex_contrast.R --help
 Rscript examples/analysis/tcga_lung_sex_contrast.R --help
 ```
 
-The committed reports were made with the disease preset as it was before DisGeNET v7.0, now
-`disease_phenotype_enrichr`; running the scripts again uses the new one.
+The disease collection includes DisGeNET v7.0 terms, licensed CC BY-NC-SA 4.0 (non-commercial, share alike); the
+reports say so.
 
 Reports: [GTEx thyroid](sex_contrast/gtex_thyroid/analysis.md), [TCGA lung](sex_contrast/tcga_lung/analysis.md).

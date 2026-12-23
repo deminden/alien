@@ -466,7 +466,11 @@ is still uncertain. Counts are memberships (term-gene pairs) unless stated other
   former default byte for byte on both targets. [current/](current/) and [current_v29/](current_v29/) hold both. The
   nightly check now asks for 56 of 56 diseases.
 - **Term IDs.** 8,985 of the 9,828 old DisGeNET IDs have a new one by name (`third_party/disgenet/enrichr_term_ids.tsv`).
-- **Not redone.** The example reports still show the earlier disease collection.
+- **Example reports** regenerated with the new disease collection (same samples, ranks and seed; the other collections
+  are unchanged). Disease terms at FDR 0.05: GTEx thyroid 290 of 11,795 -> 270 of 7,929; TCGA lung 599 of 11,820 -> 411
+  of 7,936. Among the DisGeNET terms: 127 of 5,628 -> 58 of 1,759 and 274 of 5,652 -> 112 of 1,765. Large sets for common
+  autoimmune diseases, which the size limit used to remove, now lead (rheumatoid arthritis, multiple sclerosis, type 1
+  diabetes). This shows what the new sets do in two contrasts; it does not show that they are better.
 - **Licence.** DisGeNET v7.0 is CC BY-NC-SA 4.0. The author confirmed that disease identifiers and names can be
   redistributed; the directory's README carries the UMLS notice.
 - **Uncertain.** Effect on enrichment results; the data end in early 2020.

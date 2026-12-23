@@ -8,6 +8,7 @@ TCGA LUAD and LUSC primary tumors from recount3 were contrasted by sex using DES
 - Tested universe: the 53984 genes with at least 10 reads summed over all samples and a finite DESeq2 Wald statistic; gene sets are restricted to these genes before testing, and genes outside them are never in a leading edge.
 - DESeq2 design: `~ project + age_at_diagnosis + sex`.
 - GMT files under `results/alien_outputs`: `pathways/gmt/tcga_recount3_gencode29.gmt`, `disease_phenotype/gmt/tcga_recount3_gencode29.gmt`, `function_location/gmt/tcga_recount3_gencode29.gmt`, `cancer_programs/gmt/tcga_recount3_gencode29.gmt`.
+- Licence of the DisGeNET terms: CC BY-NC-SA 4.0 (DisGeNET v7.0): non-commercial use, share alike, cite DisGeNET with its version.
 - rsfgsea: `rsfgsea` in multilevel mode.
 - Direction: positive NES means Female > Male; negative NES means Male > Female.
 
@@ -29,18 +30,18 @@ The figure below gives a collection-level view of significant enrichment. Detail
 Collection | Tested terms | FDR <= 0.05 | Strongest Female > Male | Strongest Male > Female
 --- | --- | --- | --- | ---
 Pathways | 7672 | 1184 | GOBP: LEUKOCYTE PROLIFERATION (NES 2.19, FDR 1.87e-14) | Hallmark: E2F TARGETS (NES -2.58, FDR 1.03e-10)
-Disease/phenotype | 11820 | 599 | Jensen Diseases Curated: PRIMARY IMMUNODEFICIENCY DISEASE (NES 2.19, FDR 9.38e-11) | DisGeNET: Spermatogenic Failure, Nonobstructive, Y-Linked (NES -2.4, FDR 8.56e-08)
+Disease/phenotype | 7936 | 411 | DisGeNET: Multiple Sclerosis (NES 2.11, FDR 8.59e-12) | Jensen Diseases Experimental: AUTISTIC DISORDER (NES -2.38, FDR 6.36e-07)
 Function/location | 1834 | 270 | GOCC: EXTERNAL SIDE OF PLASMA MEMBRANE (NES 2.32, FDR 4.38e-21) | GOMF: CATALYTIC ACTIVITY ACTING ON RNA (NES -2.16, FDR 2.38e-08)
 Cancer programmes | 399 | 162 | C9: GENES CORRELATED WITH RHOA DELETION (NES 2.63, FDR 6.34e-30) | 3CA: GAVISH 3CA METAPROGRAM CD4 T CELLS CELL CYCLE (NES -2.39, FDR 1.45e-05)
 
-Terms at FDR <= 0.05 within each collection, and after one Benjamini-Hochberg correction over all 21725 tests of all collections:
+Terms at FDR <= 0.05 within each collection, and after one Benjamini-Hochberg correction over all 17841 tests of all collections:
 
 | Collection | Tests | FDR within collection | FDR across collections |
 | --- | --- | --- | --- |
-| Pathways | 7672 | 1184 | 1029 |
-| Disease/phenotype | 11820 | 599 | 748 |
-| Function/location | 1834 | 270 | 228 |
-| Cancer programmes | 399 | 162 | 127 |
+| Pathways | 7672 | 1184 | 1069 |
+| Disease/phenotype | 7936 | 411 | 526 |
+| Function/location | 1834 | 270 | 240 |
+| Cancer programmes | 399 | 162 | 132 |
 
 ## Enrichment Results
 
@@ -75,22 +76,22 @@ Selected figures:
 
 - GMT: `results/alien_outputs/disease_phenotype/gmt/tcga_recount3_gencode29.gmt`.
 - rsfgsea table: [tcga_lung_disease_phenotype_female_vs_male_rsfgsea.tsv](../../../../results/sex_contrast/tcga_lung/tables/tcga_lung_disease_phenotype_female_vs_male_rsfgsea.tsv)
-- Tested 11820 terms; 599 had FDR <= 0.05.
-- Strongest Female > Male signal: Jensen Diseases Curated: PRIMARY IMMUNODEFICIENCY DISEASE (NES 2.19, FDR 9.38e-11).
-- Strongest Male > Female signal: DisGeNET: Spermatogenic Failure, Nonobstructive, Y-Linked (NES -2.4, FDR 8.56e-08).
+- Tested 7936 terms; 411 had FDR <= 0.05.
+- Strongest Female > Male signal: DisGeNET: Multiple Sclerosis (NES 2.11, FDR 8.59e-12).
+- Strongest Male > Female signal: Jensen Diseases Experimental: AUTISTIC DISORDER (NES -2.38, FDR 6.36e-07).
 
 Top enrichment rows:
 
 Source | Collection | Term | NES | P value | FDR | Genes
 --- | --- | --- | --- | --- | --- | ---
-Enrichr | Jensen Diseases Curated | PRIMARY IMMUNODEFICIENCY DISEASE | 2.192 | 7.935e-15 | 9.379e-11 | 216
-Enrichr | Jensen Diseases Curated | AUTOIMMUNE DISEASE | 2.222 | 9.882e-13 | 5.84e-09 | 170
-Enrichr | DisGeNET | Common Variable Immunodeficiency | 2.21 | 3.006e-12 | 1.184e-08 | 150
-MSigDB | HPO | Abnormal paranasal sinus morphology | 2.112 | 5.318e-12 | 1.571e-08 | 199
-MSigDB | HPO | Abnormal pulmonary thoracic imaging finding | 2.146 | 1.187e-11 | 2.805e-08 | 166
-Enrichr | Jensen Diseases Curated | AUTOIMMUNE DISEASE OF MUSCULOSKELETAL SYSTEM | 2.173 | 4.051e-11 | 7.981e-08 | 140
-Enrichr | DisGeNET | Spermatogenic Failure, Nonobstructive, Y-Linked | -2.404 | 5.072e-11 | 8.565e-08 | 16
-MSigDB | HPO | Abnormal nasopharynx morphology | 2.036 | 9.144e-11 | 1.351e-07 | 203
+DisGeNET | DisGeNET | Multiple Sclerosis | 2.114 | 1.463e-15 | 8.593e-12 | 296
+DisGeNET | DisGeNET | Autoimmune Diseases | 2.108 | 2.166e-15 | 8.593e-12 | 296
+Enrichr | Jensen Diseases Curated | PRIMARY IMMUNODEFICIENCY DISEASE | 2.192 | 2.272e-14 | 6.009e-11 | 216
+Enrichr | Jensen Diseases Curated | AUTOIMMUNE DISEASE | 2.222 | 2.994e-13 | 5.94e-10 | 170
+DisGeNET | DisGeNET | Diabetes Mellitus, Insulin-Dependent | 2.018 | 1.148e-12 | 1.822e-09 | 299
+MSigDB | HPO | Abnormal paranasal sinus morphology | 2.112 | 2.06e-12 | 2.725e-09 | 199
+DisGeNET | DisGeNET | Rheumatoid Arthritis | 1.978 | 9.6e-12 | 1.088e-08 | 299
+MSigDB | HPO | Abnormal pulmonary thoracic imaging finding | 2.146 | 1.694e-11 | 1.68e-08 | 166
 
 ### Function/location
 
