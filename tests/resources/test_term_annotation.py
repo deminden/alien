@@ -80,7 +80,7 @@ def _release(world: MiniWorld, name: str, kind: str, texts: list[str], prefix: s
     files = []
     for i, text in enumerate(texts):
         path = directory / f"{name}.{i}"
-        path.write_text(text, encoding="utf-8")
+        path.write_bytes(text.encode("utf-8"))  # the same bytes on Windows, for the checksum
         files.append(ResourceFile(path.name, f"https://x/{path.name}", hashlib.sha256(text.encode()).hexdigest()))
     return Release(name, "1", kind, tuple(files), prefix)
 
