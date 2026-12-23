@@ -452,6 +452,21 @@ is still uncertain. Counts are memberships (term-gene pairs) unless stated other
 - **G5.** README: exact reproducibility statement, Python 3.12+ at the install line, link to docs/sources.md, and a
   Validation section with the conclusions, including what was not shown.
 
+## Large-scale plan, C1: DisGeNET from the scored v7.0 release
+
+- **Baseline.** All five presets rebuilt on both targets from `1b1b22a`: the ten GMTs equal the reviewed builds byte for
+  byte.
+- **Measured.** [c1_disgenet/](c1_disgenet/): eleven rules against the current preset on both targets, the tie rules at
+  the cap, and gene IDs against symbols. Every rule covers 56 of 56 acceptance-list diseases (53 now).
+- **Changed.** Source types `disgenet` and `disgenet_sqlite`; members listed by NCBI Gene ID (status
+  `direct_ncbi_gene_id`); the derived pair table in `third_party/disgenet` under CC BY-NC-SA 4.0, kept out of the
+  wheel and the sdist; a licence notice in `qc/report.md` for builds with DisGeNET terms.
+- **Not changed.** No preset uses the new sources, so no bundled GMT changes. The rule, group terms and the
+  `DISGENET__<CUI>` IDs wait for the author; the old-to-new ID table follows with the switch.
+- **Licence.** DisGeNET v7.0 is CC BY-NC-SA 4.0. The author confirmed that disease identifiers and names can be
+  redistributed; the directory's README carries the UMLS notice.
+- **Uncertain.** Effect on enrichment results; the data end in early 2020.
+
 ## Summary of GMT-changing defaults
 
 See [DEFAULT_CHANGES.md](DEFAULT_CHANGES.md): ten defaults, with before and after counts per preset and target.

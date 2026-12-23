@@ -34,6 +34,9 @@ All notable changes to ALIEN are documented here. The format follows [Keep a Cha
 
 ### Added
 
+- Source type `disgenet`: DisGeNET v7.0 gene-disease pairs with scores, evidence and UMLS identifiers, with rules for entry type, supporting databases, score (optionally per disease) and a deterministic cap. The pairs are a derived table in `third_party/disgenet`, licensed CC BY-NC-SA 4.0 and not part of the PyPI package; installed users get it through `alien fetch`, pinned by sha256. `disgenet_sqlite` applies the same rules to DisGeNET's SQLite release. No bundled preset uses them yet; docs/validation/c1_disgenet compares the rules.
+- Members can be listed by NCBI Gene ID (`NCBIGene:<GeneID>`): they are looked up by ID, named by HGNC, and reported with the new mapping status `direct_ncbi_gene_id`. IDs without a gene are listed in `unmapped_genes` with the reason `ncbi_gene_id_withdrawn` or `ncbi_gene_id_unknown`.
+- `qc/report.md` states the licence of sources that restrict use of the GMTs (DisGeNET: non-commercial, share alike).
 - Interrupted downloads resume: the partial file is kept and the next attempt requests the rest with an HTTP Range request.
 - Windows is supported and tested in CI (and in the release workflow) next to Linux and macOS. Portable paths in outputs use forward slashes on every platform, so a Windows build writes the same bytes as a Linux one.
 - Optional extra `fast` (`pip install "bioalien[fast]"`): MSigDB RDS files are read with pyreadr, 25-27 times faster than rdata with identical tables (C5: 4 s instead of 109 s). rdata remains the default reader.

@@ -49,4 +49,5 @@ python scripts/review_outputs.py --all out/a docs/validation/baseline
 
 | Directory | Item | Question |
 |---|---|---|
+| [c1_disgenet](c1_disgenet/) | C1 (2026-12-23 plan) | Which gene sets of the scored DisGeNET v7.0 release should the disease preset carry? |
 | [a1_annotation_hgnc](a1_annotation_hgnc/) | A1 | How often do the annotation's gene names and HGNC's Ensembl IDs disagree, and which is right? |

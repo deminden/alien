@@ -311,6 +311,19 @@ sources:
 
 NCBI rescue maps are prepared once into a JSON cache after the raw NCBI files are read. Mapping resolves each distinct symbol once per target, so it runs in a single process; `--workers` parallelises redundancy filtering.
 
+`disgenet` builds gene sets from DisGeNET v7.0's scored gene-disease pairs. The data are licensed CC BY-NC-SA 4.0 and so are the GMTs that include them:
+
+```yaml
+sources:
+  - type: disgenet
+    min_score: 0.1
+    max_genes_per_term: 300
+    # Leave out pairs that rest only on animal models, or only on databases loaded as sources of their own.
+    exclude_pairs_only_from: [CTD_mouse, CTD_rat, MGD, RGD, HPO, CLINVAR, GWASCAT]
+```
+
+Terms are named by UMLS concept (`DISGENET__C0011860`); the disease name is in `display_name`, `term_labels.tsv` and the GMT description. Half of all pairs have a score of 0.02 or less (text mining only), and a score of 0.3 or more means in practice that a curated database supports the pair. [c1_disgenet](validation/c1_disgenet/README.md) compares thresholds. `disgenet_sqlite` applies the same rules to DisGeNET's own SQLite release (`path: disgenet_2020.db`), including the pairs from animal models only.
+
 `msigdb_tsv` reads one or more MSigDB-like tables with term names and symbols:
 
 ```yaml
