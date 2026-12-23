@@ -3,11 +3,11 @@
     python c1_disgenet.py --source-dir SRC --work WORK --out docs/validation/c1_disgenet \\
         [--override v29=target_v29.yml] [--database data/disgenet_2020.db]
 
-Every variant replaces only the Enrichr DisGeNET library of ``disease_phenotype``; ``enrichr (current)`` is the preset
-as it is. Writes ``rules.tsv`` (one row per variant and target), ``acceptance.tsv`` (genes per acceptance-list disease),
-``cap_rules.tsv`` (what the two tie rules do to capped diseases) and, with ``--database``, ``id_vs_symbol.tsv`` (where
-a gene's NCBI Gene ID and its symbol in the database lead). Only counts are written there, no gene sets; the per-gene
-table stays in WORK. ``--measure-only`` reuses the builds in WORK.
+Every variant replaces only the Enrichr DisGeNET library of ``disease_phenotype_enrichr``; ``enrichr (current)`` is that
+preset as it is, the default when the rules were compared. Writes ``rules.tsv`` (one row per variant and target),
+``acceptance.tsv`` (genes per acceptance-list disease), ``cap_rules.tsv`` (what the two tie rules do to capped diseases)
+and, with ``--database``, ``id_vs_symbol.tsv`` (where a gene's NCBI Gene ID and its symbol in the database lead). Only
+counts are written there, no gene sets; the per-gene table stays in WORK. ``--measure-only`` reuses the builds in WORK.
 """
 
 from __future__ import annotations
@@ -35,7 +35,7 @@ from alien.resources.ncbi import load_ncbi_maps
 from alien.sources.disgenet import DATA_DIRECTORY, DISEASES_FILE, PAIRS_FILE, read_tables, select_pairs
 
 ROOT = Path(__file__).resolve().parents[2]
-PRESET = "disease_phenotype"
+PRESET = "disease_phenotype_enrichr"  # the preset as it was when the rules were compared
 CURRENT = "enrichr (current)"
 SEPARATE = ["CTD_mouse", "CTD_rat", "MGD", "RGD", "HPO", "CLINVAR", "GWASCAT"]
 BROAD: dict[str, Any] = {"min_score": 0.1, "max_genes_per_term": 300, "exclude_pairs_only_from": SEPARATE}
@@ -52,6 +52,7 @@ VARIANTS: dict[str, dict[str, Any]] = {
     "3e every score, only animal pairs left out": {**BROAD, "min_score": 0.0, "exclude_pairs_only_from": SEPARATE[:4]},
     "4a adaptive: 0.3 or 10 genes, floor 0.1": ADAPTIVE,
     "4b adaptive: 0.3 or 10 genes, floor 0.06": {**ADAPTIVE, "min_score": 0.06},
+    "5 floor 0.05, cap 300 (chosen)": {**BROAD, "min_score": 0.05},
 }
 
 

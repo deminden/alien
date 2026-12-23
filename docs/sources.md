@@ -32,8 +32,8 @@ v7.0 database, licensed **CC BY-NC-SA 4.0** like the database and not under ALIE
 PyPI package: a source checkout reads it directly, an installed package downloads it with `alien fetch`, and both check
 its sha256. The source types `disgenet` (this table) and `disgenet_sqlite` (DisGeNET's own SQLite release) read it.
 Every GMT that includes DisGeNET terms carries its terms: non-commercial use, attribution with the version number, and
-sharing under the same licence. `source_license_note` and `qc/report.md` say so in each such build. No bundled preset
-uses these source types yet.
+sharing under the same licence. `source_license_note` and `qc/report.md` say so in each such build. The
+`disease_phenotype` preset uses it.
 
 ## MSigDB releases
 
@@ -64,7 +64,20 @@ GO molecular function and cellular component terms.
 
 ## Preset `disease_phenotype`
 
-HPO, DisGeNET, ClinVar, GWAS Catalog, and Jensen disease libraries.
+HPO, DisGeNET v7.0 (scored), ClinVar, GWAS Catalog, and Jensen disease libraries.
+
+| Source | Version or selection | Licence |
+|---|---|---|
+| MSigDB C5 HPO | release 2026.1 | [CC BY 4.0](https://www.gsea-msigdb.org/gsea/msigdb_license_terms.jsp) |
+| Enrichr: ClinVar | `ClinVar`, else newest match of `^ClinVar_[0-9]{4}$` | upstream; see [Enrichr](https://maayanlab.cloud/Enrichr). |
+| Enrichr: GWAS_Catalog | `GWAS_Catalog`, else newest match of `^GWAS_Catalog_[0-9]{4}$` | upstream; see [Enrichr](https://maayanlab.cloud/Enrichr). |
+| Enrichr: Jensen diseases curated | `Jensen diseases curated`, else newest match of `Jensen.*DISEASES.*Curated\|DISEASES.*Curated.*20[0-9]{2}` | upstream; see [Enrichr](https://maayanlab.cloud/Enrichr). |
+| Enrichr: Jensen diseases experimental | `Jensen diseases experimental`, else newest match of `Jensen.*DISEASES.*Experimental\|DISEASES.*Experimental.*20[0-9]{2}` | upstream; see [Enrichr](https://maayanlab.cloud/Enrichr). |
+| DisGeNET | release 7.0, score at least 0.05 | [CC BY-NC-SA 4.0](../third_party/disgenet/README.md) |
+
+## Preset `disease_phenotype_enrichr`
+
+The earlier disease_phenotype, with DisGeNET from Enrichr's unscored library.
 
 | Source | Version or selection | Licence |
 |---|---|---|

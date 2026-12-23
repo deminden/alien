@@ -456,13 +456,17 @@ is still uncertain. Counts are memberships (term-gene pairs) unless stated other
 
 - **Baseline.** All five presets rebuilt on both targets from `1b1b22a`: the ten GMTs equal the reviewed builds byte for
   byte.
-- **Measured.** [c1_disgenet/](c1_disgenet/): eleven rules against the current preset on both targets, the tie rules at
-  the cap, and gene IDs against symbols. Every rule covers 56 of 56 acceptance-list diseases (53 now).
+- **Measured.** [c1_disgenet/](c1_disgenet/): twelve rules against the earlier preset on both targets, the tie rules at
+  the cap, and gene IDs against symbols. Every rule covers 56 of 56 acceptance-list diseases (53 before).
 - **Changed.** Source types `disgenet` and `disgenet_sqlite`; members listed by NCBI Gene ID (status
   `direct_ncbi_gene_id`); the derived pair table in `third_party/disgenet` under CC BY-NC-SA 4.0, kept out of the
   wheel and the sdist; a licence notice in `qc/report.md` for builds with DisGeNET terms.
-- **Not changed.** No preset uses the new sources, so no bundled GMT changes. The rule, group terms and the
-  `DISGENET__<CUI>` IDs wait for the author; the old-to-new ID table follows with the switch.
+- **Decision (author).** `disease_phenotype` uses score ≥ 0.05 with at most 300 genes per disease, keeps group terms, and
+  takes the `DISGENET__<CUI>` IDs. The old configuration is the preset `disease_phenotype_enrichr`; its GMTs equal the
+  former default byte for byte on both targets. [current/](current/) and [current_v29/](current_v29/) hold both. The
+  nightly check now asks for 56 of 56 diseases.
+- **Term IDs.** 8,985 of the 9,828 old DisGeNET IDs have a new one by name (`third_party/disgenet/enrichr_term_ids.tsv`).
+- **Not redone.** The example reports still show the earlier disease collection.
 - **Licence.** DisGeNET v7.0 is CC BY-NC-SA 4.0. The author confirmed that disease identifiers and names can be
   redistributed; the directory's README carries the UMLS notice.
 - **Uncertain.** Effect on enrichment results; the data end in early 2020.

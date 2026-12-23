@@ -44,6 +44,8 @@ def _tags(cfg) -> set[str]:
         libraries = getattr(source, "libraries", None)
         if libraries:
             tags.update(library.source_tag for library in libraries)
+        elif source.type == "disgenet":
+            tags.add(source.source_tag)
         else:
             tags.add(f"{source.collection}:{source.subcollection or ''}")
     return tags
@@ -58,6 +60,19 @@ def test_cell_line_libraries_are_opt_in_only():
         assert "C4:CGN" not in tags, name
     assert _tags(load_preset_config("cell_lines")) == cell_line_tags
     assert _tags(load_preset_config("cancer")) == {"C6:", "C4:3CA", "C9:"}
+
+
+def test_disease_preset_uses_scored_disgenet_and_the_variant_the_enrichr_library() -> None:
+    default, variant = (load_preset_config(name) for name in ("disease", "disease_phenotype_enrichr"))
+    (scored,) = [source for source in default.sources if source.type == "disgenet"]
+    assert (scored.min_score, scored.max_genes_per_term) == (0.05, 300)
+    assert "group" in scored.types
+    assert _tags(default) == _tags(variant)
+    assert all(source.type != "disgenet" for source in variant.sources)
+    libraries = {lib.name for source in default.sources for lib in getattr(source, "libraries", [])}
+    assert "DisGeNET" not in libraries
+    assert variant.filtering == default.filtering
+    assert variant.project.outdir != default.project.outdir
 
 
 def test_every_bundled_preset_dry_runs(tmp_path) -> None:

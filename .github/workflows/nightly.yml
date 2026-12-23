@@ -19,7 +19,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        preset: [pathways, function_location, disease_phenotype, cancer_programs, cell_line_signatures]
+        preset: [pathways, function_location, disease_phenotype, disease_phenotype_enrichr, cancer_programs, cell_line_signatures]
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
       - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
@@ -46,7 +46,7 @@ jobs:
         if: matrix.preset == 'disease_phenotype'
         run: |
           python scripts/validation/b1b_acceptance.py out acceptance
-          python -c "import pandas as pd, sys; a = pd.read_csv('acceptance/acceptance.tsv', sep='\t'); n = int(a['accepted'].sum()); print(f'{n} of {len(a)} diseases present'); sys.exit(n < 53)"
+          python -c "import pandas as pd, sys; a = pd.read_csv('acceptance/acceptance.tsv', sep='\t'); n = int(a['accepted'].sum()); print(f'{n} of {len(a)} diseases present'); sys.exit(n < 56)"
       - name: Drift against the committed reference
         run: python scripts/drift_check.py review docs/validation/current/${{ matrix.preset }} --report drift.md
       - name: Keep the review

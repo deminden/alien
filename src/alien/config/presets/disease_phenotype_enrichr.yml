@@ -1,0 +1,49 @@
+# disease_phenotype as it was before DisGeNET's scored release: DisGeNET comes from Enrichr's library, an older
+# snapshot without scores or identifiers. Kept so that earlier builds can be reproduced.
+extends: disease_phenotype
+
+project:
+  outdir: results/alien_outputs/disease_phenotype_enrichr
+
+sources:
+  - type: msigdb_remote
+    version: "2026.1"
+    db_species: HS
+    collection: C5
+    subcollection: HPO
+  - type: enrichr_remote
+    libraries:
+      - name: DisGeNET
+        match: "^DisGeNET$"
+        source_tag: DISGENET
+        family: disease_phenotype
+        aspect: disease
+        # Each DisGeNET line starts with the term type (disease, phenotype or group), not a gene.
+        metadata_fields: [aspect]
+      - name: ClinVar
+        match: "^ClinVar_[0-9]{4}$"
+        source_tag: CLINVAR
+        family: disease_phenotype
+        aspect: disease
+      - name: GWAS_Catalog
+        match: "^GWAS_Catalog_[0-9]{4}$"
+        source_tag: GWAS_CATALOG
+        family: disease_phenotype
+        aspect: disease
+      - name: Jensen diseases curated
+        match: "Jensen.*DISEASES.*Curated|DISEASES.*Curated.*20[0-9]{2}"
+        source_tag: JENSEN_DISEASES_CURATED
+        family: disease_phenotype
+        aspect: disease
+      - name: Jensen diseases experimental
+        match: "Jensen.*DISEASES.*Experimental|DISEASES.*Experimental.*20[0-9]{2}"
+        source_tag: JENSEN_DISEASES_EXPERIMENTAL
+        family: disease_phenotype
+        aspect: disease
+
+gene_mapping:
+  # Short aliases from the text-mined DisGeNET library are rejected (min_alias_length); these two were checked
+  # against the terms that use them and are kept: HRX in leukaemia terms is KMT2A, ST2 (sST2) is IL1RL1 (IL33R).
+  manual_symbol_repairs:
+    HRX: KMT2A
+    ST2: IL33R

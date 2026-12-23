@@ -4,6 +4,13 @@ All notable changes to ALIEN are documented here. The format follows [Keep a Cha
 
 ## [0.3.0] - Unreleased
 
+### Changed (disease preset)
+
+- `disease_phenotype` takes DisGeNET from the scored v7.0 release instead of Enrichr's unscored library: score at least 0.05 (five text-mined publications, or stronger evidence), at most 300 genes per disease, without pairs that rest only on animal models or on HPO, ClinVar and GWAS Catalog, which the preset has as sources of their own. On GENCODE v47 it goes from 11,829 to 7,940 terms; type 2 diabetes, Huntington disease and atherosclerosis are back. See docs/validation/c1_disgenet.
+- **DisGeNET term IDs change** from `ENRICHR_DisGeNET__<name>` to `DISGENET__<UMLS CUI>`. The disease name is in `display_name`, `term_labels.tsv` and the GMT description; `third_party/disgenet/enrichr_term_ids.tsv` maps old IDs to new ones. Covered by the output schema version 4 of this release.
+- **Licence:** GMTs with these DisGeNET terms are CC BY-NC-SA 4.0 (non-commercial, attribution, share alike).
+- The earlier configuration stays available as the preset `disease_phenotype_enrichr`; its GMTs are unchanged.
+
 ### Changed (plugins)
 
 - Source plugins are checked against the full contract (`alien.sources.registry.SourcePlugin`): canonical columns only, string values, and `term_id`, `gene_symbol`, `source_tag` and `family` filled. A plugin source config can set `source_tag` and `family` for rows that leave them empty. A plugin that returned only `term_id` and `gene_symbol` now needs those two config keys. `examples/plugin` is a minimal installable plugin, tested in CI.
@@ -34,7 +41,7 @@ All notable changes to ALIEN are documented here. The format follows [Keep a Cha
 
 ### Added
 
-- Source type `disgenet`: DisGeNET v7.0 gene-disease pairs with scores, evidence and UMLS identifiers, with rules for entry type, supporting databases, score (optionally per disease) and a deterministic cap. The pairs are a derived table in `third_party/disgenet`, licensed CC BY-NC-SA 4.0 and not part of the PyPI package; installed users get it through `alien fetch`, pinned by sha256. `disgenet_sqlite` applies the same rules to DisGeNET's SQLite release. No bundled preset uses them yet; docs/validation/c1_disgenet compares the rules.
+- Source type `disgenet`: DisGeNET v7.0 gene-disease pairs with scores, evidence and UMLS identifiers, with rules for entry type, supporting databases, score (optionally per disease) and a deterministic cap. The pairs are a derived table in `third_party/disgenet`, licensed CC BY-NC-SA 4.0 and not part of the PyPI package; installed users get it through `alien fetch`, pinned by sha256. `disgenet_sqlite` applies the same rules to DisGeNET's SQLite release. docs/validation/c1_disgenet compares the rules.
 - Members can be listed by NCBI Gene ID (`NCBIGene:<GeneID>`): they are looked up by ID, named by HGNC, and reported with the new mapping status `direct_ncbi_gene_id`. IDs without a gene are listed in `unmapped_genes` with the reason `ncbi_gene_id_withdrawn` or `ncbi_gene_id_unknown`.
 - `qc/report.md` states the licence of sources that restrict use of the GMTs (DisGeNET: non-commercial, share alike).
 - Interrupted downloads resume: the partial file is kept and the next attempt requests the rest with an HTTP Range request.

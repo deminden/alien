@@ -59,7 +59,9 @@ Available preset aliases:
 
 - `pathways`: MSigDB Hallmark, Reactome, WikiPathways, KEGG MEDICUS reference pathways, and GO biological process terms.
 - `function`: GO molecular function and cellular component terms.
-- `disease`: HPO, DisGeNET, ClinVar, GWAS Catalog, and Jensen disease libraries.
+- `disease`: HPO, DisGeNET v7.0, ClinVar, GWAS Catalog, and Jensen disease libraries. Its DisGeNET terms make the GMT
+  non-commercial and share alike (see [Licences](#licences)). `disease_phenotype_enrichr` is the earlier version, with
+  DisGeNET from Enrichr's unscored library.
 - `cancer` (`cancer_programs`): MSigDB C6 oncogenic signatures, C4 3CA tumour programmes and C9, for tumour data.
 - `cell_lines` (`cell_line_signatures`): opt-in per-cell-line sets (DepMap CRISPR dependencies, CCLE, NCI-60). No
   default collection contains cell-line terms: in bulk tissue they mostly re-detect immune infiltration and
@@ -185,8 +187,9 @@ change in [CHANGES.md](https://github.com/deminden/alien/blob/v0.3.0/docs/valida
 - Against GENCODE v29, v39 and v47 the pathways preset keeps 94-97% of its terms identical.
 - On 38 GEO2KEGG benchmark datasets the known target KEGG pathway ranks the same with ALIEN's GMTs as with msigdbr or
   raw Enrichr ([g1_benefit](https://github.com/deminden/alien/blob/v0.3.0/docs/validation/g1_benefit/README.md)): ALIEN keeps a few more target genes, with no
-  measurable effect on the rank. Three of 56 common diseases have no term in the disease preset at the default size
-  limit.
+  measurable effect on the rank.
+- The disease preset has a term for each of 56 common diseases on the acceptance list
+  ([c1_disgenet](https://github.com/deminden/alien/blob/v0.3.0/docs/validation/c1_disgenet/README.md)).
 
 ## Scope
 

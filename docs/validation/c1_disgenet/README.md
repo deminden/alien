@@ -1,7 +1,8 @@
 # C1: DisGeNET from the scored v7.0 release
 
-**Question.** The disease preset reads Enrichr's `DisGeNET` library: an old, unversioned snapshot without scores,
+**Question.** The disease preset read Enrichr's `DisGeNET` library: an old, unversioned snapshot without scores,
 evidence or disease identifiers. DisGeNET v7.0 has all three. Which of its gene sets should the preset carry?
+"Current" below is the preset at the time, now `disease_phenotype_enrichr`.
 
 **Input.** `third_party/disgenet`: 1,125,165 gene-disease pairs derived from the SQLite release (sha256 `a20f1b40…`) by
 `scripts/derive_disgenet.py`. Re-derived counts agree with the plan: 3,261,324 evidence rows, 1,135,045 pairs, one
@@ -24,6 +25,7 @@ which the preset loads as sources of their own. Except in rules 1 and 3e, pairs 
 | 1 score ≥ 0.3 | 762 | 6,931 | 32,897 | 22 | 27% | TNF 20% | 27% | 53 | 589 |
 | 2 score ≥ 0.1 | 1,437 | 7,609 | 72,697 | 24 | 26% | TNF 28% | 33% | 55 | 1,161 |
 | 3a score ≥ 0.06 | 1,648 | 7,821 | 87,512 | 24 | 27% | TNF 31% | 35% | 55 | 1,346 |
+| **5 score ≥ 0.05 (chosen)** | 1,767 | 7,940 | 95,351 | 24 | 26% | TNF 34% | 35% | 55 | 1,447 |
 | 3c score ≥ 0.02 | 3,009 | 9,182 | 181,490 | 26 | 24% | TNF 39% | 29% | 55 | 2,511 |
 | 3d every score | 6,541 | 12,715 | 451,538 | 31 | 21% | TNF 34% | 17% | 55 | 4,110 |
 | 3e every score, separate databases kept | 8,508 | 14,677 | 587,363 | 31 | 21% | TNF 26% | 21% | 55 | 5,119 |
@@ -71,8 +73,14 @@ gout; CFTR; FBN1). One weakness: older candidate genes rank high in complex trai
 
 ## Decision
 
-No preset changed. The author decides which rule the default carries, whether group terms are built, and whether term IDs
-become `DISGENET__<UMLS CUI>`. The numbers favour **rule 2 with `stable_rank` and group terms kept**: it restores every
-listed disease with sets of useful size. **Rule 3c** is the alternative if breadth matters more than hub load.
+The author chose **rule 5**: score at least 0.05, at most 300 genes with `stable_rank`, group terms kept, and term IDs
+`DISGENET__<UMLS CUI>`.
+
+- **The threshold has a meaning.** Below 0.1 every remaining pair is text-mined, and its score is 0.01 per publication.
+  So 0.05 is "at least five publications, or stronger evidence".
+- **Against 0.1** it adds 348 terms, among them neuromyelitis optica, giant cell arteritis, Addison disease and ataxia
+  telangiectasia, and drops 18. A term kept by both grows by 8% in the median, and the share of terms under 15 genes
+  stays at 26%. The cost is hub load: TNF goes from 28% to 34% of terms.
+- **Below 0.05** two to four publications are enough. At 0.02 memberships nearly double again and TNF reaches 39%.
 
 **Uncertain.** Whether scored sets give better enrichment results was not tested. DisGeNET v7.0 ends in early 2020.

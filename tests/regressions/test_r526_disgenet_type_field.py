@@ -27,10 +27,10 @@ def test_leading_field_becomes_the_term_aspect(mini_world: MiniWorld) -> None:
     assert read_tsv(result.outdir / "metadata" / "dropped_non_gene_tokens.tsv.gz").empty
 
 
-def test_disease_phenotype_preset_reads_the_disgenet_type_field() -> None:
+def test_disease_phenotype_enrichr_preset_reads_the_disgenet_type_field() -> None:
     from alien.pipeline import resolve_build_config
 
-    config = resolve_build_config("disease_phenotype")
+    config = resolve_build_config("disease_phenotype_enrichr")
     libraries = [lib for source in config.sources if source.type == "enrichr_remote" for lib in source.libraries]
     disgenet = next(lib for lib in libraries if lib.source_tag == "DISGENET")
     assert disgenet.metadata_fields == ["aspect"]

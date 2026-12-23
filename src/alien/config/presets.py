@@ -39,8 +39,13 @@ PRESETS: tuple[Preset, ...] = (
     Preset(
         name="disease_phenotype",
         filename="disease_phenotype.yml",
-        description="HPO, DisGeNET, ClinVar, GWAS Catalog, and Jensen disease libraries.",
+        description="HPO, DisGeNET v7.0 (scored), ClinVar, GWAS Catalog, and Jensen disease libraries.",
         aliases=("disease",),
+    ),
+    Preset(
+        name="disease_phenotype_enrichr",
+        filename="disease_phenotype_enrichr.yml",
+        description="The earlier disease_phenotype, with DisGeNET from Enrichr's unscored library.",
     ),
     Preset(
         name="cancer_programs",

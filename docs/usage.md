@@ -28,7 +28,7 @@ alien build disease
 alien build cancer
 ```
 
-The bundled preset names are `pathways`, `function_location`, `disease_phenotype`, `cancer_programs` and `cell_line_signatures`. Short aliases are `function`, `disease`, `cancer` (also the old name `cancer_dependency`) and `cell_lines`. The cell-line preset is opt-in: no other preset contains per-cell-line terms. `alien presets` lists the installed presets and their package paths. Presets are packaged with ALIEN for offline config resolution and are GTEx/Gencode47-only by default.
+The bundled preset names are `pathways`, `function_location`, `disease_phenotype`, `disease_phenotype_enrichr`, `cancer_programs` and `cell_line_signatures`. Short aliases are `function`, `disease`, `cancer` (also the old name `cancer_dependency`) and `cell_lines`. The cell-line preset is opt-in: no other preset contains per-cell-line terms. `alien presets` lists the installed presets and their package paths. Presets are packaged with ALIEN for offline config resolution and are GTEx/Gencode47-only by default.
 
 Choose the GENCODE version your expression data was quantified on, not the newest release. GTEx v11 uses GENCODE v47, which is why the presets target it. A newer annotation adds gene IDs that can never appear in older data: they drop out of enrichment and shift the effective gene universe. If your counts use another release, override the target's `annotation.version` (and its `name`).
 
@@ -316,13 +316,13 @@ NCBI rescue maps are prepared once into a JSON cache after the raw NCBI files ar
 ```yaml
 sources:
   - type: disgenet
-    min_score: 0.1
+    min_score: 0.05
     max_genes_per_term: 300
     # Leave out pairs that rest only on animal models, or only on databases loaded as sources of their own.
     exclude_pairs_only_from: [CTD_mouse, CTD_rat, MGD, RGD, HPO, CLINVAR, GWASCAT]
 ```
 
-Terms are named by UMLS concept (`DISGENET__C0011860`); the disease name is in `display_name`, `term_labels.tsv` and the GMT description. Half of all pairs have a score of 0.02 or less (text mining only), and a score of 0.3 or more means in practice that a curated database supports the pair. [c1_disgenet](validation/c1_disgenet/README.md) compares thresholds. `disgenet_sqlite` applies the same rules to DisGeNET's own SQLite release (`path: disgenet_2020.db`), including the pairs from animal models only.
+Terms are named by UMLS concept (`DISGENET__C0011860`); the disease name is in `display_name`, `term_labels.tsv` and the GMT description. These are the settings of the `disease_phenotype` preset. Below 0.1 the score is 0.01 per text-mined publication, so 0.05 means at least five publications or stronger evidence, and a score of 0.3 or more means in practice that a curated database supports the pair. [c1_disgenet](validation/c1_disgenet/README.md) compares thresholds. `disgenet_sqlite` applies the same rules to DisGeNET's own SQLite release (`path: disgenet_2020.db`), including the pairs from animal models only.
 
 `msigdb_tsv` reads one or more MSigDB-like tables with term names and symbols:
 

@@ -15,13 +15,6 @@ sources:
     subcollection: HPO
   - type: enrichr_remote
     libraries:
-      - name: DisGeNET
-        match: "^DisGeNET$"
-        source_tag: DISGENET
-        family: disease_phenotype
-        aspect: disease
-        # Each DisGeNET line starts with the term type (disease, phenotype or group), not a gene.
-        metadata_fields: [aspect]
       - name: ClinVar
         match: "^ClinVar_[0-9]{4}$"
         source_tag: CLINVAR
@@ -43,6 +36,15 @@ sources:
         family: disease_phenotype
         aspect: disease
 
+  # DisGeNET v7.0 with its scores (CC BY-NC-SA 4.0: GMTs with these terms are non-commercial and share alike).
+  # Text mining scores 0.01 per publication, so 0.05 means at least five publications or stronger evidence;
+  # docs/validation/c1_disgenet compares thresholds.
+  - type: disgenet
+    min_score: 0.05
+    max_genes_per_term: 300
+    # Pairs that rest only on animal models, or only on databases loaded above as sources of their own, are left out.
+    exclude_pairs_only_from: [CTD_mouse, CTD_rat, MGD, RGD, HPO, CLINVAR, GWASCAT]
+
 targets:
   - name: gtex_v11_gencode47
     type: ensembl_gtf
@@ -56,13 +58,6 @@ filtering:
   # Broad categories ("disease", top-level Disease Ontology and HPO organ-system classes) are removed with the
   # built-in filtering.broad_disease_regex; add more with extra_broad_disease_regex.
   drop_broad_disease_terms: true
-
-gene_mapping:
-  # Short aliases from the text-mined DisGeNET library are rejected (min_alias_length); these two were checked
-  # against the terms that use them and are kept: HRX in leukaemia terms is KMT2A, ST2 (sST2) is IL1RL1 (IL33R).
-  manual_symbol_repairs:
-    HRX: KMT2A
-    ST2: IL33R
 
 redundancy:
   exact_duplicate_removal: true

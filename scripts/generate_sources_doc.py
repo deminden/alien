@@ -8,7 +8,7 @@ import sys
 from pathlib import Path
 
 from alien.config.presets import list_presets, load_preset_config
-from alien.config.schema import EnrichrRemoteSource, MsigdbRemoteSource
+from alien.config.schema import DisgenetSource, EnrichrRemoteSource, MsigdbRemoteSource
 from alien.sources.enrichr import ENRICHR_BASE_URL
 from alien.sources.msigdb import MSIGDB_RELEASES
 
@@ -50,8 +50,8 @@ v7.0 database, licensed **CC BY-NC-SA 4.0** like the database and not under ALIE
 PyPI package: a source checkout reads it directly, an installed package downloads it with `alien fetch`, and both check
 its sha256. The source types `disgenet` (this table) and `disgenet_sqlite` (DisGeNET's own SQLite release) read it.
 Every GMT that includes DisGeNET terms carries its terms: non-commercial use, attribution with the version number, and
-sharing under the same licence. `source_license_note` and `qc/report.md` say so in each such build. No bundled preset
-uses these source types yet.
+sharing under the same licence. `source_license_note` and `qc/report.md` say so in each such build. The
+`disease_phenotype` preset uses it.
 
 ## MSigDB releases
 
@@ -116,6 +116,9 @@ def render() -> str:
                 rows = [_msigdb_row(spec)]
             elif isinstance(spec, EnrichrRemoteSource):
                 rows = _enrichr_rows(spec)
+            elif isinstance(spec, DisgenetSource):
+                licence = "[CC BY-NC-SA 4.0](../third_party/disgenet/README.md)"
+                rows = [("DisGeNET", f"release {spec.version}, score at least {spec.min_score:g}", licence)]
             else:
                 rows = [(spec.type, "", "")]
             lines += [f"| {a} | {b} | {c} |" for a, b, c in rows]

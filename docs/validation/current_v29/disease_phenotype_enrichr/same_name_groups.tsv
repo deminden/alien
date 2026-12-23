@@ -1,0 +1,1298 @@
+name_key	source_tags	n_sources
+11 pairs of ribs	DISGENET,HPO	2
+3 methylglutaconic aciduria	DISGENET,HPO	2
+abdominal aortic aneurysm	GWAS_CATALOG,HPO	2
+abdominal obesity metabolic syndrome	DISGENET,JENSEN_DISEASES_EXPERIMENTAL	2
+abdominal pain	DISGENET,HPO	2
+abnormal brain fdg positron emission tomography	DISGENET,HPO	2
+abnormal cortical bone morphology	DISGENET,HPO	2
+abnormal cortical gyration	DISGENET,HPO	2
+abnormal diaphysis morphology	DISGENET,HPO	2
+abnormal form of the vertebral bodies	DISGENET,HPO	2
+abnormal lower motor neuron morphology	DISGENET,HPO	2
+abnormal lung lobation	DISGENET,HPO	2
+abnormal mitochondria in muscle tissue	DISGENET,HPO	2
+abnormal platelet function	DISGENET,HPO	2
+abnormal upper motor neuron morphology	DISGENET,HPO	2
+abnormal vertebral segmentation and fusion	DISGENET,HPO	2
+abnormality of coagulation	DISGENET,HPO	2
+abnormality of the hypothalamus pituitary axis	DISGENET,HPO	2
+abnormality of the pharynx	DISGENET,HPO	2
+abnormality of the tonsils	DISGENET,HPO	2
+abnormally low pitched voice	DISGENET,HPO	2
+abscess	DISGENET,HPO	2
+absence epilepsy	DISGENET,JENSEN_DISEASES_CURATED	2
+absence of pubertal development	DISGENET,HPO	2
+absence of secondary sex characteristics	DISGENET,HPO	2
+absent earlobe	DISGENET,HPO	2
+absent eyebrow	DISGENET,HPO	2
+absent fingernail	DISGENET,HPO	2
+absent speech	DISGENET,HPO	2
+absent toenail	DISGENET,HPO	2
+acanthocytosis	DISGENET,HPO	2
+acantholysis	DISGENET,HPO	2
+acanthosis nigricans	DISGENET,HPO	2
+acne	DISGENET,HPO,JENSEN_DISEASES_EXPERIMENTAL	3
+acquired metabolic disease	JENSEN_DISEASES_CURATED,JENSEN_DISEASES_EXPERIMENTAL	2
+action tremor	DISGENET,HPO	2
+acute coronary syndrome	DISGENET,HPO	2
+acute kidney injury	DISGENET,HPO	2
+acute leukemia	DISGENET,HPO,JENSEN_DISEASES_EXPERIMENTAL	3
+acute myeloid leukemia	CLINVAR,HPO,JENSEN_DISEASES_CURATED	3
+acute pancreatitis	DISGENET,HPO,JENSEN_DISEASES_EXPERIMENTAL	3
+adducted thumb	DISGENET,HPO	2
+adenocarcinoma	JENSEN_DISEASES_CURATED,JENSEN_DISEASES_EXPERIMENTAL	2
+adolescent idiopathic scoliosis	DISGENET,GWAS_CATALOG	2
+adrenal hyperplasia	DISGENET,HPO	2
+adrenal hypoplasia	DISGENET,HPO	2
+adrenocortical carcinoma	DISGENET,HPO	2
+agammaglobulinemia	DISGENET,HPO,JENSEN_DISEASES_CURATED	3
+age related macular degeneration	CLINVAR,DISGENET,GWAS_CATALOG	3
+agenesis of corpus callosum	DISGENET,HPO	2
+aggressive behavior	DISGENET,HPO	2
+agitation	DISGENET,HPO	2
+agyria	DISGENET,HPO	2
+airway obstruction	DISGENET,HPO	2
+akathisia	DISGENET,HPO	2
+akinesia	DISGENET,HPO	2
+alacrima	DISGENET,HPO	2
+albinism	DISGENET,HPO	2
+albuminuria	DISGENET,HPO	2
+alcohol consumption	DISGENET,GWAS_CATALOG	2
+alcohol use disorder	DISGENET,GWAS_CATALOG	2
+alkalosis	DISGENET,HPO	2
+allergic rhinitis	GWAS_CATALOG,HPO	2
+allergic sensitization	DISGENET,GWAS_CATALOG	2
+allergy	GWAS_CATALOG,HPO	2
+alopecia	DISGENET,HPO,JENSEN_DISEASES_EXPERIMENTAL	3
+alopecia areata	DISGENET,GWAS_CATALOG,JENSEN_DISEASES_EXPERIMENTAL	3
+alopecia totalis	DISGENET,HPO	2
+alopecia universalis	DISGENET,HPO	2
+alzheimer disease	CLINVAR,HPO	2
+amaurosis fugax	DISGENET,HPO	2
+ambiguous genitalia	DISGENET,HPO	2
+amblyopia	DISGENET,HPO	2
+amelogenesis imperfecta	CLINVAR,DISGENET,HPO	3
+amenorrhea	DISGENET,HPO	2
+aminoaciduria	DISGENET,HPO	2
+amyloidosis	CLINVAR,JENSEN_DISEASES_CURATED	2
+amyotrophic lateral sclerosis	CLINVAR,GWAS_CATALOG,HPO,JENSEN_DISEASES_CURATED	4
+amyotrophic lateral sclerosis sporadic	DISGENET,GWAS_CATALOG	2
+anasarca	DISGENET,HPO	2
+anemia	DISGENET,JENSEN_DISEASES_CURATED	2
+anencephaly	DISGENET,HPO	2
+angina pectoris	DISGENET,HPO	2
+angioedema	DISGENET,HPO	2
+angle closure glaucoma	DISGENET,JENSEN_DISEASES_EXPERIMENTAL	2
+anhidrosis	DISGENET,HPO	2
+aniridia	DISGENET,HPO	2
+ankle clonus	DISGENET,HPO	2
+ankle contracture	DISGENET,HPO	2
+ankylosing spondylitis	DISGENET,GWAS_CATALOG,JENSEN_DISEASES_CURATED,JENSEN_DISEASES_EXPERIMENTAL	4
+anonychia	DISGENET,HPO	2
+anorexia	DISGENET,HPO	2
+anorexia nervosa	DISGENET,GWAS_CATALOG	2
+anosmia	DISGENET,HPO	2
+anterior pituitary hypoplasia	DISGENET,HPO	2
+anterior uveitis	DISGENET,HPO	2
+anteriorly placed anus	DISGENET,HPO	2
+anxiety	DISGENET,GWAS_CATALOG	2
+aortic aneurysm	CLINVAR,DISGENET,HPO	3
+aortic disease	JENSEN_DISEASES_CURATED,JENSEN_DISEASES_EXPERIMENTAL	2
+aortic valve calcification	DISGENET,HPO	2
+aortic valve stenosis	DISGENET,HPO	2
+apathy	DISGENET,HPO	2
+aphasia	DISGENET,HPO	2
+aplasia cutis congenita	DISGENET,HPO	2
+aplasia hypoplasia involving the skeletal musculature	DISGENET,HPO	2
+aplasia hypoplasia of the abdominal wall musculature	DISGENET,HPO	2
+aplasia hypoplasia of the breasts	DISGENET,HPO	2
+aplasia hypoplasia of the earlobes	DISGENET,HPO	2
+aplasia hypoplasia of the lungs	DISGENET,HPO	2
+aplasia hypoplasia of the radius	DISGENET,HPO	2
+aplasia hypoplasia of the skin	DISGENET,HPO	2
+aplasia hypoplasia of the thumb	DISGENET,HPO	2
+aplastic anemia	DISGENET,HPO,JENSEN_DISEASES_CURATED	3
+aplastic hypoplastic toenail	DISGENET,HPO	2
+apnea	DISGENET,HPO	2
+aqueductal stenosis	DISGENET,HPO	2
+arachnodactyly	DISGENET,HPO	2
+areflexia of lower limbs	DISGENET,HPO	2
+arrhythmogenic right ventricular cardiomyopathy	CLINVAR,JENSEN_DISEASES_CURATED	2
+arrhythmogenic right ventricular dysplasia	CLINVAR,DISGENET	2
+arterial thrombosis	DISGENET,HPO	2
+arteriovenous fistula	DISGENET,HPO	2
+arthralgia	DISGENET,HPO	2
+arthrogryposis	CLINVAR,DISGENET	2
+arthrogryposis multiplex congenita	CLINVAR,HPO	2
+arthropathy	DISGENET,HPO	2
+ascites	DISGENET,HPO	2
+aspiration pneumonia	DISGENET,HPO	2
+asthma	HPO,JENSEN_DISEASES_EXPERIMENTAL	2
+astigmatism	DISGENET,HPO	2
+astrocytosis	DISGENET,HPO	2
+asymmetric septal hypertrophy	DISGENET,HPO	2
+atelectasis	DISGENET,HPO	2
+athetosis	DISGENET,HPO	2
+atopic dermatitis	GWAS_CATALOG,HPO,JENSEN_DISEASES_EXPERIMENTAL	3
+atrial fibrillation	CLINVAR,DISGENET,GWAS_CATALOG,HPO,JENSEN_DISEASES_CURATED	5
+atrioventricular canal defect	DISGENET,HPO	2
+atrophy degeneration affecting the brainstem	DISGENET,HPO	2
+attention deficit hyperactivity disorder	DISGENET,GWAS_CATALOG,HPO	3
+attenuation of retinal blood vessels	DISGENET,HPO	2
+atypical hemolytic uremic syndrome	CLINVAR,DISGENET	2
+atypical scarring of skin	DISGENET,HPO	2
+autism	CLINVAR,GWAS_CATALOG,HPO	3
+autism spectrum disorder	CLINVAR,GWAS_CATALOG,JENSEN_DISEASES_CURATED	3
+autoimmune disease of endocrine system	JENSEN_DISEASES_CURATED,JENSEN_DISEASES_EXPERIMENTAL	2
+autoimmune hemolytic anemia	DISGENET,HPO	2
+autoimmune thrombocytopenia	DISGENET,HPO	2
+autoimmune thyroid disease	DISGENET,GWAS_CATALOG	2
+autoinflammatory syndrome	CLINVAR,DISGENET	2
+autosomal dominant cerebellar ataxia	CLINVAR,JENSEN_DISEASES_CURATED	2
+autosomal recessive congenital ichthyosis	CLINVAR,JENSEN_DISEASES_CURATED	2
+autosomal recessive retinitis pigmentosa	CLINVAR,DISGENET	2
+axonal loss	DISGENET,HPO	2
+azoospermia	DISGENET,HPO,JENSEN_DISEASES_EXPERIMENTAL	3
+b cell lymphoma	HPO,JENSEN_DISEASES_EXPERIMENTAL	2
+back pain	DISGENET,HPO	2
+bardet biedl syndrome	CLINVAR,DISGENET,JENSEN_DISEASES_CURATED	3
+basal cell carcinoma	DISGENET,GWAS_CATALOG,HPO	3
+basal ganglia calcification	DISGENET,HPO	2
+bell shaped thorax	DISGENET,HPO	2
+benign neoplasm	DISGENET,JENSEN_DISEASES_CURATED,JENSEN_DISEASES_EXPERIMENTAL	3
+biconcave vertebral bodies	DISGENET,HPO	2
+bicornuate uterus	DISGENET,HPO	2
+bifid scrotum	DISGENET,HPO	2
+bifid tongue	DISGENET,HPO	2
+bilateral cryptorchidism	DISGENET,HPO	2
+bilateral microphthalmos	DISGENET,HPO	2
+bilateral ptosis	DISGENET,HPO	2
+bilateral single transverse palmar creases	DISGENET,HPO	2
+bile duct proliferation	DISGENET,HPO	2
+biliary atresia	DISGENET,HPO	2
+biliary cirrhosis	DISGENET,HPO	2
+biliary tract neoplasm	DISGENET,HPO	2
+biparietal narrowing	DISGENET,HPO	2
+bipolar i disorder	DISGENET,GWAS_CATALOG	2
+bipolar ii disorder	DISGENET,GWAS_CATALOG	2
+birth weight	DISGENET,GWAS_CATALOG	2
+bladder diverticulum	DISGENET,HPO	2
+blepharitis	DISGENET,HPO	2
+blepharophimosis	DISGENET,HPO	2
+blindness	DISGENET,HPO	2
+blood pressure	DISGENET,GWAS_CATALOG	2
+blurred vision	DISGENET,HPO	2
+bone marrow hypocellularity	DISGENET,HPO	2
+bone pain	DISGENET,HPO	2
+bone remodeling disease	JENSEN_DISEASES_CURATED,JENSEN_DISEASES_EXPERIMENTAL	2
+bone structure disease	JENSEN_DISEASES_CURATED,JENSEN_DISEASES_EXPERIMENTAL	2
+borderline personality disorder	DISGENET,GWAS_CATALOG	2
+brachycephaly	DISGENET,HPO	2
+brachydactyly	CLINVAR,DISGENET,HPO	3
+bradycardia	DISGENET,HPO	2
+bradykinesia	DISGENET,HPO	2
+breast cancer	CLINVAR,GWAS_CATALOG,JENSEN_DISEASES_CURATED,JENSEN_DISEASES_EXPERIMENTAL	4
+breast carcinoma	CLINVAR,HPO	2
+breech presentation	DISGENET,HPO	2
+brisk reflexes	DISGENET,HPO	2
+brittle hair	DISGENET,HPO	2
+broad based gait	DISGENET,HPO	2
+broad face	DISGENET,HPO	2
+broad foot	DISGENET,HPO	2
+broad forehead	DISGENET,HPO	2
+broad hallux phalanx	DISGENET,HPO	2
+broad nasal tip	DISGENET,HPO	2
+broad ribs	DISGENET,HPO	2
+bronchial disease	JENSEN_DISEASES_CURATED,JENSEN_DISEASES_EXPERIMENTAL	2
+bronchiectasis	DISGENET,HPO	2
+bronchitis	DISGENET,HPO,JENSEN_DISEASES_EXPERIMENTAL	3
+bronchopulmonary dysplasia	DISGENET,GWAS_CATALOG	2
+brugada syndrome	CLINVAR,GWAS_CATALOG,JENSEN_DISEASES_CURATED	3
+bulimia nervosa	DISGENET,GWAS_CATALOG	2
+bullous pemphigoid	DISGENET,GWAS_CATALOG	2
+cachexia	DISGENET,HPO	2
+cakut	DISGENET,JENSEN_DISEASES_CURATED	2
+calcinosis	DISGENET,HPO	2
+calf muscle hypertrophy	DISGENET,HPO	2
+calvarial skull defect	DISGENET,HPO	2
+carcinoid tumor	DISGENET,HPO	2
+cardiac arrest	CLINVAR,DISGENET,HPO,JENSEN_DISEASES_EXPERIMENTAL	4
+cardiac arrhythmia	CLINVAR,DISGENET	2
+cardiac hypertrophy	DISGENET,GWAS_CATALOG	2
+cardiomegaly	DISGENET,HPO	2
+cardiomyopathy	CLINVAR,JENSEN_DISEASES_CURATED,JENSEN_DISEASES_EXPERIMENTAL	3
+carpal synostosis	DISGENET,HPO	2
+carpal tunnel syndrome	DISGENET,GWAS_CATALOG,JENSEN_DISEASES_EXPERIMENTAL	3
+cataplexy	DISGENET,HPO	2
+celiac disease	DISGENET,GWAS_CATALOG,HPO,JENSEN_DISEASES_EXPERIMENTAL	4
+cellular immunodeficiency	DISGENET,HPO	2
+cellulitis	DISGENET,HPO	2
+central diabetes insipidus	DISGENET,HPO	2
+central hypothyroidism	DISGENET,HPO	2
+centrally nucleated skeletal muscle fibers	DISGENET,HPO	2
+cerebellar atrophy	DISGENET,HPO	2
+cerebellar dysplasia	DISGENET,HPO	2
+cerebral amyloid angiopathy	DISGENET,JENSEN_DISEASES_CURATED	2
+cerebral calcification	DISGENET,HPO	2
+cerebral edema	DISGENET,HPO	2
+cerebral hemorrhage	DISGENET,HPO	2
+cerebral hypomyelination	DISGENET,HPO	2
+cerebral palsy	CLINVAR,DISGENET,HPO	3
+charcot marie tooth disease	CLINVAR,DISGENET,JENSEN_DISEASES_CURATED	3
+cheilitis	DISGENET,HPO	2
+chest pain	DISGENET,HPO	2
+chills	DISGENET,HPO	2
+choanal atresia	DISGENET,HPO	2
+choanal stenosis	DISGENET,HPO	2
+cholangitis	DISGENET,HPO,JENSEN_DISEASES_EXPERIMENTAL	3
+cholelithiasis	DISGENET,JENSEN_DISEASES_EXPERIMENTAL	2
+cholestasis	CLINVAR,DISGENET,HPO,JENSEN_DISEASES_CURATED	4
+cholestatic liver disease	DISGENET,HPO	2
+chorea	DISGENET,HPO	2
+choreoathetosis	DISGENET,HPO	2
+chorioretinal atrophy	DISGENET,HPO	2
+chorioretinal dysplasia	DISGENET,HPO	2
+choroidal neovascularization	DISGENET,HPO	2
+chromosome breakage	DISGENET,HPO	2
+chronic colitis	DISGENET,HPO	2
+chronic constipation	DISGENET,HPO	2
+chronic diarrhea	DISGENET,HPO	2
+chronic kidney disease	CLINVAR,GWAS_CATALOG,HPO	3
+chronic lung disease	DISGENET,HPO	2
+chronic lymphocytic leukemia	GWAS_CATALOG,JENSEN_DISEASES_EXPERIMENTAL	2
+chronic otitis media	DISGENET,HPO	2
+chronic pain	DISGENET,HPO	2
+chronic rhinitis	DISGENET,HPO	2
+chronic sinusitis	DISGENET,HPO	2
+ciliopathy	CLINVAR,JENSEN_DISEASES_CURATED	2
+cirrhosis	DISGENET,HPO	2
+cleft lip	HPO,JENSEN_DISEASES_EXPERIMENTAL	2
+cleft palate	CLINVAR,DISGENET	2
+cleft upper lip	DISGENET,HPO	2
+clonus	DISGENET,HPO	2
+clubbing	DISGENET,HPO	2
+clumsiness	DISGENET,HPO	2
+coarse facial features	DISGENET,HPO	2
+coarse hair	DISGENET,HPO	2
+cocaine dependence	DISGENET,GWAS_CATALOG	2
+coffin siris syndrome	CLINVAR,DISGENET,JENSEN_DISEASES_CURATED	3
+cogwheel rigidity	DISGENET,HPO	2
+coloboma	HPO,JENSEN_DISEASES_CURATED	2
+colon cancer	CLINVAR,HPO,JENSEN_DISEASES_EXPERIMENTAL	3
+color vision defect	DISGENET,HPO	2
+colorectal cancer	CLINVAR,GWAS_CATALOG	2
+combined immunodeficiency	DISGENET,HPO,JENSEN_DISEASES_CURATED	3
+common variable immunodeficiency	DISGENET,JENSEN_DISEASES_CURATED	2
+communicating hydrocephalus	DISGENET,HPO	2
+cone dystrophy	CLINVAR,DISGENET	2
+cone rod dystrophy	CLINVAR,JENSEN_DISEASES_CURATED	2
+cone shaped epiphysis	DISGENET,HPO	2
+confusion	DISGENET,HPO	2
+congenital contracture	DISGENET,HPO	2
+congenital diaphragmatic hernia	DISGENET,HPO	2
+congenital disorder of glycosylation	CLINVAR,JENSEN_DISEASES_CURATED	2
+congenital heart defects	CLINVAR,DISGENET	2
+congenital heart disease	CLINVAR,DISGENET,JENSEN_DISEASES_EXPERIMENTAL	3
+congenital hypothyroidism	DISGENET,HPO	2
+congenital long qt syndrome	CLINVAR,DISGENET	2
+congenital myasthenic syndrome	CLINVAR,JENSEN_DISEASES_CURATED	2
+congenital myopathy	CLINVAR,JENSEN_DISEASES_CURATED	2
+congenital nonbullous ichthyosiform erythroderma	DISGENET,HPO	2
+conical incisor	DISGENET,HPO	2
+conjugated hyperbilirubinemia	DISGENET,HPO	2
+connective tissue cancer	JENSEN_DISEASES_CURATED,JENSEN_DISEASES_EXPERIMENTAL	2
+constipation	DISGENET,HPO	2
+convex nasal ridge	DISGENET,HPO	2
+cor pulmonale	DISGENET,HPO,JENSEN_DISEASES_CURATED	3
+core binding factor acute myeloid leukemia	DISGENET,JENSEN_DISEASES_CURATED	2
+corneal disease	JENSEN_DISEASES_CURATED,JENSEN_DISEASES_EXPERIMENTAL	2
+corneal dystrophy	CLINVAR,DISGENET,HPO,JENSEN_DISEASES_CURATED	4
+corneal erosion	DISGENET,HPO	2
+corneal neovascularization	DISGENET,HPO	2
+corneal opacity	DISGENET,HPO	2
+coronal craniosynostosis	DISGENET,HPO	2
+cortical cataract	DISGENET,HPO	2
+cortical dysplasia	DISGENET,HPO	2
+coxa valga	DISGENET,HPO	2
+cranial nerve disease	JENSEN_DISEASES_CURATED,JENSEN_DISEASES_EXPERIMENTAL	2
+craniosynostosis	DISGENET,HPO	2
+crohn s disease	HPO,JENSEN_DISEASES_CURATED	2
+curly eyelashes	DISGENET,HPO	2
+cutaneous finger syndactyly	DISGENET,HPO	2
+cutaneous melanoma	DISGENET,HPO	2
+cutis laxa	CLINVAR,DISGENET,HPO,JENSEN_DISEASES_CURATED	4
+cutis marmorata	DISGENET,HPO	2
+cyanosis	DISGENET,HPO	2
+cytochrome c oxidase negative muscle fibers	DISGENET,HPO	2
+decreased fertility	DISGENET,HPO	2
+decreased fertility in females	DISGENET,HPO	2
+decreased light and dark adapted electroretinogram amplitude	DISGENET,HPO	2
+decreased muscle mass	DISGENET,HPO	2
+decreased number of large peripheral myelinated nerve fibers	DISGENET,HPO	2
+decreased number of peripheral myelinated nerve fibers	DISGENET,HPO	2
+deep palmar crease	DISGENET,HPO	2
+deep philtrum	DISGENET,HPO	2
+degeneration of anterior horn cells	DISGENET,HPO	2
+dehydration	DISGENET,HPO	2
+delayed cns myelination	DISGENET,HPO	2
+delayed epiphyseal ossification	DISGENET,HPO	2
+delayed eruption of primary teeth	DISGENET,HPO	2
+delayed myelination	DISGENET,HPO	2
+delayed puberty	DISGENET,HPO	2
+delayed speech and language development	CLINVAR,DISGENET	2
+delirium	DISGENET,GWAS_CATALOG,HPO	3
+dementia	DISGENET,HPO,JENSEN_DISEASES_EXPERIMENTAL	3
+dental caries	DISGENET,GWAS_CATALOG	2
+depressed nasal ridge	DISGENET,HPO	2
+depressed nasal tip	DISGENET,HPO	2
+depression	GWAS_CATALOG,HPO	2
+dermatitis	DISGENET,JENSEN_DISEASES_CURATED,JENSEN_DISEASES_EXPERIMENTAL	3
+dermatomyositis	DISGENET,JENSEN_DISEASES_EXPERIMENTAL	2
+desquamation of skin soon after birth	DISGENET,HPO	2
+developmental cataract	CLINVAR,HPO	2
+developmental regression	DISGENET,HPO	2
+diabetes insipidus	DISGENET,HPO	2
+diabetes mellitus	CLINVAR,JENSEN_DISEASES_EXPERIMENTAL	2
+diabetic ketoacidosis	DISGENET,HPO	2
+diabetic retinopathy	DISGENET,GWAS_CATALOG,JENSEN_DISEASES_EXPERIMENTAL	3
+diarrhea	DISGENET,HPO	2
+diastasis recti	DISGENET,HPO	2
+difficulty running	DISGENET,HPO	2
+diffuse cerebral atrophy	DISGENET,HPO	2
+dilated cardiomyopathy	CLINVAR,HPO,JENSEN_DISEASES_CURATED	3
+dimple chin	DISGENET,HPO	2
+disproportionate short limb short stature	DISGENET,HPO	2
+disproportionate short stature	DISGENET,HPO	2
+disproportionate short trunk short stature	DISGENET,HPO	2
+disproportionate tall stature	DISGENET,HPO	2
+disseminated intravascular coagulation	DISGENET,HPO	2
+distal amyotrophy	DISGENET,HPO	2
+distal lower limb amyotrophy	DISGENET,HPO	2
+distal lower limb muscle weakness	DISGENET,HPO	2
+distal sensory impairment	DISGENET,HPO	2
+distal spinal muscular atrophy	CLINVAR,DISGENET	2
+down sloping shoulders	DISGENET,HPO	2
+downturned corners of mouth	DISGENET,HPO	2
+drug dependence	DISGENET,JENSEN_DISEASES_CURATED,JENSEN_DISEASES_EXPERIMENTAL	3
+drusen	DISGENET,HPO	2
+dry hair	DISGENET,HPO	2
+dry skin	DISGENET,HPO	2
+duodenal ulcer	DISGENET,HPO,JENSEN_DISEASES_EXPERIMENTAL	3
+dyschromatopsia	DISGENET,HPO	2
+dysdiadochokinesis	DISGENET,HPO	2
+dysesthesia	DISGENET,HPO	2
+dysgerminoma	DISGENET,HPO	2
+dysgraphia	DISGENET,HPO	2
+dyskeratosis congenita	CLINVAR,DISGENET,JENSEN_DISEASES_CURATED	3
+dyslexia	DISGENET,HPO	2
+dysmetric saccades	DISGENET,HPO	2
+dyspareunia	DISGENET,HPO	2
+dysphonia	DISGENET,HPO	2
+dystonia	CLINVAR,DISGENET	2
+dystrophic fingernails	DISGENET,HPO	2
+dystrophic toenail	DISGENET,HPO	2
+eating disorders	DISGENET,GWAS_CATALOG	2
+ectodermal dysplasia	CLINVAR,DISGENET,HPO,JENSEN_DISEASES_CURATED	4
+ectopia lentis	DISGENET,HPO	2
+ectopic kidney	DISGENET,HPO	2
+ectrodactyly	DISGENET,HPO	2
+ectropion	DISGENET,HPO	2
+eczema	DISGENET,GWAS_CATALOG	2
+ehlers danlos syndrome	CLINVAR,DISGENET	2
+elevated circulating creatine kinase concentration	CLINVAR,HPO	2
+elevated circulating follicle stimulating hormone level	DISGENET,HPO	2
+elevated circulating parathyroid hormone level	DISGENET,HPO	2
+elfin facies	DISGENET,HPO	2
+embryonal neoplasm	DISGENET,HPO	2
+emg myopathic abnormalities	DISGENET,HPO	2
+emg neuropathic changes	DISGENET,HPO	2
+encephalopathy	CLINVAR,HPO	2
+enchondroma	DISGENET,HPO	2
+endocarditis	DISGENET,HPO	2
+endometrial cancer	GWAS_CATALOG,JENSEN_DISEASES_EXPERIMENTAL	2
+endometriosis	GWAS_CATALOG,JENSEN_DISEASES_EXPERIMENTAL	2
+enlarged kidney	DISGENET,HPO	2
+enlarged thorax	DISGENET,HPO	2
+enterocolitis	DISGENET,HPO	2
+eosinophilic esophagitis	DISGENET,GWAS_CATALOG	2
+ependymoma	DISGENET,HPO	2
+epidermolysis bullosa simplex	CLINVAR,DISGENET	2
+epilepsy	CLINVAR,GWAS_CATALOG,JENSEN_DISEASES_CURATED,JENSEN_DISEASES_EXPERIMENTAL	4
+epileptic encephalopathy	CLINVAR,DISGENET,HPO	3
+epiphyseal dysplasia	DISGENET,HPO	2
+epiretinal membrane	DISGENET,HPO	2
+episodic ataxia	DISGENET,HPO	2
+episodic hyperhidrosis	DISGENET,HPO	2
+episodic tachypnea	DISGENET,HPO	2
+episodic vomiting	DISGENET,HPO	2
+epistaxis	DISGENET,HPO	2
+erectile dysfunction	DISGENET,GWAS_CATALOG,HPO	3
+erythema	DISGENET,HPO	2
+erythema nodosum	DISGENET,HPO	2
+erythroid hyperplasia	DISGENET,HPO	2
+esophageal atresia	DISGENET,HPO	2
+esophageal cancer	GWAS_CATALOG,JENSEN_DISEASES_EXPERIMENTAL	2
+esophageal stenosis	DISGENET,HPO	2
+esophagitis	DISGENET,HPO,JENSEN_DISEASES_EXPERIMENTAL	3
+exaggerated startle response	DISGENET,HPO	2
+excessive daytime somnolence	DISGENET,HPO	2
+excessive wrinkled skin	DISGENET,HPO	2
+exercise induced myalgia	DISGENET,HPO	2
+exocrine pancreatic insufficiency	DISGENET,HPO	2
+exostoses	DISGENET,HPO	2
+external ophthalmoplegia	DISGENET,HPO	2
+eye color	DISGENET,GWAS_CATALOG	2
+facial asymmetry	DISGENET,HPO	2
+facial diplegia	DISGENET,HPO	2
+facial hypotonia	DISGENET,HPO	2
+failure to thrive in infancy	DISGENET,HPO	2
+falls	DISGENET,HPO	2
+fanconi anemia	CLINVAR,DISGENET	2
+fasting hypoglycemia	DISGENET,HPO	2
+fatigable weakness of swallowing muscles	DISGENET,HPO	2
+female external genitalia in individual with 46 xy karyotype	DISGENET,HPO	2
+female infertility	DISGENET,HPO	2
+femoral bowing	DISGENET,HPO	2
+fetal distress	DISGENET,HPO	2
+fetal polyuria	DISGENET,HPO	2
+fever	DISGENET,HPO	2
+fibular hypoplasia	DISGENET,HPO	2
+fine hair	DISGENET,HPO	2
+flared metaphysis	DISGENET,HPO	2
+flat acetabular roof	DISGENET,HPO	2
+flat face	DISGENET,HPO	2
+flat occiput	DISGENET,HPO	2
+flushing	DISGENET,HPO	2
+focal dystonia	DISGENET,HPO	2
+focal epilepsy	JENSEN_DISEASES_CURATED,JENSEN_DISEASES_EXPERIMENTAL	2
+focal segmental glomerulosclerosis	CLINVAR,HPO	2
+follicular thyroid carcinoma	DISGENET,HPO	2
+folliculitis	DISGENET,HPO	2
+food allergy	GWAS_CATALOG,HPO	2
+foot dorsiflexor weakness	DISGENET,HPO	2
+fragile nails	DISGENET,HPO	2
+fragile skin	DISGENET,HPO	2
+freckles	DISGENET,GWAS_CATALOG	2
+frequent falls	DISGENET,HPO	2
+frontotemporal cerebral atrophy	DISGENET,HPO	2
+frontotemporal dementia	CLINVAR,DISGENET,GWAS_CATALOG,HPO	4
+full cheeks	DISGENET,HPO	2
+gait ataxia	DISGENET,HPO	2
+gait imbalance	DISGENET,HPO	2
+gastric adenocarcinoma	DISGENET,JENSEN_DISEASES_EXPERIMENTAL	2
+gastric cancer	CLINVAR,GWAS_CATALOG	2
+gastritis	DISGENET,HPO	2
+gastroesophageal reflux disease	DISGENET,GWAS_CATALOG,JENSEN_DISEASES_EXPERIMENTAL	3
+gastrointestinal carcinoma	DISGENET,HPO	2
+gastrointestinal hemorrhage	DISGENET,HPO	2
+gastrointestinal inflammation	DISGENET,HPO	2
+gastrointestinal system cancer	JENSEN_DISEASES_CURATED,JENSEN_DISEASES_EXPERIMENTAL	2
+gastroparesis	DISGENET,HPO	2
+generalized amyotrophy	DISGENET,HPO	2
+generalized epilepsy	CLINVAR,GWAS_CATALOG	2
+generalized hirsutism	DISGENET,HPO	2
+generalized hyperkeratosis	DISGENET,HPO	2
+generalized hyperpigmentation	DISGENET,HPO	2
+generalized hypopigmentation	DISGENET,HPO	2
+generalized muscle weakness	DISGENET,HPO	2
+generalized neonatal hypotonia	DISGENET,HPO	2
+genital ulcers	DISGENET,HPO	2
+genu varum	DISGENET,HPO	2
+germinoma	DISGENET,HPO	2
+gestational diabetes	DISGENET,JENSEN_DISEASES_EXPERIMENTAL	2
+gingivitis	DISGENET,HPO	2
+glaucoma	CLINVAR,DISGENET,GWAS_CATALOG,HPO,JENSEN_DISEASES_CURATED	5
+glaucoma primary open angle	DISGENET,GWAS_CATALOG	2
+glioblastoma	GWAS_CATALOG,JENSEN_DISEASES_EXPERIMENTAL	2
+glioma	GWAS_CATALOG,HPO	2
+gliosis	DISGENET,HPO	2
+global brain atrophy	DISGENET,HPO	2
+glomerulonephritis	DISGENET,HPO	2
+glossoptosis	DISGENET,HPO	2
+glycogen storage disease	CLINVAR,DISGENET,JENSEN_DISEASES_CURATED	3
+glycosuria	DISGENET,HPO	2
+goiter	DISGENET,HPO	2
+gonadal disease	JENSEN_DISEASES_CURATED,JENSEN_DISEASES_EXPERIMENTAL	2
+gonadal dysgenesis	DISGENET,HPO,JENSEN_DISEASES_CURATED	3
+gonadoblastoma	DISGENET,HPO	2
+gout	DISGENET,GWAS_CATALOG,HPO,JENSEN_DISEASES_EXPERIMENTAL	4
+granuloma	DISGENET,HPO	2
+graves disease	DISGENET,GWAS_CATALOG,JENSEN_DISEASES_EXPERIMENTAL	3
+gynecomastia	DISGENET,HPO	2
+hair color	DISGENET,GWAS_CATALOG	2
+hallucinations	DISGENET,HPO	2
+hamartoma	DISGENET,HPO	2
+hand polydactyly	DISGENET,HPO	2
+head and neck carcinoma	DISGENET,JENSEN_DISEASES_EXPERIMENTAL	2
+headache	DISGENET,GWAS_CATALOG,HPO	3
+hearing impairment	CLINVAR,DISGENET	2
+heart block	DISGENET,HPO	2
+heart rate	DISGENET,GWAS_CATALOG	2
+heart valve disease	DISGENET,JENSEN_DISEASES_EXPERIMENTAL	2
+hemangioblastoma	DISGENET,HPO	2
+hematochezia	DISGENET,HPO	2
+hemeralopia	DISGENET,HPO	2
+hemimegalencephaly	DISGENET,HPO	2
+hemiparesis	DISGENET,HPO	2
+hemiplegia	DISGENET,HPO	2
+hemiplegia hemiparesis	DISGENET,HPO	2
+hemoglobinuria	DISGENET,HPO	2
+hemolytic uremic syndrome	DISGENET,HPO,JENSEN_DISEASES_CURATED	3
+hepatic encephalopathy	DISGENET,HPO	2
+hepatic necrosis	DISGENET,HPO	2
+hepatitis	DISGENET,HPO	2
+hepatitis b	GWAS_CATALOG,JENSEN_DISEASES_EXPERIMENTAL	2
+hepatoblastoma	CLINVAR,DISGENET,HPO	3
+hepatocellular adenoma	DISGENET,HPO	2
+hepatocellular carcinoma	CLINVAR,GWAS_CATALOG,HPO	3
+hepatosplenomegaly	DISGENET,HPO	2
+hereditary ataxia	CLINVAR,JENSEN_DISEASES_CURATED	2
+hereditary nonpolyposis colorectal carcinoma	DISGENET,HPO	2
+hermansky pudlak syndrome	CLINVAR,JENSEN_DISEASES_CURATED	2
+heterotaxy	CLINVAR,HPO	2
+high anterior hairline	DISGENET,HPO	2
+high forehead	DISGENET,HPO	2
+high myopia	GWAS_CATALOG,HPO	2
+high narrow palate	DISGENET,HPO	2
+highly arched eyebrow	DISGENET,HPO	2
+hip circumference	DISGENET,GWAS_CATALOG	2
+hip dislocation	DISGENET,HPO	2
+hip dysplasia	DISGENET,HPO	2
+hippocampal atrophy	GWAS_CATALOG,HPO	2
+hirschsprung disease	CLINVAR,DISGENET,GWAS_CATALOG	3
+hirsutism	DISGENET,HPO	2
+holoprosencephaly	CLINVAR,DISGENET,HPO,JENSEN_DISEASES_CURATED	4
+homocystinuria	DISGENET,HPO	2
+horizontal nystagmus	DISGENET,HPO	2
+horizontal ribs	DISGENET,HPO	2
+horseshoe kidney	DISGENET,HPO	2
+hydrocephalus	CLINVAR,DISGENET,HPO	3
+hydrops fetalis	DISGENET,HPO	2
+hyperactive deep tendon reflexes	DISGENET,HPO	2
+hyperacusis	DISGENET,HPO	2
+hyperammonemia	DISGENET,HPO	2
+hypercalcemia	DISGENET,HPO	2
+hypercholesterolemia	DISGENET,HPO	2
+hyperextensibility of the finger joints	DISGENET,HPO	2
+hyperextensible skin	DISGENET,HPO	2
+hyperglycemia	DISGENET,HPO	2
+hypergranulosis	DISGENET,HPO	2
+hyperinsulinemic hypoglycemia	DISGENET,HPO	2
+hyperkalemia	DISGENET,HPO	2
+hyperkeratosis	DISGENET,HPO	2
+hyperlipidemia	DISGENET,HPO	2
+hypernatremia	DISGENET,HPO	2
+hyperorality	DISGENET,HPO	2
+hyperostosis	DISGENET,HPO,JENSEN_DISEASES_EXPERIMENTAL	3
+hyperparathyroidism	DISGENET,HPO	2
+hypertension	GWAS_CATALOG,HPO,JENSEN_DISEASES_CURATED,JENSEN_DISEASES_EXPERIMENTAL	4
+hyperthyroidism	DISGENET,HPO,JENSEN_DISEASES_EXPERIMENTAL	3
+hypertrichosis	DISGENET,HPO	2
+hypertriglyceridemia	DISGENET,GWAS_CATALOG,HPO	3
+hypertrophic cardiomyopathy	CLINVAR,DISGENET,GWAS_CATALOG,HPO,JENSEN_DISEASES_CURATED	5
+hyperuricemia	DISGENET,GWAS_CATALOG,HPO	3
+hypocalcemia	DISGENET,HPO	2
+hypocalciuria	DISGENET,HPO	2
+hypocholesterolemia	DISGENET,HPO	2
+hypodontia	DISGENET,HPO	2
+hypoglycemia	DISGENET,HPO	2
+hypoglycemic coma	DISGENET,HPO	2
+hypoglycemic seizures	DISGENET,HPO	2
+hypogonadism	DISGENET,HPO,JENSEN_DISEASES_CURATED	3
+hypogonadotropic hypogonadism	CLINVAR,DISGENET,HPO	3
+hypohidrosis	DISGENET,HPO	2
+hypokalemia	DISGENET,HPO	2
+hypokinesia	DISGENET,HPO	2
+hyponatremia	DISGENET,HPO	2
+hypoparathyroidism	DISGENET,HPO	2
+hypophosphatemia	DISGENET,HPO	2
+hypophosphatemic rickets	DISGENET,HPO	2
+hypopigmentation of hair	DISGENET,HPO	2
+hypopituitarism	DISGENET,HPO	2
+hypoplasia of teeth	DISGENET,HPO	2
+hypoplasia of the odontoid process	DISGENET,HPO	2
+hypoplasia of the pons	DISGENET,HPO	2
+hypoplastic fingernail	DISGENET,HPO	2
+hypoplastic ilia	DISGENET,HPO	2
+hypoplastic iliac wing	DISGENET,HPO	2
+hypoplastic ischia	DISGENET,HPO	2
+hypoplastic pelvis	DISGENET,HPO	2
+hypoplastic toenails	DISGENET,HPO	2
+hypoplastic vertebral bodies	DISGENET,HPO	2
+hypoproteinemia	DISGENET,HPO	2
+hyporeflexia of lower limbs	DISGENET,HPO	2
+hypospadias	DISGENET,GWAS_CATALOG,JENSEN_DISEASES_EXPERIMENTAL	3
+hypotension	DISGENET,HPO	2
+hypothyroidism	DISGENET,GWAS_CATALOG,JENSEN_DISEASES_CURATED	3
+hypotrichosis	CLINVAR,DISGENET	2
+hypouricemia	DISGENET,HPO	2
+hypoventilation	DISGENET,HPO	2
+hypovolemia	DISGENET,HPO	2
+hypsarrhythmia	DISGENET,HPO	2
+ichthyosis	HPO,JENSEN_DISEASES_CURATED	2
+idiopathic generalized epilepsy	DISGENET,JENSEN_DISEASES_EXPERIMENTAL	2
+idiopathic pulmonary fibrosis	DISGENET,GWAS_CATALOG	2
+iga glomerulonephritis	DISGENET,JENSEN_DISEASES_EXPERIMENTAL	2
+ileus	DISGENET,HPO	2
+immunodeficiency	CLINVAR,HPO	2
+impaired glucose tolerance	DISGENET,HPO	2
+impaired pain sensation	DISGENET,HPO	2
+impaired vibration sensation in the lower limbs	DISGENET,HPO	2
+inappropriate behavior	DISGENET,HPO	2
+increased circulating acth level	DISGENET,HPO	2
+increased circulating gonadotropin level	DISGENET,HPO	2
+increased head circumference	DISGENET,HPO	2
+increased intramyocellular lipid droplets	DISGENET,HPO	2
+increased susceptibility to fractures	DISGENET,HPO	2
+infertility	DISGENET,HPO	2
+inflammatory abnormality of the eye	DISGENET,HPO	2
+inflammatory bowel disease	CLINVAR,JENSEN_DISEASES_CURATED	2
+insomnia	GWAS_CATALOG,HPO	2
+insulin resistance	DISGENET,HPO	2
+insulin resistant diabetes mellitus	DISGENET,HPO	2
+intelligence	DISGENET,GWAS_CATALOG	2
+intermittent claudication	DISGENET,HPO	2
+interrupted aortic arch	DISGENET,HPO	2
+interstitial lung disease	GWAS_CATALOG,JENSEN_DISEASES_CURATED,JENSEN_DISEASES_EXPERIMENTAL	3
+intestinal atresia	DISGENET,HPO	2
+intestinal perforation	DISGENET,HPO	2
+intestinal pseudo obstruction	DISGENET,HPO	2
+intracranial aneurysm	DISGENET,GWAS_CATALOG,JENSEN_DISEASES_EXPERIMENTAL	3
+iridocyclitis	DISGENET,HPO	2
+iron deficiency anemia	DISGENET,HPO	2
+irregular epiphyses	DISGENET,HPO	2
+irregular hyperpigmentation	DISGENET,HPO	2
+irregular vertebral endplates	DISGENET,HPO	2
+irritable bowel syndrome	DISGENET,GWAS_CATALOG	2
+ischemic stroke	DISGENET,GWAS_CATALOG	2
+jeune thoracic dystrophy	CLINVAR,DISGENET	2
+joint stiffness	DISGENET,HPO	2
+joint swelling	DISGENET,HPO	2
+joubert syndrome	CLINVAR,JENSEN_DISEASES_CURATED	2
+juvenile myelomonocytic leukemia	DISGENET,HPO	2
+juvenile rheumatoid arthritis	DISGENET,JENSEN_DISEASES_CURATED,JENSEN_DISEASES_EXPERIMENTAL	3
+kartagener syndrome	CLINVAR,DISGENET	2
+keratitis	DISGENET,HPO	2
+keratoconjunctivitis	DISGENET,HPO	2
+keratoconus	DISGENET,GWAS_CATALOG,JENSEN_DISEASES_CURATED	3
+keratosis	DISGENET,JENSEN_DISEASES_CURATED	2
+ketoacidosis	DISGENET,HPO	2
+ketonuria	DISGENET,HPO	2
+ketosis	DISGENET,HPO	2
+ketotic hypoglycemia	DISGENET,HPO	2
+kidney cancer	JENSEN_DISEASES_CURATED,JENSEN_DISEASES_EXPERIMENTAL	2
+kidney failure	DISGENET,JENSEN_DISEASES_EXPERIMENTAL	2
+klinefelter syndrome	DISGENET,JENSEN_DISEASES_CURATED	2
+knee osteoarthritis	GWAS_CATALOG,HPO	2
+large earlobe	DISGENET,HPO	2
+large face	DISGENET,HPO	2
+large for gestational age	DISGENET,HPO	2
+laryngeal dystonia	DISGENET,HPO	2
+laryngomalacia	DISGENET,HPO	2
+lean body mass	DISGENET,GWAS_CATALOG	2
+leber congenital amaurosis	CLINVAR,DISGENET,JENSEN_DISEASES_CURATED	3
+left ventricular hypertrophy	DISGENET,HPO	2
+left ventricular noncompaction	CLINVAR,DISGENET,JENSEN_DISEASES_CURATED	3
+left ventricular noncompaction cardiomyopathy	CLINVAR,DISGENET,HPO	3
+left ventricular systolic dysfunction	DISGENET,HPO	2
+leigh disease	DISGENET,JENSEN_DISEASES_CURATED	2
+leiomyosarcoma	DISGENET,HPO	2
+leprosy	DISGENET,GWAS_CATALOG	2
+lethal skeletal dysplasia	DISGENET,HPO	2
+lethargy	DISGENET,HPO	2
+leukemia	HPO,JENSEN_DISEASES_CURATED,JENSEN_DISEASES_EXPERIMENTAL	3
+leukocyte disease	JENSEN_DISEASES_CURATED,JENSEN_DISEASES_EXPERIMENTAL	2
+leukodystrophy	CLINVAR,DISGENET,HPO,JENSEN_DISEASES_CURATED	4
+leukoencephalopathy	CLINVAR,HPO	2
+leukopenia	DISGENET,JENSEN_DISEASES_EXPERIMENTAL	2
+lewy body disease	DISGENET,GWAS_CATALOG	2
+limb girdle muscle weakness	DISGENET,HPO	2
+limb girdle muscular dystrophy	CLINVAR,HPO,JENSEN_DISEASES_CURATED	3
+limb hypertonia	DISGENET,HPO	2
+limbal stem cell deficiency	DISGENET,HPO	2
+limitation of joint mobility	DISGENET,HPO	2
+limited elbow extension	DISGENET,HPO	2
+limited elbow movement	DISGENET,HPO	2
+lipid storage disease	JENSEN_DISEASES_CURATED,JENSEN_DISEASES_EXPERIMENTAL	2
+lipoatrophy	DISGENET,HPO	2
+lipodystrophy	DISGENET,HPO,JENSEN_DISEASES_CURATED	3
+lipoma	DISGENET,HPO	2
+lissencephaly	CLINVAR,DISGENET,HPO,JENSEN_DISEASES_CURATED	4
+lobar holoprosencephaly	DISGENET,HPO	2
+loeys dietz syndrome	CLINVAR,DISGENET	2
+long eyelashes	DISGENET,HPO	2
+long fingers	DISGENET,HPO	2
+long foot	DISGENET,HPO	2
+long nose	DISGENET,HPO	2
+long palpebral fissure	DISGENET,HPO	2
+long philtrum	DISGENET,HPO	2
+long qt syndrome	CLINVAR,DISGENET,JENSEN_DISEASES_CURATED	3
+long toe	DISGENET,HPO	2
+longevity	DISGENET,GWAS_CATALOG	2
+loss of speech	DISGENET,HPO	2
+low anterior hairline	DISGENET,HPO	2
+low back pain	DISGENET,HPO	2
+lower limb hyperreflexia	DISGENET,HPO	2
+lower limb muscle weakness	DISGENET,HPO	2
+lower limb spasticity	DISGENET,HPO	2
+lumbar hyperlordosis	DISGENET,HPO	2
+lung adenocarcinoma	GWAS_CATALOG,JENSEN_DISEASES_EXPERIMENTAL	2
+lung cancer	CLINVAR,GWAS_CATALOG,JENSEN_DISEASES_CURATED	3
+lupus erythematosus	JENSEN_DISEASES_CURATED,JENSEN_DISEASES_EXPERIMENTAL	2
+lymphadenitis	DISGENET,HPO,JENSEN_DISEASES_EXPERIMENTAL	3
+lymphedema	DISGENET,HPO	2
+lymphoma	GWAS_CATALOG,HPO,JENSEN_DISEASES_EXPERIMENTAL	3
+macrocephaly	CLINVAR,DISGENET	2
+macroglossia	DISGENET,HPO	2
+macrothrombocytopenia	CLINVAR,DISGENET,HPO	3
+macrotia	DISGENET,HPO	2
+macular degeneration	CLINVAR,DISGENET,HPO,JENSEN_DISEASES_CURATED	4
+macular dystrophy	CLINVAR,DISGENET,HPO	3
+macule	DISGENET,HPO	2
+malabsorption	DISGENET,HPO	2
+malar flattening	DISGENET,HPO	2
+malaria	DISGENET,GWAS_CATALOG	2
+male infertility	CLINVAR,DISGENET	2
+male pseudohermaphroditism	DISGENET,HPO	2
+malnutrition	DISGENET,HPO	2
+mask like facies	DISGENET,HPO	2
+mastocytosis	DISGENET,GWAS_CATALOG	2
+maturity onset diabetes mellitus in young	CLINVAR,DISGENET	2
+maturity onset diabetes of the young	CLINVAR,HPO,JENSEN_DISEASES_CURATED	3
+meckel gruber syndrome	CLINVAR,DISGENET	2
+meconium ileus	DISGENET,HPO	2
+mediastinal lymphadenopathy	DISGENET,HPO	2
+medulloblastoma	CLINVAR,HPO	2
+megacolon	DISGENET,JENSEN_DISEASES_CURATED	2
+melanocytic nevus	DISGENET,HPO	2
+melanoma	CLINVAR,GWAS_CATALOG,HPO,JENSEN_DISEASES_CURATED,JENSEN_DISEASES_EXPERIMENTAL	5
+membranous glomerulonephritis	DISGENET,JENSEN_DISEASES_EXPERIMENTAL	2
+memory impairment	DISGENET,HPO	2
+meniere disease	CLINVAR,DISGENET	2
+meningioma	DISGENET,HPO	2
+meningitis	DISGENET,HPO	2
+menorrhagia	DISGENET,HPO	2
+mental deterioration	DISGENET,HPO	2
+mesomelia	DISGENET,HPO	2
+metabolic acidosis	DISGENET,HPO	2
+metabolic alkalosis	DISGENET,HPO	2
+metaphyseal chondrodysplasia	DISGENET,HPO	2
+metaphyseal cupping	DISGENET,HPO	2
+metaphyseal irregularity	DISGENET,HPO	2
+metaphyseal widening	DISGENET,HPO	2
+methylmalonic acidemia	DISGENET,HPO	2
+methylmalonic aciduria	DISGENET,HPO	2
+metopic synostosis	DISGENET,HPO	2
+microangiopathic hemolytic anemia	DISGENET,HPO	2
+microcephaly	CLINVAR,DISGENET,JENSEN_DISEASES_CURATED	3
+microcornea	DISGENET,HPO	2
+microglossia	DISGENET,HPO	2
+micromelia	DISGENET,HPO	2
+micronodular cirrhosis	DISGENET,HPO	2
+microphthalmia	CLINVAR,HPO,JENSEN_DISEASES_CURATED	3
+microretrognathia	DISGENET,HPO	2
+microvesicular hepatic steatosis	DISGENET,HPO	2
+migraine	GWAS_CATALOG,HPO,JENSEN_DISEASES_CURATED	3
+migraine with aura	DISGENET,HPO	2
+mild short stature	DISGENET,HPO	2
+mitochondrial complex i deficiency	CLINVAR,DISGENET,JENSEN_DISEASES_CURATED	3
+mitochondrial myopathy	HPO,JENSEN_DISEASES_CURATED	2
+mitochondrial respiratory chain defects	DISGENET,HPO	2
+mitral valve prolapse	GWAS_CATALOG,HPO	2
+molar tooth sign on mri	DISGENET,HPO	2
+motion sickness	DISGENET,GWAS_CATALOG	2
+motor neuron atrophy	DISGENET,HPO	2
+motor neuron disease	DISGENET,JENSEN_DISEASES_CURATED,JENSEN_DISEASES_EXPERIMENTAL	3
+mouth disease	JENSEN_DISEASES_CURATED,JENSEN_DISEASES_EXPERIMENTAL	2
+moyamoya disease	DISGENET,GWAS_CATALOG	2
+mucinous adenocarcinoma	DISGENET,JENSEN_DISEASES_EXPERIMENTAL	2
+mucopolysaccharidosis	CLINVAR,JENSEN_DISEASES_CURATED	2
+mucosal telangiectasiae	DISGENET,HPO	2
+multiple lentigines	DISGENET,HPO	2
+multiple myeloma	GWAS_CATALOG,JENSEN_DISEASES_EXPERIMENTAL	2
+multiple renal cysts	DISGENET,HPO	2
+multiple system atrophy	DISGENET,GWAS_CATALOG	2
+muscle fiber splitting	DISGENET,HPO	2
+muscular dystrophy	CLINVAR,DISGENET,HPO,JENSEN_DISEASES_CURATED	4
+mutism	DISGENET,HPO	2
+myalgia	DISGENET,HPO	2
+myasthenia gravis	DISGENET,JENSEN_DISEASES_EXPERIMENTAL	2
+myelodysplasia	DISGENET,HPO	2
+myelofibrosis	DISGENET,HPO	2
+myeloid leukemia	DISGENET,HPO	2
+myeloid neoplasm	DISGENET,JENSEN_DISEASES_CURATED	2
+myocardial infarction	GWAS_CATALOG,JENSEN_DISEASES_EXPERIMENTAL	2
+myocarditis	DISGENET,HPO	2
+myoclonus	DISGENET,HPO	2
+myofibrillar myopathy	CLINVAR,DISGENET,HPO	3
+myoglobinuria	DISGENET,HPO	2
+myokymia	DISGENET,HPO	2
+myopathic facies	DISGENET,HPO	2
+myopathy	CLINVAR,DISGENET,HPO,JENSEN_DISEASES_EXPERIMENTAL	4
+myopia	CLINVAR,DISGENET,GWAS_CATALOG,HPO	4
+myositis	DISGENET,GWAS_CATALOG,HPO	3
+myotonia	DISGENET,HPO	2
+nail dysplasia	DISGENET,HPO	2
+narrow forehead	DISGENET,HPO	2
+narrow nose	DISGENET,HPO	2
+narrow palate	DISGENET,HPO	2
+narrow palm	DISGENET,HPO	2
+nasal polyps	DISGENET,GWAS_CATALOG	2
+nausea	DISGENET,HPO	2
+neck muscle weakness	DISGENET,HPO	2
+nemaline bodies	DISGENET,HPO	2
+neonatal alloimmune thrombocytopenia	DISGENET,HPO	2
+neonatal hypoglycemia	DISGENET,HPO	2
+neonatal hypotonia	DISGENET,HPO	2
+neonatal insulin dependent diabetes mellitus	DISGENET,HPO	2
+neonatal respiratory distress	DISGENET,HPO	2
+nephritis	DISGENET,HPO,JENSEN_DISEASES_EXPERIMENTAL	3
+nephrocalcinosis	DISGENET,HPO	2
+nephrolithiasis	DISGENET,HPO,JENSEN_DISEASES_EXPERIMENTAL	3
+nephronophthisis	CLINVAR,DISGENET,HPO,JENSEN_DISEASES_CURATED	4
+nephropathy	GWAS_CATALOG,HPO	2
+nephrosis	DISGENET,JENSEN_DISEASES_EXPERIMENTAL	2
+nephrotic syndrome	CLINVAR,DISGENET,HPO	3
+nervous system cancer	JENSEN_DISEASES_CURATED,JENSEN_DISEASES_EXPERIMENTAL	2
+neurodegeneration	CLINVAR,HPO	2
+neurodegenerative disease	JENSEN_DISEASES_CURATED,JENSEN_DISEASES_EXPERIMENTAL	2
+neurodevelopmental delay	CLINVAR,DISGENET	2
+neurofibrillary tangles	GWAS_CATALOG,HPO	2
+neurofibroma	DISGENET,HPO	2
+neuromuscular disease	CLINVAR,JENSEN_DISEASES_CURATED	2
+neuronal ceroid lipofuscinosis	CLINVAR,JENSEN_DISEASES_CURATED	2
+neuronal loss in central nervous system	DISGENET,HPO	2
+neuropathy	CLINVAR,DISGENET,JENSEN_DISEASES_CURATED,JENSEN_DISEASES_EXPERIMENTAL	4
+neuroticism	DISGENET,GWAS_CATALOG	2
+nevus	DISGENET,HPO	2
+nicotine dependence	DISGENET,GWAS_CATALOG,JENSEN_DISEASES_EXPERIMENTAL	3
+nodular goiter	DISGENET,HPO	2
+non obstructive azoospermia	DISGENET,HPO	2
+nonsyndromic deafness	DISGENET,JENSEN_DISEASES_CURATED	2
+noonan syndrome	CLINVAR,DISGENET,JENSEN_DISEASES_CURATED	3
+nuclear cataract	DISGENET,HPO	2
+nystagmus	CLINVAR,DISGENET	2
+obesity	CLINVAR,GWAS_CATALOG,HPO	3
+obsessive compulsive disorder	DISGENET,GWAS_CATALOG	2
+obstructive azoospermia	DISGENET,HPO	2
+occipital encephalocele	DISGENET,HPO	2
+oculomotor apraxia	DISGENET,HPO	2
+oligodontia	DISGENET,HPO	2
+oligohydramnios	DISGENET,HPO	2
+oligomenorrhea	DISGENET,HPO	2
+onion bulb formation	DISGENET,HPO	2
+onychomycosis	DISGENET,HPO	2
+open bite	DISGENET,HPO	2
+ophthalmoparesis	DISGENET,HPO	2
+opisthotonus	DISGENET,HPO	2
+optic atrophy	CLINVAR,DISGENET	2
+optic neuropathy	DISGENET,HPO	2
+oral cavity cancer	GWAS_CATALOG,JENSEN_DISEASES_EXPERIMENTAL	2
+oral mucosal blisters	DISGENET,HPO	2
+oral ulcer	DISGENET,HPO	2
+orchitis	DISGENET,HPO	2
+organic aciduria	DISGENET,HPO	2
+osteoarthritis	GWAS_CATALOG,HPO,JENSEN_DISEASES_EXPERIMENTAL	3
+osteogenesis imperfecta	CLINVAR,DISGENET,JENSEN_DISEASES_CURATED	3
+osteomalacia	DISGENET,HPO	2
+osteomyelitis	DISGENET,HPO	2
+osteopenia	DISGENET,HPO	2
+osteopetrosis	DISGENET,HPO,JENSEN_DISEASES_CURATED	3
+osteoporosis	DISGENET,HPO,JENSEN_DISEASES_EXPERIMENTAL	3
+osteosclerosis	DISGENET,JENSEN_DISEASES_CURATED	2
+otitis media	DISGENET,JENSEN_DISEASES_EXPERIMENTAL	2
+ovarian cancer	CLINVAR,GWAS_CATALOG,JENSEN_DISEASES_CURATED,JENSEN_DISEASES_EXPERIMENTAL	4
+ovarian disease	JENSEN_DISEASES_CURATED,JENSEN_DISEASES_EXPERIMENTAL	2
+ovarian dysfunction	JENSEN_DISEASES_CURATED,JENSEN_DISEASES_EXPERIMENTAL	2
+ovarian neoplasm	CLINVAR,HPO	2
+overgrowth	DISGENET,HPO	2
+overlapping fingers	DISGENET,HPO	2
+overweight	DISGENET,HPO	2
+pallor	DISGENET,HPO	2
+pancreatic cancer	GWAS_CATALOG,JENSEN_DISEASES_EXPERIMENTAL	2
+pancreatitis	DISGENET,HPO,JENSEN_DISEASES_EXPERIMENTAL	3
+pancytopenia	DISGENET,HPO	2
+panhypogammaglobulinemia	DISGENET,HPO	2
+panhypopituitarism	DISGENET,HPO	2
+panic disorder	DISGENET,GWAS_CATALOG	2
+papilloma	DISGENET,HPO	2
+papule	DISGENET,HPO	2
+paraganglioma	DISGENET,HPO	2
+parakeratosis	DISGENET,HPO	2
+paranoia	DISGENET,HPO	2
+paraparesis	DISGENET,HPO	2
+paraplegia	DISGENET,HPO,JENSEN_DISEASES_CURATED	3
+paresthesia	DISGENET,HPO	2
+paroxysmal atrial fibrillation	DISGENET,HPO	2
+patellar aplasia	DISGENET,HPO	2
+patellar dislocation	DISGENET,HPO	2
+patent ductus arteriosus	DISGENET,HPO	2
+pectus excavatum	DISGENET,HPO	2
+pelvic kidney	DISGENET,HPO	2
+pelvic organ prolapse	DISGENET,GWAS_CATALOG	2
+pemphigus	DISGENET,JENSEN_DISEASES_EXPERIMENTAL	2
+pendular nystagmus	DISGENET,HPO	2
+peptic ulcer	DISGENET,HPO	2
+pericardial effusion	DISGENET,HPO	2
+periodontitis	DISGENET,GWAS_CATALOG,HPO,JENSEN_DISEASES_EXPERIMENTAL	4
+periorbital edema	DISGENET,HPO	2
+periorbital fullness	DISGENET,HPO	2
+peripheral arterial stenosis	DISGENET,HPO	2
+peripheral artery disease	GWAS_CATALOG,JENSEN_DISEASES_EXPERIMENTAL	2
+peripheral demyelination	DISGENET,HPO	2
+peripheral neuropathy	CLINVAR,DISGENET	2
+peripheral pulmonary artery stenosis	DISGENET,HPO	2
+peripheral visual field loss	DISGENET,HPO	2
+peritonitis	DISGENET,HPO	2
+periventricular nodular heterotopia	DISGENET,HPO	2
+periventricular white matter hyperintensities	GWAS_CATALOG,HPO	2
+petechiae	DISGENET,HPO	2
+pharyngitis	DISGENET,HPO	2
+pheochromocytoma	CLINVAR,DISGENET,HPO	3
+phonophobia	DISGENET,HPO	2
+photophobia	DISGENET,HPO	2
+pili torti	DISGENET,HPO	2
+pituitary adenoma	DISGENET,HPO	2
+pituitary dwarfism	DISGENET,HPO	2
+platybasia	DISGENET,HPO	2
+platyspondyly	DISGENET,HPO	2
+pneumonia	DISGENET,HPO	2
+pneumothorax	DISGENET,HPO	2
+poikiloderma	DISGENET,HPO	2
+pointed chin	DISGENET,HPO	2
+polycystic liver disease	DISGENET,HPO	2
+polycythemia	DISGENET,HPO	2
+polydactyly	CLINVAR,DISGENET,HPO	3
+polyhydramnios	DISGENET,HPO	2
+polymicrogyria	CLINVAR,DISGENET,HPO	3
+polymyositis	DISGENET,GWAS_CATALOG	2
+polyneuropathy	DISGENET,HPO	2
+polysplenia	DISGENET,HPO	2
+polyuria	DISGENET,HPO	2
+pontocerebellar hypoplasia	CLINVAR,JENSEN_DISEASES_CURATED	2
+poor head control	DISGENET,HPO	2
+poor speech	DISGENET,HPO	2
+poor suck	DISGENET,HPO	2
+porencephalic cyst	DISGENET,HPO	2
+portal vein thrombosis	DISGENET,HPO	2
+post traumatic stress disorder	DISGENET,GWAS_CATALOG	2
+posterior embryotoxon	DISGENET,HPO	2
+posterior fossa cyst	DISGENET,HPO	2
+postnatal growth retardation	DISGENET,HPO	2
+postural instability	DISGENET,HPO	2
+preauricular skin tag	DISGENET,HPO	2
+preeclampsia	GWAS_CATALOG,HPO	2
+prelingual sensorineural hearing impairment	DISGENET,HPO	2
+premature birth	DISGENET,HPO	2
+premature ovarian insufficiency	CLINVAR,HPO	2
+prematurely aged appearance	DISGENET,HPO	2
+primary adrenal insufficiency	DISGENET,HPO	2
+primary biliary cholangitis	GWAS_CATALOG,JENSEN_DISEASES_EXPERIMENTAL	2
+primary biliary cirrhosis	DISGENET,GWAS_CATALOG	2
+primary ciliary dyskinesia	CLINVAR,JENSEN_DISEASES_CURATED	2
+primary gonadal insufficiency	DISGENET,HPO	2
+primary microcephaly	DISGENET,HPO	2
+primary peritoneal carcinoma	DISGENET,HPO	2
+primary sclerosing cholangitis	DISGENET,GWAS_CATALOG	2
+prion disease	JENSEN_DISEASES_CURATED,JENSEN_DISEASES_EXPERIMENTAL	2
+profound global developmental delay	DISGENET,HPO	2
+progeroid facial appearance	DISGENET,HPO	2
+progressive cerebellar ataxia	DISGENET,HPO	2
+progressive external ophthalmoplegia	CLINVAR,HPO	2
+progressive hearing impairment	DISGENET,HPO	2
+progressive microcephaly	DISGENET,HPO	2
+progressive muscle weakness	DISGENET,HPO	2
+progressive neurologic deterioration	DISGENET,HPO	2
+progressive supranuclear palsy	DISGENET,GWAS_CATALOG	2
+prolonged bleeding time	DISGENET,HPO	2
+prolonged neonatal jaundice	DISGENET,HPO	2
+prominent metopic ridge	DISGENET,HPO	2
+prominent occiput	DISGENET,HPO	2
+prominent supraorbital ridges	DISGENET,HPO	2
+prostate cancer	CLINVAR,GWAS_CATALOG,HPO,JENSEN_DISEASES_CURATED	4
+prostatic hypertrophy	DISGENET,JENSEN_DISEASES_EXPERIMENTAL	2
+protuberant abdomen	DISGENET,HPO	2
+proximal amyotrophy	DISGENET,HPO	2
+proximal muscle weakness	DISGENET,HPO	2
+proximal placement of thumb	DISGENET,HPO	2
+pruritus	DISGENET,HPO	2
+psoriasis	GWAS_CATALOG,JENSEN_DISEASES_EXPERIMENTAL	2
+psoriasis vulgaris	DISGENET,GWAS_CATALOG	2
+psoriatic arthritis	GWAS_CATALOG,JENSEN_DISEASES_EXPERIMENTAL	2
+psychotic episodes	DISGENET,HPO	2
+pterygium	DISGENET,HPO	2
+pulmonary arterial hypertension	CLINVAR,DISGENET	2
+pulmonary artery stenosis	DISGENET,HPO	2
+pulmonary edema	DISGENET,HPO	2
+pulmonary embolism	DISGENET,HPO	2
+pulmonary emphysema	DISGENET,JENSEN_DISEASES_EXPERIMENTAL	2
+pulmonary fibrosis	DISGENET,HPO	2
+pulmonary hypertension	CLINVAR,DISGENET,JENSEN_DISEASES_EXPERIMENTAL	3
+pure red cell aplasia	DISGENET,HPO,JENSEN_DISEASES_CURATED	3
+purpura	DISGENET,HPO	2
+pyelonephritis	DISGENET,HPO	2
+pyloric stenosis	DISGENET,JENSEN_DISEASES_EXPERIMENTAL	2
+pyoderma gangrenosum	DISGENET,HPO	2
+radial bowing	DISGENET,HPO	2
+radioulnar synostosis	DISGENET,HPO	2
+ragged red muscle fibers	DISGENET,HPO	2
+rasopathy	CLINVAR,JENSEN_DISEASES_CURATED	2
+raynaud phenomenon	DISGENET,HPO	2
+rectal prolapse	DISGENET,HPO	2
+rectovaginal fistula	DISGENET,HPO	2
+recurrent bacterial skin infections	DISGENET,HPO	2
+recurrent bronchitis	DISGENET,HPO	2
+recurrent otitis media	DISGENET,HPO	2
+recurrent pneumonia	DISGENET,HPO	2
+recurrent sinusitis	DISGENET,HPO	2
+recurrent skin infections	DISGENET,HPO	2
+reduced subcutaneous adipose tissue	DISGENET,HPO	2
+redundant neck skin	DISGENET,HPO	2
+redundant skin	DISGENET,HPO	2
+relative macrocephaly	DISGENET,HPO	2
+renal cell carcinoma	GWAS_CATALOG,HPO	2
+renal cortical cysts	DISGENET,HPO	2
+renal cyst	CLINVAR,DISGENET,HPO	3
+renal dysplasia	DISGENET,HPO	2
+renal fibrosis	DISGENET,HPO	2
+renal hypoplasia aplasia	DISGENET,HPO	2
+renal insufficiency	DISGENET,HPO	2
+renal salt wasting	DISGENET,HPO	2
+renal tubular acidosis	DISGENET,HPO	2
+respiratory distress	DISGENET,HPO	2
+respiratory failure	DISGENET,HPO	2
+resting heart rate	DISGENET,GWAS_CATALOG	2
+resting tremor	DISGENET,HPO	2
+restless legs syndrome	DISGENET,GWAS_CATALOG,JENSEN_DISEASES_EXPERIMENTAL	3
+restlessness	DISGENET,HPO	2
+restrictive behavior	DISGENET,HPO	2
+restrictive cardiomyopathy	CLINVAR,DISGENET,HPO	3
+reticulocytopenia	DISGENET,HPO	2
+reticulocytosis	DISGENET,HPO	2
+retinal degeneration	DISGENET,HPO,JENSEN_DISEASES_CURATED	3
+retinal detachment	DISGENET,HPO	2
+retinal disease	JENSEN_DISEASES_CURATED,JENSEN_DISEASES_EXPERIMENTAL	2
+retinal dysplasia	DISGENET,HPO	2
+retinal dystrophy	CLINVAR,HPO	2
+retinal pigment epithelial atrophy	DISGENET,HPO	2
+retinal telangiectasia	DISGENET,HPO	2
+retinal vascular tortuosity	DISGENET,HPO	2
+retinitis pigmentosa	CLINVAR,DISGENET,GWAS_CATALOG,JENSEN_DISEASES_CURATED	4
+retrognathia	DISGENET,HPO	2
+rhabdomyolysis	DISGENET,HPO	2
+rhabdomyosarcoma	CLINVAR,DISGENET,HPO	3
+rhegmatogenous retinal detachment	GWAS_CATALOG,HPO	2
+rheumatic heart disease	DISGENET,GWAS_CATALOG	2
+rheumatoid arthritis	GWAS_CATALOG,HPO,JENSEN_DISEASES_CURATED	3
+rhinitis	DISGENET,HPO	2
+rhizomelia	DISGENET,HPO	2
+rib fusion	DISGENET,HPO	2
+rib segmentation abnormalities	DISGENET,HPO	2
+rickets	DISGENET,HPO	2
+right ventricular hypertrophy	DISGENET,HPO	2
+rod cone dystrophy	CLINVAR,HPO	2
+round face	DISGENET,HPO	2
+sagittal craniosynostosis	DISGENET,HPO	2
+sandal gap	DISGENET,HPO	2
+sarcoidosis	DISGENET,GWAS_CATALOG,JENSEN_DISEASES_EXPERIMENTAL	3
+sarcoma	HPO,JENSEN_DISEASES_EXPERIMENTAL	2
+scanning speech	DISGENET,HPO	2
+scarring alopecia of scalp	DISGENET,HPO	2
+schizophrenia	CLINVAR,HPO,JENSEN_DISEASES_CURATED	3
+sclerocornea	DISGENET,HPO	2
+scleroderma	DISGENET,HPO,JENSEN_DISEASES_EXPERIMENTAL	3
+scotoma	DISGENET,HPO	2
+seborrheic dermatitis	DISGENET,HPO	2
+seckel syndrome	CLINVAR,DISGENET	2
+segmental peripheral demyelination remyelination	DISGENET,HPO	2
+self mutilation	DISGENET,HPO	2
+semilobar holoprosencephaly	DISGENET,HPO	2
+senile plaques	DISGENET,HPO	2
+sensorimotor neuropathy	DISGENET,HPO	2
+sensorineural hearing loss disorder	CLINVAR,DISGENET	2
+sensory axonal neuropathy	DISGENET,HPO	2
+sensory neuropathy	DISGENET,HPO	2
+septo optic dysplasia	DISGENET,HPO	2
+severe combined immunodeficiency	DISGENET,HPO,JENSEN_DISEASES_CURATED	3
+severe muscular hypotonia	DISGENET,HPO	2
+severe postnatal growth retardation	DISGENET,HPO	2
+shallow orbits	DISGENET,HPO	2
+shawl scrotum	DISGENET,HPO	2
+shock	DISGENET,HPO	2
+short 1st metacarpal	DISGENET,HPO	2
+short columella	DISGENET,HPO	2
+short distal phalanx of finger	DISGENET,HPO	2
+short long bone	DISGENET,HPO	2
+short nose	DISGENET,HPO	2
+short palm	DISGENET,HPO	2
+short palpebral fissure	DISGENET,HPO	2
+short philtrum	DISGENET,HPO	2
+short ribs	DISGENET,HPO	2
+short thorax	DISGENET,HPO	2
+short tibia	DISGENET,HPO	2
+short toe	DISGENET,HPO	2
+sick sinus syndrome	DISGENET,HPO	2
+sideroblastic anemia	DISGENET,HPO	2
+simple ear	DISGENET,HPO	2
+single transverse palmar crease	DISGENET,HPO	2
+sinus tachycardia	DISGENET,HPO	2
+sinusitis	DISGENET,JENSEN_DISEASES_EXPERIMENTAL	2
+sjogren s syndrome	DISGENET,JENSEN_DISEASES_EXPERIMENTAL	2
+skeletal dysplasia	CLINVAR,DISGENET,HPO	3
+skeletal muscle hypertrophy	DISGENET,HPO	2
+skin carcinoma	DISGENET,JENSEN_DISEASES_EXPERIMENTAL	2
+skin erosion	DISGENET,HPO	2
+skin pigmentation	DISGENET,GWAS_CATALOG	2
+skin ulcer	DISGENET,HPO	2
+slender build	DISGENET,HPO	2
+slender finger	DISGENET,HPO	2
+slender long bone	DISGENET,HPO	2
+sloping forehead	DISGENET,HPO	2
+slow decrease in visual acuity	DISGENET,HPO	2
+slurred speech	DISGENET,HPO	2
+small earlobe	DISGENET,HPO	2
+small epiphyses	DISGENET,HPO	2
+small face	DISGENET,HPO	2
+small hand	DISGENET,HPO	2
+smooth philtrum	DISGENET,HPO	2
+soft skin	DISGENET,HPO	2
+sparse axillary hair	DISGENET,HPO	2
+sparse body hair	DISGENET,HPO	2
+sparse eyebrow	DISGENET,HPO	2
+sparse eyelashes	DISGENET,HPO	2
+sparse hair	DISGENET,HPO	2
+sparse lateral eyebrow	DISGENET,HPO	2
+sparse or absent eyelashes	DISGENET,HPO	2
+sparse scalp hair	DISGENET,HPO	2
+spastic ataxia	CLINVAR,DISGENET,HPO	3
+spastic gait	DISGENET,HPO	2
+spastic paraplegia	CLINVAR,DISGENET,HPO	3
+spastic tetraparesis	DISGENET,HPO	2
+specific learning disability	DISGENET,HPO	2
+spina bifida occulta	DISGENET,HPO	2
+spinal canal stenosis	DISGENET,HPO	2
+spinal disease	JENSEN_DISEASES_CURATED,JENSEN_DISEASES_EXPERIMENTAL	2
+spinal muscular atrophy	CLINVAR,DISGENET,HPO,JENSEN_DISEASES_CURATED	4
+spinal rigidity	DISGENET,HPO	2
+splanchnic vein thrombosis	DISGENET,HPO	2
+split foot	DISGENET,HPO	2
+spondyloepimetaphyseal dysplasia	CLINVAR,HPO	2
+spondyloepiphyseal dysplasia	DISGENET,HPO	2
+squamous cell carcinoma	GWAS_CATALOG,HPO,JENSEN_DISEASES_EXPERIMENTAL	3
+squamous cell lung carcinoma	CLINVAR,GWAS_CATALOG	2
+status epilepticus	DISGENET,HPO	2
+steroid resistant nephrotic syndrome	DISGENET,HPO	2
+stevens johnson syndrome	DISGENET,JENSEN_DISEASES_EXPERIMENTAL	2
+stomach cancer	HPO,JENSEN_DISEASES_EXPERIMENTAL	2
+stomatitis	DISGENET,HPO	2
+streak ovary	DISGENET,HPO	2
+stridor	DISGENET,HPO	2
+stroke	GWAS_CATALOG,HPO	2
+stroke like episode	DISGENET,HPO	2
+subarachnoid hemorrhage	DISGENET,HPO	2
+subcapsular cataract	DISGENET,HPO	2
+subcutaneous hemorrhage	DISGENET,HPO	2
+subcutaneous nodule	DISGENET,HPO	2
+substance related disorder	JENSEN_DISEASES_CURATED,JENSEN_DISEASES_EXPERIMENTAL	2
+sudden cardiac arrest	DISGENET,GWAS_CATALOG	2
+sudden death	DISGENET,HPO	2
+supravalvular aortic stenosis	DISGENET,HPO	2
+supraventricular tachycardia	DISGENET,HPO	2
+syndactyly	DISGENET,HPO	2
+syndromic intellectual disability	CLINVAR,JENSEN_DISEASES_CURATED	2
+synostosis of carpal bones	DISGENET,HPO	2
+syringomyelia	DISGENET,HPO	2
+systemic lupus erythematosus	GWAS_CATALOG,HPO	2
+t cell lymphoma	DISGENET,HPO	2
+tachycardia	DISGENET,HPO	2
+tachypnea	DISGENET,HPO	2
+takayasu arteritis	DISGENET,GWAS_CATALOG	2
+tall stature	DISGENET,HPO	2
+tauopathy	JENSEN_DISEASES_CURATED,JENSEN_DISEASES_EXPERIMENTAL	2
+telangiectasia of the skin	DISGENET,HPO	2
+telecanthus	DISGENET,HPO	2
+teratoma	DISGENET,HPO	2
+testicular germ cell tumor	DISGENET,GWAS_CATALOG	2
+tetany	DISGENET,HPO	2
+tetralogy of fallot	DISGENET,HPO	2
+thick eyebrow	DISGENET,HPO	2
+thick nasal alae	DISGENET,HPO	2
+thick vermilion border	DISGENET,HPO	2
+thickened calvaria	DISGENET,HPO	2
+thickened helices	DISGENET,HPO	2
+thickened nuchal skin fold	DISGENET,HPO	2
+thin bony cortex	DISGENET,HPO	2
+thin skin	DISGENET,HPO	2
+thin upper lip vermilion	DISGENET,HPO	2
+thoracic aortic aneurysm	HPO,JENSEN_DISEASES_EXPERIMENTAL	2
+thoracic hypoplasia	DISGENET,HPO	2
+thoracic kyphosis	DISGENET,HPO	2
+thoracolumbar scoliosis	DISGENET,HPO	2
+thrombocytopenia	CLINVAR,DISGENET	2
+thrombocytosis	DISGENET,HPO	2
+thromboembolism	DISGENET,HPO	2
+thrombophilia	DISGENET,JENSEN_DISEASES_CURATED	2
+thrombosis	DISGENET,GWAS_CATALOG	2
+thyroid cancer	GWAS_CATALOG,JENSEN_DISEASES_EXPERIMENTAL	2
+thyroiditis	DISGENET,HPO	2
+tibial bowing	DISGENET,HPO	2
+tic disorder	DISGENET,JENSEN_DISEASES_EXPERIMENTAL	2
+tinnitus	DISGENET,GWAS_CATALOG,HPO	3
+tip toe gait	CLINVAR,HPO	2
+tooth agenesis	DISGENET,JENSEN_DISEASES_EXPERIMENTAL	2
+tracheal stenosis	DISGENET,HPO	2
+tracheoesophageal fistula	DISGENET,HPO	2
+tracheomalacia	DISGENET,HPO	2
+transient ischemic attack	DISGENET,HPO	2
+transient neonatal diabetes mellitus	DISGENET,HPO	2
+triangular face	DISGENET,HPO	2
+trigonocephaly	DISGENET,HPO	2
+triphalangeal thumb	DISGENET,HPO	2
+trismus	DISGENET,HPO	2
+type 1 diabetes mellitus	JENSEN_DISEASES_CURATED,JENSEN_DISEASES_EXPERIMENTAL	2
+type 1 muscle fiber predominance	DISGENET,HPO	2
+type i transferrin isoform profile	DISGENET,HPO	2
+ulnar bowing	DISGENET,HPO	2
+ulnar deviation of the wrist	DISGENET,HPO	2
+undetectable electroretinogram	DISGENET,HPO	2
+unilateral cryptorchidism	DISGENET,HPO	2
+ureteral obstruction	DISGENET,HPO	2
+urethral stricture	DISGENET,HPO	2
+urinary bladder sphincter dysfunction	DISGENET,HPO	2
+urinary incontinence	DISGENET,HPO	2
+urogenital sinus anomaly	DISGENET,HPO	2
+urolithiasis	DISGENET,GWAS_CATALOG	2
+urticaria	DISGENET,HPO	2
+usher syndrome	CLINVAR,DISGENET,JENSEN_DISEASES_CURATED	3
+uterine cancer	DISGENET,JENSEN_DISEASES_EXPERIMENTAL	2
+uterine fibroids	DISGENET,GWAS_CATALOG	2
+uveitis	DISGENET,HPO,JENSEN_DISEASES_EXPERIMENTAL	3
+varicocele	DISGENET,HPO	2
+vasculitis	DISGENET,HPO,JENSEN_DISEASES_EXPERIMENTAL	3
+venous thromboembolism	DISGENET,GWAS_CATALOG	2
+venous thrombosis	DISGENET,HPO	2
+ventricular arrhythmia	DISGENET,HPO	2
+ventricular fibrillation	CLINVAR,DISGENET,HPO	3
+ventricular hypertrophy	DISGENET,HPO	2
+ventricular tachycardia	CLINVAR,HPO	2
+vertigo	DISGENET,HPO	2
+villous atrophy	DISGENET,HPO	2
+viral encephalitis	DISGENET,HPO	2
+viral hepatitis	DISGENET,HPO	2
+visceral angiomatosis	DISGENET,HPO	2
+vitiligo	DISGENET,GWAS_CATALOG,HPO,JENSEN_DISEASES_EXPERIMENTAL	4
+vomiting	DISGENET,HPO	2
+waddling gait	DISGENET,HPO	2
+waist circumference	DISGENET,GWAS_CATALOG	2
+waist hip ratio	DISGENET,GWAS_CATALOG	2
+weak cry	DISGENET,HPO	2
+wheezing	DISGENET,HPO	2
+wide anterior fontanel	DISGENET,HPO	2
+wide nose	DISGENET,HPO	2
+widely patent fontanelles and sutures	DISGENET,HPO	2
+widely spaced teeth	DISGENET,HPO	2
+wolff parkinson white syndrome	DISGENET,HPO	2
+xanthomatosis	DISGENET,HPO	2
+xeroderma pigmentosum	CLINVAR,DISGENET	2
+xerostomia	DISGENET,HPO	2

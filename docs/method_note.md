@@ -75,9 +75,10 @@ What ALIEN does is measured on its own presets; what it does not do, or what was
   Enrichr ([g1_benefit](validation/g1_benefit/README.md)); RNA-seq with Ensembl IDs has no such benchmark here.
 - **Redundancy is not independence.** The filter removes near-copies only; nested terms remain (86% of kept pathway
   terms), and correlated tests must be handled at analysis time.
-- **Text-mined libraries.** DisGeNET and Jensen experimental sets are large and unscored; 3 of 56 common diseases
-  (type 2 diabetes, Huntington disease, atherosclerosis) have no kept term at the 500-gene limit
-  ([b1b_disease_acceptance](validation/b1b_disease_acceptance/README.md)).
+- **Text-mined evidence.** DisGeNET pairs below a score of 0.1 rest on text mining alone (0.01 per publication); the
+  preset asks for at least five publications or stronger evidence. Studied genes stay over-represented: TNF is in a
+  third of the DisGeNET terms ([c1_disgenet](validation/c1_disgenet/README.md)). DisGeNET v7.0 ends in early 2020. Jensen
+  experimental sets are unscored.
 - **Small samples for rare statuses.** Precision of NCBI history, NCBI synonyms, manual repairs and
   `hgnc_ensembl_preferred` rests on 2 to 20 tokens each.
 - **recount3 alternate-haplotype IDs.** Whether recount3 quantifies the alternate copies that ALIEN now maps to the

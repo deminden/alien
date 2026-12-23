@@ -17,8 +17,9 @@ decision.
 | 8 | B1c | DisGeNET's type field read as term metadata | disease_phenotype: GMT genes unchanged; 1,922 GMT description fields change their `aspect`. | `metadata_fields` removed from the preset |
 | 9 | B1e | cell_line_signatures isolates DepMap genes found in ≥ 25% of lines | cell_line_signatures (opt-in preset): 1,870 → 2,122 terms (DepMap 829 → 1,081 lines kept plus `DEPMAP__COMMON_GENES`, 552 genes); memberships 478,525 → 410,400. | `filtering.isolate_common_genes: {}` |
 | 10 | E6 | Default target for configs without `targets`: GENCODE v49 → v47 | Bundled presets unchanged; user configs that relied on the default now get v47 IDs (namespace `human_gencode47`). | `targets: [{name: human_gencode49, annotation: {source: GENCODE, version: "49"}}]` |
+| 11 | C1 | The disease preset takes DisGeNET from the scored v7.0 release (score ≥ 0.05, at most 300 genes, group terms kept) instead of Enrichr's library | disease_phenotype v47: 11,829 → 7,940 terms, 18,357 → 17,383 genes, 740,244 → 517,935 memberships; DisGeNET 5,659 → 1,767 terms. **DisGeNET term IDs change** to `DISGENET__<UMLS CUI>` ([old to new](../../third_party/disgenet/enrichr_term_ids.tsv)). Acceptance list 53 → 56 of 56 ([c1_disgenet](c1_disgenet/README.md)). GMTs become CC BY-NC-SA 4.0. | preset `disease_phenotype_enrichr` |
 
-**Cumulative, v47, against the 0.2.0 baseline** ([current_vs_baseline/v47.txt](current_vs_baseline/v47.txt)):
+**Cumulative, v47, before change 11, against the 0.2.0 baseline** ([current_vs_baseline/v47.txt](current_vs_baseline/v47.txt)):
 
 | Preset | Terms | Unique genes | Memberships |
 |---|---|---|---|
@@ -32,8 +33,6 @@ decision.
 18,595 → 17,365 genes; function_location 1,838 → 1,837; disease_phenotype 740,212 → 740,109 memberships;
 cancer_programs 43,569 → 43,502; cell_line_signatures 1,871 → 2,122 terms.
 
-**Defaults deliberately not changed, pending the author:** the disease size limit (B1b: 1,000 would bring back 2 of
-the 3 missing common diseases), the overlap-coefficient redundancy rule (B1), excluding DisGeNET group terms (B1c),
-the GMT description format (C8), shorter term IDs (C9).
+**Defaults deliberately not changed, pending the author:** the disease size limit (B1b), the overlap-coefficient redundancy rule (B1), the GMT description format (C8), shorter term IDs (C9).
 
 Changes that touch outputs other than GMT genes (new columns and files, schema version 4) are in `CHANGELOG.md`.
