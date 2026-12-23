@@ -1,8 +1,10 @@
-# The sdist carries the package, tests and docs; the R analysis code behind the docs figures is excluded.
+# The sdist carries the package, tests and docs; the R analysis code behind the docs figures is excluded, and so is
+# third_party/, whose data are not under the MIT licence.
 graft src
 graft tests
 graft docs
 graft examples
 prune examples/analysis
+prune third_party
 include LICENSE README.md README-PYPI.md CHANGELOG.md CITATION.cff CONTRIBUTING.md pyproject.toml
 global-exclude __pycache__ *.py[cod]

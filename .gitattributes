@@ -1,3 +1,4 @@
 # Check out text files with LF on every platform: golden tests hash the fixture inputs, and a CRLF checkout on
 # Windows would change those hashes.
 * text=auto eol=lf
+*.gz binary

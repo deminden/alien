@@ -134,6 +134,7 @@ ALIEN supports managed MSigDB and Enrichr download/cache sources and local file 
 
 - `msigdb_remote`: a Python downloader/reader for configured MSigDB release archives, with normalized Parquet caches for repeated builds.
 - `enrichr_remote`: a Python downloader/reader for Enrichr libraries by public library name.
+- `disgenet`: DisGeNET v7.0 gene-disease pairs with their scores, from the table in [third_party/disgenet](third_party/disgenet/README.md) (CC BY-NC-SA 4.0); `disgenet_sqlite` reads DisGeNET's own SQLite release.
 - `symbol_gmt`: a GMT file whose members are gene symbols.
 - `msigdb_tsv` and `canonical_tsv`: local tables.
 - `plugin`: a source type provided by another installed package through the `alien.sources` entry-point group.
@@ -188,6 +189,12 @@ change in [CHANGES.md](docs/validation/CHANGES.md):
 ## Scope
 
 ALIEN officially supports human gene sets using HGNC symbols, Python MSigDB and Enrichr cache integration, optimized repeated-build caches, and Ensembl-style target namespaces. The code is organized so broader namespace integrations can be added later without tying the package to any single downstream analysis project.
+
+## Licences
+
+- ALIEN's code and documentation: MIT ([LICENSE](LICENSE)).
+- [third_party/disgenet](third_party/disgenet/README.md): data derived from DisGeNET v7.0, **CC BY-NC-SA 4.0**. The PyPI package does not contain it. GMTs with DisGeNET terms built from it carry the same terms: non-commercial, attribution, share alike.
+- Other sources are downloaded from their providers under their own terms, listed in [docs/sources.md](docs/sources.md); they apply to anyone who shares the GMTs.
 
 ## Contributing
 

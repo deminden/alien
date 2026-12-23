@@ -157,6 +157,18 @@ jobs:
           python -m pip install ".[dev]"
       - name: Build source distribution and wheel
         run: python -m build
+      - name: Check that the separately licensed data are not packaged
+        run: |
+          python - <<'PY'
+          import tarfile
+          import zipfile
+          from pathlib import Path
+
+          names = [n for p in Path("dist").glob("*.whl") for n in zipfile.ZipFile(p).namelist()]
+          names += [n for p in Path("dist").glob("*.tar.gz") for n in tarfile.open(p).getnames()]
+          assert names
+          assert not [n for n in names if "third_party" in n or "disgenet_v7" in n]
+          PY
       - name: Check package metadata
         run: python -m twine check dist/*
       - name: Verify wheel installation

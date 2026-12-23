@@ -1,0 +1,6 @@
+version = 1
+
+[[annotations]]
+path = ["disgenet_v7_gene_disease.tsv.gz", "disgenet_v7_diseases.tsv", "README.md"]
+SPDX-FileCopyrightText = "2020 Integrative Biomedical Informatics Group (DisGeNET v7.0); derived tables by Denis Demin"
+SPDX-License-Identifier = "CC-BY-NC-SA-4.0"
