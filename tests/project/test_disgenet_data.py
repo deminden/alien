@@ -11,6 +11,7 @@ import tarfile
 import tomllib
 import zipfile
 from pathlib import Path
+from typing import Any
 
 import pandas as pd
 import pytest
@@ -31,6 +32,14 @@ from alien.sources.disgenet import (
 ROOT = Path(__file__).resolve().parents[2]
 DATA = ROOT / DATA_DIRECTORY
 DATABASE = Path(os.environ.get("ALIEN_DISGENET_DB", ROOT / "data" / "disgenet_2020.db"))
+
+
+def _script(name: str) -> Any:
+    spec = importlib.util.spec_from_file_location(name, ROOT / "scripts" / f"{name}.py")
+    assert spec and spec.loader
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
 
 
 def test_committed_files_match_their_pins() -> None:
@@ -83,15 +92,14 @@ def test_packages_leave_the_data_out(tmp_path: Path) -> None:
     with tarfile.open(sdist) as archive, zipfile.ZipFile(wheel) as zipped:
         names = [*archive.getnames(), *zipped.namelist()]
     assert any(name.endswith("sources/disgenet.py") for name in names)
-    assert [name for name in names if "third_party" in name or "disgenet_v7" in name] == []
+    assert [
+        name for name in names if "third_party" in name or "disgenet_v7" in name or "enrichr_term_ids" in name
+    ] == []
 
 
 @pytest.mark.skipif(not DATABASE.exists(), reason="the DisGeNET v7.0 SQLite release is not available")
 def test_derivation_reproduces_the_committed_files(tmp_path: Path) -> None:
-    spec = importlib.util.spec_from_file_location("derive_disgenet", ROOT / "scripts" / "derive_disgenet.py")
-    assert spec and spec.loader
-    module = importlib.util.module_from_spec(spec)
-    spec.loader.exec_module(module)
+    module = _script("derive_disgenet")
     assert file_digests(DATABASE)[0] == module.DATABASE_SHA256
     committed = (
         pd.read_csv(DATA / name, sep="\t", dtype=str, keep_default_na=False) for name in (PAIRS_FILE, DISEASES_FILE)
@@ -101,3 +109,24 @@ def test_derivation_reproduces_the_committed_files(tmp_path: Path) -> None:
         written = tmp_path / name.removesuffix(".gz")
         module.write_table(frame, written)
         pd.testing.assert_frame_equal(pd.read_csv(written, sep="\t", dtype=str, keep_default_na=False), expected)
+
+
+def test_old_enrichr_ids_map_to_ids_of_the_release() -> None:
+    table = pd.read_csv(DATA / "enrichr_term_ids.tsv", sep="\t", dtype=str, keep_default_na=False)
+    assert table["enrichr_term_id"].is_unique
+    assert table["enrichr_term_id"].str.startswith("ENRICHR_DisGeNET__").all()
+    known = read_tables(DATA / PAIRS_FILE, DATA / DISEASES_FILE).diseases["disease_id"]
+    mapped = table[table["term_id"] != ""]
+    assert set(mapped["term_id"]) <= set("DISGENET__" + known)
+    assert (mapped["match"] != "").all()
+    crohn = table.set_index("enrichr_term_id").loc["ENRICHR_DisGeNET__Crohn_Disease"]
+    assert (crohn["term_id"], crohn["match"]) == ("DISGENET__C0010346", "exact")
+
+
+def test_id_mapping_never_guesses() -> None:
+    module = _script("map_disgenet_ids")
+    old = pd.DataFrame({"term_id": ["O1", "O2", "O3", "O4"], "original_name": ["Gout", "Beta-x", "Two way", "New"]})
+    new = pd.DataFrame({"name": ["GOUT", "Beta x", "Two-way", "Two, way"], "disease_id": ["C1", "C2", "C3", "C4"]})
+    table = module.map_ids(old, new)
+    assert table["term_id"].tolist() == ["DISGENET__C1", "DISGENET__C2", "", ""]
+    assert table["match"].tolist() == ["exact", "punctuation", "", ""]

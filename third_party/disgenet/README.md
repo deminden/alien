@@ -20,6 +20,7 @@ non-commercial use, attribution, and sharing under the same licence.
 |---|---|
 | `disgenet_v7_gene_disease.tsv.gz` | One row per gene-disease pair (1,125,165): `disease_id` (UMLS CUI), `gene_id` (NCBI Gene ID), `score`, `ei` (evidence index), `el` (ClinGen or Genomics England evidence level), `n_pmids`, `sources` (supporting databases), `curated` (1 when CGI, CLINGEN, CTD_human, GENOMICS_ENGLAND, ORPHANET, PSYGENET or UNIPROT supports the pair). |
 | `disgenet_v7_diseases.tsv` | One row per disease with at least one pair (29,821): `disease_id`, `name`, `type` (disease, phenotype or group), `mesh_classes`. |
+| `enrichr_term_ids.tsv` | For the 9,828 terms of Enrichr's DisGeNET library, the old ALIEN term ID and the new one (`DISGENET__<CUI>`), matched by disease name: 8,979 ignoring case, 6 also ignoring punctuation, 843 without a match (empty). A new ID is in a build only if its gene set passes the preset's rules. Made by `scripts/map_disgenet_ids.py`. |
 
 ## Changes made to the original
 
