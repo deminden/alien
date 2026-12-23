@@ -481,7 +481,8 @@ is still uncertain. Counts are memberships (term-gene pairs) unless stated other
   `alien fetch` when the runner shut down. rdata runs out of memory at 14 GB on MSigDB's C5 file on Linux; the runner
   has 16 GB ([d4b_first_build](d4b_first_build/README.md)).
 - **Changed.** `alien.io.rds`, a streaming reader for MSigDB's layout: 10 s and 1.2 GB for C5. Tables are identical for
-  all 18 files of the release. The unreleased `fast` extra is removed.
+  all 18 files of the release. The unreleased `fast` extra is removed. A download that breaks off is now resumed in the
+  same run: the first nightly with the new reader lost function_location to a dropped GENCODE transfer.
 - **Outputs.** None.
 
 ## Summary of GMT-changing defaults

@@ -113,11 +113,25 @@ def test_interrupted_download_resumes_with_a_range_request(tmp_path: Path, monke
             return Response(206, body[start:])
 
     monkeypatch.setattr(http, "SESSION_FACTORY", lambda **kwargs: Session())
+    pauses: list[float] = []
+    monkeypatch.setattr(http.time, "sleep", pauses.append)
     dest = tmp_path / "big.bin"
+    partial = http.partial_path("https://example.test/big", dest)
+
+    # One call, no second run needed: the break is resumed after a short pause.
+    record = http.fetch("https://example.test/big", dest, sha256=hashlib.sha256(body).hexdigest())
+    assert dest.read_bytes() == body
+    assert record.size == len(body)
+    assert seen == [None, {"Range": "bytes=3000-"}]
+    assert pauses == [2.0]
+    assert not partial.exists()
+
+    # A server that never gets past the first bytes is given up on; what arrived is kept for the next call.
+    dest.unlink()
+    monkeypatch.setattr(http, "RESUME_ATTEMPTS", 1)
     with pytest.raises(ResourceError, match="partial file kept"):
         http.fetch("https://example.test/big", dest)
-    assert http.partial_path("https://example.test/big", dest).stat().st_size == 3000
-    record = http.fetch("https://example.test/big", dest, sha256=hashlib.sha256(body).hexdigest())
-    assert dest.read_bytes() == body and record.size == len(body)
-    assert seen == [None, {"Range": "bytes=3000-"}]
-    assert not http.partial_path("https://example.test/big", dest).exists()
+    assert partial.stat().st_size == 3000
+    http.fetch("https://example.test/big", dest)
+    assert dest.read_bytes() == body
+    assert not partial.exists()
