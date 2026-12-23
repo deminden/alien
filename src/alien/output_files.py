@@ -33,6 +33,7 @@ from .schema import (
     TERM_ID_COLLISION_COLUMNS,
     TERM_LABEL_COLUMNS,
     TERM_MANIFEST_COLUMNS,
+    TERM_UNIVERSE_COLUMNS,
     UNMAPPED_COLUMNS,
 )
 
@@ -207,4 +208,17 @@ OUTPUT_FILES: Final = (
     OutputFile("qc/non_gene_token_summary.tsv", "Dropped non-gene tokens by source.", NON_GENE_SUMMARY_COLUMNS),
     OutputFile("qc/ncbi_gene_rescue_summary.tsv", "NCBI rescue counts by stage and outcome.", NCBI_SUMMARY_COLUMNS),
     OutputFile("qc/warnings.txt", "Build warnings, one per line.", modes=("full", "minimal")),
+    OutputFile(
+        "metadata/term_universe.tsv",
+        "Written by `alien subset` only: every term of the full build with its size before and after restriction to "
+        "the gene list, and whether it still reaches the minimum size.",
+        TERM_UNIVERSE_COLUMNS,
+        ("subset",),
+    ),
+    OutputFile(
+        "metadata/subset.json",
+        "Written by `alien subset` only: hashes of the build's manifest and of the gene list, genes listed and "
+        "matched, and the options used.",
+        modes=("subset",),
+    ),
 )

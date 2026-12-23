@@ -4,10 +4,14 @@ All notable changes to ALIEN are documented here. The format follows [Keep a Cha
 
 ## [0.3.0] - Unreleased
 
+### Added (large-scale use)
+
+- `alien subset BUILD --genes LIST --outdir DIR` restricts a finished build to the genes a data set measured, in under a second and without the network. `metadata/term_universe.tsv` gives each term's size before and after; `--keep-all-terms` keeps one term list across cohorts. In Python: `alien.load(outdir)` and `.restrict(genes)`.
+
 ### Changed (disease preset)
 
 - `disease_phenotype` takes DisGeNET from the scored v7.0 release instead of Enrichr's unscored library: score at least 0.05 (five text-mined publications, or stronger evidence), at most 300 genes per disease, without pairs that rest only on animal models or on HPO, ClinVar and GWAS Catalog, which the preset has as sources of their own. On GENCODE v47 it goes from 11,829 to 7,940 terms; type 2 diabetes, Huntington disease and atherosclerosis are back. See docs/validation/c1_disgenet.
-- **DisGeNET term IDs change** from `ENRICHR_DisGeNET__<name>` to `DISGENET__<UMLS CUI>`. The disease name is in `display_name`, `term_labels.tsv` and the GMT description; `third_party/disgenet/enrichr_term_ids.tsv` maps old IDs to new ones. Covered by the output schema version 4 of this release.
+- **DisGeNET term IDs change** from `ENRICHR_DisGeNET__<name>` to `DISGENET__<UMLS CUI>`. The disease name is in `display_name`, `term_labels.tsv` and the GMT description; `third_party/disgenet/enrichr_term_ids.tsv` maps old IDs to new ones. Covered by the output schema version of this release.
 - **Licence:** GMTs with these DisGeNET terms are CC BY-NC-SA 4.0 (non-commercial, attribution, share alike).
 - The earlier configuration stays available as the preset `disease_phenotype_enrichr`; its GMTs are unchanged.
 

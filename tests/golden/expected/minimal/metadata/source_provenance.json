@@ -106,7 +106,7 @@
       "size": 267
     }
   ],
-  "output_schema_version": 4,
+  "output_schema_version": 5,
   "path_roots": {
     "config_dir": "<ROOT>",
     "source_dir": "<ROOT>/sources"

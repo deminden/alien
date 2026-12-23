@@ -623,6 +623,31 @@ source_priority:
   biology_function_location: [GOMF, GOCC]
 ```
 
+## Restricting a Build to Measured Genes
+
+A term is only as large as the part of it your experiment measured. `alien subset` applies a gene list to a finished
+build, without the network and without mapping anything again:
+
+```bash
+alien subset results/alien_outputs/pathways --genes expressed_genes.txt --outdir results/pathways_expressed
+```
+
+The list holds one gene per line, or is a table whose first column holds the genes; it must use the ID type of the
+build. Ensembl version suffixes and `_PAR_Y` are ignored. The new directory has the restricted GMT and
+`metadata/term_universe.tsv`: for every term of the full build, its size, its size among your genes, the fraction left
+and `tested`, which says whether it still has the minimum number of genes (the build's `min_size_default`, or
+`--min-size`). `--keep-all-terms` writes the smaller terms too, so several cohorts can share one term list.
+
+```python
+import alien
+
+library = alien.load("results/alien_outputs/pathways")
+library.terms()                       # {term_id: genes}
+library.frame()                       # one row per term and gene, with labels
+result = library.restrict(genes)
+result.library.terms(), result.universe
+```
+
 ## Mapping
 
 ALIEN maps source symbols through audited human mapping resources:
@@ -690,6 +715,7 @@ alien build CONFIG_OR_PRESET [--override FILE]... [--source-dir DIR] [--outdir D
 alien fetch CONFIG_OR_PRESET [--override FILE]... [--source-dir DIR] [--lock FILE] [--force-download]
 alien validate CONFIG_OR_PRESET [--override FILE]...
 alien verify OUTDIR
+alien subset OUTDIR --genes LIST --outdir SUBSET_DIR
 alien config show [CONFIG_OR_PRESET] [--override FILE]...
 alien config schema
 alien presets

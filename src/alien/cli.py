@@ -13,6 +13,7 @@ from typing import Any
 from .cache import LockFile
 from .config import AlienConfig, ConfigInput, is_preset_name, list_presets
 from .errors import AlienError
+from .library import load, read_gene_list, subset_summary, write_subset
 from .outputs import verify_output_dir
 from .pipeline import build, effective_config_text, fetch, resolve_build_config
 from .version import __version__
@@ -46,6 +47,19 @@ def _add_cache_arguments(parser: argparse.ArgumentParser) -> None:
         "--lock", type=Path, default=None, help="Lock file (default: alien.lock.json beside the config)"
     )
     parser.add_argument("--force-download", action="store_true", help="Refresh downloads and derived caches")
+
+
+def _add_subset_command(sub: argparse._SubParsersAction[argparse.ArgumentParser]) -> None:
+    cmd = sub.add_parser("subset", help="Restrict a finished build to the genes a data set measured")
+    cmd.add_argument("build_dir", type=Path, help="Output directory of an ALIEN build")
+    cmd.add_argument("--genes", type=Path, required=True, help="Gene list, or a table with gene IDs in column one")
+    cmd.add_argument("--outdir", type=Path, required=True, help="Where to write the restricted library")
+    cmd.add_argument("--namespace", default=None, help="Only this namespace (default: every one the genes match)")
+    cmd.add_argument("--min-size", type=_positive_int, default=None, help="Default: the build's min_size_default")
+    cmd.add_argument(
+        "--keep-all-terms", action="store_true", help="Keep terms below the minimum, so cohorts share one term list"
+    )
+    cmd.add_argument("--force", action="store_true", help="Replace --outdir even if it is not an ALIEN output")
 
 
 def build_parser() -> argparse.ArgumentParser:
@@ -84,6 +98,8 @@ def build_parser() -> argparse.ArgumentParser:
 
     verify_cmd = sub.add_parser("verify", help="Re-hash an output directory against its MANIFEST.json")
     verify_cmd.add_argument("outdir", type=Path)
+
+    _add_subset_command(sub)
 
     config_cmd = sub.add_parser("config", help="Inspect configuration")
     config_sub = config_cmd.add_subparsers(dest="config_command", required=True)
@@ -183,6 +199,18 @@ def _cmd_verify(args: argparse.Namespace, parser: argparse.ArgumentParser) -> in
     return 0
 
 
+def _cmd_subset(args: argparse.Namespace, parser: argparse.ArgumentParser) -> int:
+    result = load(args.build_dir).restrict(
+        read_gene_list(args.genes),
+        namespace=args.namespace,
+        min_size=args.min_size,
+        keep_all_terms=args.keep_all_terms,
+    )
+    write_subset(result, args.outdir, args.genes, keep_all=args.keep_all_terms, force=args.force)
+    print("\n".join([*subset_summary(result), f"Wrote {args.outdir}"]))
+    return 0
+
+
 def _cmd_config(args: argparse.Namespace, parser: argparse.ArgumentParser) -> int:
     if args.config_command == "schema":
         print(json.dumps(AlienConfig.model_json_schema(), indent=2, sort_keys=True))
@@ -205,6 +233,7 @@ COMMANDS: dict[str, Callable[[argparse.Namespace, argparse.ArgumentParser], int]
     "fetch": _cmd_fetch,
     "validate": _cmd_validate,
     "verify": _cmd_verify,
+    "subset": _cmd_subset,
     "config": _cmd_config,
     "presets": _cmd_presets,
 }

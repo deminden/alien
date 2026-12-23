@@ -9,7 +9,7 @@ from __future__ import annotations
 from typing import Final
 
 #: Bumped whenever an output file or column changes incompatibly.
-OUTPUT_SCHEMA_VERSION: Final = 4
+OUTPUT_SCHEMA_VERSION: Final = 5
 
 #: Bumped whenever a derived cache (normalized MSigDB parquet, NCBI maps, parsed GTF) changes layout.
 CACHE_SCHEMA_VERSION: Final = 1
@@ -295,6 +295,14 @@ GENE_FREQUENCY_COLUMNS: Final = (
     "share_of_source_terms",
     "n_terms_all_sources",
     "share_of_all_terms",
+)
+TERM_UNIVERSE_COLUMNS: Final = (
+    "target_namespace",
+    "term_id",
+    "size_full",
+    "size_in_universe",
+    "fraction_in_universe",
+    "tested",
 )
 ARCHIVE_SUMMARY_COLUMNS: Final = ("target_namespace", "rescue_status", "n")
 NON_GENE_SUMMARY_COLUMNS: Final = ("target_namespace", "family", "source_tag", "reason", "n")
