@@ -16,6 +16,8 @@ Every build is written to a hidden staging directory beside `project.outdir`, pr
 | `metadata/source_manifest.tsv` | full, minimal | One row per loaded source collection. |
 | `metadata/term_manifest.tsv.gz` | full, minimal | One row per (term, namespace) with the namespace-specific outcome. |
 | `metadata/term_labels.tsv` | full, minimal | One row per term in any GMT: the name as written upstream, the upstream identifier (GO, Reactome, WikiPathways, HPO or MSigDB M-number), its URL and description, for labelling results downstream, and its sizes in the first target namespace that keeps it. `evidence_type` says what the memberships rest on; `direction` and `pair_id` join the up and down halves of a signature; `name_group` joins terms of the same name from several sources, with the lowest Jaccard similarity between their gene sets. |
+| `metadata/term_similarity.parquet` | full | Pairs of kept terms with a Jaccard similarity of at least 0.2 or an overlap coefficient of at least 0.8, for collapsing or reweighting results. Nothing is removed by it. |
+| `metadata/term_clusters.tsv.gz` | full, minimal | For every kept term, its representative at three levels: `near_copy` (Jaccard 0.7), `family` (Jaccard 0.5, or 90% inside a term up to five times larger) and `theme` (Jaccard 0.5, or 90% inside any larger term). A term is always similar to its own representative. |
 | `metadata/target_metadata_fallbacks.tsv` | full, minimal | What each annotation metadata fallback added. |
 | `metadata/target_output_genes.tsv.gz` | full, minimal | Configured output_genes per target. |
 | `metadata/target_gene_filter.tsv.gz` | full, minimal | Configured gene_filter IDs per target. |
@@ -36,6 +38,7 @@ Every build is written to a hidden staging directory beside `project.outdir`, pr
 | `qc/report.md` | full, minimal | One page for a lab notebook: sources and versions, terms through each filter, mapping rate per source over unique pairs, rescues per status, the most frequent unmapped and ambiguous tokens, redundancy and warnings. Assembled from the other tables; each section names its table. |
 | `qc/mapping_summary.tsv` | full, minimal | Mapping counts and rates per namespace, family and source. |
 | `qc/gene_frequency.tsv.gz` | full | Per namespace, gene and source tag: how many kept terms hold the gene and their share of the source's terms (hub genes and common essentials stand out). |
+| `qc/multiplicity.tsv` | full, minimal | Per namespace and source tag (`*` for all): kept terms, clusters at each level of `term_clusters`, and the participation ratio of the Jaccard matrix, an estimate of how many independent terms are tested. |
 | `qc/term_set_exceptions.tsv` | full, minimal | Only with `filtering.decision_namespace` or `filtering.term_set`: kept terms that this namespace's own size limits would have removed (`below_minimum`, `above_maximum`), and terms without a gene here (`no_genes`). |
 | `qc/universe_sensitivity.tsv.gz` | full | Size of every kept term within the protein-coding genes of the target and within each configured `targets[].reference_universes` list, and whether it falls below the minimum size there. |
 | `qc/universe_summary.tsv` | full, minimal | The same per universe and source tag: terms below the minimum size, and terms that lose more than 20% of their genes. |
@@ -62,6 +65,14 @@ Every build is written to a hidden staging directory beside `project.outdir`, pr
 ### `metadata/term_labels.tsv`
 
 `term_id`, `source`, `source_tag`, `collection`, `display_name`, `external_id`, `external_url`, `description`, `size_after_mapping`, `size_protein_coding`, `evidence_type`, `direction`, `pair_id`, `name_group`, `name_group_n_sources`, `name_group_min_jaccard`
+
+### `metadata/term_similarity.parquet`
+
+`target_namespace`, `term_a`, `term_b`, `size_a`, `size_b`, `intersection`, `jaccard`, `overlap_coefficient`
+
+### `metadata/term_clusters.tsv.gz`
+
+`target_namespace`, `term_id`, `near_copy`, `family`, `theme`
 
 ### `metadata/target_metadata_fallbacks.tsv`
 
@@ -130,6 +141,10 @@ Every build is written to a hidden staging directory beside `project.outdir`, pr
 ### `qc/gene_frequency.tsv.gz`
 
 `target_namespace`, `gene`, `gene_symbol`, `source_tag`, `n_terms`, `share_of_source_terms`, `n_terms_all_sources`, `share_of_all_terms`
+
+### `qc/multiplicity.tsv`
+
+`target_namespace`, `source_tag`, `n_terms`, `n_near_copy`, `n_family`, `n_theme`, `participation_ratio`
 
 ### `qc/term_set_exceptions.tsv`
 

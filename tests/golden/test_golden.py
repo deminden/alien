@@ -12,6 +12,7 @@ import re
 import shutil
 from pathlib import Path
 
+import pandas as pd
 import pytest
 
 from alien import build
@@ -40,6 +41,8 @@ def _normalize_json(value: object) -> object:
 
 
 def _normalized_text(path: Path, root: Path) -> str:
+    if path.suffix == ".parquet":
+        return pd.read_parquet(path).to_csv(sep="\t", index=False, lineterminator="\n")
     data = gzip.decompress(path.read_bytes()) if path.suffix == ".gz" else path.read_bytes()
     # JSON writes a Windows root with escaped backslashes; replace that spelling as well.
     text = data.decode("utf-8").replace(json.dumps(str(root))[1:-1], "<ROOT>").replace(str(root), "<ROOT>")

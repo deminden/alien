@@ -280,7 +280,7 @@ def _run(
             warn("Empty output for namespace %s.", namespace)
 
     LOGGER.info("Writing metadata and QC reports")
-    reports = report_tables(memberships, targets, mapping, filtered, gene_filtered, model.filtering.min_size_default)
+    reports = report_tables(memberships, targets, mapping, filtered, gene_filtered, model)
     for name, (frame, columns) in reports.items():
         write_table(roots.frame(frame), outdir / name, columns)
     atomic_write_json(

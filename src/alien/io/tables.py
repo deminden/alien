@@ -36,9 +36,12 @@ def table_bytes(frame: pd.DataFrame) -> bytes:
 
 
 def write_table(frame: pd.DataFrame, path: Path, columns: Sequence[str] | None = None) -> None:
-    """Write ``frame`` as TSV (or deterministic TSV.GZ when ``path`` ends in ``.gz``), atomically."""
+    """Write ``frame`` as TSV, deterministic TSV.GZ or Parquet, chosen by the suffix of ``path``, atomically."""
     if columns is not None:
         frame = with_columns(frame, columns)
+    if path.suffix == ".parquet":
+        write_parquet(frame, path)
+        return
     data = table_bytes(frame)
     atomic_write_bytes(path, gzip_bytes(data) if path.name.endswith(".gz") else data)
 

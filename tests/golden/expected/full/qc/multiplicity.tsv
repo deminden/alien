@@ -1,0 +1,16 @@
+target_namespace	source_tag	n_terms	n_near_copy	n_family	n_theme	participation_ratio
+symbols	*	8	8	8	8	7.0
+symbols	DEPMAP	2	2	2	2	2.0
+symbols	LOCAL	1	1	1	1	1.0
+symbols	LOCALDIS	1	1	1	1	1.0
+symbols	REACTOME	4	4	4	4	3.8
+fixture_annotation	*	8	8	5	5	5.6
+fixture_annotation	DEPMAP	2	2	2	2	2.0
+fixture_annotation	LOCAL	1	1	1	1	1.0
+fixture_annotation	LOCALDIS	1	1	1	1	1.0
+fixture_annotation	REACTOME	4	4	3	3	3.5
+fixture_measured	*	8	8	5	5	5.6
+fixture_measured	DEPMAP	2	2	2	2	1.9
+fixture_measured	LOCAL	1	1	1	1	1.0
+fixture_measured	LOCALDIS	1	1	1	1	1.0
+fixture_measured	REACTOME	4	4	3	3	3.5

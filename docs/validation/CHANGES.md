@@ -495,6 +495,16 @@ is still uncertain. Counts are memberships (term-gene pairs) unless stated other
   annotations, four of them with 9 genes in v29.
 - **Not changed.** Default filtering: each namespace still decides for itself, and GMTs are byte-identical.
 
+## Overlap between terms shipped as data
+
+- **Measured.** Eight cluster rules with five representative orders on the four default presets
+  ([b2_clusters](b2_clusters/README.md)). Effective number of terms (participation ratio): 2,339 of 7,688 in pathways,
+  2,173 of 7,940 in disease_phenotype.
+- **Changed.** `metadata/term_similarity.parquet` (0.7 MB for pathways), `metadata/term_clusters.tsv.gz` and
+  `qc/multiplicity.tsv`, under a second per preset.
+- **Not changed.** No term is removed. A slim list is not a default: the only level that is small enough groups terms
+  by gene overlap that their names do not reflect.
+
 ## Summary of GMT-changing defaults
 
 See [DEFAULT_CHANGES.md](DEFAULT_CHANGES.md): ten defaults, with before and after counts per preset and target.

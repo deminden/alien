@@ -326,6 +326,32 @@ UNIVERSE_SUMMARY_COLUMNS: Final = (
     "n_below_minimum",
     "n_losing_over_20pct",
 )
+TERM_SIMILARITY_COLUMNS: Final = (
+    "target_namespace",
+    "term_a",
+    "term_b",
+    "size_a",
+    "size_b",
+    "intersection",
+    "jaccard",
+    "overlap_coefficient",
+)
+MULTIPLICITY_COLUMNS: Final = (
+    "target_namespace",
+    "source_tag",
+    "n_terms",
+    "n_near_copy",
+    "n_family",
+    "n_theme",
+    "participation_ratio",
+)
+TERM_CLUSTER_COLUMNS: Final = (
+    "target_namespace",
+    "term_id",
+    "near_copy",
+    "family",
+    "theme",
+)
 TERM_SET_EXCEPTION_COLUMNS: Final = (
     "target_namespace",
     "family",

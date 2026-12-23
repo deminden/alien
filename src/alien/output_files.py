@@ -18,6 +18,7 @@ from .schema import (
     MAPPING_STATUS_COLUMNS,
     MAPPING_SUMMARY_COLUMNS,
     METADATA_FALLBACK_COLUMNS,
+    MULTIPLICITY_COLUMNS,
     NCBI_AUDIT_COLUMNS,
     NCBI_SUMMARY_COLUMNS,
     NON_GENE_COLUMNS,
@@ -30,10 +31,12 @@ from .schema import (
     SYMBOL_RESCUE_COLUMNS,
     TARGET_GENE_ID_COLUMNS,
     TARGET_NAMESPACE_SUMMARY_COLUMNS,
+    TERM_CLUSTER_COLUMNS,
     TERM_ID_COLLISION_COLUMNS,
     TERM_LABEL_COLUMNS,
     TERM_MANIFEST_COLUMNS,
     TERM_SET_EXCEPTION_COLUMNS,
+    TERM_SIMILARITY_COLUMNS,
     TERM_UNIVERSE_COLUMNS,
     UNIVERSE_SENSITIVITY_COLUMNS,
     UNIVERSE_SUMMARY_COLUMNS,
@@ -99,6 +102,20 @@ OUTPUT_FILES: Final = (
         "`direction` and `pair_id` join the up and down halves of a signature; `name_group` joins terms of the same "
         "name from several sources, with the lowest Jaccard similarity between their gene sets.",
         TERM_LABEL_COLUMNS,
+        ("full", "minimal"),
+    ),
+    OutputFile(
+        "metadata/term_similarity.parquet",
+        "Pairs of kept terms with a Jaccard similarity of at least 0.2 or an overlap coefficient of at least 0.8, for "
+        "collapsing or reweighting results. Nothing is removed by it.",
+        TERM_SIMILARITY_COLUMNS,
+    ),
+    OutputFile(
+        "metadata/term_clusters.tsv.gz",
+        "For every kept term, its representative at three levels: `near_copy` (Jaccard 0.7), `family` (Jaccard 0.5, or "
+        "90% inside a term up to five times larger) and `theme` (Jaccard 0.5, or 90% inside any larger term). A term "
+        "is always similar to its own representative.",
+        TERM_CLUSTER_COLUMNS,
         ("full", "minimal"),
     ),
     OutputFile(
@@ -196,6 +213,13 @@ OUTPUT_FILES: Final = (
         "Per namespace, gene and source tag: how many kept terms hold the gene and their share of the source's terms "
         "(hub genes and common essentials stand out).",
         GENE_FREQUENCY_COLUMNS,
+    ),
+    OutputFile(
+        "qc/multiplicity.tsv",
+        "Per namespace and source tag (`*` for all): kept terms, clusters at each level of `term_clusters`, and the "
+        "participation ratio of the Jaccard matrix, an estimate of how many independent terms are tested.",
+        MULTIPLICITY_COLUMNS,
+        ("full", "minimal"),
     ),
     OutputFile(
         "qc/term_set_exceptions.tsv",

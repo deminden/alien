@@ -1,0 +1,161 @@
+preset	level	order	terms	clusters	share	genes_covered	nested	participation	median_size
+cancer_programs	J0.85	priority	399	399	1.0	1.0	0.018	356	65.0
+cancer_programs	J0.85	size only	399	399	1.0	1.0	0.018	356	65.0
+cancer_programs	J0.85	smaller	399	399	1.0	1.0	0.018	356	65.0
+cancer_programs	J0.85	window	399	399	1.0	1.0	0.018	356	65.0
+cancer_programs	J0.85	window, any source	399	399	1.0	1.0	0.018	356	65.0
+cancer_programs	J0.7	priority	399	396	0.992	1.0	0.018	362	67.5
+cancer_programs	J0.7	size only	399	396	0.992	1.0	0.018	362	67.5
+cancer_programs	J0.7	smaller	399	395	0.99	0.9999	0.018	364	70.0
+cancer_programs	J0.7	window	399	396	0.992	1.0	0.018	362	67.5
+cancer_programs	J0.7	window, any source	399	396	0.992	1.0	0.018	362	67.5
+cancer_programs	J0.5	priority	399	382	0.957	0.9987	0.01	364	80.0
+cancer_programs	J0.5	size only	399	382	0.957	0.9987	0.01	364	80.0
+cancer_programs	J0.5	smaller	399	382	0.957	0.9948	0.01	364	80.0
+cancer_programs	J0.5	window	399	382	0.957	0.9953	0.01	364	80.0
+cancer_programs	J0.5	window, any source	399	382	0.957	0.9953	0.01	364	80.0
+cancer_programs	J0.5|OC0.9r0.5	priority	399	381	0.955	0.9987	0.008	364	80.0
+cancer_programs	J0.5|OC0.9r0.5	size only	399	381	0.955	0.9987	0.008	364	80.0
+cancer_programs	J0.5|OC0.9r0.5	smaller	399	381	0.955	0.9945	0.01	364	80.0
+cancer_programs	J0.5|OC0.9r0.5	window	399	381	0.955	0.9953	0.008	364	80.0
+cancer_programs	J0.5|OC0.9r0.5	window, any source	399	381	0.955	0.9953	0.008	364	80.0
+cancer_programs	J0.5|OC0.9r0.2	priority	399	380	0.952	0.9987	0.005	364	80.0
+cancer_programs	J0.5|OC0.9r0.2	size only	399	380	0.952	0.9987	0.005	364	80.0
+cancer_programs	J0.5|OC0.9r0.2	smaller	399	379	0.95	0.9948	0.005	363	80.0
+cancer_programs	J0.5|OC0.9r0.2	window	399	378	0.947	0.9947	0.0	362	82.5
+cancer_programs	J0.5|OC0.9r0.2	window, any source	399	378	0.947	0.9947	0.0	362	82.5
+cancer_programs	J0.5|OC0.9	priority	399	378	0.947	0.9987	0.0	362	82.5
+cancer_programs	J0.5|OC0.9	size only	399	378	0.947	0.9987	0.0	362	82.5
+cancer_programs	J0.5|OC0.9	smaller	399	377	0.945	0.9927	0.0	361	80.0
+cancer_programs	J0.5|OC0.9	window	399	378	0.947	0.9947	0.0	362	82.5
+cancer_programs	J0.5|OC0.9	window, any source	399	378	0.947	0.9947	0.0	362	82.5
+cancer_programs	J0.3|OC0.8	priority	399	349	0.875	0.9903	0.0	345	80.0
+cancer_programs	J0.3|OC0.8	size only	399	349	0.875	0.9903	0.0	345	80.0
+cancer_programs	J0.3|OC0.8	smaller	399	349	0.875	0.9835	0.0	345	80.0
+cancer_programs	J0.3|OC0.8	window	399	348	0.872	0.9854	0.0	344	80.0
+cancer_programs	J0.3|OC0.8	window, any source	399	348	0.872	0.9854	0.0	344	80.0
+cancer_programs	J0.5|OC0.95	priority	399	378	0.947	0.9987	0.0	362	82.5
+cancer_programs	J0.5|OC0.95	size only	399	378	0.947	0.9987	0.0	362	82.5
+cancer_programs	J0.5|OC0.95	smaller	399	377	0.945	0.9927	0.0	361	80.0
+cancer_programs	J0.5|OC0.95	window	399	378	0.947	0.9947	0.0	362	82.5
+cancer_programs	J0.5|OC0.95	window, any source	399	378	0.947	0.9947	0.0	362	82.5
+disease_phenotype	J0.85	priority	7940	7938	1.0	1.0	0.443	4089	29.0
+disease_phenotype	J0.85	size only	7940	7938	1.0	1.0	0.443	4089	29.0
+disease_phenotype	J0.85	smaller	7940	7938	1.0	1.0	0.443	4089	29.0
+disease_phenotype	J0.85	window	7940	7938	1.0	1.0	0.443	4089	29.0
+disease_phenotype	J0.85	window, any source	7940	7938	1.0	1.0	0.443	4089	29.0
+disease_phenotype	J0.7	priority	7940	7368	0.928	0.9996	0.406	4413	29.0
+disease_phenotype	J0.7	size only	7940	7367	0.928	0.9997	0.406	4414	29.0
+disease_phenotype	J0.7	smaller	7940	7328	0.923	0.9991	0.397	4466	28.0
+disease_phenotype	J0.7	window	7940	7365	0.928	0.9994	0.398	4412	29.0
+disease_phenotype	J0.7	window, any source	7940	7364	0.927	0.9994	0.398	4413	29.0
+disease_phenotype	J0.5	priority	7940	6480	0.816	0.9977	0.353	4822	28.0
+disease_phenotype	J0.5	size only	7940	6481	0.816	0.9978	0.354	4818	28.0
+disease_phenotype	J0.5	smaller	7940	6387	0.804	0.9946	0.313	4862	27.0
+disease_phenotype	J0.5	window	7940	6460	0.814	0.9951	0.319	4841	28.0
+disease_phenotype	J0.5	window, any source	7940	6461	0.814	0.9951	0.32	4839	28.0
+disease_phenotype	J0.5|OC0.9r0.5	priority	7940	6469	0.815	0.9977	0.353	4825	28.0
+disease_phenotype	J0.5|OC0.9r0.5	size only	7940	6471	0.815	0.9978	0.354	4820	28.0
+disease_phenotype	J0.5|OC0.9r0.5	smaller	7940	6348	0.799	0.9944	0.311	4890	27.0
+disease_phenotype	J0.5|OC0.9r0.5	window	7940	6447	0.812	0.9951	0.318	4849	28.0
+disease_phenotype	J0.5|OC0.9r0.5	window, any source	7940	6447	0.812	0.9951	0.319	4845	28.0
+disease_phenotype	J0.5|OC0.9r0.2	priority	7940	5463	0.688	0.9967	0.243	4477	27.0
+disease_phenotype	J0.5|OC0.9r0.2	size only	7940	5461	0.688	0.9977	0.243	4475	27.0
+disease_phenotype	J0.5|OC0.9r0.2	smaller	7940	5423	0.683	0.9838	0.126	4615	22.0
+disease_phenotype	J0.5|OC0.9r0.2	window	7940	5493	0.692	0.9885	0.12	4546	28.0
+disease_phenotype	J0.5|OC0.9r0.2	window, any source	7940	5490	0.691	0.989	0.118	4547	28.0
+disease_phenotype	J0.5|OC0.9	priority	7940	3949	0.497	0.9888	0.0	3452	34.0
+disease_phenotype	J0.5|OC0.9	size only	7940	3904	0.492	0.9975	0.0	3412	34.0
+disease_phenotype	J0.5|OC0.9	smaller	7940	4801	0.605	0.9487	0.0	4178	20.0
+disease_phenotype	J0.5|OC0.9	window	7940	4794	0.604	0.9734	0.0	4104	31.5
+disease_phenotype	J0.5|OC0.9	window, any source	7940	4792	0.604	0.9788	0.0	4098	32.0
+disease_phenotype	J0.3|OC0.8	priority	7940	3372	0.425	0.9745	0.0	3218	34.0
+disease_phenotype	J0.3|OC0.8	size only	7940	3305	0.416	0.9919	0.0	3152	36.0
+disease_phenotype	J0.3|OC0.8	smaller	7940	3969	0.5	0.9138	0.0	3812	19.0
+disease_phenotype	J0.3|OC0.8	window	7940	4109	0.518	0.9513	0.0	3897	32.0
+disease_phenotype	J0.3|OC0.8	window, any source	7940	4098	0.516	0.9526	0.0	3886	32.5
+disease_phenotype	J0.5|OC0.95	priority	7940	4194	0.528	0.9968	0.0	3581	32.0
+disease_phenotype	J0.5|OC0.95	size only	7940	4175	0.526	0.9978	0.0	3570	32.0
+disease_phenotype	J0.5|OC0.95	smaller	7940	5203	0.655	0.9681	0.0	4409	21.0
+disease_phenotype	J0.5|OC0.95	window	7940	4986	0.628	0.9842	0.0	4181	31.0
+disease_phenotype	J0.5|OC0.95	window, any source	7940	4983	0.628	0.9851	0.0	4179	31.0
+function_location	J0.85	priority	1838	1838	1.0	1.0	0.634	1221	26.0
+function_location	J0.85	size only	1838	1838	1.0	1.0	0.634	1221	26.0
+function_location	J0.85	smaller	1838	1838	1.0	1.0	0.634	1221	26.0
+function_location	J0.85	window	1838	1838	1.0	1.0	0.634	1221	26.0
+function_location	J0.85	window, any source	1838	1838	1.0	1.0	0.634	1221	26.0
+function_location	J0.7	priority	1838	1667	0.907	0.9999	0.6	1251	26.0
+function_location	J0.7	size only	1838	1667	0.907	0.9998	0.603	1251	26.0
+function_location	J0.7	smaller	1838	1665	0.906	0.9961	0.585	1249	25.0
+function_location	J0.7	window	1838	1665	0.906	0.9974	0.585	1250	26.0
+function_location	J0.7	window, any source	1838	1665	0.906	0.9974	0.584	1250	26.0
+function_location	J0.5	priority	1838	1423	0.774	0.9995	0.54	1228	25.0
+function_location	J0.5	size only	1838	1421	0.773	0.9996	0.54	1228	25.0
+function_location	J0.5	smaller	1838	1416	0.77	0.9891	0.482	1235	23.0
+function_location	J0.5	window	1838	1421	0.773	0.9935	0.5	1228	25.0
+function_location	J0.5	window, any source	1838	1420	0.773	0.9931	0.5	1228	25.0
+function_location	J0.5|OC0.9r0.5	priority	1838	1420	0.773	0.9995	0.54	1227	25.0
+function_location	J0.5|OC0.9r0.5	size only	1838	1418	0.771	0.9996	0.54	1228	25.0
+function_location	J0.5|OC0.9r0.5	smaller	1838	1413	0.769	0.9891	0.484	1236	23.0
+function_location	J0.5|OC0.9r0.5	window	1838	1418	0.771	0.9936	0.502	1228	25.0
+function_location	J0.5|OC0.9r0.5	window, any source	1838	1417	0.771	0.9932	0.502	1228	25.0
+function_location	J0.5|OC0.9r0.2	priority	1838	1093	0.595	0.9985	0.405	1032	25.0
+function_location	J0.5|OC0.9r0.2	size only	1838	1095	0.596	0.999	0.409	1035	25.0
+function_location	J0.5|OC0.9r0.2	smaller	1838	1152	0.627	0.9276	0.262	1096	18.0
+function_location	J0.5|OC0.9r0.2	window	1838	1083	0.589	0.9506	0.248	1028	25.0
+function_location	J0.5|OC0.9r0.2	window, any source	1838	1078	0.587	0.9486	0.238	1023	25.0
+function_location	J0.5|OC0.9	priority	1838	647	0.352	0.995	0.0	625	42.0
+function_location	J0.5|OC0.9	size only	1838	628	0.342	0.9989	0.0	607	44.0
+function_location	J0.5|OC0.9	smaller	1838	1035	0.563	0.806	0.0	996	16.0
+function_location	J0.5|OC0.9	window	1838	819	0.446	0.9256	0.0	790	35.0
+function_location	J0.5|OC0.9	window, any source	1838	815	0.443	0.9235	0.0	786	36.0
+function_location	J0.3|OC0.8	priority	1838	602	0.328	0.969	0.0	596	41.5
+function_location	J0.3|OC0.8	size only	1838	580	0.316	0.992	0.0	573	43.5
+function_location	J0.3|OC0.8	smaller	1838	950	0.517	0.76	0.0	937	16.0
+function_location	J0.3|OC0.8	window	1838	753	0.41	0.9039	0.0	746	35.0
+function_location	J0.3|OC0.8	window, any source	1838	751	0.409	0.9021	0.0	743	36.0
+function_location	J0.5|OC0.95	priority	1838	664	0.361	0.9958	0.0	641	41.0
+function_location	J0.5|OC0.95	size only	1838	652	0.355	0.9996	0.0	630	42.0
+function_location	J0.5|OC0.95	smaller	1838	1058	0.576	0.8362	0.0	1012	17.0
+function_location	J0.5|OC0.95	window	1838	836	0.455	0.9459	0.0	803	35.0
+function_location	J0.5|OC0.95	window, any source	1838	835	0.454	0.9427	0.0	802	35.0
+pathways	J0.85	priority	7688	7688	1.0	1.0	0.724	3294	30.0
+pathways	J0.85	size only	7688	7688	1.0	1.0	0.724	3294	30.0
+pathways	J0.85	smaller	7688	7688	1.0	1.0	0.724	3294	30.0
+pathways	J0.85	window	7688	7688	1.0	1.0	0.724	3294	30.0
+pathways	J0.85	window, any source	7688	7688	1.0	1.0	0.724	3294	30.0
+pathways	J0.7	priority	7688	6717	0.874	0.9998	0.689	3715	30.0
+pathways	J0.7	size only	7688	6716	0.874	0.9998	0.689	3714	30.0
+pathways	J0.7	smaller	7688	6662	0.867	0.9955	0.673	3703	29.0
+pathways	J0.7	window	7688	6707	0.872	0.9964	0.673	3698	30.0
+pathways	J0.7	window, any source	7688	6706	0.872	0.9964	0.673	3698	30.0
+pathways	J0.5	priority	7688	5246	0.682	0.999	0.62	3849	30.0
+pathways	J0.5	size only	7688	5253	0.683	0.999	0.619	3853	30.0
+pathways	J0.5	smaller	7688	5174	0.673	0.9841	0.564	3850	26.0
+pathways	J0.5	window	7688	5193	0.675	0.9858	0.554	3820	29.0
+pathways	J0.5	window, any source	7688	5196	0.676	0.9859	0.552	3822	29.0
+pathways	J0.5|OC0.9r0.5	priority	7688	5229	0.68	0.999	0.619	3846	30.0
+pathways	J0.5|OC0.9r0.5	size only	7688	5236	0.681	0.999	0.619	3850	30.0
+pathways	J0.5|OC0.9r0.5	smaller	7688	5144	0.669	0.9839	0.563	3848	26.0
+pathways	J0.5|OC0.9r0.5	window	7688	5174	0.673	0.9858	0.554	3817	29.0
+pathways	J0.5|OC0.9r0.5	window, any source	7688	5177	0.673	0.9858	0.552	3818	29.0
+pathways	J0.5|OC0.9r0.2	priority	7688	3747	0.487	0.9987	0.477	3197	29.0
+pathways	J0.5|OC0.9r0.2	size only	7688	3751	0.488	0.999	0.475	3200	29.0
+pathways	J0.5|OC0.9r0.2	smaller	7688	3938	0.512	0.9626	0.316	3374	19.0
+pathways	J0.5|OC0.9r0.2	window	7688	3674	0.478	0.9715	0.235	3079	30.0
+pathways	J0.5|OC0.9r0.2	window, any source	7688	3668	0.477	0.9715	0.229	3076	30.0
+pathways	J0.5|OC0.9	priority	7688	2022	0.263	0.9969	0.0	1789	49.0
+pathways	J0.5|OC0.9	size only	7688	1861	0.242	0.999	0.0	1650	55.0
+pathways	J0.5|OC0.9	smaller	7688	3485	0.453	0.885	0.0	3067	17.0
+pathways	J0.5|OC0.9	window	7688	2863	0.372	0.9602	0.0	2431	42.0
+pathways	J0.5|OC0.9	window, any source	7688	2840	0.369	0.961	0.0	2402	43.0
+pathways	J0.3|OC0.8	priority	7688	1808	0.235	0.9867	0.0	1735	47.0
+pathways	J0.3|OC0.8	size only	7688	1627	0.212	0.9935	0.0	1562	54.0
+pathways	J0.3|OC0.8	smaller	7688	2963	0.385	0.857	0.0	2854	17.0
+pathways	J0.3|OC0.8	window	7688	2440	0.317	0.9453	0.0	2327	39.0
+pathways	J0.3|OC0.8	window, any source	7688	2414	0.314	0.9479	0.0	2302	41.5
+pathways	J0.5|OC0.95	priority	7688	2107	0.274	0.9964	0.0	1836	48.0
+pathways	J0.5|OC0.95	size only	7688	1983	0.258	0.9993	0.0	1736	51.0
+pathways	J0.5|OC0.95	smaller	7688	3620	0.471	0.8946	0.0	3119	18.0
+pathways	J0.5|OC0.95	window	7688	2979	0.387	0.9621	0.0	2490	41.0
+pathways	J0.5|OC0.95	window, any source	7688	2956	0.384	0.9634	0.0	2463	42.0

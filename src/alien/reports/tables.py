@@ -6,6 +6,7 @@ from collections.abc import Sequence
 
 import pandas as pd
 
+from ..config.schema import AlienConfig
 from ..filtering import FilterResult
 from ..filtering.genes import biotype_map, gene_frequency
 from ..mapping import MappingResult
@@ -20,7 +21,7 @@ from ..schema import (
     SYMBOL_RESCUE_COLUMNS,
     UNMAPPED_COLUMNS,
 )
-from . import labels, manifest, qc, universes
+from . import labels, manifest, qc, similarity, universes
 
 
 def report_tables(
@@ -29,17 +30,22 @@ def report_tables(
     mapping: MappingResult,
     filtered: FilterResult,
     filtered_input: dict[str, TermSet],
-    minimum_size: int,
+    config: AlienConfig,
 ) -> dict[str, tuple[pd.DataFrame, Sequence[str] | None]]:
     """Every metadata/ and qc/ table, keyed by its path inside the output directory."""
     tables = {"unmapped": mapping.unmapped, "ambiguous": mapping.ambiguous, "non_gene": mapping.non_gene}
     biotypes = {target.name: biotype_map(target) for target in targets}
     term_manifest = manifest.build_term_manifest(memberships, mapping.terms, filtered, biotypes, filtered_input)
-    sensitivity = universes.universe_sensitivity(filtered.filtered, targets, minimum_size)
+    sensitivity = universes.universe_sensitivity(filtered.filtered, targets, config.filtering.min_size_default)
+    found = {namespace: similarity.overlaps(terms) for namespace, terms in filtered.filtered.items()}
+    clusters = similarity.term_clusters(filtered.filtered, found, config)
     return {
         "metadata/source_manifest.tsv": (manifest.build_source_manifest(memberships), None),
         "metadata/term_manifest.tsv.gz": (term_manifest, None),
         "metadata/term_labels.tsv": (labels.build_term_labels(term_manifest, filtered.filtered), None),
+        "metadata/term_similarity.parquet": (similarity.similarity_table(found), None),
+        "metadata/term_clusters.tsv.gz": (clusters, None),
+        "qc/multiplicity.tsv": (similarity.multiplicity(filtered.filtered, found, clusters), None),
         "metadata/target_metadata_fallbacks.tsv": (qc.metadata_fallback_table(targets), None),
         "metadata/target_output_genes.tsv.gz": (qc.target_gene_id_table(targets, "output_genes"), None),
         "metadata/target_gene_filter.tsv.gz": (qc.target_gene_id_table(targets, "gene_filter"), None),

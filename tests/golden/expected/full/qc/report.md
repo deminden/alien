@@ -71,6 +71,28 @@ Terms below the minimum size there would drop out of a test on those genes; `ali
 | fixture_measured | cancer_program | 2 | 2 | 2 | 0 | 0 | 0.7 |
 | fixture_measured | disease_phenotype | 2 | 1 | 1 | 1 | 0 | 0.7 |
 
+## How many different terms are tested (qc/multiplicity.tsv)
+
+Clusters are listed in metadata/term_clusters.tsv.gz; the participation ratio estimates the number of independent terms.
+
+| target_namespace | source_tag | n_terms | n_near_copy | n_family | n_theme | participation_ratio |
+|---|---|---|---|---|---|---|
+| symbols | * | 8 | 8 | 8 | 8 | 7 |
+| symbols | DEPMAP | 2 | 2 | 2 | 2 | 2 |
+| symbols | LOCAL | 1 | 1 | 1 | 1 | 1 |
+| symbols | LOCALDIS | 1 | 1 | 1 | 1 | 1 |
+| symbols | REACTOME | 4 | 4 | 4 | 4 | 3.8 |
+| fixture_annotation | * | 8 | 8 | 5 | 5 | 5.6 |
+| fixture_annotation | DEPMAP | 2 | 2 | 2 | 2 | 2 |
+| fixture_annotation | LOCAL | 1 | 1 | 1 | 1 | 1 |
+| fixture_annotation | LOCALDIS | 1 | 1 | 1 | 1 | 1 |
+| fixture_annotation | REACTOME | 4 | 4 | 3 | 3 | 3.5 |
+| fixture_measured | * | 8 | 8 | 5 | 5 | 5.6 |
+| fixture_measured | DEPMAP | 2 | 2 | 2 | 2 | 1.9 |
+| fixture_measured | LOCAL | 1 | 1 | 1 | 1 | 1 |
+| fixture_measured | LOCALDIS | 1 | 1 | 1 | 1 | 1 |
+| fixture_measured | REACTOME | 4 | 4 | 3 | 3 | 3.5 |
+
 ## Mapping per source, over unique (term, gene) pairs (qc/mapping_summary.tsv)
 
 | target_namespace | source_tag | n_unique_pairs_considered | mapping_rate_unique | n_gene_members_unmapped | n_ambiguous |

@@ -141,6 +141,13 @@ def render(tables: Mapping[str, pd.DataFrame], provenance: Mapping[str, Any], wa
         "",
         *markdown_table(table("qc/redundancy_summary.tsv")),
         "",
+        "## How many different terms are tested (qc/multiplicity.tsv)",
+        "",
+        "Clusters are listed in metadata/term_clusters.tsv.gz; the participation ratio estimates the number of "
+        "independent terms.",
+        "",
+        *markdown_table(table("qc/multiplicity.tsv")),
+        "",
         "## Mapping per source, over unique (term, gene) pairs (qc/mapping_summary.tsv)",
         "",
         *markdown_table(
