@@ -7,11 +7,11 @@ Script: `scripts/validation/h2_reproducibility.py`; [agreement.tsv](agreement.ts
 
 | Preset | Terms tested in one cohort only, all genes → measured in both | Spearman of NES, all genes → measured | Same direction |
 |---|---|---|---|
-| pathways | 51 → 2 | 0.464 → 0.461 | 64% → 64% |
-| function_location | 13 → 1 | 0.406 → 0.369 | 64% → 61% |
-| disease_phenotype | 13 → 1 | 0.328 → 0.345 | 59% → 60% |
-| cancer_programs | 0 → 0 | 0.444 → 0.458 | 64% → 64% |
+| pathways | 51 → 2 | 0.462 → 0.452 | 64% → 64% |
+| function_location | 13 → 1 | 0.406 → 0.364 | 66% → 62% |
+| disease_phenotype | 13 → 1 | 0.328 → 0.347 | 59% → 60% |
+| cancer_programs | 0 → 0 | 0.439 → 0.465 | 65% → 64% |
 
 **Reading.** A shared universe makes the tested terms the same. It does not make two cohorts agree more on the scores,
-and neither does testing only `family` representatives (differences up to 0.02). The tissues differ, one is tumour, and
+and neither does testing only `family` representatives (differences up to 0.024). The tissues differ, one is tumour, and
 the contrast is weak outside the sex chromosomes, so moderate agreement is expected.

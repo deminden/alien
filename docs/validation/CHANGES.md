@@ -548,6 +548,22 @@ is still uncertain. Counts are memberships (term-gene pairs) unless stated other
 - **Not changed.** Minimum size 10, both DisGeNET phenotypes and HPO, no consensus collection, no new collection. Further
   scored disease sources (Open Targets, DISEASES, Orphanet) were not evaluated: the acceptance list is already complete.
 
+## Covariate scaling in the example contrasts
+
+- **Bug.** The examples gave DESeq2 numeric covariates in their own units (ischemic time up to 1,655 minutes, RNA
+  integrity, age). DESeq2 1.46.0 misfits genes on such a design and reports convergence. XIST in GTEx thyroid got a
+  log2 change of 8.06 with a statistic of 19.9, instead of 10.88 and 105.9.
+- **Measured.** After centring and scaling, 301 GTEx genes and 702 TCGA genes change their Wald statistic by more than 1.
+  Genes at FDR 0.05: GTEx 4,866 -> 5,128, TCGA lung 7,677 -> 8,174. rsdeseq2 0.10.1, an independent implementation, now
+  gives the same 5,128 GTEx genes and 8,158 of the 8,174 TCGA genes. Terms at FDR 0.05: GTEx pathways 247 -> 177, disease
+  270 -> 170, function 26 -> 18; TCGA pathways 1,184 -> 1,059, disease 411 -> 385, function 270 -> 235, cancer
+  programmes 162 -> 183.
+- **Changed.** Both scripts scale numeric covariates (`standardize`), record it in the run summary, so older cached
+  tables are refitted, and the reports are regenerated. The two-cohort comparison
+  ([h2_reproducibility](h2_reproducibility/README.md)) was rerun; its reading is the same.
+- **Not changed.** No GMT, no package code. The counts of terms given for these examples in earlier sections used the
+  unscaled covariates.
+
 ## Summary of GMT-changing defaults
 
 See [DEFAULT_CHANGES.md](DEFAULT_CHANGES.md): ten defaults, with before and after counts per preset and target.

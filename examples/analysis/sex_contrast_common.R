@@ -56,6 +56,14 @@ complete_design_rows <- function(table, columns) {
   }))
 }
 
+# Numeric covariates enter the design centred and scaled. On raw ischemic time (0-1655 minutes) or age, DESeq2 fits
+# several hundred genes with a wrong dispersion and reports no problem: XIST got a log2 change of 8.1 instead of 10.9.
+NUMERIC_COVARIATES <- "centred and scaled"
+standardize <- function(values) {
+  values <- as.numeric(values)
+  (values - mean(values)) / stats::sd(values)
+}
+
 assert_full_rank_design <- function(design, coldata) {
   model_matrix <- model.matrix(design, coldata)
   if (qr(model_matrix)$rank < ncol(model_matrix)) {

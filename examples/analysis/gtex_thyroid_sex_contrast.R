@@ -169,7 +169,8 @@ summary_path <- file.path(tables_dir, "gtex_thyroid_run_summary.tsv")
 cache_expected <- list(
   design_formula = design_formula,
   tissue = args[["tissue"]],
-  min_count = min_count
+  min_count = min_count,
+  numeric_covariates = NUMERIC_COVARIATES
 )
 reuse_deseq <- all(file.exists(c(deseq_path, ranks_path))) && summary_matches(summary_path, cache_expected)
 force_enrichment <- !reuse_deseq
@@ -195,8 +196,8 @@ if (reuse_deseq) {
     row.names = sample_columns,
     AGE = factor(metadata$AGE),
     DTHHRDY = factor(metadata$DTHHRDY),
-    SMRIN = as.numeric(metadata$SMRIN),
-    SMTSISCH = as.numeric(metadata$SMTSISCH),
+    SMRIN = standardize(metadata$SMRIN),
+    SMTSISCH = standardize(metadata$SMTSISCH),
     SMCENTER = factor(metadata$SMCENTER),
     sex = factor(metadata$sex, levels = c("Male", "Female"))
   )
@@ -226,8 +227,8 @@ if (reuse_deseq) {
 }
 
 fwrite(data.table(
-  metric = c("samples", "female_samples", "male_samples", "ranked_genes", "design_formula", "tissue", "min_count"),
-  value = c(nrow(metadata), sum(metadata$sex == "Female"), sum(metadata$sex == "Male"), nrow(ranks), design_formula, args[["tissue"]], min_count)
+  metric = c("samples", "female_samples", "male_samples", "ranked_genes", "design_formula", "tissue", "min_count", "numeric_covariates"),
+  value = c(nrow(metadata), sum(metadata$sex == "Female"), sum(metadata$sex == "Male"), nrow(ranks), design_formula, args[["tissue"]], min_count, NUMERIC_COVARIATES)
 ), summary_path, sep = "\t")
 
 # Run enrichment for each ALIEN GMT collection
@@ -306,7 +307,7 @@ write_report(
     "",
     sprintf("- Samples: %s total (%s Female, %s Male).", nrow(metadata), sum(metadata$sex == "Female"), sum(metadata$sex == "Male")),
     sprintf("- Tested universe: the %s genes with at least %s reads summed over all samples and a finite DESeq2 Wald statistic; gene sets are restricted to these genes before testing, and genes outside them are never in a leading edge.", nrow(ranks), min_count),
-    sprintf("- DESeq2 design: `%s`.", design_formula),
+    sprintf("- DESeq2 design: `%s`; numeric covariates %s.", design_formula, NUMERIC_COVARIATES),
     format_gmt_summary(gmt_paths),
     restricted_licence_lines(gmt_paths),
     sprintf("- rsfgsea: `%s` in multilevel mode.", basename(rsfgsea_bin)),

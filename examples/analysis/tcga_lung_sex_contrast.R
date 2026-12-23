@@ -151,7 +151,8 @@ cache_expected <- list(
   projects = paste(projects, collapse = ","),
   sample_type = args[["sample-type"]],
   annotation = args[["annotation"]],
-  min_count = min_count
+  min_count = min_count,
+  numeric_covariates = NUMERIC_COVARIATES
 )
 reuse_deseq <- all(file.exists(c(deseq_path, ranks_path))) && summary_matches(summary_path, cache_expected)
 force_enrichment <- !reuse_deseq
@@ -295,7 +296,7 @@ coldata <- data.frame(
   row.names = metadata$sample_id,
   sex = factor(metadata$sex, levels = c("Male", "Female")),
   project = factor(metadata$project),
-  age_at_diagnosis = metadata$age_at_diagnosis
+  age_at_diagnosis = standardize(metadata$age_at_diagnosis)
 )
 
 design <- if (length(unique(coldata$project)) > 1) ~ project + age_at_diagnosis + sex else ~ age_at_diagnosis + sex
@@ -322,7 +323,7 @@ ranks <- ranks[!duplicated(gene)]
 fwrite(ranks, ranks_path, sep = "\t", col.names = FALSE)
 
 run_summary <- data.table(
-  metric = c("samples", "female_samples", "male_samples", "ranked_genes", "design_formula", "projects", "sample_type", "annotation", "min_count"),
+  metric = c("samples", "female_samples", "male_samples", "ranked_genes", "design_formula", "projects", "sample_type", "annotation", "min_count", "numeric_covariates"),
   value = c(
     nrow(metadata),
     sum(metadata$sex == "Female"),
@@ -332,7 +333,8 @@ run_summary <- data.table(
     paste(projects, collapse = ","),
     args[["sample-type"]],
     args[["annotation"]],
-    min_count
+    min_count,
+    NUMERIC_COVARIATES
   )
 )
 fwrite(run_summary, summary_path, sep = "\t")
@@ -423,7 +425,7 @@ write_report(
       summary_value(run_summary, "male_samples")
     ),
     sprintf("- Tested universe: the %s genes with at least %s reads summed over all samples and a finite DESeq2 Wald statistic; gene sets are restricted to these genes before testing, and genes outside them are never in a leading edge.", nrow(ranks), min_count),
-    sprintf("- DESeq2 design: `%s`.", design_formula),
+    sprintf("- DESeq2 design: `%s`; numeric covariates %s.", design_formula, NUMERIC_COVARIATES),
     format_gmt_summary(gmt_paths),
     restricted_licence_lines(gmt_paths),
     sprintf("- rsfgsea: `%s` in multilevel mode.", basename(rsfgsea_bin)),

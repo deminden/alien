@@ -112,4 +112,8 @@ failed <- tryCatch(download_if_missing("https://example.org/big.parquet", interr
 rm(download.file)
 check(identical(failed, "error"), "download_if_missing reports an interrupted download")
 check(!file.exists(interrupted_target) && !file.exists(paste0(interrupted_target, ".part")), "interrupted download leaves no file")
+# DESeq2 misfits genes without a message when a numeric covariate is far from unit scale.
+scaled <- standardize(c("0", "600", "1655"))
+check(abs(mean(scaled)) < 1e-12 && abs(stats::sd(scaled) - 1) < 1e-12, "standardize centres and scales")
+
 cat("R example helpers: all checks passed\n")

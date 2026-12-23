@@ -4,7 +4,7 @@ GTEx v11 thyroid samples were contrasted by sex using DESeq2 on raw counts, adju
 
 - Samples: 683 total (224 Female, 459 Male).
 - Tested universe: the 65295 genes with at least 10 reads summed over all samples and a finite DESeq2 Wald statistic; gene sets are restricted to these genes before testing, and genes outside them are never in a leading edge.
-- DESeq2 design: `~ AGE + DTHHRDY + SMRIN + SMTSISCH + SMCENTER + sex`.
+- DESeq2 design: `~ AGE + DTHHRDY + SMRIN + SMTSISCH + SMCENTER + sex`; numeric covariates centred and scaled.
 - GMT files under `results/alien_outputs`: `pathways/gmt/gtex_v11_gencode47.gmt`, `disease_phenotype/gmt/gtex_v11_gencode47.gmt`, `function_location/gmt/gtex_v11_gencode47.gmt`.
 - Licence of the DisGeNET terms: CC BY-NC-SA 4.0 (DisGeNET v7.0): non-commercial use, share alike, cite DisGeNET with its version.
 - rsfgsea: `rsfgsea` in multilevel mode.
@@ -12,7 +12,7 @@ GTEx v11 thyroid samples were contrasted by sex using DESeq2 on raw counts, adju
 
 ## Main Result
 
-FDR-significant enrichment was present in 3 of 3 collections. The broadest signal was in `Disease/phenotype` (257 Female > Male terms, 13 Male > Female terms), with the larger directional count in Female > Male sets.
+FDR-significant enrichment was present in 3 of 3 collections. The broadest signal was in `Pathways` (173 Female > Male terms, 4 Male > Female terms), with the larger directional count in Female > Male sets.
 
 ## Data Products
 
@@ -27,17 +27,17 @@ The figure below gives a collection-level view of significant enrichment. Detail
 
 Collection | Tested terms | FDR <= 0.05 | Strongest Female > Male | Strongest Male > Female
 --- | --- | --- | --- | ---
-Pathways | 7623 | 247 | GOBP: IMMUNE RESPONSE REGULATING CELL SURFACE RECEPTOR SIGNALING PATHWAY (NES 2.21, FDR 5.76e-16) | GOBP: CELLULAR PROCESS INVOLVED IN REPRODUCTION IN MULTICELLULAR ORGANISM (NES -1.91, FDR 0.00562)
-Disease/phenotype | 7929 | 270 | HPO: Abnormal lymphocyte morphology (NES 2.15, FDR 1.13e-09) | Jensen Diseases Experimental: AUTISTIC DISORDER (NES -2.33, FDR 2.95e-06)
-Function/location | 1823 | 26 | GOCC: T CELL RECEPTOR COMPLEX (NES 2.5, FDR 2.04e-13) | GOCC: AXONEME (NES -2.23, FDR 0.00445)
+Pathways | 7623 | 177 | Reactome: Immunoregulatory interactions between a Lymphoid and a non-Lymphoid... (NES 2.63, FDR 1.66e-16) | GOBP: CELLULAR PROCESS INVOLVED IN REPRODUCTION IN MULTICELLULAR ORGANISM (NES -1.94, FDR 0.00735)
+Disease/phenotype | 7929 | 170 | HPO: Abnormal lymphocyte morphology (NES 2.18, FDR 6.2e-07) | Jensen Diseases Experimental: AUTISTIC DISORDER (NES -2.33, FDR 2.84e-06)
+Function/location | 1823 | 18 | GOCC: IMMUNOGLOBULIN COMPLEX (NES 2.8, FDR 7.01e-27) | GOCC: AXONEME (NES -2.23, FDR 0.0104)
 
 Terms at FDR <= 0.05 within each collection, and after one Benjamini-Hochberg correction over all 17375 tests of all collections:
 
 | Collection | Tests | FDR within collection | FDR across collections |
 | --- | --- | --- | --- |
-| Pathways | 7623 | 247 | 247 |
-| Disease/phenotype | 7929 | 270 | 260 |
-| Function/location | 1823 | 26 | 31 |
+| Pathways | 7623 | 177 | 173 |
+| Disease/phenotype | 7929 | 170 | 169 |
+| Function/location | 1823 | 18 | 24 |
 
 ## Enrichment Results
 
@@ -45,22 +45,22 @@ Terms at FDR <= 0.05 within each collection, and after one Benjamini-Hochberg co
 
 - GMT: `results/alien_outputs/pathways/gmt/gtex_v11_gencode47.gmt`.
 - rsfgsea table: [gtex_thyroid_pathways_female_vs_male_rsfgsea.tsv](../../../../results/sex_contrast/gtex_thyroid/tables/gtex_thyroid_pathways_female_vs_male_rsfgsea.tsv)
-- Tested 7623 terms; 247 had FDR <= 0.05.
-- Strongest Female > Male signal: GOBP: IMMUNE RESPONSE REGULATING CELL SURFACE RECEPTOR SIGNALING PATHWAY (NES 2.21, FDR 5.76e-16).
-- Strongest Male > Female signal: GOBP: CELLULAR PROCESS INVOLVED IN REPRODUCTION IN MULTICELLULAR ORGANISM (NES -1.91, FDR 0.00562).
+- Tested 7623 terms; 177 had FDR <= 0.05.
+- Strongest Female > Male signal: Reactome: Immunoregulatory interactions between a Lymphoid and a non-Lymphoid... (NES 2.63, FDR 1.66e-16).
+- Strongest Male > Female signal: GOBP: CELLULAR PROCESS INVOLVED IN REPRODUCTION IN MULTICELLULAR ORGANISM (NES -1.94, FDR 0.00735).
 
 Top enrichment rows:
 
 Source | Collection | Term | NES | P value | FDR | Genes
 --- | --- | --- | --- | --- | --- | ---
-MSigDB | GOBP | IMMUNE RESPONSE REGULATING CELL SURFACE RECEPTOR SIGNALING PATHWAY | 2.209 | 7.56e-20 | 5.763e-16 | 401
-MSigDB | GOBP | ANTIGEN RECEPTOR MEDIATED SIGNALING PATHWAY | 2.33 | 3.899e-16 | 1.486e-12 | 220
-MSigDB | GOBP | LEUKOCYTE MEDIATED CYTOTOXICITY | 2.305 | 6.244e-14 | 1.587e-10 | 154
-MSigDB | GOBP | LEUKOCYTE CELL CELL ADHESION | 2.013 | 1.234e-13 | 2.352e-10 | 436
-MSigDB | GOBP | T CELL RECEPTOR SIGNALING PATHWAY | 2.329 | 4.274e-13 | 6.516e-10 | 161
-MSigDB | GOBP | LYMPHOCYTE DIFFERENTIATION | 1.968 | 5.214e-13 | 6.625e-10 | 454
-MSigDB | GOBP | REGULATION OF T CELL ACTIVATION | 1.995 | 6.535e-13 | 7.116e-10 | 402
-MSigDB | GOBP | REGULATION OF IMMUNE EFFECTOR PROCESS | 1.98 | 8.622e-13 | 8.215e-10 | 404
+MSigDB | Reactome | Immunoregulatory interactions between a Lymphoid and a non-Lymphoid cell | 2.626 | 2.172e-20 | 1.656e-16 | 185
+MSigDB | GOBP | IMMUNE RESPONSE REGULATING CELL SURFACE RECEPTOR SIGNALING PATHWAY | 2.269 | 4.091e-19 | 1.559e-15 | 401
+MSigDB | GOBP | ANTIGEN RECEPTOR MEDIATED SIGNALING PATHWAY | 2.402 | 1.812e-13 | 4.605e-10 | 220
+MSigDB | Reactome | CD22 mediated BCR regulation | 2.609 | 6.844e-13 | 1.304e-09 | 61
+MSigDB | Reactome | Antigen activates B Cell Receptor (BCR) leading to generation of second messengers | 2.548 | 7.566e-12 | 1.154e-08 | 86
+MSigDB | Reactome | FCGR activation | 2.523 | 3.13e-11 | 3.608e-08 | 69
+MSigDB | Reactome | Scavenging of heme from plasma | 2.522 | 3.313e-11 | 3.608e-08 | 69
+MSigDB | GOBP | LEUKOCYTE MEDIATED CYTOTOXICITY | 2.287 | 6.811e-11 | 6.49e-08 | 154
 
 Selected figure:
 
@@ -70,22 +70,22 @@ Selected figure:
 
 - GMT: `results/alien_outputs/disease_phenotype/gmt/gtex_v11_gencode47.gmt`.
 - rsfgsea table: [gtex_thyroid_disease_phenotype_female_vs_male_rsfgsea.tsv](../../../../results/sex_contrast/gtex_thyroid/tables/gtex_thyroid_disease_phenotype_female_vs_male_rsfgsea.tsv)
-- Tested 7929 terms; 270 had FDR <= 0.05.
-- Strongest Female > Male signal: HPO: Abnormal lymphocyte morphology (NES 2.15, FDR 1.13e-09).
-- Strongest Male > Female signal: Jensen Diseases Experimental: AUTISTIC DISORDER (NES -2.33, FDR 2.95e-06).
+- Tested 7929 terms; 170 had FDR <= 0.05.
+- Strongest Female > Male signal: HPO: Abnormal lymphocyte morphology (NES 2.18, FDR 6.2e-07).
+- Strongest Male > Female signal: Jensen Diseases Experimental: AUTISTIC DISORDER (NES -2.33, FDR 2.84e-06).
 
 Top enrichment rows:
 
 Source | Collection | Term | NES | P value | FDR | Genes
 --- | --- | --- | --- | --- | --- | ---
-MSigDB | HPO | Abnormal lymphocyte morphology | 2.152 | 1.422e-13 | 1.127e-09 | 263
-MSigDB | HPO | Abnormal T cell morphology | 2.255 | 4.718e-13 | 1.871e-09 | 133
-DisGeNET | DisGeNET | Rheumatoid Arthritis | 2.003 | 2.148e-11 | 5.678e-08 | 298
-MSigDB | HPO | Abnormal B cell morphology | 2.22 | 5.876e-11 | 7.789e-08 | 112
-MSigDB | HPO | Abnormal lymphocyte count | 2.009 | 5.177e-11 | 7.789e-08 | 209
-DisGeNET | DisGeNET | Autoimmune Diseases | 2.001 | 7.859e-11 | 7.789e-08 | 291
-MSigDB | HPO | Abnormal leukocyte physiology | 1.934 | 7.099e-11 | 7.789e-08 | 353
-MSigDB | HPO | Abnormality of humoral immunity | 1.9 | 7.761e-11 | 7.789e-08 | 359
+MSigDB | HPO | Abnormal lymphocyte morphology | 2.181 | 7.816e-11 | 6.197e-07 | 263
+Enrichr | Jensen Diseases Experimental | AUTISTIC DISORDER | -2.329 | 7.153e-10 | 2.836e-06 | 15
+MSigDB | HPO | Abnormal T cell morphology | 2.298 | 3.475e-09 | 6.889e-06 | 133
+MSigDB | HPO | Abnormal leukocyte physiology | 1.982 | 2.716e-09 | 6.889e-06 | 353
+DisGeNET | DisGeNET | Rheumatoid Arthritis | 1.97 | 1.857e-08 | 2.775e-05 | 298
+MSigDB | HPO | Abnormality of humoral immunity | 1.96 | 2.1e-08 | 2.775e-05 | 359
+DisGeNET | DisGeNET | Autoimmune Diseases | 2.026 | 3.434e-08 | 3.89e-05 | 291
+Enrichr | Jensen Diseases Curated | PRIMARY IMMUNODEFICIENCY DISEASE | 2.072 | 5.635e-08 | 5.038e-05 | 215
 
 Selected figure:
 
@@ -95,20 +95,20 @@ Selected figure:
 
 - GMT: `results/alien_outputs/function_location/gmt/gtex_v11_gencode47.gmt`.
 - rsfgsea table: [gtex_thyroid_function_location_female_vs_male_rsfgsea.tsv](../../../../results/sex_contrast/gtex_thyroid/tables/gtex_thyroid_function_location_female_vs_male_rsfgsea.tsv)
-- Tested 1823 terms; 26 had FDR <= 0.05.
-- Strongest Female > Male signal: GOCC: T CELL RECEPTOR COMPLEX (NES 2.5, FDR 2.04e-13).
-- Strongest Male > Female signal: GOCC: AXONEME (NES -2.23, FDR 0.00445).
+- Tested 1823 terms; 18 had FDR <= 0.05.
+- Strongest Female > Male signal: GOCC: IMMUNOGLOBULIN COMPLEX (NES 2.8, FDR 7.01e-27).
+- Strongest Male > Female signal: GOCC: AXONEME (NES -2.23, FDR 0.0104).
 
 Top enrichment rows:
 
 Source | Collection | Term | NES | P value | FDR | Genes
 --- | --- | --- | --- | --- | --- | ---
-MSigDB | GOCC | T CELL RECEPTOR COMPLEX | 2.498 | 1.118e-16 | 2.038e-13 | 139
-MSigDB | GOCC | PLASMA MEMBRANE SIGNALING RECEPTOR COMPLEX | 2.066 | 3.604e-13 | 3.285e-10 | 353
-MSigDB | GOMF | IMMUNE RECEPTOR ACTIVITY | 2.314 | 1.896e-12 | 1.152e-09 | 166
-MSigDB | GOCC | IMMUNOGLOBULIN COMPLEX | 2.185 | 5.502e-11 | 2.508e-08 | 170
-MSigDB | GOCC | EXTERNAL SIDE OF PLASMA MEMBRANE | 1.832 | 2.193e-08 | 7.995e-06 | 376
-MSigDB | GOMF | PATTERN RECOGNITION RECEPTOR ACTIVITY | 2.113 | 6.124e-08 | 1.595e-05 | 53
-MSigDB | GOMF | ANTIGEN BINDING | 2.083 | 5.884e-08 | 1.595e-05 | 167
-MSigDB | GOMF | PEPTIDE ANTIGEN BINDING | 2.103 | 7.545e-08 | 1.719e-05 | 44
+MSigDB | GOCC | IMMUNOGLOBULIN COMPLEX | 2.799 | 3.846e-30 | 7.011e-27 | 170
+MSigDB | GOMF | ANTIGEN BINDING | 2.686 | 5.158e-22 | 4.701e-19 | 167
+MSigDB | GOCC | T CELL RECEPTOR COMPLEX | 2.476 | 7.758e-14 | 4.714e-11 | 139
+MSigDB | GOMF | IMMUNE RECEPTOR ACTIVITY | 2.301 | 6.296e-11 | 2.643e-08 | 166
+MSigDB | GOCC | PLASMA MEMBRANE SIGNALING RECEPTOR COMPLEX | 2.068 | 7.25e-11 | 2.643e-08 | 353
+MSigDB | GOCC | EXTERNAL SIDE OF PLASMA MEMBRANE | 1.881 | 1.073e-07 | 3.259e-05 | 376
+MSigDB | GOCC | MHC CLASS II PROTEIN COMPLEX | 1.96 | 7.621e-06 | 0.001985 | 15
+MSigDB | GOMF | PEPTIDE ANTIGEN BINDING | 2.089 | 2.009e-05 | 0.004579 | 44
 
