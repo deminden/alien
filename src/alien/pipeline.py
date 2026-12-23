@@ -18,6 +18,7 @@ from .dryrun import dry_run_plan
 from .errors import ResourceError
 from .filtering import FilterResult, filter_namespaces
 from .filtering.genes import biotype_map, gene_frequency, isolate_common_genes, restrict_biotypes
+from .filtering.term_set import TermList, load_term_list
 from .io.atomic import atomic_write_json, atomic_write_text
 from .io.gmt import write_gmt
 from .io.tables import write_table
@@ -62,6 +63,7 @@ class BuildOptions(TypedDict, total=False):
     offline: bool
     frozen: bool
     lock: str | Path | None
+    terms_from: str | Path | None
 
 
 @dataclass(frozen=True, eq=False)
@@ -98,6 +100,8 @@ def resolve_build_config(
         explicit.setdefault("runtime", {})["workers"] = workers
     if (mode := options.get("output_mode")) is not None:
         explicit.setdefault("outputs", {})["mode"] = str(mode).strip().lower()
+    if (terms_from := options.get("terms_from")) is not None:
+        explicit["filtering"] = {"term_set": str(terms_from)}
     layers.append(explicit)
     return validate_layers(layers)
 
@@ -197,12 +201,18 @@ def _withdrawn(model: AlienConfig, cache: ResourceCache) -> frozenset[str]:
     return load_withdrawn_symbols(cache, model.hgnc) if model.gene_mapping.withdrawn_symbol_guard else frozenset()
 
 
+def _term_list(model: AlienConfig, cache: ResourceCache) -> TermList | None:
+    path = model.filtering.term_set
+    return load_term_list(path, cache) if path is not None else None
+
+
 def fetch(config: ConfigInput | AlienConfig | None = None, **options: Unpack[BuildOptions]) -> Path:
     """Download everything ``config`` needs, then write or update the lock file. Returns the lock path."""
     model = resolve_build_config(config, **options)
     cache = make_cache(model, config, {**options, "frozen": False, "offline": False})
     if cache.lock.path is not None and cache.lock.path.exists():
         cache.lock = LockFile.load(cache.lock.path)
+    _term_list(model, cache)
     memberships = load_source_memberships(model, cache)
     hgnc = build_hgnc_maps(load_hgnc_table(cache, model.hgnc), _withdrawn(model, cache))
     ncbi = load_ncbi_maps(model.ncbi_gene, cache)
@@ -260,6 +270,7 @@ def _report_tables(
             qc.mapping_summary(memberships, mapping.terms, tables, filtered.removed_size, mapping.status_summary),
             None,
         ),
+        "qc/term_set_exceptions.tsv": (filtered.exceptions, None),
         "qc/redundancy_summary.tsv": (filtered.redundancy_summary, None),
         "qc/collection_summary.tsv": (
             qc.collection_summary(mapping.terms, filtered.size_filtered, filtered.filtered),
@@ -300,6 +311,7 @@ def _run(
     atomic_write_text(metadata / "effective_config.yml", effective)
     LOGGER.info("Starting ALIEN build (%d worker process(es)); sources cached in %s", model.runtime.workers, cache.root)
 
+    term_list = _term_list(model, cache)
     memberships = load_source_memberships(model, cache)
     LOGGER.info("Loaded %d memberships across %d terms", len(memberships), memberships["term_id"].nunique())
     memberships = check_term_id_collisions(memberships, model.term_id_collisions.action, metadata, report_dir, warnings)
@@ -320,7 +332,7 @@ def _run(
 
     gene_filtered = _gene_level_filters(model, targets, mapping)
     LOGGER.info("Applying size and redundancy filters")
-    filtered = filter_namespaces(gene_filtered, model, model.runtime.workers)
+    filtered = filter_namespaces(gene_filtered, model, model.runtime.workers, term_list)
     for namespace, terms in filtered.filtered.items():
         write_gmt(terms, outdir / "gmt" / f"{namespace}.gmt", model.outputs.gmt_description)
         if not terms:

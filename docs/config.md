@@ -61,6 +61,8 @@ Four keys append to a list instead of replacing it: `gene_mapping.extra_non_gene
 | `drop_broad_disease_terms` | boolean | `true` | Remove disease terms whose name matches `broad_disease_regex` (such as "cancer" or "disease"). |
 | `broad_disease_regex` | list[string] | see `alien config show` | Case-insensitive patterns for broad disease term names; `extra_broad_disease_regex` appends to the defaults. Names are also tried with underscores read as spaces, so `^abnormality of the eye$` matches `HP_ABNORMALITY_OF_THE_EYE`. |
 | `exclude_terms` | map[string, mapping] | see `alien config show` | Named rules that remove terms by name before size filtering (reason `excluded_term`, rule name recorded in `removed_terms_size_filter`). Rules merge by name: `{rule: {enabled: false}}` turns one off, a new name adds one. |
+| `decision_namespace` | string \| null | `null` | Decide size limits, exclusions and redundancy in this namespace only, and keep the same terms in every other one, so all namespaces of the build share one term list. Terms that another namespace's own limits would have removed are listed in `qc/term_set_exceptions.tsv`. |
+| `term_set` | path \| null | `null` | Keep exactly the terms of an earlier build (its output directory, a GMT, or a table with term IDs in the first column) instead of filtering: `alien build --terms-from`. Fixes the term list across cohorts built separately. A listed term that has no genes in a namespace is an error. |
 
 ## `redundancy`
 

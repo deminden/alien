@@ -36,6 +36,7 @@ Every build is written to a hidden staging directory beside `project.outdir`, pr
 | `qc/report.md` | full, minimal | One page for a lab notebook: sources and versions, terms through each filter, mapping rate per source over unique pairs, rescues per status, the most frequent unmapped and ambiguous tokens, redundancy and warnings. Assembled from the other tables; each section names its table. |
 | `qc/mapping_summary.tsv` | full, minimal | Mapping counts and rates per namespace, family and source. |
 | `qc/gene_frequency.tsv.gz` | full | Per namespace, gene and source tag: how many kept terms hold the gene and their share of the source's terms (hub genes and common essentials stand out). |
+| `qc/term_set_exceptions.tsv` | full, minimal | Only with `filtering.decision_namespace` or `filtering.term_set`: kept terms that this namespace's own size limits would have removed (`below_minimum`, `above_maximum`), and terms without a gene here (`no_genes`). |
 | `qc/universe_sensitivity.tsv.gz` | full | Size of every kept term within the protein-coding genes of the target and within each configured `targets[].reference_universes` list, and whether it falls below the minimum size there. |
 | `qc/universe_summary.tsv` | full, minimal | The same per universe and source tag: terms below the minimum size, and terms that lose more than 20% of their genes. |
 | `qc/mapping_status_summary.tsv` | full | Membership counts per mapping status. |
@@ -129,6 +130,10 @@ Every build is written to a hidden staging directory beside `project.outdir`, pr
 ### `qc/gene_frequency.tsv.gz`
 
 `target_namespace`, `gene`, `gene_symbol`, `source_tag`, `n_terms`, `share_of_source_terms`, `n_terms_all_sources`, `share_of_all_terms`
+
+### `qc/term_set_exceptions.tsv`
+
+`target_namespace`, `family`, `source_tag`, `term_id`, `size`, `exception`, `decided_by`
 
 ### `qc/universe_sensitivity.tsv.gz`
 

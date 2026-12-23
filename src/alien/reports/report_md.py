@@ -89,6 +89,19 @@ def _removed(removed: pd.DataFrame) -> pd.DataFrame:
     return removed.groupby(["target_namespace", "reason"]).size().rename("n_terms").reset_index()
 
 
+def _exceptions(frame: pd.DataFrame) -> list[str]:
+    """Terms kept by one decision for all namespaces although this namespace's size limits differ."""
+    if frame.empty:
+        return []
+    counts = frame.groupby(["target_namespace", "decided_by", "exception"]).size().rename("n_terms").reset_index()
+    return [
+        "Kept by the shared term list against a namespace's own limits (qc/term_set_exceptions.tsv):",
+        "",
+        *markdown_table(counts),
+        "",
+    ]
+
+
 def render(tables: Mapping[str, pd.DataFrame], provenance: Mapping[str, Any], warnings: Sequence[str]) -> str:
     """The report text; ``tables`` maps output paths (as in the output directory) to the frames written there."""
 
@@ -116,6 +129,7 @@ def render(tables: Mapping[str, pd.DataFrame], provenance: Mapping[str, Any], wa
         "",
         *markdown_table(_removed(table("metadata/removed_terms_size_filter.tsv.gz"))),
         "",
+        *_exceptions(table("qc/term_set_exceptions.tsv")),
         "## Terms within smaller gene universes (qc/universe_summary.tsv)",
         "",
         "Terms below the minimum size there would drop out of a test on those genes; `alien subset` applies a gene "

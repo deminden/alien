@@ -1,0 +1,9 @@
+preset	mode	terms_gencode29	terms_gencode39	terms_gencode47	in_all	not_in_all
+cancer_programs	separate	399	399	399	399	0
+disease_phenotype	separate	7937	7940	7940	7937	3
+function_location	separate	1837	1838	1838	1837	1
+pathways	separate	7688	7688	7688	7685	6
+cancer_programs	decided	399	399	399	399	0
+disease_phenotype	decided	7940	7940	7940	7940	0
+function_location	decided	1838	1838	1838	1838	0
+pathways	decided	7688	7688	7688	7688	0

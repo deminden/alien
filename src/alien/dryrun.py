@@ -61,6 +61,8 @@ def _target_inputs(index: int, target: TargetSpec) -> list[tuple[str, Path]]:
 def local_inputs(config: AlienConfig) -> list[tuple[str, Path]]:
     """Every local file the config refers to, labelled with its YAML path."""
     inputs = _source_inputs(config)
+    if config.filtering.term_set is not None:
+        inputs.append(("filtering.term_set", config.filtering.term_set))
     for index, target in enumerate(config.targets):
         inputs += _target_inputs(index, target)
     return inputs

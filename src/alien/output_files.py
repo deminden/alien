@@ -33,6 +33,7 @@ from .schema import (
     TERM_ID_COLLISION_COLUMNS,
     TERM_LABEL_COLUMNS,
     TERM_MANIFEST_COLUMNS,
+    TERM_SET_EXCEPTION_COLUMNS,
     TERM_UNIVERSE_COLUMNS,
     UNIVERSE_SENSITIVITY_COLUMNS,
     UNIVERSE_SUMMARY_COLUMNS,
@@ -193,6 +194,13 @@ OUTPUT_FILES: Final = (
         "Per namespace, gene and source tag: how many kept terms hold the gene and their share of the source's terms "
         "(hub genes and common essentials stand out).",
         GENE_FREQUENCY_COLUMNS,
+    ),
+    OutputFile(
+        "qc/term_set_exceptions.tsv",
+        "Only with `filtering.decision_namespace` or `filtering.term_set`: kept terms that this namespace's own size "
+        "limits would have removed (`below_minimum`, `above_maximum`), and terms without a gene here (`no_genes`).",
+        TERM_SET_EXCEPTION_COLUMNS,
+        ("full", "minimal"),
     ),
     OutputFile(
         "qc/universe_sensitivity.tsv.gz",

@@ -318,6 +318,15 @@ UNIVERSE_SUMMARY_COLUMNS: Final = (
     "n_below_minimum",
     "n_losing_over_20pct",
 )
+TERM_SET_EXCEPTION_COLUMNS: Final = (
+    "target_namespace",
+    "family",
+    "source_tag",
+    "term_id",
+    "size",
+    "exception",
+    "decided_by",
+)
 TERM_UNIVERSE_COLUMNS: Final = (
     "target_namespace",
     "term_id",

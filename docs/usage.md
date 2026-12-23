@@ -623,6 +623,26 @@ source_priority:
   biology_function_location: [GOMF, GOCC]
 ```
 
+## One Term List for Several Cohorts
+
+Each namespace is filtered on its own by default, so a term near a size limit can be kept on one annotation and lost on
+another. To test the same terms everywhere, decide once:
+
+```yaml
+filtering:
+  decision_namespace: gencode47     # one build with several targets: every target keeps the terms gencode47 keeps
+```
+
+or build each cohort separately from the term list of the first:
+
+```bash
+alien build pathways --override tcga.yml --terms-from results/gtex_pathways --outdir results/tcga_pathways
+```
+
+`--terms-from` takes an output directory, a GMT or a table with term IDs in the first column. The list is pinned in the
+lock file. A listed term that has no genes in the new build stops it. `qc/term_set_exceptions.tsv` lists the kept terms
+that are outside the size limits in a namespace.
+
 ## Restricting a Build to Measured Genes
 
 A term is only as large as the part of it your experiment measured. `alien subset` applies a gene list to a finished
@@ -722,7 +742,7 @@ Every file and column is listed in [outputs.md](outputs.md), which is generated 
 ```text
 alien build CONFIG_OR_PRESET [--override FILE]... [--source-dir DIR] [--outdir DIR] [--workers N]
             [--output-mode full|minimal|gmt] [--dry-run] [--force] [--force-download]
-            [--offline | --frozen] [--lock FILE]
+            [--offline | --frozen] [--lock FILE] [--terms-from OUTDIR]
 alien fetch CONFIG_OR_PRESET [--override FILE]... [--source-dir DIR] [--lock FILE] [--force-download]
 alien validate CONFIG_OR_PRESET [--override FILE]...
 alien verify OUTDIR

@@ -18,7 +18,6 @@ larger mapped size, then names not starting with a generic prefix, then shorter 
 
 from __future__ import annotations
 
-import logging
 import math
 from collections import Counter
 from collections.abc import Callable, Iterable, Sequence
@@ -28,13 +27,11 @@ from typing import Final
 
 import pandas as pd
 
-from ..config.schema import AlienConfig, RedundancyConfig
+from ..config.schema import RedundancyConfig
 from ..model import RemovalReason, TermSet
 from ..parallel import process_pool_context
-from ..schema import REDUNDANCY_REMOVED_COLUMNS, REDUNDANCY_SUMMARY_COLUMNS, SIZE_REMOVED_COLUMNS
-from .size import apply_size_filters
+from ..schema import REDUNDANCY_REMOVED_COLUMNS, REDUNDANCY_SUMMARY_COLUMNS
 
-LOGGER = logging.getLogger("alien")
 ALL_FAMILIES: Final = "*"
 GENERIC_PREFIXES: Final = ("regulation of", "positive regulation of", "negative regulation of", "process")
 #: Tolerance that keeps the prefix length conservative when t*|S| lands on an integer in floating point.
@@ -61,7 +58,7 @@ def representative_key(terms: TermSet, priority: Sequence[str]) -> Callable[[str
     return key
 
 
-def _removed(terms: TermSet, namespace: str, family: str, pair: tuple[str, str], kind: str) -> dict[str, object]:
+def removed_row(terms: TermSet, namespace: str, family: str, pair: tuple[str, str], kind: str) -> dict[str, object]:
     term_id, representative = pair
     genes, rep_genes = terms[term_id].genes, terms[representative].genes
     inter = len(genes & rep_genes)
@@ -92,7 +89,7 @@ def remove_exact_duplicates(
         representative = min(term_ids, key=key)
         kept[representative] = terms[representative]
         removed.extend(
-            _removed(terms, namespace, family, (term_id, representative), "exact")
+            removed_row(terms, namespace, family, (term_id, representative), "exact")
             for term_id in sorted(set(term_ids) - {representative})
         )
     return kept, removed
@@ -219,7 +216,7 @@ def remove_jaccard(
     pairs = redundant_pairs(terms, term_ids, config)
     linkage = _representative_linkage if config.linkage == "representative" else _single_linkage
     kept, removed = linkage(terms, term_ids, pairs, representative_key(terms, priority))
-    rows = [_removed(terms, namespace, family, pair, "jaccard") for pair in removed]
+    rows = [removed_row(terms, namespace, family, pair, "jaccard") for pair in removed]
     return kept, rows
 
 
@@ -269,7 +266,7 @@ def redundancy_groups(terms: TermSet, per_family: bool) -> list[tuple[str, TermS
 
 
 @dataclass(frozen=True)
-class _Task:
+class GroupTask:
     namespace: str
     family: str
     terms: TermSet
@@ -277,7 +274,7 @@ class _Task:
     priority: dict[str, list[str]]
 
 
-def _run_task(task: _Task) -> RedundancyResult:
+def run_group(task: GroupTask) -> RedundancyResult:
     return remove_redundancy(task.terms, task.namespace, task.family, task.config, task.priority)
 
 
@@ -287,44 +284,3 @@ def run_tasks[T, R](function: Callable[[T], R], tasks: Sequence[T], workers: int
         return [function(task) for task in tasks]
     with ProcessPoolExecutor(max_workers=min(workers, len(tasks)), mp_context=process_pool_context()) as pool:
         return list(pool.map(function, tasks))
-
-
-@dataclass
-class FilterResult:
-    size_filtered: dict[str, TermSet]
-    filtered: dict[str, TermSet]
-    removed_size: pd.DataFrame
-    removed_redundancy: pd.DataFrame
-    redundancy_summary: pd.DataFrame
-
-
-def _concat(frames: Sequence[pd.DataFrame], columns: Sequence[str]) -> pd.DataFrame:
-    kept = [frame for frame in frames if not frame.empty]
-    return pd.concat(kept, ignore_index=True)[list(columns)] if kept else pd.DataFrame(columns=list(columns))
-
-
-def filter_namespaces(mapped: dict[str, TermSet], config: AlienConfig, workers: int) -> FilterResult:
-    """Size filters per namespace, then redundancy per (namespace, family) group, serially or in a pool."""
-    size_filtered: dict[str, TermSet] = {}
-    removed_size: list[pd.DataFrame] = []
-    tasks: list[_Task] = []
-    for namespace, terms in mapped.items():
-        LOGGER.info("Filtering namespace %s with %d projected terms", namespace, len(terms))
-        size = apply_size_filters(terms, namespace, config.filtering)
-        size_filtered[namespace] = size.kept
-        removed_size.append(size.removed)
-        for family, subset in redundancy_groups(size.kept, config.redundancy.apply_per_family):
-            tasks.append(_Task(namespace, family, subset, config.redundancy, dict(config.source_priority)))
-    if tasks:
-        LOGGER.info("Removing redundancy across %d namespace/family groups with %d worker(s)", len(tasks), workers)
-    results = run_tasks(_run_task, tasks, workers)
-    filtered: dict[str, TermSet] = {namespace: {} for namespace in mapped}
-    for task, result in zip(tasks, results, strict=True):
-        filtered[task.namespace].update(result.kept)
-    return FilterResult(
-        size_filtered,
-        filtered,
-        _concat(removed_size, SIZE_REMOVED_COLUMNS),
-        _concat([r.removed for r in results], REDUNDANCY_REMOVED_COLUMNS),
-        _concat([r.summary for r in results], REDUNDANCY_SUMMARY_COLUMNS),
-    )

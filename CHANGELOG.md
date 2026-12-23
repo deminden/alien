@@ -9,6 +9,8 @@ All notable changes to ALIEN are documented here. The format follows [Keep a Cha
 - `alien subset BUILD --genes LIST --outdir DIR` restricts a finished build to the genes a data set measured, in under a second and without the network. `metadata/term_universe.tsv` gives each term's size before and after; `--keep-all-terms` keeps one term list across cohorts. In Python: `alien.load(outdir)` and `.restrict(genes)`.
 - Fragile terms are named: `qc/universe_sensitivity.tsv.gz` has each kept term's size among protein-coding genes and in any gene list given as `targets[].reference_universes`; `qc/universe_summary.tsv` and `qc/report.md` count the terms that fall below the minimum. `term_manifest` and `term_labels.tsv` gain `size_protein_coding`, and `term_labels.tsv` gains `size_after_mapping`. Output schema version 5.
 
+- One term list for several annotations: `filtering.decision_namespace` decides which terms are kept in one namespace and applies that to all, and `alien build --terms-from OUTDIR` (config: `filtering.term_set`) keeps exactly the terms of an earlier build, pinned in the lock. Terms that a namespace's own limits would have removed are listed in `qc/term_set_exceptions.tsv`. Off by default.
+
 ### Changed (disease preset)
 
 - `disease_phenotype` takes DisGeNET from the scored v7.0 release instead of Enrichr's unscored library: score at least 0.05 (five text-mined publications, or stronger evidence), at most 300 genes per disease, without pairs that rest only on animal models or on HPO, ClinVar and GWAS Catalog, which the preset has as sources of their own. On GENCODE v47 it goes from 11,829 to 7,940 terms; type 2 diabetes, Huntington disease and atherosclerosis are back. See docs/validation/c1_disgenet.

@@ -485,6 +485,16 @@ is still uncertain. Counts are memberships (term-gene pairs) unless stated other
   same run: the first nightly with the new reader lost function_location to a dropped GENCODE transfer.
 - **Outputs.** None.
 
+## A measured universe, and one term list for several cohorts
+
+- **Measured.** On the TCGA lung example, 305 of 7,690 pathway terms and 307 of 7,938 disease terms fall below 10 genes
+  among the genes with baseMean ≥ 10. Between GENCODE v29, v39 and v47 up to 6 terms per preset are not shared
+  ([a1_term_set](a1_term_set/README.md)).
+- **Changed.** `alien subset` and `alien.load().restrict()`; `qc/universe_sensitivity.tsv.gz` and a summary in the
+  report; `filtering.decision_namespace` and `--terms-from`. With one decision all 17,865 terms are shared by the three
+  annotations, four of them with 9 genes in v29.
+- **Not changed.** Default filtering: each namespace still decides for itself, and GMTs are byte-identical.
+
 ## Summary of GMT-changing defaults
 
 See [DEFAULT_CHANGES.md](DEFAULT_CHANGES.md): ten defaults, with before and after counts per preset and target.

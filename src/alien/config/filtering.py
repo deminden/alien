@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import re
 import warnings
+from pathlib import Path
 from typing import Annotated, Any, Literal
 
 from pydantic import Field, field_validator, model_validator
@@ -76,6 +77,21 @@ class FilteringConfig(Model):
     """Named rules that remove terms by name before size filtering (reason `excluded_term`, rule name recorded in
     `removed_terms_size_filter`). Rules merge by name: `{rule: {enabled: false}}` turns one off, a new name adds
     one."""
+
+    decision_namespace: str | None = None
+    """Decide size limits, exclusions and redundancy in this namespace only, and keep the same terms in every other
+    one, so all namespaces of the build share one term list. Terms that another namespace's own limits would have
+    removed are listed in `qc/term_set_exceptions.tsv`."""
+    term_set: Path | None = None
+    """Keep exactly the terms of an earlier build (its output directory, a GMT, or a table with term IDs in the first
+    column) instead of filtering: `alien build --terms-from`. Fixes the term list across cohorts built separately. A
+    listed term that has no genes in a namespace is an error."""
+
+    @model_validator(mode="after")
+    def _one_decision(self) -> FilteringConfig:
+        if self.decision_namespace is not None and self.term_set is not None:
+            raise ValueError("define only one of decision_namespace and term_set")
+        return self
 
     @model_validator(mode="before")
     @classmethod

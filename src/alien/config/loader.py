@@ -186,6 +186,7 @@ def _resolve_keys(mapping: object, keys: Sequence[str], base_dir: Path) -> None:
 def resolve_config_paths(data: dict[str, Any], base_dir: Path) -> None:
     """Rewrite every path-typed field of one config layer relative to ``base_dir`` (in place)."""
     _resolve_keys(data.get("project"), ["source_dir", "outdir"], base_dir)
+    _resolve_keys(data.get("filtering"), ["term_set"], base_dir)
     for spec in data.get("sources") or []:
         _resolve_keys(spec, ["path", "paths", "cache_dir"], base_dir)
     for target in data.get("targets") or []:

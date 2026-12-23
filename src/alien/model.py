@@ -96,6 +96,7 @@ class RemovalReason(StrEnum):
     EXACT_DUPLICATE = "exact_duplicate"
     JACCARD_DUPLICATE = "jaccard_duplicate"
     NO_MAPPED_GENES = "no_mapped_genes"
+    NOT_IN_TERM_SET = "not_in_term_set"
 
 
 class Family(StrEnum):

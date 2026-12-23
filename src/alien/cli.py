@@ -49,6 +49,15 @@ def _add_cache_arguments(parser: argparse.ArgumentParser) -> None:
     parser.add_argument("--force-download", action="store_true", help="Refresh downloads and derived caches")
 
 
+def _add_terms_from(parser: argparse.ArgumentParser) -> None:
+    parser.add_argument(
+        "--terms-from",
+        type=Path,
+        default=None,
+        help="Keep exactly the terms of this earlier build (output directory, GMT or list) instead of filtering",
+    )
+
+
 def _add_subset_command(sub: argparse._SubParsersAction[argparse.ArgumentParser]) -> None:
     cmd = sub.add_parser("subset", help="Restrict a finished build to the genes a data set measured")
     cmd.add_argument("build_dir", type=Path, help="Output directory of an ALIEN build")
@@ -82,6 +91,7 @@ def build_parser() -> argparse.ArgumentParser:
     build_cmd.add_argument(
         "--output-mode", choices=["full", "minimal", "gmt"], default=None, help="Override outputs.mode"
     )
+    _add_terms_from(build_cmd)
     build_cmd.add_argument("--dry-run", action="store_true", help="Validate inputs and print the build plan")
     build_cmd.add_argument("--force", action="store_true", help="Replace --outdir even if it is not an ALIEN build")
     build_cmd.add_argument("--offline", action="store_true", help="Never use the network; everything must be cached")
@@ -92,6 +102,7 @@ def build_parser() -> argparse.ArgumentParser:
     fetch_cmd = sub.add_parser("fetch", help="Download every resource a config needs and write the lock file")
     _add_config_arguments(fetch_cmd)
     _add_cache_arguments(fetch_cmd)
+    _add_terms_from(fetch_cmd)
 
     validate_cmd = sub.add_parser("validate", help="Validate a configuration without building")
     _add_config_arguments(validate_cmd)
@@ -145,6 +156,7 @@ def _cmd_build(args: argparse.Namespace, parser: argparse.ArgumentParser) -> int
         offline=args.offline,
         frozen=args.frozen,
         lock=args.lock,
+        terms_from=args.terms_from,
     )
     if args.dry_run:
         print("\n".join(result.plan))
@@ -177,7 +189,13 @@ def lock_summary(lock: LockFile) -> list[str]:
 
 
 def _cmd_fetch(args: argparse.Namespace, parser: argparse.ArgumentParser) -> int:
-    lock = fetch(_require_config(args, parser), **_common(args), lock=args.lock, force_download=args.force_download)
+    lock = fetch(
+        _require_config(args, parser),
+        **_common(args),
+        lock=args.lock,
+        force_download=args.force_download,
+        terms_from=args.terms_from,
+    )
     print("\n".join(lock_summary(LockFile.load(lock))))
     print(f"Wrote {lock}")
     return 0

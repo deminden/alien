@@ -935,6 +935,19 @@
           "title": "Broad Disease Regex",
           "type": "array"
         },
+        "decision_namespace": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Decide size limits, exclusions and redundancy in this namespace only, and keep the same terms in every other\none, so all namespaces of the build share one term list. Terms that another namespace's own limits would have\nremoved are listed in `qc/term_set_exceptions.tsv`.",
+          "title": "Decision Namespace"
+        },
         "drop_broad_disease_terms": {
           "default": true,
           "description": "Remove disease terms whose name matches `broad_disease_regex` (such as \"cancer\" or \"disease\").",
@@ -1014,6 +1027,20 @@
           "minimum": 0,
           "title": "Min Size Default",
           "type": "integer"
+        },
+        "term_set": {
+          "anyOf": [
+            {
+              "format": "path",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Keep exactly the terms of an earlier build (its output directory, a GMT, or a table with term IDs in the first\ncolumn) instead of filtering: `alien build --terms-from`. Fixes the term list across cohorts built separately. A\nlisted term that has no genes in a namespace is an error.",
+          "title": "Term Set"
         }
       },
       "title": "FilteringConfig",
@@ -2436,6 +2463,7 @@
           "^(congenital abnormality|congenital abnormalities)$",
           "^(hp )?(phenotypic abnormality|abnormality of (the )?(nervous system|cardiovascular system|musculoskeletal system|musculature|skeletal system|eye|ear|head or neck|integument|skin|genitourinary system|endocrine system|immune system|blood and blood forming tissues|metabolism/homeostasis|metabolism homeostasis|respiratory system|digestive system|prenatal development or birth|connective tissue|breast|voice|thoracic cavity|limbs|cellular phenotype))$"
         ],
+        "decision_namespace": null,
         "drop_broad_disease_terms": true,
         "exclude_terms": {
           "disgenet_group_terms": {
@@ -2511,7 +2539,8 @@
         "max_size_by_family": {},
         "max_size_default": 500,
         "min_mapped_fraction": null,
-        "min_size_default": 10
+        "min_size_default": 10,
+        "term_set": null
       },
       "description": "Size and broad-term filters."
     },

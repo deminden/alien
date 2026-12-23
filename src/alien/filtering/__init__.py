@@ -2,8 +2,9 @@
 
 from __future__ import annotations
 
-from .redundancy import FilterResult, RedundancyResult, filter_namespaces, redundancy_groups, remove_redundancy
+from .redundancy import RedundancyResult, redundancy_groups, remove_redundancy
 from .size import SizeResult, apply_size_filters
+from .stage import FilterResult, filter_namespaces
 
 __all__ = [
     "FilterResult",

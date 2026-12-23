@@ -158,6 +158,9 @@ class AlienConfig(Model):
             raise ValueError(f"target names must be unique; repeated: {', '.join(duplicates)}")
         if "symbols" in names and self.outputs.include_symbols:
             raise ValueError("target name 'symbols' is reserved for the symbols namespace")
+        decision = self.filtering.decision_namespace
+        if decision is not None and decision not in self.namespaces():
+            raise ValueError(f"filtering.decision_namespace {decision!r} is not one of: {', '.join(self.namespaces())}")
         return self
 
     @model_validator(mode="after")

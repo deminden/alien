@@ -8,7 +8,7 @@ from typing import Any
 import pandas as pd
 
 from ..filtering.genes import protein_coding_fraction, protein_coding_size
-from ..filtering.redundancy import FilterResult
+from ..filtering.stage import FilterResult
 from ..model import SYMBOLS_NAMESPACE, RemovalReason, TermRecord, TermSet, name_key
 from ..schema import SOURCE_MANIFEST_COLUMNS, TERM_LABEL_COLUMNS, TERM_MANIFEST_COLUMNS
 
