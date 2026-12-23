@@ -15,6 +15,8 @@ All notable changes to ALIEN are documented here. The format follows [Keep a Cha
 
 - Overlap between terms is shipped as data: `metadata/term_similarity.parquet` (pairs with Jaccard ≥ 0.2 or overlap coefficient ≥ 0.8), `metadata/term_clusters.tsv.gz` (a representative per term at the levels `near_copy`, `family` and `theme`) and `qc/multiplicity.tsv` (terms, clusters and effective number of terms per source). No term is removed by them.
 
+- Forms a pipeline can load: `metadata/memberships.parquet` (every kept term-gene pair), `metadata/universe_<target>.txt` and `metadata/genes_in_terms_<namespace>.txt`; `outputs.split_by: source_tag` writes one GMT per source, `outputs.slim` one GMT with cluster representatives only. `alien.load(outdir).representatives(level)` returns the clusters.
+
 ### Changed (disease preset)
 
 - `disease_phenotype` takes DisGeNET from the scored v7.0 release instead of Enrichr's unscored library: score at least 0.05 (five text-mined publications, or stronger evidence), at most 300 genes per disease, without pairs that rest only on animal models or on HPO, ClinVar and GWAS Catalog, which the preset has as sources of their own. On GENCODE v47 it goes from 11,829 to 7,940 terms; type 2 diabetes, Huntington disease and atherosclerosis are back. See docs/validation/c1_disgenet.

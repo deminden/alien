@@ -81,6 +81,11 @@ class OutputsConfig(Model):
     mode: Literal["full", "minimal", "gmt"] = "full"
     """`full` writes every audit table, `minimal` GMTs plus reproducibility metadata, `gmt` only GMTs and
     the manifest. Tables with no rows are not written; `MANIFEST.json` lists them under `empty_tables`."""
+    split_by: Literal["source_tag"] | None = None
+    """`source_tag` also writes one GMT per source, `gmt_by_source/<namespace>/<SOURCE_TAG>.gmt`."""
+    slim: Literal["near_copy", "family", "theme"] | None = None
+    """Also write `gmt_slim/<namespace>.gmt` with only the representative of each cluster at this level of
+    `metadata/term_clusters.tsv.gz`. Off by default; docs/validation/b2_clusters says what each level keeps."""
     copy_resources: bool = False
     """Also write `metadata/gene_symbol_master.tsv.gz`, a copy of the HGNC table used (4 MB). Its URL and sha256
     are always recorded in `metadata/source_provenance.json` and `metadata/alien.lock.json`."""

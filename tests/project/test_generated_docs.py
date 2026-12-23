@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import re
 import subprocess
 import sys
 from pathlib import Path
@@ -60,14 +61,10 @@ def test_every_written_file_is_documented(tmp_path: Path, monkeypatch: object) -
     fixture = ROOT / "tests" / "golden" / "fixture"
     shutil.copytree(fixture, tmp_path / "fixture")
     result = build(tmp_path / "fixture" / "config.yml", outdir=tmp_path / "out")
-    documented = [f.path for f in OUTPUT_FILES]
+    documented = [re.sub(r"<\w+>", "[^/]+", f.path.replace(".", r"\.")) for f in OUTPUT_FILES]
     for path in result.outdir.rglob("*"):
-        if not path.is_file():
-            continue
         rel = path.relative_to(result.outdir).as_posix()
-        generic = rel.replace(f"gene_mapping_{rel.split('gene_mapping_')[-1].split('.')[0]}", "gene_mapping_<target>")
-        generic = generic if not rel.startswith("gmt/") else "gmt/<namespace>.gmt"
-        assert generic in documented, rel
+        assert not path.is_file() or any(re.fullmatch(pattern, rel) for pattern in documented), rel
 
 
 def test_sources_doc_is_generated_from_presets() -> None:

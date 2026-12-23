@@ -1939,6 +1939,38 @@
           ],
           "title": "Mode",
           "type": "string"
+        },
+        "slim": {
+          "anyOf": [
+            {
+              "enum": [
+                "near_copy",
+                "family",
+                "theme"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Also write `gmt_slim/<namespace>.gmt` with only the representative of each cluster at this level of\n`metadata/term_clusters.tsv.gz`. Off by default; docs/validation/b2_clusters says what each level keeps.",
+          "title": "Slim"
+        },
+        "split_by": {
+          "anyOf": [
+            {
+              "const": "source_tag",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "`source_tag` also writes one GMT per source, `gmt_by_source/<namespace>/<SOURCE_TAG>.gmt`.",
+          "title": "Split By"
         }
       },
       "title": "OutputsConfig",
@@ -2611,7 +2643,9 @@
         "copy_resources": false,
         "gmt_description": "key_value",
         "include_symbols": true,
-        "mode": "full"
+        "mode": "full",
+        "slim": null,
+        "split_by": null
       },
       "description": "What the build writes."
     },

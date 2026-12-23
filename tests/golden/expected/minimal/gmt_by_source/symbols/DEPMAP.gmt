@@ -1,0 +1,2 @@
+DEP_ONE	source=DEPMAP;collection=canonical;aspect=dependency;original_name=DEP_ONE	BBB2	HHH8	NCBIOLD	NSYN7	RETIREDX
+DEP_TWO	source=DEPMAP;collection=canonical;aspect=dependency;original_name=DEP_TWO	KKK11	LLL12	NCBIAMB	NCBIOLD	UNKNOWNDEP

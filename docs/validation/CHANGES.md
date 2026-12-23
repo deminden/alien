@@ -505,6 +505,12 @@ is still uncertain. Counts are memberships (term-gene pairs) unless stated other
 - **Not changed.** No term is removed. A slim list is not a default: the only level that is small enough groups terms
   by gene overlap that their names do not reflect.
 
+## Forms a pipeline can load
+
+- **Changed.** `metadata/memberships.parquet`, `universe_<target>.txt` and `genes_in_terms_<namespace>.txt` in every full
+  build; opt-in `outputs.split_by` and `outputs.slim`; `alien.load()` with `terms()`, `frame()`, `representatives()`.
+- **Not changed.** The combined GMTs, and what `--output-mode minimal` and `gmt` leave out.
+
 ## Summary of GMT-changing defaults
 
 See [DEFAULT_CHANGES.md](DEFAULT_CHANGES.md): ten defaults, with before and after counts per preset and target.

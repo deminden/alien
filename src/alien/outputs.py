@@ -30,7 +30,7 @@ LEGACY_TOP_LEVEL: Final = frozenset({"gmt", "metadata", "qc", FAILED_DIR})
 MINIMAL_FILES: Final = tuple(
     output.path
     for output in OUTPUT_FILES
-    if "minimal" in output.modes and not output.path.startswith("gmt/") and output.path != "MANIFEST.json"
+    if "minimal" in output.modes and not output.path.startswith("gmt") and output.path != "MANIFEST.json"
 )
 
 
@@ -54,7 +54,7 @@ def is_alien_output_dir(path: Path) -> bool:
 
 def selected_files(root: Path, mode: str) -> list[str]:
     """Relative paths kept for an output mode."""
-    gmts = sorted(path.relative_to(root).as_posix() for path in (root / "gmt").glob("*.gmt"))
+    gmts = sorted(path.relative_to(root).as_posix() for path in root.glob("gmt*/**/*.gmt"))
     if mode == "gmt":
         return gmts
     if mode == "minimal":

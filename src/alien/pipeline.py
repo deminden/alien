@@ -28,6 +28,7 @@ from .model import Target, TermSet
 from .outputs import StagedOutput, drop_empty_tables, output_lock, prune_to_mode, write_manifest
 from .paths import PathRoots
 from .reports import provenance, qc, report_md
+from .reports.formats import write_formats
 from .reports.tables import report_tables
 from .resources.annotation import prepare_targets, write_target_annotation
 from .resources.ensembl_archive import build_archive_resolver
@@ -283,6 +284,8 @@ def _run(
     reports = report_tables(memberships, targets, mapping, filtered, gene_filtered, model)
     for name, (frame, columns) in reports.items():
         write_table(roots.frame(frame), outdir / name, columns)
+    clusters = reports["metadata/term_clusters.tsv.gz"][0]
+    write_formats(outdir, filtered.filtered, targets, clusters, model.outputs)
     atomic_write_json(
         outdir / "qc" / "collection_summary.json", reports["qc/collection_summary.tsv"][0].to_dict("records")
     )

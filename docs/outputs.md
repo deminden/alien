@@ -9,6 +9,8 @@ Every build is written to a hidden staging directory beside `project.outdir`, pr
 | File | Modes | Description |
 |---|---|---|
 | `gmt/<namespace>.gmt` | full, minimal, gmt | One GMT per namespace (symbols plus each target). Terms sorted by ID; genes sorted; empty terms omitted. |
+| `gmt_by_source/<namespace>/<SOURCE_TAG>.gmt` | full, minimal, gmt | Only with `outputs.split_by: source_tag`: the same terms, one GMT per source. |
+| `gmt_slim/<namespace>.gmt` | full, minimal, gmt | Only with `outputs.slim`: the representative of each cluster at the chosen level of `term_clusters`. |
 | `MANIFEST.json` | full, minimal, gmt | Every file in the build with sha256 and size, the ALIEN version, output schema version and mode, and `empty_tables`: audit tables that had no rows and were therefore not written. Written last; `alien verify` re-hashes against it. |
 | `metadata/effective_config.yml` | full, minimal | The validated configuration used, without project.outdir. |
 | `metadata/source_provenance.json` | full, minimal | ALIEN version, packages, platform, config sha256, every input file and remote resource with hashes, redundancy settings, worker count and warnings. The only file with a timestamp. |
@@ -16,6 +18,9 @@ Every build is written to a hidden staging directory beside `project.outdir`, pr
 | `metadata/source_manifest.tsv` | full, minimal | One row per loaded source collection. |
 | `metadata/term_manifest.tsv.gz` | full, minimal | One row per (term, namespace) with the namespace-specific outcome. |
 | `metadata/term_labels.tsv` | full, minimal | One row per term in any GMT: the name as written upstream, the upstream identifier (GO, Reactome, WikiPathways, HPO or MSigDB M-number), its URL and description, for labelling results downstream, and its sizes in the first target namespace that keeps it. `evidence_type` says what the memberships rest on; `direction` and `pair_id` join the up and down halves of a signature; `name_group` joins terms of the same name from several sources, with the lowest Jaccard similarity between their gene sets. |
+| `metadata/memberships.parquet` | full | Every kept (term, gene) pair per namespace, sorted; the GMTs as one table. |
+| `metadata/universe_<target>.txt` | full | Every gene ID the target may hold, one per line. |
+| `metadata/genes_in_terms_<namespace>.txt` | full | The genes in at least one kept term, one per line. |
 | `metadata/term_similarity.parquet` | full | Pairs of kept terms with a Jaccard similarity of at least 0.2 or an overlap coefficient of at least 0.8, for collapsing or reweighting results. Nothing is removed by it. |
 | `metadata/term_clusters.tsv.gz` | full, minimal | For every kept term, its representative at three levels: `near_copy` (Jaccard 0.7), `family` (Jaccard 0.5, or 90% inside a term up to five times larger) and `theme` (Jaccard 0.5, or 90% inside any larger term). A term is always similar to its own representative. |
 | `metadata/target_metadata_fallbacks.tsv` | full, minimal | What each annotation metadata fallback added. |
@@ -65,6 +70,10 @@ Every build is written to a hidden staging directory beside `project.outdir`, pr
 ### `metadata/term_labels.tsv`
 
 `term_id`, `source`, `source_tag`, `collection`, `display_name`, `external_id`, `external_url`, `description`, `size_after_mapping`, `size_protein_coding`, `evidence_type`, `direction`, `pair_id`, `name_group`, `name_group_n_sources`, `name_group_min_jaccard`
+
+### `metadata/memberships.parquet`
+
+`target_namespace`, `term_id`, `gene`
 
 ### `metadata/term_similarity.parquet`
 

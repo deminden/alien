@@ -345,6 +345,7 @@ MULTIPLICITY_COLUMNS: Final = (
     "n_theme",
     "participation_ratio",
 )
+MEMBERSHIP_COLUMNS: Final = ("target_namespace", "term_id", "gene")
 TERM_CLUSTER_COLUMNS: Final = (
     "target_namespace",
     "term_id",

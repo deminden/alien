@@ -7,6 +7,8 @@ project:
   outdir: out
 outputs:
   include_symbols: true
+  split_by: source_tag
+  slim: family
 sources:
   - type: msigdb_tsv
     path: inputs/msigdb_like.tsv

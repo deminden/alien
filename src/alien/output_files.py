@@ -17,6 +17,7 @@ from .schema import (
     GENE_FREQUENCY_COLUMNS,
     MAPPING_STATUS_COLUMNS,
     MAPPING_SUMMARY_COLUMNS,
+    MEMBERSHIP_COLUMNS,
     METADATA_FALLBACK_COLUMNS,
     MULTIPLICITY_COLUMNS,
     NCBI_AUDIT_COLUMNS,
@@ -56,6 +57,16 @@ OUTPUT_FILES: Final = (
     OutputFile(
         "gmt/<namespace>.gmt",
         "One GMT per namespace (symbols plus each target). Terms sorted by ID; genes sorted; empty terms omitted.",
+        modes=("full", "minimal", "gmt"),
+    ),
+    OutputFile(
+        "gmt_by_source/<namespace>/<SOURCE_TAG>.gmt",
+        "Only with `outputs.split_by: source_tag`: the same terms, one GMT per source.",
+        modes=("full", "minimal", "gmt"),
+    ),
+    OutputFile(
+        "gmt_slim/<namespace>.gmt",
+        "Only with `outputs.slim`: the representative of each cluster at the chosen level of `term_clusters`.",
         modes=("full", "minimal", "gmt"),
     ),
     OutputFile(
@@ -104,6 +115,13 @@ OUTPUT_FILES: Final = (
         TERM_LABEL_COLUMNS,
         ("full", "minimal"),
     ),
+    OutputFile(
+        "metadata/memberships.parquet",
+        "Every kept (term, gene) pair per namespace, sorted; the GMTs as one table.",
+        MEMBERSHIP_COLUMNS,
+    ),
+    OutputFile("metadata/universe_<target>.txt", "Every gene ID the target may hold, one per line."),
+    OutputFile("metadata/genes_in_terms_<namespace>.txt", "The genes in at least one kept term, one per line."),
     OutputFile(
         "metadata/term_similarity.parquet",
         "Pairs of kept terms with a Jaccard similarity of at least 0.2 or an overlap coefficient of at least 0.8, for "

@@ -623,6 +623,27 @@ source_priority:
   biology_function_location: [GOMF, GOCC]
 ```
 
+## Loading a Build Elsewhere
+
+`metadata/memberships.parquet` holds every kept term-gene pair and loads faster than a GMT. In R:
+
+```r
+library(arrow); library(data.table)
+members <- as.data.table(read_parquet("results/pathways/metadata/memberships.parquet"))
+labels  <- fread("results/pathways/metadata/term_labels.tsv")
+clusters <- fread("results/pathways/metadata/term_clusters.tsv.gz")
+
+pathways <- split(as.character(members$gene), as.character(members$term_id))
+result <- fgsea::fgsea(pathways, ranks)
+result <- merge(result, labels, by.x = "pathway", by.y = "term_id")
+result <- merge(result, clusters[, .(term_id, family)], by.x = "pathway", by.y = "term_id")
+result[order(pval), .SD[1], by = family]     # the best term of each cluster
+```
+
+`metadata/universe_<target>.txt` lists every gene the target can hold, for tests that need a background.
+`outputs.split_by: source_tag` adds one GMT per source under `gmt_by_source/`; `outputs.slim: family` adds
+`gmt_slim/<namespace>.gmt` with one representative per cluster.
+
 ## One Term List for Several Cohorts
 
 Each namespace is filtered on its own by default, so a term near a size limit can be kept on one annotation and lost on
@@ -664,6 +685,7 @@ import alien
 library = alien.load("results/alien_outputs/pathways")
 library.terms()                       # {term_id: genes}
 library.frame()                       # one row per term and gene, with labels
+library.representatives("family")     # {term_id: representative of its cluster}
 result = library.restrict(genes)
 result.library.terms(), result.universe
 ```

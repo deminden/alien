@@ -5,6 +5,8 @@ outputs:
   include_symbols: true
   gmt_description: key_value
   mode: minimal
+  split_by: source_tag
+  slim: family
   copy_resources: false
 term_id_collisions:
   action: rename

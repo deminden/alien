@@ -26,13 +26,15 @@ from .io.gtf import open_text
 from .io.tables import read_table, write_table
 from .model import ensembl_stable_id
 from .outputs import MANIFEST_NAME, StagedOutput, sha256_file, write_manifest
-from .schema import OUTPUT_SCHEMA_VERSION, TERM_UNIVERSE_COLUMNS
+from .schema import OUTPUT_SCHEMA_VERSION, TERM_CLUSTER_COLUMNS, TERM_UNIVERSE_COLUMNS
 from .version import __version__
 
 DEFAULT_MIN_SIZE: Final = 10
 SUBSET_MODE: Final = "subset"
 LABELS: Final = "metadata/term_labels.tsv"
 SOURCES: Final = "metadata/source_manifest.tsv"
+CLUSTERS: Final = "metadata/term_clusters.tsv.gz"
+LEVEL_NAMES: Final = TERM_CLUSTER_COLUMNS[2:]
 
 
 @dataclass(frozen=True)
@@ -78,6 +80,18 @@ class Library:
             return pairs
         columns = [c for c in ("term_id", "source_tag", "display_name", "external_id") if c in self.labels]
         return pairs.merge(self.labels[columns], on="term_id", how="left", validate="many_to_one")
+
+    def representatives(self, level: str = "family", namespace: str | None = None) -> dict[str, str]:
+        """Term ID -> the representative of its cluster at ``near_copy``, ``family`` or ``theme``."""
+        name = self.namespace(namespace)
+        path = self.path / CLUSTERS
+        if not path.exists():
+            raise SourceError(f"{self.path} has no {CLUSTERS}; build with output mode full or minimal.")
+        table = read_table(path)
+        if level not in LEVEL_NAMES:
+            raise ConfigError(f"Unknown cluster level {level!r}; choose one of: {', '.join(LEVEL_NAMES)}.")
+        own = table[table["target_namespace"] == name]
+        return dict(zip(own["term_id"], own[level], strict=True))
 
     def restrict(
         self,
