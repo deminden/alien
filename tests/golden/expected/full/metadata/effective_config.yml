@@ -119,6 +119,7 @@ filtering:
       patterns:
       - '^KEGG MEDICUS (VARIANT|PATHOGEN) '
       aspects: []
+      trait_categories: []
     pathogen_specific_pathways:
       enabled: true
       description: Pathways named after one pathogen; they list host machinery (ribosome,
@@ -135,6 +136,7 @@ filtering:
         -]?BARR|EBV|KSHV|HERPES|HEPATITIS [BC]|HBV|HCV|HPV|PAPILLOMAVIRUS|EBOLA|ZIKA|DENGUE|MEASLES|LEISHMANIA|TOXOPLASM\w*|PLASMODIUM|MALARIA|TUBERCULOSIS|MYCOBACTERI\w*|SALMONELLA|LISTERIA|LEGIONELLA|CHLAMYDIA|HELICOBACTER|ESCHERICHIA|E
         COLI|SHIGELLA|YERSINIA|STAPHYLOCOCC\w*|STREPTOCOCC\w*|ANTHRAX|CLOSTRIDI\w*|BOTULINUM|PERTUSSIS|VIBRIO|CHOLERA|PATHOGENIC|TRYPANOSOM\w*|AMOEBIASIS|SHIGELLOSIS|PROTOZOA\w*)\b
       aspects: []
+      trait_categories: []
     hpo_modifiers:
       enabled: true
       description: 'HPO modifier and inheritance terms (onset, course, mode of inheritance,
@@ -152,6 +154,7 @@ filtering:
         MEDICAL HISTORY)$
       - '^HP TYPIFIED BY '
       aspects: []
+      trait_categories: []
     disgenet_group_terms:
       enabled: false
       description: 'DisGeNET grouping terms (the library''s type field is `group`):
@@ -162,6 +165,7 @@ filtering:
       patterns: []
       aspects:
       - group
+      trait_categories: []
     experimental_disease_models:
       enabled: true
       description: Animal-model and transplantable tumour-line terms in text-mined
@@ -176,6 +180,7 @@ filtering:
         friend|mammary tumor virus, mouse)$
       - '^(rat|mouse|murine|canine|feline|bovine|porcine|simian|equine) '
       aspects: []
+      trait_categories: []
 redundancy:
   exact_duplicate_removal: true
   jaccard_cutoff: 0.7
@@ -248,5 +253,7 @@ ensembl_archive:
   retry_attempts: 3
   retry_backoff_seconds: 5.0
   unresolved_print_limit: 20
+term_annotation:
+  enabled: true
 runtime:
   workers: <N>

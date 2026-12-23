@@ -12,6 +12,7 @@ from typing import Any, Literal
 from pydantic import Field, field_validator, model_validator
 
 from . import defaults
+from .annotation import TermAnnotationConfig
 from .base import Model, PositiveInt
 from .disgenet import DisgenetRules, DisgenetSource, DisgenetSqliteSource
 from .families import _renamed_families, canonical_family
@@ -136,6 +137,8 @@ class AlienConfig(Model):
     """NCBI Gene rescue."""
     ensembl_archive: EnsemblArchiveConfig = EnsemblArchiveConfig()
     """Ensembl archive lookups for retired IDs."""
+    term_annotation: TermAnnotationConfig = TermAnnotationConfig()
+    """Names, external IDs and relations from ontologies."""
     runtime: RuntimeConfig = RuntimeConfig()
     """Parallelism."""
 
@@ -191,6 +194,7 @@ def default_layer() -> dict[str, Any]:
         "hgnc": HgncConfig(),
         "ncbi_gene": NcbiGeneConfig(),
         "ensembl_archive": EnsemblArchiveConfig(),
+        "term_annotation": TermAnnotationConfig(),
         "runtime": RuntimeConfig(),
     }
     layer: dict[str, Any] = {name: model.model_dump(mode="json") for name, model in sections.items()}
@@ -245,6 +249,7 @@ __all__ = [
     "SourceSpec",
     "SymbolGmtSource",
     "TargetSpec",
+    "TermAnnotationConfig",
     "TermIdCollisionsConfig",
     "canonical_family",
     "default_layer",

@@ -111,3 +111,11 @@ def test_invalid_settings(mini_world: MiniWorld) -> None:
         build(_config(mini_world, decision_namespace="other"))
     with pytest.raises(ConfigError, match="only one of"):
         build(_config(mini_world, decision_namespace="large", term_set="x"))
+
+
+def test_a_listed_term_above_the_limit_is_reported(mini_world: MiniWorld) -> None:
+    listed = mini_world.root / "terms.txt"
+    listed.write_text("LOCAL__Copy\n")
+    out = build(_config(mini_world, max_size_default=4), terms_from=listed).outdir
+    noted = read_tsv(out / "qc" / "term_set_exceptions.tsv").set_index("target_namespace")["exception"]
+    assert noted.to_dict() == {"symbols": "above_maximum", "large": "above_maximum"}

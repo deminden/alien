@@ -32,6 +32,10 @@ class ExcludeTermsRule(Model):
     """Term aspects the rule applies to (such as DisGeNET's `group`); with no patterns the rule removes every term of
     these aspects."""
 
+    trait_categories: list[str] = Field(default=[])
+    """GWAS Catalog trait categories the rule applies to (`disease`, `measurement`, `biological_process`, `other`). A
+    term is matched when all of its categories are listed; needs `term_annotation`."""
+
     @field_validator("patterns")
     @classmethod
     def _compiles(cls, value: list[str]) -> list[str]:

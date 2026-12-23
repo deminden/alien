@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 from collections.abc import Sequence
+from dataclasses import dataclass
 
 import pandas as pd
 
@@ -11,6 +12,7 @@ from ..filtering import FilterResult
 from ..filtering.genes import biotype_map, gene_frequency
 from ..mapping import MappingResult
 from ..model import Target, TermSet
+from ..resources.term_annotation import TermAnnotations
 from ..schema import (
     AMBIGUOUS_COLUMNS,
     ARCHIVE_AUDIT_COLUMNS,
@@ -21,21 +23,30 @@ from ..schema import (
     SYMBOL_RESCUE_COLUMNS,
     UNMAPPED_COLUMNS,
 )
-from . import labels, manifest, qc, similarity, universes
+from . import labels, manifest, qc, relations, similarity, universes
 
 
-def report_tables(
-    memberships: pd.DataFrame,
-    targets: Sequence[Target],
-    mapping: MappingResult,
-    filtered: FilterResult,
-    filtered_input: dict[str, TermSet],
-    config: AlienConfig,
-) -> dict[str, tuple[pd.DataFrame, Sequence[str] | None]]:
+@dataclass(frozen=True, eq=False)
+class BuildData:
+    """What the stages of one build produced; ``filtered_input`` is what the filters received."""
+
+    memberships: pd.DataFrame
+    targets: Sequence[Target]
+    mapping: MappingResult
+    filtered_input: dict[str, TermSet]
+    filtered: FilterResult
+    annotations: TermAnnotations
+
+
+def report_tables(data: BuildData, config: AlienConfig) -> dict[str, tuple[pd.DataFrame, Sequence[str] | None]]:
     """Every metadata/ and qc/ table, keyed by its path inside the output directory."""
+    memberships, targets, mapping, filtered = data.memberships, data.targets, data.mapping, data.filtered
+    annotations = data.annotations
     tables = {"unmapped": mapping.unmapped, "ambiguous": mapping.ambiguous, "non_gene": mapping.non_gene}
     biotypes = {target.name: biotype_map(target) for target in targets}
-    term_manifest = manifest.build_term_manifest(memberships, mapping.terms, filtered, biotypes, filtered_input)
+    term_manifest = manifest.build_term_manifest(
+        memberships, mapping.terms, filtered, biotypes, data.filtered_input, annotations.fields
+    )
     sensitivity = universes.universe_sensitivity(filtered.filtered, targets, config.filtering.min_size_default)
     found = {namespace: similarity.overlaps(terms) for namespace, terms in filtered.filtered.items()}
     clusters = similarity.term_clusters(filtered.filtered, found, config)
@@ -45,6 +56,8 @@ def report_tables(
         "metadata/term_labels.tsv": (labels.build_term_labels(term_manifest, filtered.filtered), None),
         "metadata/term_similarity.parquet": (similarity.similarity_table(found), None),
         "metadata/term_clusters.tsv.gz": (clusters, None),
+        "metadata/term_relations.tsv.gz": (relations.term_relations(filtered.filtered, annotations), None),
+        "metadata/unmatched_term_names.tsv": (annotations.unmatched_table(), None),
         "qc/multiplicity.tsv": (similarity.multiplicity(filtered.filtered, found, clusters), None),
         "metadata/target_metadata_fallbacks.tsv": (qc.metadata_fallback_table(targets), None),
         "metadata/target_output_genes.tsv.gz": (qc.target_gene_id_table(targets, "output_genes"), None),

@@ -36,12 +36,14 @@ from .schema import (
     TERM_ID_COLLISION_COLUMNS,
     TERM_LABEL_COLUMNS,
     TERM_MANIFEST_COLUMNS,
+    TERM_RELATION_COLUMNS,
     TERM_SET_EXCEPTION_COLUMNS,
     TERM_SIMILARITY_COLUMNS,
     TERM_UNIVERSE_COLUMNS,
     UNIVERSE_SENSITIVITY_COLUMNS,
     UNIVERSE_SUMMARY_COLUMNS,
     UNMAPPED_COLUMNS,
+    UNMATCHED_NAME_COLUMNS,
 )
 
 
@@ -107,11 +109,13 @@ OUTPUT_FILES: Final = (
     ),
     OutputFile(
         "metadata/term_labels.tsv",
-        "One row per term in any GMT: the name as written upstream, the upstream identifier (GO, Reactome, "
-        "WikiPathways, HPO or MSigDB M-number), its URL and description, for labelling results downstream, "
-        "and its sizes in the first target namespace that keeps it. `evidence_type` says what the memberships rest on; "
-        "`direction` and `pair_id` join the up and down halves of a signature; `name_group` joins terms of the same "
-        "name from several sources, with the lowest Jaccard similarity between their gene sets.",
+        "One row per term in any GMT, for labelling results downstream: its readable name (from GO, HPO, Reactome, "
+        "WikiPathways or MONDO; the upstream spelling otherwise), the upstream identifier (GO, Reactome, WikiPathways, "
+        "HPO, MONDO, EFO, UMLS or MSigDB M-number), its URL and description, and its sizes in the first target "
+        "namespace that keeps it. `evidence_type` says what the memberships rest on; `trait_category` splits GWAS "
+        "Catalog traits into diseases, measurements and others; `direction` and `pair_id` join the up and down halves "
+        "of a signature; `name_group` joins terms of the same name from several sources, with the lowest Jaccard "
+        "similarity between their gene sets.",
         TERM_LABEL_COLUMNS,
         ("full", "minimal"),
     ),
@@ -135,6 +139,18 @@ OUTPUT_FILES: Final = (
         "is always similar to its own representative.",
         TERM_CLUSTER_COLUMNS,
         ("full", "minimal"),
+    ),
+    OutputFile(
+        "metadata/term_relations.tsv.gz",
+        "For kept GO, HPO and Reactome terms, their nearest kept ancestors in the ontology (`n_steps` 1: a direct "
+        "parent; more: the terms between were not kept).",
+        TERM_RELATION_COLUMNS,
+        ("full", "minimal"),
+    ),
+    OutputFile(
+        "metadata/unmatched_term_names.tsv",
+        "Enrichr disease terms whose name matches no MONDO or HPO label or exact synonym, or several equally well.",
+        UNMATCHED_NAME_COLUMNS,
     ),
     OutputFile(
         "metadata/target_metadata_fallbacks.tsv",

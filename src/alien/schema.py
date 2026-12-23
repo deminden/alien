@@ -148,6 +148,7 @@ TERM_MANIFEST_COLUMNS: Final = (
     "pmid",
     "family",
     "aspect",
+    "trait_category",
     "evidence_type",
     "source",
     "source_tag",
@@ -291,6 +292,7 @@ TERM_LABEL_COLUMNS: Final = (
     "size_after_mapping",
     "size_protein_coding",
     "evidence_type",
+    "trait_category",
     "direction",
     "pair_id",
     "name_group",
@@ -346,6 +348,8 @@ MULTIPLICITY_COLUMNS: Final = (
     "participation_ratio",
 )
 MEMBERSHIP_COLUMNS: Final = ("target_namespace", "term_id", "gene")
+UNMATCHED_NAME_COLUMNS: Final = ("term_id", "source_tag", "original_name", "reason", "candidates")
+TERM_RELATION_COLUMNS: Final = ("target_namespace", "term_id", "parent_term_id", "ontology", "n_steps")
 TERM_CLUSTER_COLUMNS: Final = (
     "target_namespace",
     "term_id",

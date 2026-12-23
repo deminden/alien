@@ -623,6 +623,25 @@ source_priority:
   biology_function_location: [GOMF, GOCC]
 ```
 
+## Names and Identifiers
+
+`metadata/term_labels.tsv` gives each term a readable name and, where one exists, an identifier to join on. Names come
+from the ontology releases MSigDB itself used; Enrichr disease terms are matched to MONDO and HPO by exact label or
+exact synonym, never fuzzily, and what does not match is listed in `metadata/unmatched_term_names.tsv`.
+`metadata/term_relations.tsv.gz` holds the parent-child links between kept terms.
+
+GWAS Catalog libraries mix diseases with measurements such as "Hip Index". To keep only terms that are about diseases:
+
+```yaml
+filtering:
+  exclude_terms:
+    gwas_measurements:
+      source_tags: [GWAS_CATALOG]
+      trait_categories: [measurement, biological_process, other]
+```
+
+A term is removed when all of its categories are listed. `term_annotation: {enabled: false}` skips the downloads.
+
 ## Loading a Build Elsewhere
 
 `metadata/memberships.parquet` holds every kept term-gene pair and loads faster than a GMT. In R:

@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+from collections.abc import Mapping
 from typing import Any
 
 import pandas as pd
@@ -51,6 +52,7 @@ def build_term_manifest(
     filtered: FilterResult,
     biotypes: dict[str, dict[str, str]] | None = None,
     filtered_input: dict[str, TermSet] | None = None,
+    annotations: Mapping[str, dict[str, str]] | None = None,
 ) -> pd.DataFrame:
     """One row per (term, namespace) with the namespace-specific outcome.
 
@@ -73,6 +75,7 @@ def build_term_manifest(
         term_meta = meta.loc[term_id].to_dict() if term_id in meta.index else dict(derived[term_id].meta)
         if term_id in derived:
             original_sizes.setdefault(term_id, derived[term_id].source_size)
+        term_meta.update((annotations or {}).get(term_id, {}))
         evidence = evidence_type({str(key): value for key, value in term_meta.items()})
         for namespace, terms in mapped.items():
             record = terms.get(term_id) or filtered_input.get(namespace, {}).get(term_id)

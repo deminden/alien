@@ -895,6 +895,15 @@
           },
           "title": "Source Tags",
           "type": "array"
+        },
+        "trait_categories": {
+          "default": [],
+          "description": "GWAS Catalog trait categories the rule applies to (`disease`, `measurement`, `biological_process`, `other`). A\nterm is matched when all of its categories are listed; needs `term_annotation`.",
+          "items": {
+            "type": "string"
+          },
+          "title": "Trait Categories",
+          "type": "array"
         }
       },
       "title": "ExcludeTermsRule",
@@ -2431,6 +2440,19 @@
       "title": "TargetSpec",
       "type": "object"
     },
+    "TermAnnotationConfig": {
+      "additionalProperties": false,
+      "properties": {
+        "enabled": {
+          "default": true,
+          "description": "Look up readable names, missing external IDs, trait categories and parent terms in GO, HPO, Reactome, MONDO and\nthe GWAS Catalog's trait table. Only the resources a build's sources need are downloaded (32 to 85 MB), at fixed\nversions with checked sha256. Gene content, term IDs and filtering do not depend on it unless a filter rule uses\n`trait_categories`. `false` keeps the upstream names.",
+          "title": "Enabled",
+          "type": "boolean"
+        }
+      },
+      "title": "TermAnnotationConfig",
+      "type": "object"
+    },
     "TermIdCollisionsConfig": {
       "additionalProperties": false,
       "properties": {
@@ -2507,7 +2529,8 @@
             "patterns": [],
             "source_tags": [
               "DISGENET"
-            ]
+            ],
+            "trait_categories": []
           },
           "experimental_disease_models": {
             "aspects": [],
@@ -2521,7 +2544,8 @@
             ],
             "source_tags": [
               "DISGENET"
-            ]
+            ],
+            "trait_categories": []
           },
           "hpo_modifiers": {
             "aspects": [],
@@ -2536,7 +2560,8 @@
             ],
             "source_tags": [
               "HPO"
-            ]
+            ],
+            "trait_categories": []
           },
           "kegg_medicus_variant_and_pathogen": {
             "aspects": [],
@@ -2547,7 +2572,8 @@
             ],
             "source_tags": [
               "KEGG_MEDICUS"
-            ]
+            ],
+            "trait_categories": []
           },
           "pathogen_specific_pathways": {
             "aspects": [],
@@ -2563,7 +2589,8 @@
               "KEGG_LEGACY",
               "BIOCARTA",
               "PID"
-            ]
+            ],
+            "trait_categories": []
           }
         },
         "gene_biotypes": null,
@@ -2787,6 +2814,13 @@
       },
       "title": "Targets",
       "type": "array"
+    },
+    "term_annotation": {
+      "$ref": "#/$defs/TermAnnotationConfig",
+      "default": {
+        "enabled": true
+      },
+      "description": "Names, external IDs and relations from ontologies."
     },
     "term_id_collisions": {
       "$ref": "#/$defs/TermIdCollisionsConfig",

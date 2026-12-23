@@ -21,6 +21,7 @@ Top-level keys:
 | `hgnc` | HGNC resource location. |
 | `ncbi_gene` | NCBI Gene rescue. |
 | `ensembl_archive` | Ensembl archive lookups for retired IDs. |
+| `term_annotation` | Names, external IDs and relations from ontologies. |
 | `runtime` | Parallelism. |
 
 Four keys append to a list instead of replacing it: `gene_mapping.extra_non_gene_tokens`, `gene_mapping.extra_non_gene_token_regex`, `filtering.extra_broad_disease_regex` and `source_priority.extra.<family>`.
@@ -128,6 +129,12 @@ Four keys append to a list instead of replacing it: `gene_mapping.extra_non_gene
 | `retry_attempts` | integer | `3` | Attempts per batch before the lookup fails. |
 | `retry_backoff_seconds` | number | `5` | Base delay between retries (grows exponentially). |
 | `unresolved_print_limit` | integer | `20` | How many unresolved archive IDs to log as examples. |
+
+## `term_annotation`
+
+| Option | Type | Default | Description |
+|---|---|---|---|
+| `enabled` | boolean | `true` | Look up readable names, missing external IDs, trait categories and parent terms in GO, HPO, Reactome, MONDO and the GWAS Catalog's trait table. Only the resources a build's sources need are downloaded (32 to 85 MB), at fixed versions with checked sha256. Gene content, term IDs and filtering do not depend on it unless a filter rule uses `trait_categories`. `false` keeps the upstream names. |
 
 ## `runtime`
 

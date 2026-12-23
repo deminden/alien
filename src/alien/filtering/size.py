@@ -29,12 +29,17 @@ class ExclusionRule:
     source_tags: frozenset[str]
     patterns: tuple[re.Pattern[str], ...]
     aspects: frozenset[str] = frozenset()
+    trait_categories: frozenset[str] = frozenset()
 
     def matches(self, record: TermRecord, names: list[str]) -> bool:
         if self.source_tags and record.source_tag not in self.source_tags:
             return False
         if self.aspects and record.meta.get("aspect", "") not in self.aspects:
             return False
+        if self.trait_categories:
+            categories = set(filter(None, record.meta.get("trait_category", "").split(";")))
+            if not categories or not categories <= self.trait_categories:
+                return False
         return not self.patterns or any(pattern.search(name) for pattern in self.patterns for name in names)
 
 
@@ -45,9 +50,10 @@ def compile_exclusions(config: FilteringConfig) -> list[ExclusionRule]:
             frozenset(rule.source_tags),
             tuple(re.compile(pattern, re.IGNORECASE) for pattern in rule.patterns),
             frozenset(rule.aspects),
+            frozenset(rule.trait_categories),
         )
         for name, rule in sorted(config.exclude_terms.items())
-        if rule.enabled and (rule.patterns or rule.aspects)
+        if rule.enabled and (rule.patterns or rule.aspects or rule.trait_categories)
     ]
 
 

@@ -511,6 +511,17 @@ is still uncertain. Counts are memberships (term-gene pairs) unless stated other
   build; opt-in `outputs.split_by` and `outputs.slim`; `alien.load()` with `terms()`, `frame()`, `representatives()`.
 - **Not changed.** The combined GMTs, and what `--output-mode minimal` and `gmt` leave out.
 
+## Names, identifiers and relations
+
+- **Measured.** Coverage per source and the split of GWAS Catalog traits ([d1_names](d1_names/README.md)).
+- **Changed.** `display_name`, `external_id` and `trait_category` from pinned ontology releases;
+  `metadata/term_relations.tsv.gz` and `metadata/unmatched_term_names.tsv`; `trait_categories` in `exclude_terms` rules;
+  `evidence_type`, `direction`, `pair_id`, `name_group_min_jaccard` and `hub_fraction` columns.
+- **Not changed.** GMTs (byte-identical on all presets) and term IDs. The 849 GWAS terms that are not about a disease
+  alone or in part stay in the preset, pending the author. No separate compact-identifier column: `external_id` already is
+  one, unique within each MSigDB source.
+- **Uncertain.** Names are only as current as the releases MSigDB used.
+
 ## Summary of GMT-changing defaults
 
 See [DEFAULT_CHANGES.md](DEFAULT_CHANGES.md): ten defaults, with before and after counts per preset and target.

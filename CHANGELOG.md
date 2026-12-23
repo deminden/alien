@@ -17,6 +17,8 @@ All notable changes to ALIEN are documented here. The format follows [Keep a Cha
 
 - Forms a pipeline can load: `metadata/memberships.parquet` (every kept term-gene pair), `metadata/universe_<target>.txt` and `metadata/genes_in_terms_<namespace>.txt`; `outputs.split_by: source_tag` writes one GMT per source, `outputs.slim` one GMT with cluster representatives only. `alien.load(outdir).representatives(level)` returns the clusters.
 
+- Readable names and links from ontologies. `display_name` is the GO, HPO, Reactome or WikiPathways name behind a term's identifier, taken from the releases MSigDB 2026.1 was built from (GO 2025-10-10, HPO 2026-01-08, Reactome 95). Enrichr disease terms get a MONDO, HPO or EFO identifier when their name matches exactly; the rest are listed in `metadata/unmatched_term_names.tsv`. GWAS Catalog terms get a `trait_category` (disease, measurement, biological_process, other), which `exclude_terms` rules can use. `metadata/term_relations.tsv.gz` links kept terms to their nearest kept ancestors. The files are pinned by sha256 and read through the lock, so lock files made before this change need `alien fetch` once. `term_annotation.enabled: false` turns it off. GMT gene content and term IDs do not change.
+
 ### Changed (disease preset)
 
 - `disease_phenotype` takes DisGeNET from the scored v7.0 release instead of Enrichr's unscored library: score at least 0.05 (five text-mined publications, or stronger evidence), at most 300 genes per disease, without pairs that rest only on animal models or on HPO, ClinVar and GWAS Catalog, which the preset has as sources of their own. On GENCODE v47 it goes from 11,829 to 7,940 terms; type 2 diabetes, Huntington disease and atherosclerosis are back. See docs/validation/c1_disgenet.

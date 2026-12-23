@@ -17,12 +17,14 @@ Every build is written to a hidden staging directory beside `project.outdir`, pr
 | `metadata/alien.lock.json` | full, minimal | The remote resources (with sha256) and resolved choices this build used, in lock-file format: `alien build CONFIG --frozen --lock OUTDIR/metadata/alien.lock.json` rebuilds from the same bytes. |
 | `metadata/source_manifest.tsv` | full, minimal | One row per loaded source collection. |
 | `metadata/term_manifest.tsv.gz` | full, minimal | One row per (term, namespace) with the namespace-specific outcome. |
-| `metadata/term_labels.tsv` | full, minimal | One row per term in any GMT: the name as written upstream, the upstream identifier (GO, Reactome, WikiPathways, HPO or MSigDB M-number), its URL and description, for labelling results downstream, and its sizes in the first target namespace that keeps it. `evidence_type` says what the memberships rest on; `direction` and `pair_id` join the up and down halves of a signature; `name_group` joins terms of the same name from several sources, with the lowest Jaccard similarity between their gene sets. |
+| `metadata/term_labels.tsv` | full, minimal | One row per term in any GMT, for labelling results downstream: its readable name (from GO, HPO, Reactome, WikiPathways or MONDO; the upstream spelling otherwise), the upstream identifier (GO, Reactome, WikiPathways, HPO, MONDO, EFO, UMLS or MSigDB M-number), its URL and description, and its sizes in the first target namespace that keeps it. `evidence_type` says what the memberships rest on; `trait_category` splits GWAS Catalog traits into diseases, measurements and others; `direction` and `pair_id` join the up and down halves of a signature; `name_group` joins terms of the same name from several sources, with the lowest Jaccard similarity between their gene sets. |
 | `metadata/memberships.parquet` | full | Every kept (term, gene) pair per namespace, sorted; the GMTs as one table. |
 | `metadata/universe_<target>.txt` | full | Every gene ID the target may hold, one per line. |
 | `metadata/genes_in_terms_<namespace>.txt` | full | The genes in at least one kept term, one per line. |
 | `metadata/term_similarity.parquet` | full | Pairs of kept terms with a Jaccard similarity of at least 0.2 or an overlap coefficient of at least 0.8, for collapsing or reweighting results. Nothing is removed by it. |
 | `metadata/term_clusters.tsv.gz` | full, minimal | For every kept term, its representative at three levels: `near_copy` (Jaccard 0.7), `family` (Jaccard 0.5, or 90% inside a term up to five times larger) and `theme` (Jaccard 0.5, or 90% inside any larger term). A term is always similar to its own representative. |
+| `metadata/term_relations.tsv.gz` | full, minimal | For kept GO, HPO and Reactome terms, their nearest kept ancestors in the ontology (`n_steps` 1: a direct parent; more: the terms between were not kept). |
+| `metadata/unmatched_term_names.tsv` | full | Enrichr disease terms whose name matches no MONDO or HPO label or exact synonym, or several equally well. |
 | `metadata/target_metadata_fallbacks.tsv` | full, minimal | What each annotation metadata fallback added. |
 | `metadata/target_output_genes.tsv.gz` | full, minimal | Configured output_genes per target. |
 | `metadata/target_gene_filter.tsv.gz` | full, minimal | Configured gene_filter IDs per target. |
@@ -65,11 +67,11 @@ Every build is written to a hidden staging directory beside `project.outdir`, pr
 
 ### `metadata/term_manifest.tsv.gz`
 
-`term_id`, `target_namespace`, `original_name`, `display_name`, `name_group`, `description`, `external_id`, `external_url`, `pmid`, `family`, `aspect`, `evidence_type`, `source`, `source_tag`, `collection`, `subcollection`, `db_version`, `source_url`, `source_license_note`, `original_size_symbols`, `size_after_mapping`, `mapped_fraction`, `protein_coding_fraction`, `size_protein_coding`, `hub_fraction`, `kept`, `removed_reason`, `representative_term_id`, `redundancy_cluster_id`
+`term_id`, `target_namespace`, `original_name`, `display_name`, `name_group`, `description`, `external_id`, `external_url`, `pmid`, `family`, `aspect`, `trait_category`, `evidence_type`, `source`, `source_tag`, `collection`, `subcollection`, `db_version`, `source_url`, `source_license_note`, `original_size_symbols`, `size_after_mapping`, `mapped_fraction`, `protein_coding_fraction`, `size_protein_coding`, `hub_fraction`, `kept`, `removed_reason`, `representative_term_id`, `redundancy_cluster_id`
 
 ### `metadata/term_labels.tsv`
 
-`term_id`, `source`, `source_tag`, `collection`, `display_name`, `external_id`, `external_url`, `description`, `size_after_mapping`, `size_protein_coding`, `evidence_type`, `direction`, `pair_id`, `name_group`, `name_group_n_sources`, `name_group_min_jaccard`
+`term_id`, `source`, `source_tag`, `collection`, `display_name`, `external_id`, `external_url`, `description`, `size_after_mapping`, `size_protein_coding`, `evidence_type`, `trait_category`, `direction`, `pair_id`, `name_group`, `name_group_n_sources`, `name_group_min_jaccard`
 
 ### `metadata/memberships.parquet`
 
@@ -82,6 +84,14 @@ Every build is written to a hidden staging directory beside `project.outdir`, pr
 ### `metadata/term_clusters.tsv.gz`
 
 `target_namespace`, `term_id`, `near_copy`, `family`, `theme`
+
+### `metadata/term_relations.tsv.gz`
+
+`target_namespace`, `term_id`, `parent_term_id`, `ontology`, `n_steps`
+
+### `metadata/unmatched_term_names.tsv`
+
+`term_id`, `source_tag`, `original_name`, `reason`, `candidates`
 
 ### `metadata/target_metadata_fallbacks.tsv`
 

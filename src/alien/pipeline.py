@@ -29,11 +29,12 @@ from .outputs import StagedOutput, drop_empty_tables, output_lock, prune_to_mode
 from .paths import PathRoots
 from .reports import provenance, qc, report_md
 from .reports.formats import write_formats
-from .reports.tables import report_tables
+from .reports.tables import BuildData, report_tables
 from .resources.annotation import prepare_targets, write_target_annotation
 from .resources.ensembl_archive import build_archive_resolver
 from .resources.hgnc import build_hgnc_maps, load_hgnc_table, load_withdrawn_symbols
 from .resources.ncbi import load_ncbi_maps
+from .resources.term_annotation import annotate_terms
 from .schema import OUTPUT_SCHEMA_VERSION
 from .sources import check_term_id_collisions, load_source_memberships
 from .version import __version__
@@ -206,6 +207,7 @@ def fetch(config: ConfigInput | AlienConfig | None = None, **options: Unpack[Bui
         cache.lock = LockFile.load(cache.lock.path)
     _term_list(model, cache)
     memberships = load_source_memberships(model, cache)
+    annotate_terms(memberships, model, cache)
     hgnc = build_hgnc_maps(load_hgnc_table(cache, model.hgnc), _withdrawn(model, cache))
     ncbi = load_ncbi_maps(model.ncbi_gene, cache)
     targets = prepare_targets(model.targets, cache, [])
@@ -272,6 +274,8 @@ def _run(
     mapping = map_namespaces(memberships, model, targets, hgnc=hgnc, ncbi=ncbi, resolver=resolver)
     qc.log_archive_audit(mapping.archive_audit, model.ensembl_archive.unresolved_print_limit)
 
+    annotations = annotate_terms(memberships, model, cache)
+    annotations.apply(mapping.terms)
     gene_filtered = _gene_level_filters(model, targets, mapping)
     LOGGER.info("Applying size and redundancy filters")
     filtered = filter_namespaces(gene_filtered, model, model.runtime.workers, term_list)
@@ -281,7 +285,7 @@ def _run(
             warn("Empty output for namespace %s.", namespace)
 
     LOGGER.info("Writing metadata and QC reports")
-    reports = report_tables(memberships, targets, mapping, filtered, gene_filtered, model)
+    reports = report_tables(BuildData(memberships, targets, mapping, gene_filtered, filtered, annotations), model)
     for name, (frame, columns) in reports.items():
         write_table(roots.frame(frame), outdir / name, columns)
     clusters = reports["metadata/term_clusters.tsv.gz"][0]

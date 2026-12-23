@@ -20,6 +20,7 @@ from .model import sanitize_term_id
 from .outputs import MINIMAL_FILES
 from .resources.annotation import annotation_location
 from .resources.hgnc import hgnc_path, hgnc_urls
+from .resources.term_annotation import expected_releases
 from .sources.disgenet import DISEASES_FILE, PAIRS_FILE, checkout_file
 from .sources.msigdb import release_info
 
@@ -138,6 +139,10 @@ def remote_resources(config: AlienConfig) -> list[str]:
     lines += _remote_sources(config, source_dir)
     for target in config.targets:
         lines += _annotation_resource(target, source_dir)
+    for release in expected_releases(config):
+        for file in release.files:
+            path = source_dir / "ontologies" / file.name
+            lines.append(f"{release.key} {release.version} {file.url} -> {path} ({_status(path)})")
     if config.ensembl_archive.enabled:
         path = source_dir / "ensembl_archive" / "archive_id_cache.json"
         lines.append(f"Ensembl archive lookups cached in {path} ({'present' if path.exists() else 'empty'})")
