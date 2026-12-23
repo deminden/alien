@@ -35,7 +35,8 @@ def audit_table(
         "term_id": base["term_id"].to_numpy(),
         "source_tag": base["source_tag"].to_numpy(),
     }
-    derived = pd.DataFrame.from_records([per_code[code] for code in codes[selected]])
+    records = [fields for code in codes[selected] if (fields := per_code[code]) is not None]
+    derived = pd.DataFrame.from_records(records)
     for column in columns:
         if column in data:
             continue
