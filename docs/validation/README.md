@@ -49,5 +49,15 @@ python scripts/review_outputs.py --all out/a docs/validation/baseline
 
 | Directory | Item | Question |
 |---|---|---|
+| [a1_term_set](a1_term_set/) | A1 (2026-12-23 plan) | Do builds for several annotations keep the same terms? |
+| [b2_clusters](b2_clusters/) | B1, B3 | How much of a preset is distinct, and what do the clusters contain? |
+| [b4_calibration](b4_calibration/) | B4 | What do the sets give when the labels are random, and which test holds the error rate? |
+| [tcga_sex_immune](tcga_sex_immune/) | B4 follow-up | Is the immune difference between female and male lung tumours explained by smoking, stage or tumour content? |
+| [d1_names](d1_names/) | D1 | Where do readable names and categories come from, and how complete are they? |
+| [e1_gene_ids](e1_gene_ids/) | E1 | Do symbol and NCBI Gene ID outputs match MSigDB? |
+| [h2_reproducibility](h2_reproducibility/) | H2 | Do two cohorts agree more on a shared universe? |
+| [h3_geo2kegg](h3_geo2kegg/) | H3 | Do NCBI Gene IDs or cluster representatives change the GEO2KEGG benchmark? |
+| [f_candidate_collections](f_candidate_collections/) | F | Which collections could be added? |
+| [decisions](decisions/) | open decisions | Size limits, DisGeNET phenotypes against HPO, consensus disease sets. |
 | [c1_disgenet](c1_disgenet/) | C1 (2026-12-23 plan) | Which gene sets of the scored DisGeNET v7.0 release should the disease preset carry? |
 | [a1_annotation_hgnc](a1_annotation_hgnc/) | A1 | How often do the annotation's gene names and HGNC's Ensembl IDs disagree, and which is right? |
