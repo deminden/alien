@@ -564,6 +564,21 @@ is still uncertain. Counts are memberships (term-gene pairs) unless stated other
 - **Not changed.** No GMT, no package code. The counts of terms given for these examples in earlier sections used the
   unscaled covariates.
 
+## Label permutation in the example contrasts
+
+- **Measured.** 200 shuffles of the sex labels per cohort, each refitted with rsdeseq2
+  ([b4_calibration](b4_calibration/README.md)). Preranked FDR 0.05 is passed by 14.5% of pathway terms in GTEx thyroid
+  and 6.5% in TCGA lung when labels are random. Tested against its own shuffled scores, a preset gives any term in 3.5 to
+  6.5% of shuffles.
+- **Bug.** The TCGA example treated 998 samples of 971 patients as independent.
+- **Changed.** Both reports lead with the label-permutation result. Terms at FDR 0.05, preranked -> label permutation:
+  GTEx pathways 175 -> 0, disease 167 -> 3, function 17 -> 0; TCGA pathways 1,191 -> 0, disease 482 -> 1, function
+  230 -> 0, cancer programmes 206 -> 0. The TCGA example uses 930 patients and adjusts for smoking, stage and tumour nuclei.
+  Immune genes as a group remain higher in female lung tumours, p 0.02
+  ([tcga_sex_immune](tcga_sex_immune/README.md)); [h2_reproducibility](h2_reproducibility/README.md) was rerun.
+- **Not changed.** No GMT, no package code, no default. The test needs sample-level data, so it is an example script and
+  not part of `alien`.
+
 ## Summary of GMT-changing defaults
 
 See [DEFAULT_CHANGES.md](DEFAULT_CHANGES.md): ten defaults, with before and after counts per preset and target.

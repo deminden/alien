@@ -1,0 +1,9 @@
+preset	terms	real_labels	shuffles	shuffles_with_any	most_in_one_shuffle	cohort
+cancer_programs	399	0	200	0.065	5	gtex_thyroid
+disease_phenotype	7477	2	200	0.04	7	gtex_thyroid
+function_location	1727	0	200	0.05	5	gtex_thyroid
+pathways	7238	0	200	0.06	9	gtex_thyroid
+cancer_programs	399	0	200	0.035	98	tcga_lung
+disease_phenotype	7600	1	200	0.055	8	tcga_lung
+function_location	1752	0	200	0.055	7	tcga_lung
+pathways	7340	0	200	0.035	57	tcga_lung

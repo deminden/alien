@@ -1,21 +1,30 @@
 """B4: how often do the bundled lists give "significant" terms when there is nothing to find?
 
     python b4_calibration.py run --cohort gtex_thyroid|tcga_lung --data DIR --genes FILE --builds DIR --work DIR
-                                 [--permutations 200] [--decor N]
+                                 --reference FILE [--permutations 200] [--decor N] [--engine rsdeseq2|moderated_t]
     python b4_calibration.py report --work DIR --builds DIR:COHORT ... --out DEST
 
 Sex labels are permuted within strata (GTEx: sequencing centre; TCGA: project) and the contrast of the bundled example
-is refitted with its covariates. Expression, and with it the correlation between genes, stays as measured. Genes are
-ranked by a moderated t statistic on log2 normalized counts (limma's model without voom weights; DESeq2 would take
-days), and rsfgsea tests all four presets at once. The unpermuted labels go through the same steps for comparison.
-Every permutation writes one file, so an interrupted run continues where it stopped. The report corrects p-values
+is refitted with its covariates. Expression, and with it the correlation between genes, stays as measured.
+
+``rsdeseq2`` fits DESeq2's model for every permutation and ranks genes by the Wald statistic, as the examples do. Size
+factors do not depend on the labels: they are estimated once, on every gene the example used. That first fit, with the
+real labels, is compared with the example's DESeq2 table (``--reference``). The permutations fit the measured genes
+(``--genes``) only. ``moderated_t`` is a cross-check with another model: limma's moderated t on log2 normalized counts.
+
+rsfgsea tests all four presets at once. The unpermuted labels go through the same steps. Statistics and enrichment
+tables are kept per permutation, so an interrupted run continues where it stopped. The report corrects p-values
 (Benjamini-Hochberg) within each preset, for all terms and for the representatives of the ``family`` clusters only.
+It also takes each shuffle in turn for the real contrast and tests its terms against the other shuffles with
+``examples/analysis/label_permutation.py`` (``held_out.tsv``): the share of shuffles with a discovery should be near 5%.
 """
 
 from __future__ import annotations
 
 import argparse
+import os
 import subprocess
+import sys
 from pathlib import Path
 
 import numpy as np
@@ -26,6 +35,10 @@ import alien
 from alien.library import read_gene_list
 from alien.model import ensembl_stable_id
 
+sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "examples" / "analysis"))
+import label_permutation as lp
+
+RSDESEQ2 = os.environ.get("RSDESEQ2_BIN", "rsdeseq2")
 RSFGSEA = Path.home() / ".cargo" / "bin" / "rsfgsea"
 SEED = 20261223
 
@@ -54,18 +67,23 @@ def gtex_thyroid(data: Path) -> tuple[pd.DataFrame, pd.DataFrame]:
 
 def tcga_lung(data: Path) -> tuple[pd.DataFrame, pd.DataFrame]:
     """LUAD and LUSC primary tumours with age and project, as in the TCGA example."""
-    age = "tcga.gdc_cases.diagnoses.age_at_diagnosis".removeprefix("tcga.")
     counts, metas = [], []
     for project in ("LUAD", "LUSC"):
         (sums,) = (data / project).glob(f"*tcga.gene_sums.{project}.G029.gz")
         (meta_path,) = (data / project).glob(f"*tcga.tcga.{project}.MD.gz")
         meta = pd.read_csv(meta_path, sep="\t", low_memory=False).set_index("external_id")
-        meta = meta[meta["gdc_cases.samples.sample_type"].astype(str).str.contains("Primary Tumor")]
-        meta = pd.DataFrame({"sex": meta["gdc_cases.demographic.gender"], "age": meta[age], "stratum": project})
+        (qc_path,) = (data / project).glob(f"*tcga.recount_qc.{project}.MD.gz")
+        coverage = pd.read_csv(qc_path, sep="\t", low_memory=False).set_index("external_id")[
+            "bc_auc.all_reads_all_bases"
+        ]
+        # The columns the example picks: the first sample-type column and the shortest gender column.
+        meta = meta[meta["cgc_sample_sample_type"].astype(str).str.contains("Primary Tumor", case=False)]
+        sex = meta["cgc_case_gender"].astype(str).str.lower()
+        meta = pd.DataFrame({"sex": sex, "age": meta["gdc_cases.diagnoses.age_at_diagnosis"], "stratum": project})
         meta = meta[meta["sex"].isin(["female", "male"]) & meta["age"].notna()]
         frame = pd.read_csv(sums, sep="\t", comment="#").set_index("gene_id")
         keep = [sample for sample in meta.index if sample in frame]
-        counts.append(frame[keep])
+        counts.append((frame[keep] * (4e7 / coverage[keep])).round())  # recount3's transform_counts
         metas.append(meta.loc[keep])
     meta = pd.concat(metas)
     design = pd.DataFrame({"age": meta["age"].astype(float) / 365.25, "project": (meta["stratum"] == "LUSC") * 1.0})
@@ -75,27 +93,71 @@ def tcga_lung(data: Path) -> tuple[pd.DataFrame, pd.DataFrame]:
 COHORTS = {"gtex_thyroid": gtex_thyroid, "tcga_lung": tcga_lung}
 
 
-def size_factors(counts: pd.DataFrame) -> pd.Series:
-    """DESeq2's median-of-ratios size factors, over the genes seen in every sample."""
-    logs = np.log(counts[(counts > 0).all(axis=1)])
-    return np.exp(logs.sub(logs.mean(axis=1), axis=0).median())
+def rsdeseq2(*arguments: str) -> None:
+    subprocess.run([RSDESEQ2, *arguments], check=True, capture_output=True)
 
 
-def load_cohort(name: str, data: Path, genes: Path, work: Path) -> tuple[pd.DataFrame, pd.DataFrame]:
-    """log2 normalized counts of the measured genes, and the design; cached.
+def load_cohort(args: argparse.Namespace, work: Path) -> pd.DataFrame:
+    """The design; ``counts.tsv`` (measured genes) and ``size_factors.tsv`` are written once.
 
-    Unexpressed genes are left out: with a pseudocount their values follow the size factor alone, so thousands of them
-    would move together and make every set of expressed genes look enriched.
+    Unexpressed genes are left out of the permutations, as an analysis restricted to measured genes would do. The first
+    fit uses every gene with at least 10 reads and is checked against the example's DESeq2 table.
     """
-    expression, design = work / "log_counts.parquet", work / "design.tsv"
-    if not expression.exists():
-        counts, meta = COHORTS[name](data)
-        measured = {ensembl_stable_id(gene) for gene in read_gene_list(genes)}
+    design = work / "design.tsv"
+    if not design.exists():
+        counts, meta = COHORTS[args.cohort](args.data)
+        counts = counts.round().astype("int64")
+        counts = counts[counts.sum(axis=1) >= 10].rename_axis("gene")
+        everything = work / "all_counts.tsv"
+        counts.to_csv(everything, sep="\t")
+        rsdeseq2("size-factors", "--counts", str(everything), "--output", str(work / "size_factors.tsv"))
+        write_design(meta.drop(columns=["sex", "stratum"]), meta["sex"].to_numpy(), work / "real_design.tsv")
+        wald(everything, work, work / "real_design.tsv", work / "real_all_genes.tsv")
+        compare(work / "real_all_genes.tsv", args.reference, work / "agreement.tsv")
+        measured = {ensembl_stable_id(gene) for gene in read_gene_list(args.genes)}
         counts.index = counts.index.map(ensembl_stable_id)
-        counts = counts[counts.index.isin(measured) & ~counts.index.duplicated()]
-        np.log2(counts / size_factors(counts) + 0.5).astype("float32").to_parquet(expression)
+        counts = counts[counts.index.isin(measured) & ~counts.index.duplicated()].rename_axis("gene")
+        counts.to_csv(work / "counts.tsv", sep="\t")
+        everything.unlink()
         meta.to_csv(design, sep="\t")
-    return pd.read_parquet(expression), pd.read_csv(design, sep="\t", index_col=0)
+    return pd.read_csv(design, sep="\t", index_col=0)
+
+
+def write_design(covariates: pd.DataFrame, label: np.ndarray, path: Path) -> None:
+    """Intercept, covariates (continuous ones scaled, which does not change the test) and the label."""
+    table = covariates.astype(float)
+    spread = table.std(ddof=0)
+    many = table.nunique() > 2
+    table.loc[:, many] = (table.loc[:, many] - table.loc[:, many].mean()) / spread[many]
+    table.insert(0, "Intercept", 1.0)
+    table.columns = ["Intercept", *(f"c{i}" for i in range(1, table.shape[1]))]
+    table.assign(label=label).rename_axis("sample").to_csv(path, sep="\t")
+
+
+def wald(counts: Path, work: Path, design: Path, output: Path) -> None:
+    factors = str(work / "size_factors.tsv")
+    inputs = ["--counts", str(counts), "--design", str(design), "--size-factors", factors]
+    rsdeseq2("wald", *inputs, "--coefficient-name", "label", "--output", str(output))
+
+
+def compare(ours: Path, reference: Path, output: Path) -> None:
+    """Our fit of the real contrast against the DESeq2 table of the example."""
+    left = pd.read_csv(ours, sep="\t").set_index("gene")
+    right = pd.read_csv(reference, sep="\t").set_index("gene_id_versioned")
+    both = left.join(right, how="inner", lsuffix="_ours", rsuffix="_deseq2").dropna(subset=["stat_ours", "stat_deseq2"])
+    significant = [(both[f"padj_{side}"] < 0.05).fillna(False) for side in ("ours", "deseq2")]
+    row = {
+        "genes": len(both),
+        "genes_deseq2": len(right),
+        "stat_pearson": both["stat_ours"].corr(both["stat_deseq2"]),
+        "stat_max_difference": (both["stat_ours"] - both["stat_deseq2"]).abs().max(),
+        "stat_q99_difference": (both["stat_ours"] - both["stat_deseq2"]).abs().quantile(0.99),
+        "significant_ours": int(significant[0].sum()),
+        "significant_deseq2": int(significant[1].sum()),
+        "significant_both": int((significant[0] & significant[1]).sum()),
+    }
+    pd.DataFrame([row]).to_csv(output, sep="\t", index=False, lineterminator="\n")
+    print("rsdeseq2 against the DESeq2 table of the example:", row, flush=True)
 
 
 # ------------------------------------------------------------------------------------------------- statistics
@@ -134,6 +196,33 @@ class Contrast:
         return pd.Series(beta / np.sqrt(moderated / norm), index=self.genes).sort_values(ascending=False, kind="stable")
 
 
+class ModeratedT:
+    """The cross-check engine, on log2 normalized counts of the same genes."""
+
+    def __init__(self, work: Path, covariates: pd.DataFrame) -> None:
+        counts = pd.read_csv(work / "counts.tsv", sep="\t", index_col=0)
+        factors = pd.read_csv(work / "size_factors.tsv", sep="\t", index_col=0).iloc[:, 0]
+        self.contrast = Contrast(np.log2(counts / factors[counts.columns] + 0.5), covariates)
+
+    def __call__(self, label: np.ndarray) -> pd.DataFrame:
+        ranks = self.contrast.ranks(label)
+        return pd.DataFrame({"stat": ranks, "pvalue": 2 * stats.t.sf(ranks.abs(), self.contrast.df)})
+
+
+class Rsdeseq2:
+    def __init__(self, work: Path, covariates: pd.DataFrame) -> None:
+        self.work, self.covariates = work, covariates
+
+    def __call__(self, label: np.ndarray) -> pd.DataFrame:
+        design, output = self.work / "permuted_design.tsv", self.work / "permuted_wald.tsv"
+        write_design(self.covariates, label, design)
+        wald(self.work / "counts.tsv", self.work, design, output)
+        return pd.read_csv(output, sep="\t", index_col="gene")[["stat", "pvalue"]].dropna()
+
+
+ENGINES = {"rsdeseq2": Rsdeseq2, "moderated_t": ModeratedT}
+
+
 def permuted(sex: np.ndarray, strata: np.ndarray, rng: np.random.Generator) -> np.ndarray:
     out = sex.copy()
     for stratum in np.unique(strata):
@@ -159,35 +248,43 @@ def enrich(ranks: pd.Series, gmt: Path, dest: Path, seed: int, extra: list[str])
 
 
 def run(args: argparse.Namespace) -> None:
-    work = args.work / args.cohort
-    (work / "classic").mkdir(parents=True, exist_ok=True)
-    gmt = work / "all.gmt"
-    gmt.write_text("".join(p.read_text() for p in sorted(args.builds.glob("*/gmt/*.gmt"))))
-    expression, design = load_cohort(args.cohort, args.data, args.genes, work)
+    cohort = args.work / args.cohort
+    cohort.mkdir(parents=True, exist_ok=True)
+    design = load_cohort(args, cohort)
     sex, strata = design.pop("sex").to_numpy(), design.pop("stratum").to_numpy()
-    contrast = Contrast(expression, design)
-    print(args.cohort, expression.shape, "female", int(sex.sum()), "residual df", contrast.df, flush=True)
-    decor: list[str] = []
-    if args.decor:
-        (work / "decor").mkdir(exist_ok=True)
-        used = {gene for line in gmt.read_text().splitlines() for gene in line.split("\t")[2:]}
-        matrix = work / "decor_expression.tsv"
-        if not matrix.exists():
-            residual = pd.DataFrame(contrast.y.T, index=contrast.genes)
-            residual[residual.index.isin(used)].round(4).to_csv(matrix, sep="\t", header=False)
-        decor = ["--method", "decor", "--decor-expression", str(matrix), "--decor-cache", str(work / "decor.cache")]
+    print(args.cohort, args.engine, design.shape, "female", int(sex.sum()), flush=True)
+    work = cohort / args.engine
+    for part in ("stat", "classic", "decor"):
+        (work / part).mkdir(parents=True, exist_ok=True)
+    gmt = cohort / "all.gmt"
+    gmt.write_text("".join(p.read_text() for p in sorted(args.builds.glob("*/gmt/*.gmt"))))
+    decor = decor_options(cohort, design, gmt) if args.decor else []
+    engine = None
     for i in range(args.permutations + 1):  # 0 is the real label
-        label = sex if i == 0 else permuted(sex, strata, np.random.default_rng([SEED, i]))
-        jobs = [("classic", [])] + ([("decor", decor)] if i <= args.decor and decor else [])
+        saved = work / "stat" / f"{i:04d}.parquet"
+        if not saved.exists():
+            engine = engine or ENGINES[args.engine](cohort, design)
+            label = sex if i == 0 else permuted(sex, strata, np.random.default_rng([SEED, i]))
+            engine(label).astype("float32").to_parquet(saved)
+        jobs = [("classic", [])] + ([("decor", decor)] if decor and i <= args.decor else [])
         for method, extra in jobs:
             dest = work / method / f"{i:04d}.parquet"
             if not dest.exists():
-                ranks = contrast.ranks(label)
+                ranks = pd.read_parquet(saved)["stat"].sort_values(ascending=False, kind="stable")
                 enrich(ranks, gmt, dest, SEED + i, extra)
-                limit = stats.t.isf(0.025, contrast.df)
-                (work / f"genes_{i:04d}.txt").write_text(f"{i}\t{(ranks.abs() > limit).mean():.5f}\n")
         if i % 20 == 0:
-            print(args.cohort, i, flush=True)
+            print(args.cohort, args.engine, i, flush=True)
+
+
+def decor_options(cohort: Path, covariates: pd.DataFrame, gmt: Path) -> list[str]:
+    """decor needs expression to see which genes move together: log2 counts with the covariates projected out."""
+    matrix = cohort / "decor_expression.tsv"
+    if not matrix.exists():
+        used = {gene for line in gmt.read_text().splitlines() for gene in line.split("\t")[2:]}
+        contrast = ModeratedT(cohort, covariates).contrast
+        residual = pd.DataFrame(contrast.y.T, index=contrast.genes)
+        residual[residual.index.isin(used)].round(4).to_csv(matrix, sep="\t", header=False)
+    return ["--method", "decor", "--decor-expression", str(matrix), "--decor-cache", str(cohort / "decor.cache")]
 
 
 def adjusted(p: np.ndarray) -> np.ndarray:
@@ -206,48 +303,81 @@ def tiers(builds: Path) -> dict[tuple[str, str], set[str]]:
     return out
 
 
+KEYS = ["cohort", "engine", "method", "preset", "tier"]
+
+
+def term_rows(path: Path, members: dict[tuple[str, str], set[str]], labels: dict[str, str]) -> list[dict]:
+    table = pd.read_parquet(path).dropna(subset=["pval"]).set_index("pathway")
+    rows = []
+    for (preset, tier), ids in members.items():
+        p = table.loc[table.index.isin(ids), "pval"].to_numpy()
+        row = {**labels, "preset": preset, "tier": tier, "run": int(path.stem), "tested": len(p)}
+        rows.append({**row, "fdr05": int((adjusted(p) < 0.05).sum()), "p05": float((p < 0.05).mean())})
+    return rows
+
+
+def held_out(work: Path, builds: Path) -> pd.DataFrame:
+    """Terms at FDR 0.05 by label permutation, with the real labels and with each shuffle in their place."""
+    paths = sorted((work / "stat").glob("*.parquet"))
+    fits = pd.concat([pd.read_parquet(path)["stat"].rename(int(path.stem)) for path in paths], axis=1).dropna()
+    rows = []
+    for gmt in sorted(builds.glob("*/gmt/*.gmt")):
+        scores = lp.set_scores(fits, lp.read_sets(gmt), 10, 500)
+        shuffles = scores.drop(columns=0)
+        found = []
+        for run in shuffles.columns[1:]:
+            order = ["size", run, *(other for other in shuffles.columns[1:] if other != run)]
+            found.append(int((lp.test_sets(shuffles[order])["fdr_permutation"] <= 0.05).sum()))
+        real = int((lp.test_sets(scores)["fdr_permutation"] <= 0.05).sum())
+        row = {"preset": gmt.parents[1].name, "terms": len(scores), "real_labels": real, "shuffles": len(found)}
+        rows.append({**row, "shuffles_with_any": np.mean(np.array(found) > 0), "most_in_one_shuffle": max(found)})
+    return pd.DataFrame(rows)
+
+
 def report(args: argparse.Namespace) -> None:
     args.out.mkdir(parents=True, exist_ok=True)
-    rows, genes = [], []
+    rows, genes, agreement, checks = [], [], [], []
     for item in args.builds:
         builds, cohort = item.rsplit(":", 1)
         members = tiers(Path(builds))
-        for method in ("classic", "decor"):
-            for path in sorted((args.work / cohort / method).glob("*.parquet")):
-                table = pd.read_parquet(path).dropna(subset=["pval"]).set_index("pathway")
-                for (preset, tier), ids in members.items():
-                    p = table.loc[table.index.isin(ids), "pval"].to_numpy()
-                    significant = int((adjusted(p) < 0.05).sum())
-                    row = {"cohort": cohort, "method": method, "preset": preset, "tier": tier, "run": int(path.stem)}
-                    rows.append({**row, "tested": len(p), "fdr05": significant, "p05": float((p < 0.05).mean())})
-        texts = [path.read_text() for path in sorted((args.work / cohort).glob("genes_*.txt"))]
-        share = pd.Series([float(text.split("\t")[1]) for text in texts])
-        quantiles = share[1:].quantile([0.05, 0.5, 0.95]).round(4).tolist()
-        print(cohort, "genes with p < 0.05: real", share[0], "null mean", round(share[1:].mean(), 4), quantiles)
-        genes.append({"cohort": cohort, "real": share[0], "null_mean": round(share[1:].mean(), 5)})
-        genes[-1] |= dict(zip(("null_q05", "null_median", "null_q95"), quantiles, strict=True))
-    pd.DataFrame(genes).to_csv(args.out / "genes.tsv", sep="\t", index=False, lineterminator="\n")
+        agreement.append(pd.read_csv(args.work / cohort / "agreement.tsv", sep="\t").assign(cohort=cohort))
+        checks.append(held_out(args.work / cohort / "rsdeseq2", Path(builds)).assign(cohort=cohort))
+        for engine in ENGINES:
+            work = args.work / cohort / engine
+            for path in sorted((work / "stat").glob("*.parquet")):
+                share = float((pd.read_parquet(path)["pvalue"] < 0.05).mean())
+                genes.append({"cohort": cohort, "engine": engine, "run": int(path.stem), "p05": share})
+            for method in ("classic", "decor"):
+                for path in sorted((work / method).glob("*.parquet")):
+                    rows += term_rows(path, members, {"cohort": cohort, "engine": engine, "method": method})
+    pd.concat(agreement).to_csv(args.out / "rsdeseq2_agreement.tsv", sep="\t", index=False, lineterminator="\n")
+    check = pd.concat(checks).round(4)
+    check.to_csv(args.out / "held_out.tsv", sep="\t", index=False, lineterminator="\n")
+    print(check.to_string(index=False))
+    gene_frame = pd.DataFrame(genes)
+    null_genes = gene_frame[gene_frame["run"] > 0].groupby(["cohort", "engine"])["p05"]
+    quantiles = null_genes.quantile([0.05, 0.5, 0.95]).unstack().add_prefix("null_q")
+    per_gene = quantiles.assign(null_mean=null_genes.mean(), permutations=null_genes.size())
+    per_gene["real"] = gene_frame[gene_frame["run"] == 0].set_index(["cohort", "engine"])["p05"]
+    per_gene.round(4).reset_index().to_csv(args.out / "genes.tsv", sep="\t", index=False, lineterminator="\n")
+    print(per_gene.round(4).to_string())
     frame = pd.DataFrame(rows)
     frame.to_csv(args.out / "runs.tsv.gz", sep="\t", index=False)
-    keys = ["cohort", "method", "preset", "tier"]
     null = frame[frame["run"] > 0].assign(share=lambda f: f["fdr05"] / f["tested"], any=lambda f: f["fdr05"] > 0)
-    summary = null.groupby(keys).agg(
+    summary = null.groupby(KEYS).agg(
         permutations=("run", "size"),
         tested=("tested", "median"),
         p05_mean=("p05", "mean"),
-        p05_q95=("p05", lambda s: s.quantile(0.95)),
         runs_with_any=("any", "mean"),
         share_median=("share", "median"),
         share_mean=("share", "mean"),
         share_q95=("share", lambda s: s.quantile(0.95)),
         share_max=("share", "max"),
     )
-    real = frame[frame["run"] == 0].set_index(keys)
+    real = frame[frame["run"] == 0].set_index(KEYS)
     summary["real_share"] = real["fdr05"] / real["tested"]
-    above = null.merge(summary["real_share"].reset_index(), on=keys)
-    summary["null_runs_at_or_above_real"] = (
-        (above["share"] >= above["real_share"]).groupby([above[k] for k in keys]).mean()
-    )
+    above = null.merge(summary["real_share"].reset_index(), on=KEYS)
+    summary["null_at_or_above_real"] = (above["share"] >= above["real_share"]).groupby([above[k] for k in KEYS]).mean()
     summary = summary.round(4).reset_index()
     summary.to_csv(args.out / "summary.tsv", sep="\t", index=False, lineterminator="\n")
     print(summary.to_string(index=False))
@@ -260,6 +390,8 @@ def main() -> None:
     one.add_argument("--cohort", choices=list(COHORTS), required=True)
     for name in ("--data", "--genes", "--builds", "--work"):
         one.add_argument(name, type=Path, required=True)
+    one.add_argument("--reference", type=Path, required=True, help="DESeq2 table of the bundled example")
+    one.add_argument("--engine", choices=list(ENGINES), default="rsdeseq2")
     one.add_argument("--permutations", type=int, default=200)
     one.add_argument("--decor", type=int, default=0, help="permutations that also run with --method decor")
     two = commands.add_parser("report")

@@ -23,7 +23,7 @@ alien subset results/alien/pathways --namespace gtex_v11_gencode47 --genes expre
 
 Rank or test the same genes you pass here. At a mean count of 10 or more in TCGA lung, 305 of 7,690 pathway terms fall
 below 10 genes and 657 lose more than a fifth. `metadata/term_universe.tsv` says which. In two cohorts restricted to
-the genes measured in both, the terms tested differed by 2 instead of 51; the agreement of the scores did not improve
+the genes measured in both, the terms tested differed by 2 instead of 41; the agreement of the scores did not improve
 ([h2_reproducibility](validation/h2_reproducibility/README.md)).
 
 If you rank genes with DESeq2, centre and scale numeric covariates first: on raw ischemic time or age it misfitted several
@@ -42,6 +42,14 @@ hundred genes and reported convergence ([changes](validation/CHANGES.md#covariat
 
 Correct over every term you tested, in all collections you report together, not over the clusters: a cluster is a way to
 read results, not a test.
+
+**Do not rely on preranked FDR alone.** It treats genes as independent. With randomly shuffled sex labels, 14% of
+pathway terms in GTEx thyroid and 6% in TCGA lung passed FDR 0.05, and every shuffle gave some
+([b4_calibration](validation/b4_calibration/README.md)). If you have enough samples, refit the contrast with shuffled
+labels and compare each term with itself: about 5% of shuffles then give any term, as they should.
+[label_permutation.py](../examples/analysis/label_permutation.py) does this with rsdeseq2, and both
+[example reports](../examples/analysis/README.md) use it. rsfgsea's `--method decor` reduces the problem but does not
+remove it. Keep one sample per patient, and shuffle within groups that differ in the outcome (centre, project, smoking).
 
 ## 5. Read and report the results
 

@@ -190,6 +190,9 @@ change in [CHANGES.md](docs/validation/CHANGES.md):
   measurable effect on the rank.
 - The disease preset has a term for each of 56 common diseases on the acceptance list
   ([c1_disgenet](docs/validation/c1_disgenet/README.md)).
+- Preranked enrichment overstates significance: with shuffled sex labels, 6-14% of pathway terms pass FDR 0.05.
+  Comparing each term with its own shuffled scores holds the error rate
+  ([b4_calibration](docs/validation/b4_calibration/README.md)).
 
 ## Scope
 

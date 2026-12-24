@@ -74,7 +74,8 @@ What ALIEN does is measured on its own presets; what it does not do, or what was
   On 38 GEO2KEGG microarray datasets the target KEGG pathway ranks the same with ALIEN's GMTs as with msigdbr or raw
   Enrichr ([g1_benefit](validation/g1_benefit/README.md)); RNA-seq with Ensembl IDs has no such benchmark here.
 - **Redundancy is not independence.** The filter removes near-copies only; nested terms remain (86% of kept pathway
-  terms), and correlated tests must be handled at analysis time.
+  terms), and correlated tests must be handled at analysis time. Preranked FDR
+  does not do that: random labels pass it for 6-14% of pathway terms ([b4_calibration](validation/b4_calibration/README.md)).
 - **Text-mined evidence.** DisGeNET pairs below a score of 0.1 rest on text mining alone (0.01 per publication); the
   preset asks for at least five publications or stronger evidence. Studied genes stay over-represented: TNF is in a
   third of the DisGeNET terms ([c1_disgenet](validation/c1_disgenet/README.md)). DisGeNET v7.0 ends in early 2020. Jensen

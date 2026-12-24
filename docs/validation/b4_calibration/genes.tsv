@@ -1,0 +1,3 @@
+cohort	engine	null_q0.05	null_q0.5	null_q0.95	null_mean	permutations	real
+gtex_thyroid	rsdeseq2	0.041	0.0756	0.1565	0.0833	200	0.3054
+tcga_lung	rsdeseq2	0.1141	0.1488	0.2007	0.1517	200	0.3516
