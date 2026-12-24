@@ -12,7 +12,19 @@ GTEx v11 thyroid samples were contrasted by sex using DESeq2 on raw counts, adju
 
 ## Main Result
 
-FDR-significant enrichment was present in 3 of 3 collections. The broadest signal was in `Pathways` (173 Female > Male terms, 4 Male > Female terms), with the larger directional count in Female > Male sets.
+Each term was compared with itself under 200 shuffles of the sex labels (within sequencing centre), refitting the whole model with rsdeseq2 each time. Preranked enrichment treats genes as independent, but the genes of a set move together, so its FDR is far too small here. The last two columns are the result to use.
+
+| Collection | Terms | Preranked FDR <= 0.05 | Label-permutation FDR <= 0.05 | Strongest term by label permutation |
+| --- | --- | --- | --- | --- |
+| Pathways | 7238 | 175 | 0 | GOBP: POSITIVE REGULATION OF MEIOTIC CELL CYCLE (z -3.4, FDR 1) |
+| Disease/phenotype | 7477 | 167 | 3 | Jensen Diseases Experimental: AUTISTIC DISORDER (z -6.6, FDR 0.005) |
+| Function/location | 1727 | 17 | 0 | GOMF: DYNEIN HEAVY CHAIN BINDING (z -3.5, FDR 0.33) |
+
+The smallest p-value 200 shuffles can give is 0.005. The score is the mean rank of a term's genes; genes with a mean normalized count below 10 are left out.
+
+## Preranked enrichment
+
+Preranked FDR <= 0.05 was reached in 3 of 3 collections. The broadest signal was in `Pathways` (173 Female > Male terms, 4 Male > Female terms), with the larger directional count in Female > Male sets.
 
 ## Data Products
 
@@ -21,11 +33,11 @@ FDR-significant enrichment was present in 3 of 3 collections. The broadest signa
 
 ## Collection Summary
 
-The figure below gives a collection-level view of significant enrichment. Detailed term-level results are shown in the tables; figures are limited to the clearest thyroid immune and autoimmune examples.
+The figure below gives a collection-level view of significant enrichment. Detailed term-level results are shown in the tables; the running-score figures show the leading immune and autoimmune terms of the preranked analysis, which says nothing about whether shuffled labels support them.
 
 ![collection_significance.png](collection_significance.png)
 
-Collection | Tested terms | FDR <= 0.05 | Strongest Female > Male | Strongest Male > Female
+Collection | Tested terms | Preranked FDR <= 0.05 | Strongest Female > Male | Strongest Male > Female
 --- | --- | --- | --- | ---
 Pathways | 7623 | 177 | Reactome: Immunoregulatory interactions between a Lymphoid and a non-Lymphoid... (NES 2.63, FDR 1.66e-16) | GOBP: CELLULAR PROCESS INVOLVED IN REPRODUCTION IN MULTICELLULAR ORGANISM (NES -1.94, FDR 0.00735)
 Disease/phenotype | 7929 | 170 | HPO: Abnormal lymphocyte morphology (NES 2.18, FDR 6.2e-07) | Jensen Diseases Experimental: AUTISTIC DISORDER (NES -2.33, FDR 2.84e-06)
@@ -45,22 +57,22 @@ Terms at FDR <= 0.05 within each collection, and after one Benjamini-Hochberg co
 
 - GMT: `results/alien_outputs/pathways/gmt/gtex_v11_gencode47.gmt`.
 - rsfgsea table: [gtex_thyroid_pathways_female_vs_male_rsfgsea.tsv](../../../../results/sex_contrast/gtex_thyroid/tables/gtex_thyroid_pathways_female_vs_male_rsfgsea.tsv)
-- Tested 7623 terms; 177 had FDR <= 0.05.
+- Tested 7623 terms; 177 had preranked FDR <= 0.05.
 - Strongest Female > Male signal: Reactome: Immunoregulatory interactions between a Lymphoid and a non-Lymphoid... (NES 2.63, FDR 1.66e-16).
 - Strongest Male > Female signal: GOBP: CELLULAR PROCESS INVOLVED IN REPRODUCTION IN MULTICELLULAR ORGANISM (NES -1.94, FDR 0.00735).
 
-Top enrichment rows:
+Strongest terms by label permutation:
 
-Source | Collection | Term | NES | P value | FDR | Genes
---- | --- | --- | --- | --- | --- | ---
-MSigDB | Reactome | Immunoregulatory interactions between a Lymphoid and a non-Lymphoid cell | 2.626 | 2.172e-20 | 1.656e-16 | 185
-MSigDB | GOBP | IMMUNE RESPONSE REGULATING CELL SURFACE RECEPTOR SIGNALING PATHWAY | 2.269 | 4.091e-19 | 1.559e-15 | 401
-MSigDB | GOBP | ANTIGEN RECEPTOR MEDIATED SIGNALING PATHWAY | 2.402 | 1.812e-13 | 4.605e-10 | 220
-MSigDB | Reactome | CD22 mediated BCR regulation | 2.609 | 6.844e-13 | 1.304e-09 | 61
-MSigDB | Reactome | Antigen activates B Cell Receptor (BCR) leading to generation of second messengers | 2.548 | 7.566e-12 | 1.154e-08 | 86
-MSigDB | Reactome | FCGR activation | 2.523 | 3.13e-11 | 3.608e-08 | 69
-MSigDB | Reactome | Scavenging of heme from plasma | 2.522 | 3.313e-11 | 3.608e-08 | 69
-MSigDB | GOBP | LEUKOCYTE MEDIATED CYTOTOXICITY | 2.287 | 6.811e-11 | 6.49e-08 | 154
+Source | Collection | Term | z against shuffles | Permutation P | Permutation FDR | NES | Preranked FDR | Genes
+--- | --- | --- | --- | --- | --- | --- | --- | ---
+MSigDB | GOBP | POSITIVE REGULATION OF MEIOTIC CELL CYCLE | -3.351 | 0.00498 | 0.9989 | -1.766 | 0.4232 | 27
+MSigDB | GOBP | CEREBROSPINAL FLUID CIRCULATION | -3.141 | 0.00498 | 0.9989 | -2.053 | 0.3038 | 17
+MSigDB | GOBP | REGULATION OF NUCLEOTIDE EXCISION REPAIR | -2.91 | 0.00498 | 0.9989 | -1.837 | 0.4232 | 29
+MSigDB | Reactome | Formation of the polybromo-BAF (pBAF) complex | -2.895 | 0.00498 | 0.9989 | -1.887 | 0.3175 | 18
+MSigDB | GOBP | CILIUM ORGANIZATION | -2.883 | 0.00995 | 0.9989 | -1.98 | 0.007766 | 478
+MSigDB | GOBP | RESPIRATORY SYSTEM PROCESS | -2.88 | 0.00995 | 0.9989 | -1.793 | 0.4232 | 48
+MSigDB | GOBP | FOLIC ACID METABOLIC PROCESS | -2.844 | 0.01493 | 0.9989 | -1.952 | 0.269 | 16
+MSigDB | GOBP | NUCLEOSIDE SALVAGE | -2.841 | 0.00498 | 0.9989 | -1.991 | 0.1941 | 12
 
 Selected figure:
 
@@ -70,22 +82,22 @@ Selected figure:
 
 - GMT: `results/alien_outputs/disease_phenotype/gmt/gtex_v11_gencode47.gmt`.
 - rsfgsea table: [gtex_thyroid_disease_phenotype_female_vs_male_rsfgsea.tsv](../../../../results/sex_contrast/gtex_thyroid/tables/gtex_thyroid_disease_phenotype_female_vs_male_rsfgsea.tsv)
-- Tested 7929 terms; 170 had FDR <= 0.05.
+- Tested 7929 terms; 170 had preranked FDR <= 0.05.
 - Strongest Female > Male signal: HPO: Abnormal lymphocyte morphology (NES 2.18, FDR 6.2e-07).
 - Strongest Male > Female signal: Jensen Diseases Experimental: AUTISTIC DISORDER (NES -2.33, FDR 2.84e-06).
 
-Top enrichment rows:
+Strongest terms by label permutation:
 
-Source | Collection | Term | NES | P value | FDR | Genes
---- | --- | --- | --- | --- | --- | ---
-MSigDB | HPO | Abnormal lymphocyte morphology | 2.181 | 7.816e-11 | 6.197e-07 | 263
-Enrichr | Jensen Diseases Experimental | AUTISTIC DISORDER | -2.329 | 7.153e-10 | 2.836e-06 | 15
-MSigDB | HPO | Abnormal T cell morphology | 2.298 | 3.475e-09 | 6.889e-06 | 133
-MSigDB | HPO | Abnormal leukocyte physiology | 1.982 | 2.716e-09 | 6.889e-06 | 353
-DisGeNET | DisGeNET | Rheumatoid Arthritis | 1.97 | 1.857e-08 | 2.775e-05 | 298
-MSigDB | HPO | Abnormality of humoral immunity | 1.96 | 2.1e-08 | 2.775e-05 | 359
-DisGeNET | DisGeNET | Autoimmune Diseases | 2.026 | 3.434e-08 | 3.89e-05 | 291
-Enrichr | Jensen Diseases Curated | PRIMARY IMMUNODEFICIENCY DISEASE | 2.072 | 5.635e-08 | 5.038e-05 | 215
+Source | Collection | Term | z against shuffles | Permutation P | Permutation FDR | NES | Preranked FDR | Genes
+--- | --- | --- | --- | --- | --- | --- | --- | ---
+Enrichr | Jensen Diseases Experimental | AUTISTIC DISORDER | -6.598 | 0.00498 | 0.005 | -2.329 | 2.836e-06 | 15
+MSigDB | HPO | Hyperautofluorescent retinal lesion | -4.099 | 0.00498 | 0.03 | -1.908 | 0.107 | 18
+Enrichr | Gwas Catalog | Autism | -3.956 | 0.00498 | 0.04333 | -2.559 | 0.001889 | 26
+MSigDB | HPO | Hyperautofluorescent macular lesion | -3.473 | 0.00498 | 0.295 | -1.739 | 0.1847 | 13
+Enrichr | Gwas Catalog | Response To Alcohol Consumption (Flushing Response) | -3.351 | 0.00498 | 0.406 | -1.94 | 0.04143 | 11
+Enrichr | Clinvar | PLATELET- DISORDER | 3.064 | 0.00498 | 0.9444 | 1.521 | 0.2359 | 11
+Enrichr | Clinvar | JOUBERT SYNDROME AND RELATED DISORDERS | -3.003 | 0.00995 | 0.9444 | -1.961 | 0.1662 | 20
+MSigDB | HPO | Abnormal fundus autofluorescence imaging | -2.995 | 0.00995 | 0.9444 | -1.66 | 0.2596 | 33
 
 Selected figure:
 
@@ -95,20 +107,20 @@ Selected figure:
 
 - GMT: `results/alien_outputs/function_location/gmt/gtex_v11_gencode47.gmt`.
 - rsfgsea table: [gtex_thyroid_function_location_female_vs_male_rsfgsea.tsv](../../../../results/sex_contrast/gtex_thyroid/tables/gtex_thyroid_function_location_female_vs_male_rsfgsea.tsv)
-- Tested 1823 terms; 18 had FDR <= 0.05.
+- Tested 1823 terms; 18 had preranked FDR <= 0.05.
 - Strongest Female > Male signal: GOCC: IMMUNOGLOBULIN COMPLEX (NES 2.8, FDR 7.01e-27).
 - Strongest Male > Female signal: GOCC: AXONEME (NES -2.23, FDR 0.0104).
 
-Top enrichment rows:
+Strongest terms by label permutation:
 
-Source | Collection | Term | NES | P value | FDR | Genes
---- | --- | --- | --- | --- | --- | ---
-MSigDB | GOCC | IMMUNOGLOBULIN COMPLEX | 2.799 | 3.846e-30 | 7.011e-27 | 170
-MSigDB | GOMF | ANTIGEN BINDING | 2.686 | 5.158e-22 | 4.701e-19 | 167
-MSigDB | GOCC | T CELL RECEPTOR COMPLEX | 2.476 | 7.758e-14 | 4.714e-11 | 139
-MSigDB | GOMF | IMMUNE RECEPTOR ACTIVITY | 2.301 | 6.296e-11 | 2.643e-08 | 166
-MSigDB | GOCC | PLASMA MEMBRANE SIGNALING RECEPTOR COMPLEX | 2.068 | 7.25e-11 | 2.643e-08 | 353
-MSigDB | GOCC | EXTERNAL SIDE OF PLASMA MEMBRANE | 1.881 | 1.073e-07 | 3.259e-05 | 376
-MSigDB | GOCC | MHC CLASS II PROTEIN COMPLEX | 1.96 | 7.621e-06 | 0.001985 | 15
-MSigDB | GOMF | PEPTIDE ANTIGEN BINDING | 2.089 | 2.009e-05 | 0.004579 | 44
+Source | Collection | Term | z against shuffles | Permutation P | Permutation FDR | NES | Preranked FDR | Genes
+--- | --- | --- | --- | --- | --- | --- | --- | ---
+MSigDB | GOMF | DYNEIN HEAVY CHAIN BINDING | -3.532 | 0.00498 | 0.33 | -2.038 | 0.05166 | 14
+MSigDB | GOCC | CILIARY BASE | -3.003 | 0.00498 | 0.7078 | -1.883 | 0.3359 | 50
+MSigDB | GOCC | AXONEME | -2.856 | 0.00995 | 0.7078 | -2.231 | 0.01043 | 235
+MSigDB | GOCC | DYNEIN COMPLEX | -2.85 | 0.00498 | 0.7078 | -1.941 | 0.2728 | 54
+MSigDB | GOCC | CYTOPLASMIC REGION | -2.807 | 0.00498 | 0.7078 | -2.024 | 0.01856 | 354
+MSigDB | GOCC | NPBAF COMPLEX | -2.807 | 0.00498 | 0.7078 | -1.797 | 0.1554 | 14
+MSigDB | GOCC | AXONEMAL NEXIN LINK | -2.803 | 0.00995 | 0.7078 | -1.895 | 0.1076 | 11
+MSigDB | GOMF | AMINO ACID MONOATOMIC CATION SYMPORTER ACTIVITY | 2.784 | 0.00498 | 0.7078 | 1.643 | 0.2258 | 28
 

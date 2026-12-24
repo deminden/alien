@@ -61,6 +61,8 @@ args <- parse_args(list(
   "nperm-simple" = "1000",
   "eps" = "1e-50",
   "seed" = "42",
+  "permutations" = "200",
+  "python" = Sys.getenv("PYTHON", unset = "python3"),
   "rsfgsea" = Sys.getenv("RSFGSEA_BIN", unset = "rsfgsea")
 ))
 
@@ -92,6 +94,7 @@ min_size <- as_integer(args[["min-size"]], "--min-size")
 max_size <- as_integer(args[["max-size"]], "--max-size")
 nperm_simple <- as_integer(args[["nperm-simple"]], "--nperm-simple")
 seed <- as_integer(args[["seed"]], "--seed")
+permutations <- as_integer(args[["permutations"]], "--permutations", minimum = 0)
 eps <- as.numeric(args[["eps"]])
 if (!is.finite(eps) || eps <= 0) {
   stop("--eps must be a positive number.", call. = FALSE)
@@ -110,7 +113,7 @@ projects <- projects[nzchar(projects)]
 if (length(projects) == 0) {
   stop("--projects must contain at least one TCGA project ID.", call. = FALSE)
 }
-design_formula <- if (length(projects) > 1) "~ project + age_at_diagnosis + sex" else "~ age_at_diagnosis + sex"
+design_formula <- paste0("~ ", if (length(projects) > 1) "project + ", "age_at_diagnosis + smoking + stage + tumor_nuclei + sex")
 
 # Set folder paths
 outdir <- args[["outdir"]]
@@ -143,6 +146,7 @@ read_cached_tcga_project <- function(cache_dir, project_id) {
   list(counts = counts, metadata = metadata)
 }
 
+permutation_dir <- file.path(results_dir, "label_permutation")
 deseq_path <- file.path(tables_dir, "tcga_lung_female_vs_male_deseq2.tsv")
 ranks_path <- file.path(ranks_dir, "tcga_lung_female_vs_male.ranks.tsv")
 summary_path <- file.path(tables_dir, "tcga_lung_run_summary.tsv")
@@ -154,7 +158,8 @@ cache_expected <- list(
   min_count = min_count,
   numeric_covariates = NUMERIC_COVARIATES
 )
-reuse_deseq <- all(file.exists(c(deseq_path, ranks_path))) && summary_matches(summary_path, cache_expected)
+needed <- c(deseq_path, ranks_path, if (permutations > 0) permutation_input_paths(permutation_dir))
+reuse_deseq <- all(file.exists(needed)) && summary_matches(summary_path, cache_expected)
 force_enrichment <- !reuse_deseq
 
 if (reuse_deseq) {
@@ -275,8 +280,19 @@ if (is.na(age_column)) {
   stop("TCGA metadata does not contain a recognized age-at-diagnosis column.", call. = FALSE)
 }
 metadata[, age_at_diagnosis := as.numeric(get(age_column)) / 365.25]
-design_columns <- c("sex", "project", "age_at_diagnosis")
+metadata[, smoking := unname(SMOKING_GROUPS[as.character(first_column(metadata, "xml_tobacco_smoking_history"))])]
+metadata[, stage := sub("^Stage (IV|I{1,3}).*$", "\\1", first_column(metadata, "xml_stage_event_pathologic_stage"))]
+metadata[!stage %in% c("I", "II", "III", "IV"), stage := NA_character_]
+metadata[, tumor_nuclei := as.numeric(first_column(metadata, "cgc_slide_percent_tumor_nuclei"))]
+design_columns <- c("sex", "project", "age_at_diagnosis", "smoking", "stage", "tumor_nuclei")
+all_samples <- nrow(metadata)
 metadata <- metadata[complete_design_rows(metadata, design_columns)]
+metadata <- metadata[one_sample_per_patient(
+  first_column(metadata, "gdc_cases.submitter_id"),
+  tolower(as.character(first_column(metadata, "gdc_cases.samples.is_ffpe"))) == "true",
+  colSums(count_matrix[, metadata$sample_id, drop = FALSE])
+)]
+message(sprintf("Kept %s patients of %s samples: one sample each, all covariates known", nrow(metadata), all_samples))
 count_matrix <- count_matrix[, metadata$sample_id, drop = FALSE]
 
 if (nrow(metadata) < 6 || length(unique(metadata$sex)) < 2) {
@@ -296,10 +312,13 @@ coldata <- data.frame(
   row.names = metadata$sample_id,
   sex = factor(metadata$sex, levels = c("Male", "Female")),
   project = factor(metadata$project),
-  age_at_diagnosis = standardize(metadata$age_at_diagnosis)
+  age_at_diagnosis = standardize(metadata$age_at_diagnosis),
+  smoking = factor(metadata$smoking, levels = intersect(SMOKING_GROUPS, metadata$smoking)),
+  stage = factor(metadata$stage),
+  tumor_nuclei = standardize(metadata$tumor_nuclei)
 )
 
-design <- if (length(unique(coldata$project)) > 1) ~ project + age_at_diagnosis + sex else ~ age_at_diagnosis + sex
+design <- as.formula(design_formula)
 message(sprintf("Using DESeq2 design %s", design_formula))
 assert_full_rank_design(design, coldata)
 dds <- DESeqDataSetFromMatrix(countData = count_matrix, colData = coldata, design = design)
@@ -307,6 +326,7 @@ dds <- dds[rowSums(counts(dds)) >= min_count, ]
 bpparam <- if (workers > 1) MulticoreParam(workers) else SerialParam()
 dds <- DESeq(dds, quiet = TRUE, parallel = workers > 1, BPPARAM = bpparam)
 res <- results(dds, contrast = c("sex", "Female", "Male"))
+write_permutation_inputs(dds, design, paste(coldata$project, coldata$smoking), permutation_dir)
 
 deseq_table <- as.data.table(as.data.frame(res), keep.rownames = "gene_id_versioned")
 deseq_table[, gene_id := strip_ensembl_version(gene_id_versioned)]
@@ -343,6 +363,11 @@ fwrite(run_summary, summary_path, sep = "\t")
 # Run enrichment for each ALIEN GMT collection
 message("5/7 Running multilevel rsfgsea")
 rsfgsea_bin <- resolve_rsfgsea(args[["rsfgsea"]])
+if (permutations > 0) message(sprintf("Fitting %s shuffles of the sex labels", permutations))
+permutation <- run_label_permutation(
+  script_dir, permutation_dir, gmt_paths, file.path(tables_dir, "tcga_lung_label_permutation.tsv"),
+  permutations, min_size, max_size, seed, max(1, workers %/% 2), args[["python"]]
+)
 enrichment_runs <- list()
 plot_theme_specs <- list(
   pathways = list(
@@ -377,7 +402,7 @@ for (gmt_path in gmt_paths) {
 
 # Build plots and summaries
   message(sprintf("6/7 Plotting enrichment summaries for %s", label))
-  enrichment <- read_enrichment_table(enrichment_path)
+  enrichment <- add_permutation(read_enrichment_table(enrichment_path), permutation, gmt_path)
   theme_specs <- plot_theme_specs[[label]]
   if (is.null(theme_specs)) theme_specs <- list()
   plot_prefix <- plot_slug(label)
@@ -414,12 +439,12 @@ write_report(
   path = report_path,
   title = "TCGA Lung Cancer Sex Contrast",
   summary_lines = c(
-    "TCGA LUAD and LUSC primary tumors from recount3 were contrasted by sex using DESeq2 on raw counts, adjusting for cancer project and age at diagnosis. Genes were ranked by the Wald statistic for Female vs Male and tested against all four ALIEN TCGA GMT collections with multilevel rsfgsea.",
+    "TCGA LUAD and LUSC primary tumors from recount3 were contrasted by sex using DESeq2 on raw counts, adjusting for cancer project, age at diagnosis, smoking history, stage and the percentage of tumour nuclei on the pathology slide. Genes were ranked by the Wald statistic for Female vs Male and tested against all four ALIEN TCGA GMT collections with multilevel rsfgsea.",
     "",
     sprintf("- Projects: %s.", paste(projects, collapse = ", ")),
     sprintf("- Sample type: %s.", args[["sample-type"]]),
     sprintf(
-      "- Samples: %s total (%s Female, %s Male).",
+      "- Patients: %s total (%s Female, %s Male), one sample each, all covariates recorded.",
       summary_value(run_summary, "samples"),
       summary_value(run_summary, "female_samples"),
       summary_value(run_summary, "male_samples")
@@ -436,7 +461,8 @@ write_report(
   ranks_path = ranks_path,
   collection_plot_path = collection_plot,
   outdir = outdir,
-  collection_note = "The figure below gives a collection-level view of significant enrichment. Detailed term-level results are shown in the tables; figures are limited to the clearest pathway and cancer-programme examples."
+  permutation_lines = permutation_summary(enrichment_runs, permutations, "cancer project and smoking group"),
+  collection_note = "The figure below gives a collection-level view of significant enrichment. Detailed term-level results are shown in the tables; the running-score figures show leading terms of the preranked analysis, which says nothing about whether shuffled labels support them."
 )
 
 message(sprintf("Done: %s", report_path))

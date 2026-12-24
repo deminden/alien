@@ -116,4 +116,12 @@ check(!file.exists(interrupted_target) && !file.exists(paste0(interrupted_target
 scaled <- standardize(c("0", "600", "1655"))
 check(abs(mean(scaled)) < 1e-12 && abs(stats::sd(scaled) - 1) < 1e-12, "standardize centres and scales")
 
+kept <- one_sample_per_patient(c("a", "a", "b", "b"), c(TRUE, FALSE, FALSE, FALSE), c(9, 1, 2, 5))
+check(identical(kept, c(2L, 4L)), "one sample per patient, frozen before FFPE, then the most reads")
+runs <- list(pathways = list(enrichment = data.table(pathway = "S__T", nes = 2, padj = 0.01, size = 10L)))
+check(any(grepl("not calibrated", permutation_summary(runs, 0, "centre"))), "a report without shuffles says so")
+shuffles <- data.table(pathway = "S__T", size = 10L, z = 1.2, p_permutation = 0.3, fdr_permutation = 0.9, gmt = "x.gmt")
+runs$pathways$enrichment <- add_permutation(runs$pathways$enrichment, shuffles, "x.gmt")
+check(any(grepl("| 1 | 1 | 0 |", permutation_summary(runs, 200, "centre"), fixed = TRUE)), "report compares both tests")
+
 cat("R example helpers: all checks passed\n")

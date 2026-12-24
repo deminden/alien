@@ -64,6 +64,20 @@ standardize <- function(values) {
   (values - mean(values)) / stats::sd(values)
 }
 
+# One row per patient: technical and FFPE duplicates are not independent samples. Fresh-frozen first, then most reads.
+one_sample_per_patient <- function(patient, ffpe, reads) {
+  best <- order(patient, ffpe, -reads)
+  sort(best[!duplicated(patient[best])])
+}
+
+first_column <- function(table, name) {
+  found <- intersect(c(paste0("tcga.", name), name), names(table))[1]
+  if (is.na(found)) stop(sprintf("TCGA metadata does not contain %s.", name), call. = FALSE)
+  table[[found]]
+}
+
+SMOKING_GROUPS <- c("1" = "never", "2" = "current", "3" = "stopped_over_15y", "4" = "stopped_within_15y", "5" = "stopped_unknown")
+
 assert_full_rank_design <- function(design, coldata) {
   model_matrix <- model.matrix(design, coldata)
   if (qr(model_matrix)$rank < ncol(model_matrix)) {
@@ -471,6 +485,80 @@ run_rsfgsea <- function(rsfgsea_bin, ranks_path, gmt_path, output_path, min_size
   }
 }
 
+# Inputs of label_permutation.py: measured genes (mean normalized count of at least 10), the design with the label last,
+# the groups within which labels are shuffled, and DESeq2's size factors.
+permutation_input_paths <- function(work) {
+  files <- c(counts = "counts.tsv", design = "design.tsv", strata = "strata.tsv", size_factors = "size_factors.tsv")
+  stats::setNames(file.path(work, files), names(files))
+}
+
+write_permutation_inputs <- function(dds, design, strata, work) {
+  dir.create(work, recursive = TRUE, showWarnings = FALSE)
+  paths <- permutation_input_paths(work)
+  measured <- counts(dds)[mcols(dds)$baseMean >= 10, , drop = FALSE]
+  fwrite(data.table(gene = rownames(measured), measured), paths[["counts"]], sep = "\t")
+  columns <- model.matrix(design, as.data.frame(colData(dds)))
+  stopifnot(identical(colnames(columns)[ncol(columns)], "sexFemale"))
+  colnames(columns) <- c("Intercept", sprintf("c%d", seq_len(ncol(columns) - 2)), "label")
+  fwrite(data.table(sample = colnames(dds), columns), paths[["design"]], sep = "\t")
+  fwrite(data.table(sample = colnames(dds), stratum = as.character(strata)), paths[["strata"]], sep = "\t")
+  fwrite(data.table(sample = colnames(dds), size_factor = sizeFactors(dds)), paths[["size_factors"]], sep = "\t")
+}
+
+# Term statistics against shuffled sex labels, or NULL when --permutations is 0.
+run_label_permutation <- function(script_dir, work, gmt_paths, output, permutations, min_size, max_size, seed, jobs, python) {
+  if (permutations == 0) return(NULL)
+  paths <- permutation_input_paths(work)
+  status <- system2(python, args = c(
+    shQuote(file.path(script_dir, "label_permutation.py")),
+    "--counts", shQuote(paths[["counts"]]), "--design", shQuote(paths[["design"]]),
+    "--strata", shQuote(paths[["strata"]]), "--size-factors", shQuote(paths[["size_factors"]]),
+    "--gmt", shQuote(gmt_paths), "--work", shQuote(file.path(work, "fits")), "--out", shQuote(output),
+    "--permutations", permutations, "--jobs", jobs, "--seed", seed, "--min-size", min_size, "--max-size", max_size
+  ))
+  if (!identical(status, 0L)) {
+    stop(sprintf("label_permutation.py failed with exit status %s. Use --permutations 0 to skip it.", status), call. = FALSE)
+  }
+  fread(output)
+}
+
+add_permutation <- function(enrichment, permutation, gmt_path) {
+  if (is.null(permutation)) return(enrichment)
+  columns <- permutation[gmt == gmt_path, .(pathway, z, p_permutation, fdr_permutation)]
+  merge(enrichment, columns, by = "pathway", all.x = TRUE, sort = FALSE)
+}
+
+has_permutation <- function(enrichment) "fdr_permutation" %in% names(enrichment)
+
+# How much of the preranked result the shuffles support.
+permutation_summary <- function(enrichment_runs, permutations, strata) {
+  if (!all(vapply(enrichment_runs, function(run) has_permutation(run$enrichment), logical(1)))) {
+    return(c(
+      "**The p-values below are not calibrated.** Preranked enrichment treats genes as independent; run the script with",
+      "`--permutations 200` to compare each term with shuffled sex labels."
+    ))
+  }
+  rows <- vapply(names(enrichment_runs), function(label) {
+    table <- enrichment_runs[[label]]$enrichment
+    tested <- table[!is.na(fdr_permutation)]
+    best <- tested[order(fdr_permutation, -abs(z))][1]
+    sprintf(
+      "| %s | %s | %s | %s | %s (z %s, FDR %s) |", display_run_label(label), nrow(tested),
+      sum(tested$padj <= 0.05, na.rm = TRUE), sum(tested$fdr_permutation <= 0.05),
+      gsub("|", "\\|", shorten_label(pretty_term(best$pathway), 80), fixed = TRUE), signif(best$z, 2), signif(best$fdr_permutation, 2)
+    )
+  }, character(1), USE.NAMES = FALSE)
+  c(
+    sprintf("Each term was compared with itself under %s shuffles of the sex labels (within %s), refitting the whole model with rsdeseq2 each time. Preranked enrichment treats genes as independent, but the genes of a set move together, so its FDR is far too small here. The last two columns are the result to use.", permutations, strata),
+    "",
+    "| Collection | Terms | Preranked FDR <= 0.05 | Label-permutation FDR <= 0.05 | Strongest term by label permutation |",
+    "| --- | --- | --- | --- | --- |",
+    rows,
+    "",
+    sprintf("The smallest p-value %s shuffles can give is %s. The score is the mean rank of a term's genes; genes with a mean normalized count below 10 are left out.", permutations, signif(1 / (permutations + 1), 2))
+  )
+}
+
 # An rsfgsea table can be reused only while it is newer than the GMT and the ranks it was made from.
 enrichment_is_current <- function(enrichment_path, inputs) {
   file.exists(enrichment_path) && all(file.mtime(inputs) <= file.mtime(enrichment_path))
@@ -613,7 +701,7 @@ plot_collection_significance <- function(enrichment_runs, path) {
   plot <- ggplot(rows, aes(x = collection_label, y = terms, fill = direction)) +
     geom_col(position = position_dodge(width = 0.72), width = 0.64) +
     scale_fill_manual(values = c("Female > Male" = "#b04a7a", "Male > Female" = "#2f5aa8")) +
-    labs(x = NULL, y = "FDR <= 0.05 terms", fill = NULL) +
+    labs(x = NULL, y = "Preranked FDR <= 0.05 terms", fill = NULL) +
     theme_minimal(base_size = 10) +
     theme(legend.position = "top", panel.grid.major.x = element_blank())
 
@@ -700,7 +788,7 @@ across_collections_summary <- function(enrichment_runs, alpha = 0.05) {
   )
 }
 
-write_report <- function(path, title, summary_lines, enrichment_runs, deseq_path, ranks_path, collection_plot_path, outdir, collection_note) {
+write_report <- function(path, title, summary_lines, enrichment_runs, deseq_path, ranks_path, collection_plot_path, outdir, collection_note, permutation_lines) {
   relative <- function(target) relative_path(target, outdir)
   body <- c(
     paste0("# ", title),
@@ -708,6 +796,10 @@ write_report <- function(path, title, summary_lines, enrichment_runs, deseq_path
     summary_lines,
     "",
     "## Main Result",
+    "",
+    permutation_lines,
+    "",
+    "## Preranked enrichment",
     "",
     overall_result_summary(enrichment_runs),
     "",
@@ -736,7 +828,8 @@ write_report <- function(path, title, summary_lines, enrichment_runs, deseq_path
     if (all(c("padj", "nes") %in% names(enrichment_sorted))) {
       enrichment_sorted <- enrichment_sorted[order(padj, -abs(nes))]
     }
-    table_columns <- intersect(c("pathway", "nes", "pval", "padj", "size"), names(enrichment_sorted))
+    if (has_permutation(enrichment_sorted)) enrichment_sorted <- enrichment_sorted[order(-abs(z), na.last = TRUE)]
+    table_columns <- intersect(c("pathway", "z", "p_permutation", "fdr_permutation", "nes", "padj", "size"), names(enrichment_sorted))
     body <- c(
       body,
       sprintf("### %s", display_run_label(label)),
@@ -747,7 +840,8 @@ write_report <- function(path, title, summary_lines, enrichment_runs, deseq_path
       ""
     )
     selected_figures <- run$figure_paths[file.exists(run$figure_paths)]
-    body <- c(body, "Top enrichment rows:", "", markdown_table(enrichment_sorted, table_columns, n = 8), "")
+    top <- if (has_permutation(enrichment_sorted)) "Strongest terms by label permutation:" else "Top enrichment rows:"
+    body <- c(body, top, "", markdown_table(enrichment_sorted, table_columns, n = 8), "")
     if (length(selected_figures) > 0) {
       figure_heading <- if (length(selected_figures) == 1) "Selected figure:" else "Selected figures:"
       body <- c(body, figure_heading, "")
@@ -789,7 +883,7 @@ overall_result_summary <- function(enrichment_runs) {
   strongest <- rows[order(-(female_terms + male_terms))][1]
   dominant <- if (strongest$female_terms > strongest$male_terms) "Female > Male" else "Male > Female"
   sprintf(
-    "FDR-significant enrichment was present in %s of %s collections. The broadest signal was in `%s` (%s Female > Male terms, %s Male > Female terms), with the larger directional count in %s sets.",
+    "Preranked FDR <= 0.05 was reached in %s of %s collections. The broadest signal was in `%s` (%s Female > Male terms, %s Male > Female terms), with the larger directional count in %s sets.",
     sum(rows$female_terms + rows$male_terms > 0),
     nrow(rows),
     display_run_label(strongest$collection),
@@ -803,7 +897,7 @@ describe_enrichment <- function(enrichment) {
   total <- nrow(enrichment)
   significant <- if ("padj" %in% names(enrichment)) sum(enrichment$padj <= 0.05, na.rm = TRUE) else NA_integer_
   c(
-    sprintf("- Tested %s terms; %s had FDR <= 0.05.", total, ifelse(is.na(significant), "unknown number", significant)),
+    sprintf("- Tested %s terms; %s had preranked FDR <= 0.05.", total, ifelse(is.na(significant), "unknown number", significant)),
     sprintf("- Strongest Female > Male signal: %s.", describe_direction(enrichment, "positive")),
     sprintf("- Strongest Male > Female signal: %s.", describe_direction(enrichment, "negative"))
   )
@@ -860,9 +954,12 @@ markdown_column_labels <- function(columns) {
   labels <- c(
     "collection" = "Collection",
     "direction" = "Direction",
-    "fdr_0_05" = "FDR <= 0.05",
+    "fdr_0_05" = "Preranked FDR <= 0.05",
     "nes" = "NES",
-    "padj" = "FDR",
+    "padj" = "Preranked FDR",
+    "z" = "z against shuffles",
+    "p_permutation" = "Permutation P",
+    "fdr_permutation" = "Permutation FDR",
     "pathway" = "Term",
     "pval" = "P value",
     "size" = "Genes",

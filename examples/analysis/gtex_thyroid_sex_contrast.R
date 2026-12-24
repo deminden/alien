@@ -53,6 +53,8 @@ args <- parse_args(list(
   "nperm-simple" = "1000",
   "eps" = "1e-50",
   "seed" = "42",
+  "permutations" = "200",
+  "python" = Sys.getenv("PYTHON", unset = "python3"),
   "rsfgsea" = Sys.getenv("RSFGSEA_BIN", unset = "rsfgsea"),
   "gene-reads-url" = "https://storage.googleapis.com/adult-gtex/bulk-gex/v11/rna-seq/GTEx_Analysis_2025-08-22_v11_RNASeQCv2.4.3_gene_reads.parquet",
   "sample-attributes-url" = "https://storage.googleapis.com/adult-gtex/annotations/v11/metadata-files/GTEx_Analysis_v11_Annotations_SampleAttributesDS.txt",
@@ -85,6 +87,7 @@ min_size <- as_integer(args[["min-size"]], "--min-size")
 max_size <- as_integer(args[["max-size"]], "--max-size")
 nperm_simple <- as_integer(args[["nperm-simple"]], "--nperm-simple")
 seed <- as_integer(args[["seed"]], "--seed")
+permutations <- as_integer(args[["permutations"]], "--permutations", minimum = 0)
 eps <- as.numeric(args[["eps"]])
 if (!is.finite(eps) || eps <= 0) {
   stop("--eps must be a positive number.", call. = FALSE)
@@ -163,6 +166,7 @@ message(sprintf(
 ))
 
 sample_columns <- metadata$SAMPID
+permutation_dir <- file.path(results_dir, "label_permutation")
 deseq_path <- file.path(tables_dir, "gtex_thyroid_female_vs_male_deseq2.tsv")
 ranks_path <- file.path(ranks_dir, "gtex_thyroid_female_vs_male.ranks.tsv")
 summary_path <- file.path(tables_dir, "gtex_thyroid_run_summary.tsv")
@@ -172,7 +176,8 @@ cache_expected <- list(
   min_count = min_count,
   numeric_covariates = NUMERIC_COVARIATES
 )
-reuse_deseq <- all(file.exists(c(deseq_path, ranks_path))) && summary_matches(summary_path, cache_expected)
+needed <- c(deseq_path, ranks_path, if (permutations > 0) permutation_input_paths(permutation_dir))
+reuse_deseq <- all(file.exists(needed)) && summary_matches(summary_path, cache_expected)
 force_enrichment <- !reuse_deseq
 
 if (reuse_deseq) {
@@ -210,6 +215,7 @@ if (reuse_deseq) {
   bpparam <- if (workers > 1) MulticoreParam(workers) else SerialParam()
   dds <- DESeq(dds, quiet = TRUE, parallel = workers > 1, BPPARAM = bpparam)
   res <- results(dds, contrast = c("sex", "Female", "Male"))
+  write_permutation_inputs(dds, design, coldata$SMCENTER, permutation_dir)
 
   deseq_table <- as.data.table(as.data.frame(res), keep.rownames = "gene_id_versioned")
   deseq_table[, gene_id := strip_ensembl_version(gene_id_versioned)]
@@ -234,6 +240,11 @@ fwrite(data.table(
 # Run enrichment for each ALIEN GMT collection
 message("5/7 Running multilevel rsfgsea")
 rsfgsea_bin <- resolve_rsfgsea(args[["rsfgsea"]])
+if (permutations > 0) message(sprintf("Fitting %s shuffles of the sex labels", permutations))
+permutation <- run_label_permutation(
+  script_dir, permutation_dir, gmt_paths, file.path(tables_dir, "gtex_thyroid_label_permutation.tsv"),
+  permutations, min_size, max_size, seed, max(1, workers %/% 2), args[["python"]]
+)
 enrichment_runs <- list()
 plot_theme_specs <- list(
   pathways = list(
@@ -266,7 +277,7 @@ for (gmt_path in gmt_paths) {
 
 # Build plots and summaries
   message(sprintf("6/7 Plotting enrichment summaries for %s", label))
-  enrichment <- read_enrichment_table(enrichment_path)
+  enrichment <- add_permutation(read_enrichment_table(enrichment_path), permutation, gmt_path)
   theme_specs <- plot_theme_specs[[label]]
   if (is.null(theme_specs)) theme_specs <- list()
   plot_prefix <- plot_slug(label)
@@ -318,7 +329,8 @@ write_report(
   ranks_path = ranks_path,
   collection_plot_path = collection_plot,
   outdir = outdir,
-  collection_note = "The figure below gives a collection-level view of significant enrichment. Detailed term-level results are shown in the tables; figures are limited to the clearest thyroid immune and autoimmune examples."
+  permutation_lines = permutation_summary(enrichment_runs, permutations, "sequencing centre"),
+  collection_note = "The figure below gives a collection-level view of significant enrichment. Detailed term-level results are shown in the tables; the running-score figures show the leading immune and autoimmune terms of the preranked analysis, which says nothing about whether shuffled labels support them."
 )
 
 message(sprintf("Done: %s", report_path))
