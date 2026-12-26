@@ -2,10 +2,11 @@ repos:
   - repo: https://github.com/pre-commit/pre-commit-hooks
     rev: v5.0.0
     hooks:
+      # A trailing tab can be the last field. Keep fixtures and vendored files byte-for-byte.
       - id: end-of-file-fixer
-        exclude: ^tests/golden/expected/
+        exclude: &data_files '^(tests/golden/(expected|fixture)/|third_party/)|\.tsv$'
       - id: trailing-whitespace
-        exclude: ^tests/golden/expected/
+        exclude: *data_files
       - id: check-yaml
   - repo: https://github.com/astral-sh/ruff-pre-commit
     rev: v0.17.6
