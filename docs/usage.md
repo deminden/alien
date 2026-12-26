@@ -746,4 +746,3 @@ For example: "GMTs built with ALIEN 0.3.0, preset pathways, lock sha256 `9f2c…
 `shasum -a 256 OUTDIR/metadata/alien.lock.json OUTDIR/MANIFEST.json` prints both. Anyone holding the same source
 directory can rebuild with `alien build pathways --frozen --lock OUTDIR/metadata/alien.lock.json` and check the result
 with `alien verify`.
-
