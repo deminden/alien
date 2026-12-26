@@ -181,6 +181,14 @@ class StagedOutput:
         shutil.rmtree(self.staging, ignore_errors=True)
 
 
+def _valid_file_record(entry: object) -> bool:
+    if not isinstance(entry, dict) or not isinstance(entry.get("sha256"), str):
+        return False
+    size = entry.get("size")
+    # JSON true and false compare equal to the sizes of one-byte and empty files.
+    return isinstance(size, int) and not isinstance(size, bool) and size >= 0
+
+
 def verify_output_dir(root: Path) -> list[str]:
     """Problems found re-hashing ``root`` against its MANIFEST.json (empty when everything matches)."""
     import json  # noqa: PLC0415
@@ -189,15 +197,21 @@ def verify_output_dir(root: Path) -> list[str]:
     if not manifest_path.exists():
         return [f"{manifest_path} does not exist"]
     try:
-        files = json.loads(manifest_path.read_text(encoding="utf-8"))["files"]
-    except (OSError, ValueError, KeyError) as exc:
+        manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+    except (OSError, ValueError) as exc:
         return [f"{manifest_path} is unreadable: {exc}"]
+    files = manifest.get("files") if isinstance(manifest, dict) else None
+    if not isinstance(files, dict):
+        return [f"{manifest_path} must contain a 'files' object"]
     problems = []
     for rel, entry in sorted(files.items()):
+        if not _valid_file_record(entry):
+            problems.append(f"{MANIFEST_NAME}: invalid file record for {rel!r}")
+            continue
         path = root / rel
         if not path.is_file():
             problems.append(f"missing: {rel}")
-        elif path.stat().st_size != entry.get("size") or sha256_file(path) != entry.get("sha256"):
+        elif path.stat().st_size != entry["size"] or sha256_file(path) != entry["sha256"]:
             problems.append(f"changed: {rel}")
     listed = set(files) | {MANIFEST_NAME}
     for path in sorted(root.rglob("*")):

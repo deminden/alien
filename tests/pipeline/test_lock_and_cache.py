@@ -11,7 +11,7 @@ import pytest
 from alien import build, cli, fetch
 from alien.cache import LockFile, ResourceCache, derived_cache_path, file_sha256
 from alien.errors import ResourceError
-from alien.outputs import verify_output_dir
+from alien.outputs import sha256_file, verify_output_dir
 
 FIXTURE = Path(__file__).resolve().parents[1] / "golden" / "fixture"
 
@@ -78,6 +78,29 @@ def test_verify_detects_changes(project: Path) -> None:
     ]
     assert cli.main(["verify", str(result.outdir)]) == 3
     assert verify_output_dir(project / "nowhere") == [f"{project / 'nowhere' / 'MANIFEST.json'} does not exist"]
+
+
+@pytest.mark.parametrize("manifest", [None, [], {}, {"files": None}, {"files": []}, {"files": {"a.txt": None}}])
+def test_verify_reports_malformed_manifest(
+    tmp_path: Path, manifest: object, capsys: pytest.CaptureFixture[str]
+) -> None:
+    (tmp_path / "a.txt").write_bytes(b"x")
+    (tmp_path / "MANIFEST.json").write_text(json.dumps(manifest), encoding="utf-8")
+    assert cli.main(["verify", str(tmp_path)]) == 3
+    output = capsys.readouterr()
+    assert "MANIFEST.json" in output.out
+    assert "unexpected error" not in output.err
+
+
+@pytest.mark.parametrize(("data", "size"), [(b"x", True), (b"", False), (b"x", 1.0)])
+def test_verify_rejects_non_integer_size_even_when_the_hash_matches(tmp_path: Path, data: bytes, size: object) -> None:
+    path = tmp_path / "a.txt"
+    path.write_bytes(data)
+    (tmp_path / "extra.txt").touch()
+    manifest = {"files": {path.name: {"size": size, "sha256": sha256_file(path)}}}
+    (tmp_path / "MANIFEST.json").write_text(json.dumps(manifest), encoding="utf-8")
+    assert verify_output_dir(tmp_path) == ["MANIFEST.json: invalid file record for 'a.txt'", "unexpected: extra.txt"]
+    assert cli.main(["verify", str(tmp_path)]) == 3
 
 
 def test_cli_fetch_and_lock_option(project: Path, tmp_path: Path) -> None:
